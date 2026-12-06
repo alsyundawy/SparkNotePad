@@ -38,12 +38,12 @@
 #include <QDialog>
 #include <QLabel>
 #include <QLineEdit>
+#include <QMenu>
 #include <QPushButton>
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QToolButton>
 #include <QUrl>
-#include <qmenu.h>
 
 ApplicationSetting<QString> rootPathSetting{"FolderAsWorkspace/RootPath"};  // NOSONAR(cpp:S5421)
 

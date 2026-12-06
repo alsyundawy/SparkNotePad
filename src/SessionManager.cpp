@@ -146,7 +146,7 @@ void SessionManager::saveSession(const MainWindow *window) const {
             } else if (editorType == SessionManager::TempFile) {
                 storeTempFile(editor, settings);
             } else {
-                qWarning("Unknown SessionFileType %d", editorType);
+                qWarning("Unknown SessionFileType %d", static_cast<int>(editorType));
             }
 
             if (currentEditor == editor) {
