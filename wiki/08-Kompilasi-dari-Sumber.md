@@ -14,7 +14,7 @@ SparkNotePad memerlukan komponen berikut:
 - **CMake:** Versi 3.20 ke atas.
 - **Kerangka Kerja Qt 6:** Versi Qt 6.2.0 atau yang lebih baru (`qtbase`, `qt5compat`, `qttools`).
 
-Mesin inti penyuntingan (Scintilla 5.6.9, Lexilla 5.5.5, Lua 5.5.1, uchardet) telah tersemat langsung di dalam folder `thirdparty/` dan tidak membutuhkan instalasi manual terpisah. Pustaka utilitas pendukung (seperti Qt-Advanced-Docking-System, SingleApplication, dan EditorConfig Core) akan diunduh secara otomatis via CPM (_CMake Package Manager_) pada proses konfigurasi awal.
+Mesin inti penyuntingan (Scintilla 5.7.0, Lexilla 5.6.0, Lua 5.5.1, uchardet) telah tersemat langsung di dalam folder `thirdparty/` dan tidak membutuhkan instalasi manual terpisah. Pustaka utilitas pendukung (seperti Qt-Advanced-Docking-System, SingleApplication, dan EditorConfig Core) akan diunduh secara otomatis via CPM (_CMake Package Manager_) pada proses konfigurasi awal.
 
 ---
 
@@ -159,15 +159,15 @@ cmake --build build --target rpm
 
 Berkas paket hasil kompilasi akan diletakkan di dalam folder `build/`:
 
-- `build/sparknotepad_1.4.7_amd64.deb`
-- `build/sparknotepad-1.4.7-1.x86_64.rpm`
+- `build/sparknotepad_1.5.5_amd64.deb`
+- `build/sparknotepad-1.5.5-1.x86_64.rpm`
 
 Pasang dengan resolusi dependensi otomatis:
 
 ```bash
 # Ubuntu / Debian
-sudo apt install ./build/sparknotepad_1.4.7_amd64.deb
+sudo apt install ./build/sparknotepad_1.5.5_amd64.deb
 
 # Fedora / RHEL
-sudo dnf install ./build/sparknotepad-1.4.7-1.x86_64.rpm
+sudo dnf install ./build/sparknotepad-1.5.5-1.x86_64.rpm
 ```

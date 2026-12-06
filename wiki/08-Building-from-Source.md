@@ -14,7 +14,7 @@ SparkNotePad requires:
 - **CMake:** Version 3.20 or higher.
 - **Qt 6 Framework:** Qt 6.2.0 or newer (`qtbase`, `qt5compat`, `qttools`).
 
-Vendored core engines (Scintilla 5.6.9, Lexilla 5.5.5, Lua 5.5.1, uchardet) are embedded in `thirdparty/` and require no manual installation. Secondary Qt helper libraries (Qt-Advanced-Docking-System, SingleApplication, EditorConfig Core) are retrieved automatically via CPM (CMake Package Manager) during initial CMake configuration.
+Vendored core engines (Scintilla 5.7.0, Lexilla 5.6.0, Lua 5.5.1, uchardet) are embedded in `thirdparty/` and require no manual installation. Secondary Qt helper libraries (Qt-Advanced-Docking-System, SingleApplication, EditorConfig Core) are retrieved automatically via CPM (CMake Package Manager) during initial CMake configuration.
 
 ---
 
@@ -159,15 +159,15 @@ cmake --build build --target rpm
 
 The compiled distribution packages will be created inside `build/`:
 
-- `build/sparknotepad_1.4.7_amd64.deb`
-- `build/sparknotepad-1.4.7-1.x86_64.rpm`
+- `build/sparknotepad_1.5.5_amd64.deb`
+- `build/sparknotepad-1.5.5-1.x86_64.rpm`
 
 Install with automatic dependency resolution:
 
 ```bash
 # Ubuntu / Debian
-sudo apt install ./build/sparknotepad_1.4.7_amd64.deb
+sudo apt install ./build/sparknotepad_1.5.5_amd64.deb
 
 # Fedora / RHEL
-sudo dnf install ./build/sparknotepad-1.4.7-1.x86_64.rpm
+sudo dnf install ./build/sparknotepad-1.5.5-1.x86_64.rpm
 ```

@@ -1,0 +1,30 @@
+=== G8 ASan + UBSan Runtime Suite (build-asan-155) ===
+Test project /Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-asan-155
+    Start 1: SparkNotePadUnitTests
+1/1 Test #1: SparkNotePadUnitTests ............   Passed    8.27 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   8.27 sec
+=== G8 ASan + UBSan Probes ===
+[PASS] lexer_probe self-test passed (catalog count=139).
+{
+  "cpp_10mb_mb_per_s": 15.5614,
+  "python_10mb_mb_per_s": 15.2075,
+  "json_10mb_mb_per_s": 22.5833,
+  "markdown_10mb_mb_per_s": 23.4859,
+  "cycles_50_ms": 2.66958
+}
+[PASS] profile_probe under ASan+UBSan
+=== G8 macOS Leaks Check on Release Probes (build-verify-155) ===
+
+Physical footprint:         2756K
+Physical footprint (peak):  2828K
+Idle exit:                  untracked
+----
+
+leaks Report Version: 4.0, multi-line stacks
+Process 75014: 1306 nodes malloced for 171 KB
+Process 75014: 0 leaks for 0 total leaked bytes.
+
+[PASS] profile_probe 0 leaks reported

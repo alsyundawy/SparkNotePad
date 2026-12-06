@@ -7,6 +7,47 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.5.5] - 2026-12-06
+
+### ⚡ Release: Scintilla 5.7.0 & Lexilla 5.6.0 Upgrade, 139 Verified Lexers / 181 Profiles, Symbolic `SCE_*` Style Layer & Release Integrity
+
+#### 🆕 Added
+
+- **Single-Source Authoritative Versioning (`G5`)**:
+  - Added root `VERSION` (`1.5.5`), generated `sparknotepad/version.h`, parameterized `deploy/macos/info.plist.in` (eliminating unexpanded `${QMAKE_FULL_VERSION}` / `${MACOSX_DEPLOYMENT_TARGET}` placeholders), and read-only Lua metadata table `sparknotepad.{VERSION,SCINTILLA_VERSION,LEXILLA_VERSION,LUA_VERSION,GIT_COMMIT,BUILD_NUMBER}`.
+  - Added `tools/verify_versions.py` positive and negative anti-drift gate.
+- **Runtime Introspection & Verification Tooling (`G0`–`G12`)**:
+  - Added `cmake/pins.cmake`, `thirdparty/PATCHES.md`, `tools/verify_pins.py`, `tools/check_macos_arch.py`, `tools/lexer_probe`, `tools/profile_probe`, `tools/compare_lexer_catalogs.py`, `tools/gen_profiles.py`, `tools/gate_profiles.py`, `tools/gen_style_names.py`, `tools/bench_155.py`, `tools/gen_sbom.py`, and `tools/check_i18n.py`.
+  - Added non-GUI libFuzzer target `tests/fuzz/fuzz_lexers.cpp` (`73,964` runs / `0` crashes in local bounded smoke).
+  - Added `src/features/LexerStyleHelper.{h,cpp}`, `src/StyleNames.h` (`2,211` `SCE_*` symbols), and `migrations/style-id-map-1.5.5.json` (`0` numeric ID regressions vs `v1.5.0`).
+  - Added `TestStyleMigration`, `TestSubstylesKeywords`, `TestInvariantsV155`, and `TestLexerMatrix` to `SparkNotePadTests`.
+
+#### 🔄 Changed
+
+- **Core Engines Upgraded (`G1`)**:
+  - Synchronized vendored `thirdparty/scintilla` (`5.6.9 -> 5.7.0`) and `thirdparty/lexilla` (`5.5.5 -> 5.6.0`); retained Lua `5.5.1` + official upstream patches #1–#4.
+- **Complete Lexer & Profile Coverage (`G3`)**:
+  - Fixed 16 legacy `L.lexer` mismatches and added 52 missing Lexilla `5.6.0` language profiles (`181` audited Lua profiles across all `139` distinct Lexilla lexers).
+  - Hardened `KEYWORDSET_MAX = 8` (`0..8`) bounds checking in Lua `SetStyle` and `LexerStyleHelper`, added `LanguageInspectorDock` keyword edit/deduplication/sorting and JSON import/export, and added strictly opt-in substyle lifecycle cleanup.
+- **Localization & Documentation Completeness (`G12`)**:
+  - Updated `i18n/SparkNotePad_en.ts` and `i18n/SparkNotePad_id.ts` to `2,530` active entries with `0` unfinished strings and `100%` placeholder parity.
+  - Synchronized `updates.json`, `README*.md`, `DOCNOTE.md`, `doc/` guides, and all bilingual `wiki/` chapters (`01`–`08`, `Home`, `_Sidebar`, `_Footer`) to `v1.5.5` with corrected GitHub Wiki chapter links and live `PerformanceProfiler` Scintilla/Lexilla/GetLexerCount() telemetry.
+
+#### 🔒 Security & Quality Hardening
+
+- **Recursion Depth & File Descriptor Hardening**:
+  - Added explicit recursion depth guards (`kMaxParseDepth` / UI tree depth caps) in `MathEvaluator`, `InlineMathEvaluator`, and `ShortcutCustomizerDialog` (`CWE-674`).
+  - Converted post-write `chmod` paths to descriptor-based `::fchmod` (`O_RDONLY | O_NOFOLLOW | O_NONBLOCK`) in `ScintillaNext`, `SparkTransferManager`, and `PosixFileInspector` (`CWE-362`).
+  - Consolidated shared fallback theme color lookup into `ThemeManager::resolveColor` and refactored `tests/.clang-tidy` + multi-language `.clang-format` (`Cpp` + `ObjC`) with 0 `clang-tidy`, `flawfinder --minlevel=4`, and `trunk` issues on first-party code.
+
+#### 🐛 Fixed
+
+- Fixed undefined-behavior `strncpy-param-overlap` in upstream `thirdparty/lexilla/lexers/LexDMIS.cxx` (`LexerDMIS::Lex()`) detected under AddressSanitizer (`G8`).
+- Fixed line-splice `-Wcomment` warning in `tests/test_extended_search_parser.h` and unused capture under `UNIT_TESTING` in `src/docks/DocumentMinimapDock.cpp`.
+- Fixed stale `Q_OS_MACOS` UI fallbacks, `LuaPanicFunction` callback mutability, integer narrowing across Scintilla/Qt boundaries, XXE-safe Expat parsing in `tools/check_i18n.py`, and shellcheck/ruff/yamllint script diagnostics.
+
+---
+
 ## [1.5.0] - 2026-11-20
 
 ### 🌟 Release: Full Developer Tools Suite (JSON/XML/HTML/CSS/JS, Encryption, JWT, Radix), Re-Architected Menus, GitHub Primer Markdown Preview & View Enhancements

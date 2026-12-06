@@ -8,7 +8,7 @@ SparkNotePad is engineered as a cross-platform text and code editor built on **m
 
 | Operating System         | Version / Release                       | Architecture                   | Native Support Level        | Recommended Packaging         |
 | :----------------------- | :-------------------------------------- | :----------------------------- | :-------------------------- | :---------------------------- |
-| **macOS**                | 10.15 (Catalina) to 26+                 | Universal (`arm64` + `x86_64`) | Tier 1 (Official Release)   | Signed `.dmg` / Homebrew Cask |
+| **macOS**                | 12–26+ (Intel 10.15/11 CI legacy)       | Universal (`arm64` + `x86_64`) | Tier 1 (Official Release)   | Signed `.dmg` / Homebrew Cask |
 | **Ubuntu Linux**         | 20.04 LTS (Focal Fossa)                 | `x86_64` / `aarch64`           | Tier 1 (Qt 6.2 LTS Matrix)  | Native `.deb` (glibc 2.31)    |
 | **Ubuntu Linux**         | 22.04 LTS (Jammy Jellyfish)             | `x86_64` / `aarch64`           | Tier 1 (Canonical Baseline) | Native `.deb` (glibc 2.35)    |
 | **Ubuntu Linux**         | 24.04 LTS (Noble) to 26.04 LTS          | `x86_64` / `aarch64`           | Tier 1 (Official Release)   | Native `.deb`                 |

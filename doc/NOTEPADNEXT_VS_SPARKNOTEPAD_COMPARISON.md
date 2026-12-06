@@ -77,11 +77,11 @@ Sejarah perkembangan SparkNotePad berakar dari tekad untuk mengatasi keterbatasa
 
 ## 3. Core Engine & C++ Standard Comparison / Komparasi Mesin Inti & Standar C++
 
-| Dimension / Dimensi     | Official NotepadNext 0.15 (Upstream)              | SparkNotePad v1.3.5 (Repository Ini)                           | Keunggulan SparkNotePad / Technological Advantage                                              |
+| Dimension / Dimensi     | Official NotepadNext 0.15 (Upstream)              | SparkNotePad v1.5.5 (Repository Ini)                           | Keunggulan SparkNotePad / Technological Advantage                                              |
 | :---------------------- | :------------------------------------------------ | :------------------------------------------------------------- | :--------------------------------------------------------------------------------------------- |
 | **C++ Standard**        | C++17 with legacy C idioms and raw pointers       | **Strict ISO C++20** (`-std=c++20`)                            | Modern RAII, `using enum`, hidden friend operators, `std::string_view`, if-init statements.    |
-| **Scintilla Engine**    | Older Scintilla 5.x branch with untracked patches | **Scintilla 5.6.9** (Fully Vendored & Verified)                | Maximum rendering performance, 64-bit line indexing, optimized segmented buffer cache.         |
-| **Lexilla Library**     | Older Lexilla release                             | **Lexilla 5.5.4** (Vendored & Tested)                          | 100+ robust language lexers without memory leak bugs found in older releases.                  |
+| **Scintilla Engine**    | Older Scintilla 5.x branch with untracked patches | **Scintilla 5.7.0** (Fully Vendored & Verified)                | Maximum rendering performance, 64-bit line indexing, optimized segmented buffer cache.         |
+| **Lexilla Library**     | Older Lexilla release                             | **Lexilla 5.6.0** (Vendored & Tested)                          | 139 verified Lexilla lexers / 181 Lua profiles with memory safety and `LexDMIS.cxx` UB fix.    |
 | **Scripting Engines**   | Basic Lua execution without isolation             | **Embedded Lua 5.5.1 + Python 3.13/3.15 Ready**                | Multi-engine scripting with inert data contracts and strict privilege isolation.               |
 | **Buffer Architecture** | Generic buffer handling prone to UTF-8 slicing    | **`SC_CP_UTF8` Locked Buffer Policy**                          | Zero character corruption when navigating multi-byte Unicode and complex emojis.               |
 | **Code Modularity**     | Monolithic `MainWindow.cpp` (>5,000 lines mixed)  | **Decoupled Architecture** (`features/`, `utils/`, `dialogs/`) | Low cognitive complexity (<10 per function), clean testable boundaries, single responsibility. |
@@ -94,7 +94,7 @@ Sejarah perkembangan SparkNotePad berakar dari tekad untuk mengatasi keterbatasa
 
 Upstream NotepadNext 0.15 possesses **zero cryptographic capabilities and zero security sandboxing**. Files are stored in cleartext, and macro/Lua evaluation can execute arbitrary host commands without restriction.
 
-SparkNotePad v1.3.5 implements a state-of-the-art security fortress:
+SparkNotePad implements a state-of-the-art security fortress:
 
 - **AES-256-CBC Authenticated Encryption**: Implemented in `src/utils/CryptoManager.cpp`. Uses PBKDF2 with **100,000 iterations** for key derivation and **HMAC-SHA256** for ciphertext integrity verification (Encrypt-then-MAC).
 - **Dual Container Compatibility**: Transparently decrypts both legacy `NSPENC01` containers and next-generation `SPKENC01` containers. Rejects tampered ciphertexts, truncated headers, corrupted salts, or altered MACs before touching the editor buffer.
@@ -270,11 +270,11 @@ SparkNotePad v1.3.5 menerapkan **Kebijakan Kualitas Zero-Diagnostic**:
 
 ## 9. Comprehensive Capability Matrix / Matriks Kapabilitas Komprehensif
 
-| Feature / Capability                          | Official NotepadNext 0.15 |   SparkNotePad v1.3.5   | Status & Implementation Details                |
+| Feature / Capability                          | Official NotepadNext 0.15 |   SparkNotePad v1.5.5   | Status & Implementation Details                |
 | :-------------------------------------------- | :-----------------------: | :---------------------: | :--------------------------------------------- |
 | **C++ Standard**                              |           C++17           |      **ISO C++20**      | Modern C++20 standard library & idioms         |
-| **Scintilla Engine Version**                  |         Older 5.x         |  **5.6.9 (Vendored)**   | Up-to-date upstream Scintilla                  |
-| **Lexilla Lexers Version**                    |         Older 5.x         |  **5.5.4 (Vendored)**   | 100+ language lexers                           |
+| **Scintilla Engine Version**                  |         Older 5.x         |  **5.7.0 (Vendored)**   | Up-to-date upstream Scintilla                  |
+| **Lexilla Lexers Version**                    |         Older 5.x         |  **5.6.0 (Vendored)**   | 139 Lexilla lexers / 181 audited Lua profiles  |
 | **macOS Cocoa NSServices Bridge**             |           ❌ No           |       **✅ Yes**        | `MacServicesHandler.mm` AppKit bridge          |
 | **macOS Apple HIG Document Proxy Icon**       |           ❌ No           |       **✅ Yes**        | Drag-and-drop window title icon                |
 | **macOS Apple HIG Window Dirty Dot**          |           ❌ No           |       **✅ Yes**        | Native window modified indicator               |

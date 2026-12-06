@@ -16,7 +16,7 @@
 
 <p align="center">
   <b>SparkNotePad — editor teks dan kode sumber ringan berbasis Scintilla &amp; Qt untuk Linux, FreeBSD dan macOS.</b><br>
-  <i>Dibangun dengan Qt 6 dan engine Scintilla 5.6.9 / Lexilla 5.5.5 native untuk performa maksimal dan efisiensi memori tinggi</i>
+  <i>Dibangun dengan Qt 6 dan engine Scintilla 5.7.0 / Lexilla 5.6.0 native untuk performa maksimal dan efisiensi memori tinggi</i>
 </p>
 
 <p align="center">
@@ -24,11 +24,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/alsyundawy/SparkNotePad/releases/latest"><img src="https://img.shields.io/badge/Release-v1.5.0-2ea44f?style=for-the-badge&logo=github&logoColor=white" alt="Latest Release v1.5.0"></a>
+  <a href="https://github.com/alsyundawy/SparkNotePad/releases/latest"><img src="https://img.shields.io/badge/Release-v1.5.5-2ea44f?style=for-the-badge&logo=github&logoColor=white" alt="Latest Release v1.5.5"></a>
   <a href="https://apple.com/macos"><img src="https://img.shields.io/badge/Platform-macOS%20%7C%20Linux%20%7C%20FreeBSD-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Supported Platforms"></a>
   <a href="https://isocpp.org"><img src="https://img.shields.io/badge/Standard-ISO%20C%2B%2B20-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white" alt="C++20 Standard"></a>
-  <a href="https://qt.io"><img src="https://img.shields.io/badge/Framework-Qt%206.5–6.12-41CD52?style=for-the-badge&logo=qt&logoColor=white" alt="Qt Framework"></a>
-  <a href="https://www.scintilla.org"><img src="https://img.shields.io/badge/Engine-Scintilla%205.6.9%20%2B%20Lexilla%205.5.5-8957e5?style=for-the-badge" alt="Scintilla + Lexilla (129 Lexer)"></a>
+  <a href="https://qt.io"><img src="https://img.shields.io/badge/Framework-Qt%206.2–6.12-41CD52?style=for-the-badge&logo=qt&logoColor=white" alt="Qt Framework"></a>
+  <a href="https://www.scintilla.org"><img src="https://img.shields.io/badge/Engine-Scintilla%205.7.0%20%2B%20Lexilla%205.6.0-8957e5?style=for-the-badge" alt="Scintilla + Lexilla (139 Lexer)"></a>
   <a href="https://github.com/alsyundawy/SparkNotePad/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge" alt="GPL-3.0 License"></a>
   <a href="https://github.com/alsyundawy/SparkNotePad/actions"><img src="https://img.shields.io/badge/CI%2FCD-100%25%20Passing-success?style=for-the-badge&logo=githubactions&logoColor=white" alt="CI/CD Status"></a>
 </p>
@@ -38,12 +38,12 @@
 </p>
 
 <p align="center">
-  Dirancang sebagai editor native berperforma tinggi, aplikasi ini menghadirkan perenderan baris instan, pengeditan multi-kursor, enkripsi dokumen AES-256 (PBKDF2 100k + HMAC-SHA256), pemantauan log langsung (<code>tail -f</code>), 75 tema pengembang dalam 25 rumpun berstandar WCAG 2.1 AA/AAA, bridge scripting Python 3.13+, evaluasi JavaScript terisolasi, pengujian ekspresi reguler interaktif, serta paket distribusi lengkap untuk macOS (Universal 2, Apple Silicon ARM64, Intel) dan Linux (DEB, RPM, Flatpak, AppImage) — berjalan native tanpa beban webview dengan konsumsi memori kurang dari 35 MB.
+  Dirancang sebagai editor native berperforma tinggi, aplikasi ini menghadirkan perenderan baris instan, pengeditan multi-kursor, enkripsi dokumen AES-256 (PBKDF2 100k + HMAC-SHA256), pemantauan log langsung (<code>tail -f</code>), 76 tema pengembang dalam 26 rumpun berstandar WCAG 2.1 AA/AAA, bridge scripting Python 3.13+, evaluasi JavaScript terisolasi, pengujian ekspresi reguler interaktif, serta paket distribusi lengkap untuk macOS (Universal 2, Apple Silicon ARM64, Intel) dan Linux (DEB, RPM, Flatpak, AppImage) — berjalan native tanpa beban webview dengan konsumsi memori kurang dari 35 MB.
 </p>
 
 <p align="center">
   <a href="#downloads--artifact-catalogs">
-    <img src="https://img.shields.io/badge/🚀_Download_Artifacts-v1.5.0-238636?style=for-the-badge&logo=cloudsmith&logoColor=white" alt="Download Artifacts">
+    <img src="https://img.shields.io/badge/🚀_Download_Artifacts-v1.5.5-238636?style=for-the-badge&logo=cloudsmith&logoColor=white" alt="Download Artifacts">
   </a>
   <a href="https://github.com/alsyundawy/SparkNotePad/releases/latest">
     <img src="https://img.shields.io/badge/🪞_Releases_&_Changelog-GitHub-0284c7?style=for-the-badge&logo=github&logoColor=white" alt="Releases & Changelog">
@@ -79,7 +79,7 @@
 > **[`HARRY DERTIN SUTISNA ALSYUNDAWY (@alsyundawy)`](https://github.com/alsyundawy)** — [`ALSYUNDAWY IT SOLUTION`](https://alsyundawy.com)<br>
 >
 > 📚 **[`Dokumentasi Resmi GitHub Wiki (Bilingual EN/ID)`](https://github.com/alsyundawy/SparkNotePad/wiki)** &nbsp;|&nbsp;
-> 🍏 **[`Rilis Terbaru (v1.5.0)`](https://github.com/alsyundawy/SparkNotePad/releases/latest)** &nbsp;|&nbsp;
+> 🍏 **[`Rilis Terbaru (v1.5.5)`](https://github.com/alsyundawy/SparkNotePad/releases/latest)** &nbsp;|&nbsp;
 > 🐧 **[`Matriks Dukungan Platform (PLATFORM_SUPPORT.md)`](doc/PLATFORM_SUPPORT.md)** &nbsp;|&nbsp;
 > 📖 **[`Release DocNotes (DOCNOTE.md)`](doc/DOCNOTE.md)** &nbsp;|&nbsp;
 > 📜 **[`Changelog (CHANGELOG.md)`](CHANGELOG.md)** &nbsp;|&nbsp;
@@ -100,7 +100,7 @@
 > ### ⚠️ Architectural Heritage, Engine Invariants & Legal Notice
 >
 > **Core Editing Invariant**<br>
-> SparkNotePad terikat secara native pada engine inti **Scintilla 5.6.9** dan **Lexilla 5.5.5** (`src/ScintillaNext.h`). SparkNotePad tidak akan mengganti engine native Scintilla dengan runtime berbasis web (Electron/CEF) atau kontrol teks generik demi mempertahankan efisiensi dan reliabilitas mutlak.
+> SparkNotePad terikat secara native pada engine inti **Scintilla 5.7.0** dan **Lexilla 5.6.0** (`src/ScintillaNext.h`). SparkNotePad tidak akan mengganti engine native Scintilla dengan runtime berbasis web (Electron/CEF) atau kontrol teks generik demi mempertahankan efisiensi dan reliabilitas mutlak.
 >
 > **Independent Open-Source Lineage**<br>
 > SparkNotePad dikembangkan dari gagasan arsitektur proyek open-source terkemuka seperti NotepadNext (Justin Dailey), Notepad4 (Zufu Liu), dan Notepad3 (Rizonesoft), yang dimodernisasi dan direkayasa ulang dengan standar C++20, Qt 6, pengerasan keamanan AES-256, serta otomatisasi CI/CD mandiri.
@@ -187,18 +187,18 @@ Keputusan untuk membangun SparkNotePad sebagai proyek mandiri (_independent proj
 
 SparkNotePad menyediakan basis dokumentasi dan referensi arsitektur komprehensif dua bahasa (Indonesia & Inggris) yang dirawat langsung pada **[Official GitHub Wiki](https://github.com/alsyundawy/SparkNotePad/wiki)**:
 
-|  Bab   | Panduan Bahasa Indonesia                                                                                                      | Dokumentasi Bahasa Inggris                                                                                                 | Cakupan & Fokus                                 |
-| :----: | :---------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------- |
-| **01** | [Selamat Datang & Memulai](https://github.com/alsyundawy/SparkNotePad/wiki/01-Selamat-Datang-dan-Memulai)                     | [Welcome & Getting Started](https://github.com/alsyundawy/SparkNotePad/wiki/01-Welcome-and-Getting-Started)                | Peluncuran awal, tata letak, konsep dasar       |
-| **02** | [Arsitektur Inti & Engine Scintilla](https://github.com/alsyundawy/SparkNotePad/wiki/02-Arsitektur-Inti-dan-Engine-Scintilla) | [Core Architecture & Scintilla](https://github.com/alsyundawy/SparkNotePad/wiki/02-Core-Architecture-and-Scintilla-Engine) | Scintilla 5.6.9, Lexilla 5.5.5, ISO C++20       |
-| **03** | [Panduan Kompilasi & Instalasi](https://github.com/alsyundawy/SparkNotePad/wiki/03-Panduan-Kompilasi-dan-Instalasi)           | [Building & Installation Guide](https://github.com/alsyundawy/SparkNotePad/wiki/03-Building-and-Installation-Guide)        | macOS, Linux (DEB/RPM), FreeBSD 13–15           |
-| **04** | [Tema Developer & Sistem Visual](https://github.com/alsyundawy/SparkNotePad/wiki/04-Tema-Developer-dan-Sistem-Visual)         | [Themes & Visual System](https://github.com/alsyundawy/SparkNotePad/wiki/04-Developer-Themes-and-Visual-System)            | 75 tema dalam 25 rumpun (kontras WCAG AAA)      |
-| **05** | [Penguatan Keamanan & Zero Trust](https://github.com/alsyundawy/SparkNotePad/wiki/05-Penguatan-Keamanan-dan-Zero-Trust)       | [Security Hardening & Zero-Trust](https://github.com/alsyundawy/SparkNotePad/wiki/05-Security-Hardening-and-Zero-Trust)    | Sandbox Lua, mitigasi ReDoS, enkripsi AES-256   |
-| **06** | [Peralatan Khusus & Utilitas MIME](https://github.com/alsyundawy/SparkNotePad/wiki/06-Peralatan-Khusus-dan-Utilitas-MIME)     | [Power Tools & MIME Utilities](https://github.com/alsyundawy/SparkNotePad/wiki/06-Power-Tools-and-MIME-Utilities)          | 16-Aksi MIME, Hash, Diff, Hex, Konverter        |
-| **07** | [Matriks Deployment Multi-Platform](https://github.com/alsyundawy/SparkNotePad/wiki/07-Matriks-Deployment-Multi-Platform)     | [Multi-Platform Deployment](https://github.com/alsyundawy/SparkNotePad/wiki/07-Multi-Platform-Deployment-Matrix)           | Otomatisasi paket, notarisasi DMG, Flatpak      |
-| **08** | [FAQ & Pemecahan Masalah](https://github.com/alsyundawy/SparkNotePad/wiki/08-FAQ-dan-Pemecahan-Masalah)                       | [FAQ & Troubleshooting](https://github.com/alsyundawy/SparkNotePad/wiki/08-FAQ-and-Troubleshooting)                        | Tanya jawab teknis, penanganan galat & log      |
-| **09** | [Asal-Usul & Warisan Arsitektur](https://github.com/alsyundawy/SparkNotePad/wiki/09-Asal-Usul-dan-Warisan-Arsitektur)         | [Project Provenance & Heritage](https://github.com/alsyundawy/SparkNotePad/wiki/09-Project-Provenance-and-Heritage)        | Commit fondasi 4eabd12, evolusi, kredit hulu    |
-| **10** | [Kepatuhan Lisensi GPLv3](https://github.com/alsyundawy/SparkNotePad/wiki/10-Kepatuhan-Lisensi-GPLv3)                         | [GPLv3 Compliance & Licensing](https://github.com/alsyundawy/SparkNotePad/wiki/10-GPLv3-Compliance-and-Licensing)          | Analisis yuridis, hak cipta, distribusi mandiri |
+|  Bab   | Panduan Bahasa Indonesia                                                                                              | Dokumentasi Bahasa Inggris                                                                                          | Cakupan & Fokus                                 |
+| :----: | :-------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------ | :---------------------------------------------- |
+| **01** | [Memulai & Pemasangan](https://github.com/alsyundawy/SparkNotePad/wiki/01-Memulai-SparkNotePad)                       | [Getting Started & Installation](https://github.com/alsyundawy/SparkNotePad/wiki/01-Getting-Started)                | Peluncuran awal, unduhan, editor default        |
+| **02** | [Ikhtisar Fitur Lengkap](https://github.com/alsyundawy/SparkNotePad/wiki/02-Ikhtisar-Fitur)                           | [Feature Overview](https://github.com/alsyundawy/SparkNotePad/wiki/02-Feature-Overview)                             | Scintilla 5.7.0, Lexilla 5.6.0, 139 lexer       |
+| **03** | [Antarmuka & Tema](https://github.com/alsyundawy/SparkNotePad/wiki/03-Antarmuka-dan-Tema)                             | [UI & Themes System](https://github.com/alsyundawy/SparkNotePad/wiki/03-User-Interface-and-Themes)                  | 76 tema dalam 26 rumpun (kontras WCAG AAA)      |
+| **04** | [Enkripsi Dokumen AES-256](https://github.com/alsyundawy/SparkNotePad/wiki/04-Enkripsi-Dokumen-AES-256)               | [Military-Grade Encryption](https://github.com/alsyundawy/SparkNotePad/wiki/04-Military-Grade-Encryption)           | AES-256-CBC terotentikasi, PBKDF2, HMAC         |
+| **05** | [Transformasi Kode & Forensik](https://github.com/alsyundawy/SparkNotePad/wiki/05-Transformasi-Kode-Forensik)         | [Code Transformation & Forensics](https://github.com/alsyundawy/SparkNotePad/wiki/05-Code-Transformation-Forensics) | Pemformat, 16-Aksi MIME, JWT, entropi           |
+| **06** | [Daftar Pintasan Keyboard](https://github.com/alsyundawy/SparkNotePad/wiki/06-Daftar-Pintasan-Keyboard)               | [Keyboard Shortcuts](https://github.com/alsyundawy/SparkNotePad/wiki/06-Keyboard-Shortcuts)                         | Pintasan lintas OS & kustomisasi                |
+| **07** | [Matriks Dukungan Platform](https://github.com/alsyundawy/SparkNotePad/wiki/07-Matriks-Dukungan-Platform)             | [Platform Support Matrix](https://github.com/alsyundawy/SparkNotePad/wiki/07-Platform-Support-Matrix)               | macOS, Ubuntu/Debian, Fedora/RHEL, FreeBSD      |
+| **08** | [Kompilasi dari Sumber](https://github.com/alsyundawy/SparkNotePad/wiki/08-Kompilasi-dari-Sumber)                     | [Building from Source](https://github.com/alsyundawy/SparkNotePad/wiki/08-Building-from-Source)                     | ISO C++20, CMake, Qt 6, paket Linux/macOS       |
+| **09** | [Asal-Usul & Warisan Arsitektur](https://github.com/alsyundawy/SparkNotePad/wiki/09-Asal-Usul-dan-Warisan-Arsitektur) | [Project Provenance & Heritage](https://github.com/alsyundawy/SparkNotePad/wiki/09-Project-Provenance-and-Heritage) | Commit fondasi 4eabd12, evolusi, kredit hulu    |
+| **10** | [Kepatuhan Lisensi GPLv3](https://github.com/alsyundawy/SparkNotePad/wiki/10-Kepatuhan-Lisensi-GPLv3)                 | [GPLv3 Compliance & Licensing](https://github.com/alsyundawy/SparkNotePad/wiki/10-GPLv3-Compliance-and-Licensing)   | Analisis yuridis, hak cipta, distribusi mandiri |
 
 ---
 
@@ -229,7 +229,7 @@ Ketika editor teks desktop modern kerap menghabiskan lebih dari 500 MB RAM hanya
 | **Penandaan Warna & Grup Tab**     | 8 preset warna kontras tinggi dengan garis visual tepi atas dan penyimpanan persisten via QSettings                               |          Menu Konteks Tab          |
 | **Autosave & Pemulihan Crash**     | Snapshot latar belakang 10 detik dengan izin strict POSIX 0600, checksum SHA-256, dan dialog pemulihan interaktif                 |              Otomatis              |
 | **Mesin Pencarian Extended**       | Evaluasi escape heksadesimal `\xHH`, desimal `\dDDD`, NUL `\0`, `\b`, `\f`, dan `\v` pada Find/Replace dan Quick Find             |         Pencarian Extended         |
-| **Ekspansi 129 Lexer Sintaks**     | Lexer resmi Lexilla plus Crystal (`.cr`), Cangjie (`.cj`), LLVM IR (`.ll`), JSON5 (`.json5`); C23, Rust 2024, Swift 6, TS 5.8     |          Pemilihan Bahasa          |
+| **139 Lexer & 181 Profil Lua**     | Seluruh 139 lexer resmi Lexilla 5.6.0 dengan peta `SCE_*` simbolik, batas keyword aman, serta dukungan substyles opt-in           |          Pemilihan Bahasa          |
 | **Ekspor Asli Markdown / PDF**     | Perenderan PDF via modul murni Qt 6 PrintSupport dengan margin kustom dan ukuran kertas fleksibel, plus fallback engine Pandoc    |      `File >> Export >> PDF`       |
 | **Pratinjau Mermaid & LaTeX**      | Diagram alur, sequence, class Mermaid interaktif, rumus matematika LaTeX (`$$...$$`, `$...$`), dan Two-Way SyncScroll             |           `Ctrl+Shift+M`           |
 | **Suite Alat Pengembang**          | Format & Minify JSON, Enkoding/Dekoding URL, Escape/Unescape Unicode, Generator UUID v4, dan Konverter Unix Epoch Timestamp       |        `Tools >> Developer`        |
@@ -246,7 +246,7 @@ Ketika editor teks desktop modern kerap menghabiskan lebih dari 500 MB RAM hanya
 | **Enkripsi AES-256 di Tools**      | Enkripsi dokumen berkekuatan tinggi dengan PBKDF2 (100.000 putaran) & HMAC-SHA256, kini di dalam menu Tools                       |    `Ctrl+Alt+E` / `Ctrl+Alt+D`     |
 | **Quick Open Lebih Ergonomis**     | Pembuka berkas spotlight mengambang ditempatkan tepat setelah Open pada menu Berkas (File)                                        |            `Ctrl+Alt+O`            |
 | **Tipografi Bilah Menu Kompak**    | Padding presisi 3px 6px dengan ukuran font 12px untuk navigasi lebih rapat dan bersih                                             |         Bilah Menu Global          |
-| **Hardening Linter Zero-Defect**   | Sinkronisasi 312 entri basis data kompilasi menuntaskan 1.288 diagnostik IDE dan 756 peringatan SonarQube                         |            Semua Berkas            |
+| **Hardening Linter Zero-Defect**   | Sinkronisasi `compile_commands.json` lintas `src/` & `tests/` dengan 0 peringatan `clang-tidy`, `cppcheck`, dan `flawfinder`      |            Semua Berkas            |
 | **Sandbox Lua Ketat**              | Menetralisasi primitif eksekusi OS/IO/debug berbahaya (CVE-2026-42214) dengan 100% tes regresi otomatis                           |               Bawaan               |
 | **Guard Konfigurasi & Sesi**       | Mencegat pembajakan shell interpreter (CVE-2026-48778); menegakkan izin berkas hanya pemilik (0600) pada sesi                     |               Bawaan               |
 | **Perlindungan ReDoS Scintilla**   | Mendeteksi nested quantifiers berisiko sebelum regex dieksekusi; membatasi runtime pencarian interaktif                           |               Bawaan               |
@@ -258,7 +258,7 @@ Ketika editor teks desktop modern kerap menghabiskan lebih dari 500 MB RAM hanya
 | **Tab Themes & Toolbar**           | 69 paket ikon, tata letak kartu dinamis, ukuran multi-DPI (16x16–64x64), dan bilah pratinjau langsung                             |   Preferensi >> Themes & Toolbar   |
 | **Tab Custom Toolbar Config**      | Penyesuai visual bilah alat lengkap dengan pencarian, pengurutan aksi, pemisah, dan hot-reload instan                             |    Preferensi >> Custom Toolbar    |
 | **Menu Editor Standar Desktop**    | Menu standar: Tampilan Hex/Biner di bawah Bandingkan, Restart di menu macOS di atas Quit, menu bersih                             |            Menu Global             |
-| **100% Katalog i18n Dwibahasa**    | Terjemahan standar Bahasa Indonesia (EYD V) dan Bahasa Inggris lengkap untuk 1.924 teks (0 belum selesai)                         |    Preferensi >> Bahasa (Lang)     |
+| **100% Katalog i18n Dwibahasa**    | Terjemahan standar Bahasa Indonesia (EYD V) dan Inggris lengkap untuk 2.530 teks UI (0 belum selesai)                             |    Preferensi >> Bahasa (Lang)     |
 | **Mulai Ulang Aplikasi Aman**      | Mengosongkan sesi, menyimpan pengaturan, dan meluncurkan ulang aplikasi tanpa konflik lock                                        |            `Ctrl+Alt+R`            |
 | **Tombol Keluar Terkemuka**        | Penghentian aplikasi yang mudah diakses di bilah alat dan menu dengan konfirmasi simpan                                           |  Bilah Alat / `Cmd+Q` / `Alt+F4`   |
 | **Penyempurnaan Dialog Tentang**   | Tata letak responsif dengan `QScrollArea`, pelipatan teks, dan bebas pemotongan di Retina/4K                                      |        Menu `Help >> About`        |
@@ -303,8 +303,8 @@ Andromeda    Nightfox     Cobalt2       Alabaster    Tomorrow
 │                                                                        │
 │  ┌───────────────────────┐  ┌───────────────────────────────────────┐  │
 │  │   UI & Dock System    │  │       ScintillaNext (Core View)       │  │
-│  │   (Qt 6 Widgets / ADS)│  │   - Scintilla 5.6.9 (Vendored)        │  │
-│  └───────────┬───────────┘  │   - Lexilla 5.5.5 (Vendored)          │  │
+│  │   (Qt 6 Widgets / ADS)│  │   - Scintilla 5.7.0 (Vendored)        │  │
+│  └───────────┬───────────┘  │   - Lexilla 5.6.0 (Vendored)          │  │
 │              │              └───────────────────┬───────────────────┘  │
 │              ▼                                  ▼                      │
 │  ┌──────────────────────────────────────────────────────────────────┐  │
@@ -325,19 +325,19 @@ Andromeda    Nightfox     Cobalt2       Alabaster    Tomorrow
 
 ## Downloads & Artifact Catalogs
 
-Berkas biner resmi SparkNotePad v1.5.0 siap pakai dapat diunduh langsung melalui halaman [GitHub Releases](https://github.com/alsyundawy/SparkNotePad/releases/latest) (lihat matriks lengkap di [PLATFORM_SUPPORT.md](doc/PLATFORM_SUPPORT.md)):
+Berkas biner resmi SparkNotePad v1.5.5 siap pakai disediakan melalui halaman [GitHub Releases](https://github.com/alsyundawy/SparkNotePad/releases/latest) (lihat matriks lengkap di [PLATFORM_SUPPORT.md](doc/PLATFORM_SUPPORT.md)):
 
 | Platform                     | Arsitektur Target              |  Format Paket   | Tautan Unduhan                                                                                                                                   |
 | :--------------------------- | :----------------------------- | :-------------: | :----------------------------------------------------------------------------------------------------------------------------------------------- |
-| **macOS Intel (Kanonikal)**  | x86_64                         |     `.dmg`      | [SparkNotePad-v1.5.0-x64.dmg](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.5.0/SparkNotePad-v1.5.0-x64.dmg)                   |
-| **macOS Apple Silicon**      | arm64 (M1/M2/M3/M4)            |     `.dmg`      | [SparkNotePad-v1.5.0-arm64.dmg](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.5.0/SparkNotePad-v1.5.0-arm64.dmg)               |
-| **macOS Multi-Qt Builds**    | x86_64 / arm64 (Qt 6.5–6.12)   |     `.dmg`      | [GitHub Releases v1.5.0](https://github.com/alsyundawy/SparkNotePad/releases/tag/v1.5.0)                                                         |
-| **Linux Ubuntu/Debian**      | x86_64 (glibc 2.35+ / Qt 6.8)  |     `.deb`      | [sparknotepad_1.5.0_amd64.deb](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.5.0/sparknotepad_1.5.0_amd64.deb)                 |
-| **Linux Fedora/RHEL/SUSE**   | x86_64 (glibc 2.35+ / Qt 6.8)  |     `.rpm`      | [sparknotepad-1.5.0-1.x86_64.rpm](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.5.0/sparknotepad-1.5.0-1.x86_64.rpm)           |
-| **Linux Multi-Qt Builds**    | Debian / RPM (Qt 6.5–6.12)     | `.deb` / `.rpm` | [GitHub Releases v1.5.0](https://github.com/alsyundawy/SparkNotePad/releases/tag/v1.5.0)                                                         |
-| **Linux (Semua Distro)**     | Skrip Editor Default (DEB/RPM) |      `.sh`      | [SparkNotePad-Default-Editor-Linux.sh](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.5.0/SparkNotePad-Default-Editor-Linux.sh) |
-| **macOS / Linux**            | Skrip Asosiasi Universal       |      `.sh`      | [SparkNotePad-Default-Editor.sh](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.5.0/SparkNotePad-Default-Editor.sh)             |
-| **Manifes Checksum SHA-256** | Manifes Integritas SHA-256     |     `.txt`      | [SHA256SUMS.txt](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.5.0/SHA256SUMS.txt)                                             |
+| **macOS Intel (Kanonikal)**  | x86_64                         |     `.dmg`      | [SparkNotePad-v1.5.5-x64.dmg](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.5.5/SparkNotePad-v1.5.5-x64.dmg)                   |
+| **macOS Apple Silicon**      | arm64 (M1/M2/M3/M4)            |     `.dmg`      | [SparkNotePad-v1.5.5-arm64.dmg](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.5.5/SparkNotePad-v1.5.5-arm64.dmg)               |
+| **macOS Multi-Qt Builds**    | x86_64 / arm64 (Qt 6.5–6.12)   |     `.dmg`      | [GitHub Releases v1.5.5](https://github.com/alsyundawy/SparkNotePad/releases/tag/v1.5.5)                                                         |
+| **Linux Ubuntu/Debian**      | x86_64 (glibc 2.35+ / Qt 6.8)  |     `.deb`      | [sparknotepad_1.5.5_amd64.deb](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.5.5/sparknotepad_1.5.5_amd64.deb)                 |
+| **Linux Fedora/RHEL/SUSE**   | x86_64 (glibc 2.35+ / Qt 6.8)  |     `.rpm`      | [sparknotepad-1.5.5-1.x86_64.rpm](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.5.5/sparknotepad-1.5.5-1.x86_64.rpm)           |
+| **Linux Multi-Qt Builds**    | Debian / RPM (Qt 6.5–6.12)     | `.deb` / `.rpm` | [GitHub Releases v1.5.5](https://github.com/alsyundawy/SparkNotePad/releases/tag/v1.5.5)                                                         |
+| **Linux (Semua Distro)**     | Skrip Editor Default (DEB/RPM) |      `.sh`      | [SparkNotePad-Default-Editor-Linux.sh](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.5.5/SparkNotePad-Default-Editor-Linux.sh) |
+| **macOS / Linux**            | Skrip Asosiasi Universal       |      `.sh`      | [SparkNotePad-Default-Editor.sh](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.5.5/SparkNotePad-Default-Editor.sh)             |
+| **Manifes Checksum SHA-256** | Manifes Integritas SHA-256     |     `.txt`      | [SHA256SUMS.txt](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.5.5/SHA256SUMS.txt)                                             |
 | **FreeBSD**                  | 13.x – 15.x (KDE 6 / XFCE)     |  Source / Pkg   | [Panduan Build & Integrasi FreeBSD](doc/BUILD_FREEBSD_KDE_XFCE.md)                                                                               |
 
 ### Pemasangan Paket Linux (Instalasi Dependensi Otomatis)
@@ -346,7 +346,7 @@ Berkas biner resmi SparkNotePad v1.5.0 siap pakai dapat diunduh langsung melalui
   Pasang melalui perintah `apt` dengan awalan `./` agar seluruh pustaka dependensi Qt 6 dan desktop diunduh dan dipasang otomatis dari repositori resmi:
 
   ```bash
-  sudo apt install ./sparknotepad_1.4.7_amd64.deb
+  sudo apt install ./sparknotepad_1.5.5_amd64.deb
   ```
 
   _(Lihat panduan lengkap [Panduan Build Native Debian & Ubuntu](doc/BUILD_UBUNTU_DEBIAN.md) serta [Panduan Paket Linux](doc/LINUX_DEB_RPM_PACKAGING.md))._
@@ -354,7 +354,7 @@ Berkas biner resmi SparkNotePad v1.5.0 siap pakai dapat diunduh langsung melalui
 - **Fedora / RHEL / AlmaLinux / openSUSE (`.rpm`)**:
 
   ```bash
-  sudo dnf install ./sparknotepad-1.4.7-1.x86_64.rpm
+  sudo dnf install ./sparknotepad-1.5.5-1.x86_64.rpm
   ```
 
 ### Build Native & Pemasangan FreeBSD (KDE Plasma 6 & XFCE)
@@ -386,7 +386,7 @@ SparkNotePad dapat dikompilasi secara native di macOS menggunakan Apple Clang da
 cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=~/Qt/6.12.0/macos
 cmake --build build -j 2
 
-# 2. Pembuatan paket mandiri DMG macOS beserta framework embedded dan ad-hoc codesign (< 35MB paket ringan)
+# 2. Pembuatan paket mandiri DMG macOS beserta framework embedded dan ad-hoc codesign (standar paket ringan 30–40 MB)
 cmake --build build --target dmg -j 2
 ```
 
@@ -446,6 +446,11 @@ trunk check -n -j 2
 ## Changelog
 
 Riwayat rilis lengkap dan kronologis terdokumentasi pada berkas [CHANGELOG.md](CHANGELOG.md).
+
+### [v1.5.5] — Pembaruan Engine Scintilla 5.7.0 & Lexilla 5.6.0, 139 Lexer / 181 Profil Terverifikasi, Stabilitas Gaya Simbolik & Integritas Rilis (2026-12-06)
+
+- Pembaruan `Scintilla 5.7.0` & `Lexilla 5.6.0` (mempertahankan Lua `5.5.1` ter-patch) dengan provenans SHA-256 terpin (`cmake/pins.cmake`) serta perbaikan UB ASan `LexDMIS.cxx` (`thirdparty/PATCHES.md`).
+- Audit `181` profil bahasa Lua mencakup seluruh `139` lexer Lexilla, tabel simbol `src/StyleNames.h` (`2.211` konstanta `SCE_*`), validasi set keyword `0..8`, substyles opt-in, sumber tunggal `VERSION = 1.5.5`, SBOM CycloneDX, paritas i18n `en`/`id` (`2.530` entri, `0` unfinished), dan verifikasi ASan/UBSan + libFuzzer.
 
 ### [v1.5.0] — Rangkaian Fitur Lengkap Developer Tools (JSON/XML/HTML/CSS/JS, Enkripsi, JWT, Radiks), Restrukturisasi Menu, Pratinjau Markdown GitHub Primer & Peningkatan Tampilan (2026-11-19)
 

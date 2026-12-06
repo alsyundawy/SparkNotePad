@@ -1,0 +1,142 @@
+=== G13 macOS DMG Packaging & Integrity Gate ===
+[  0%] Built target uchardet_autogen_timestamp_deps
+[  0%] Built target SparkNotePad_SparkNotePad_translations
+[  0%] Built target QSimpleUpdater_autogen_timestamp_deps
+[  0%] Built target qtadvanceddocking-qt6_autogen_timestamp_deps
+[  0%] Built target editorconfig-core-qt_autogen_timestamp_deps
+[  0%] Built target SingleApplication_autogen_timestamp_deps
+[  0%] Built target lua_autogen_timestamp_deps
+[  0%] Built target scintilla_autogen_timestamp_deps
+[  1%] Built target uchardet_autogen
+[  1%] Built target qtadvanceddocking-qt6_autogen
+[  1%] Built target QSimpleUpdater_autogen
+[  1%] Built target SingleApplication_autogen
+[  2%] Built target editorconfig-core-qt_autogen
+[  2%] Built target lua_autogen
+[  2%] Built target scintilla_autogen
+[ 12%] Built target uchardet
+[ 13%] Built target QSimpleUpdater
+[ 18%] Built target qtadvanceddocking-qt6
+[ 20%] Built target SingleApplication
+[ 20%] Built target editorconfig-core-qt
+[ 26%] Built target lua
+[ 34%] Built target scintilla
+[ 34%] Built target lexilla_autogen_timestamp_deps
+[ 34%] Built target lexilla_autogen
+[ 62%] Built target lexilla
+[ 62%] Built target SparkNotePad_autogen_timestamp_deps
+[ 63%] Built target SparkNotePad_autogen
+[100%] Built target SparkNotePad
+-- Install configuration: "Release"
+-- Installing: /Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/install/SparkNotePad.app
+-- Installing: /Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/install/SparkNotePad.app/Contents
+-- Installing: /Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/install/SparkNotePad.app/Contents/MacOS
+-- Installing: /Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/install/SparkNotePad.app/Contents/MacOS/SparkNotePad
+-- Installing: /Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/install/SparkNotePad.app/Contents/Resources
+-- Installing: /Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/install/SparkNotePad.app/Contents/Resources/SparkNotePad.icns
+-- Installing: /Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/install/SparkNotePad.app/Contents/Info.plist
+-- Installing: /Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/install/SparkNotePad.app/Contents/Resources/SparkNotePad.icns
+[100%] Built target install_local
+==========================================================
+⚡ SparkNotePad macOS Deployment Pipeline
+==========================================================
+App Bundle    : /Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/install/SparkNotePad.app
+Target Arch   : x86_64
+macdeployqt   : /Users/alsyundawy/Qt/6.12.0/macos/bin/macdeployqt
+==========================================================
+[*] Executing macdeployqt with universal otool compatibility wrapper...
+[*] Auditing @rpath framework linkages...
+[*] Pruning unused heavy bloatware frameworks and redundant plugins...
+[*] QtOpenGL.framework is not linked by any component. Pruning...
+[*] Stripping local symbols from main executable...
+[*] Ad-hoc codesigning app bundle...
+✔ macOS bundle deployment complete for /Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/install/SparkNotePad.app
+==========================================================
+⚡ SparkNotePad DMG Drag-and-Drop Packaging Pipeline
+==========================================================
+Source App Bundle : /Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/install/SparkNotePad.app
+Output Disk Image : /Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/SparkNotePad-v1.5.5-x64.dmg
+Volume Name       : SparkNotePad
+==========================================================
+[*] Staging application bundle...
+[*] Staging custom presentation assets with preserved background...
+[*] Packaging styled lightweight DMG via native hdiutil...
+created: /Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/SparkNotePad-v1.5.5-x64.dmg
+[*] Verifying DMG checksum and structure...
+Checksumming Protective Master Boot Record (MBR : 0)…
+Protective Master Boot Record (MBR :: verified   CRC32 $293A31F6
+Checksumming GPT Header (Primary GPT Header : 1)…
+ GPT Header (Primary GPT Header : 1): verified   CRC32 $8F73155F
+Checksumming GPT Partition Data (Primary GPT Table : 2)…
+GPT Partition Data (Primary GPT Tabl: verified   CRC32 $F4AF2297
+Checksumming  (Apple_Free : 3)…
+                    (Apple_Free : 3): verified   CRC32 $00000000
+Checksumming disk image (Apple_HFS : 4)…
+          disk image (Apple_HFS : 4): verified   CRC32 $74A1B66D
+Checksumming  (Apple_Free : 5)…
+                    (Apple_Free : 5): verified   CRC32 $00000000
+Checksumming GPT Partition Data (Backup GPT Table : 6)…
+GPT Partition Data (Backup GPT Table: verified   CRC32 $F4AF2297
+Checksumming GPT Header (Backup GPT Header : 7)…
+  GPT Header (Backup GPT Header : 7): verified   CRC32 $DECEA6D9
+verified   CRC32 $1D1CB954
+[*] Testing binary launch from mounted DMG...
+✔ Binary launch test passed: SparkNotePad 1.5.5
+==========================================================
+✔ SparkNotePad DMG packaging complete: /Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/SparkNotePad-v1.5.5-x64.dmg ( 39M)
+✔ Verified standard lightweight size (30MB–40MB) and custom background presentation
+==========================================================
+[*] Syncing freshly built app bundle to /Applications/SparkNotePad.app...
+✔ Fresh SparkNotePad.app installed to /Applications/SparkNotePad.app
+[100%] Built target dmg
+Built DMG: build-verify-155/SparkNotePad-v1.5.5-x64.dmg
+-rw-r--r--@ 1 alsyundawy  staff    39M Dec  6 06:11 build-verify-155/SparkNotePad-v1.5.5-x64.dmg
+DMG size bytes: 40699976 (must be 31457280..41943040)
+=== hdiutil verify ===
+Checksumming Protective Master Boot Record (MBR : 0)…
+Protective Master Boot Record (MBR :: verified   CRC32 $293A31F6
+Checksumming GPT Header (Primary GPT Header : 1)…
+ GPT Header (Primary GPT Header : 1): verified   CRC32 $8F73155F
+Checksumming GPT Partition Data (Primary GPT Table : 2)…
+GPT Partition Data (Primary GPT Tabl: verified   CRC32 $F4AF2297
+Checksumming  (Apple_Free : 3)…
+                    (Apple_Free : 3): verified   CRC32 $00000000
+Checksumming disk image (Apple_HFS : 4)…
+          disk image (Apple_HFS : 4): verified   CRC32 $74A1B66D
+Checksumming  (Apple_Free : 5)…
+                    (Apple_Free : 5): verified   CRC32 $00000000
+Checksumming GPT Partition Data (Backup GPT Table : 6)…
+GPT Partition Data (Backup GPT Table: verified   CRC32 $F4AF2297
+Checksumming GPT Header (Backup GPT Header : 7)…
+  GPT Header (Backup GPT Header : 7): verified   CRC32 $DECEA6D9
+verified   CRC32 $1D1CB954
+=== Mach-O Architecture & Linkage Check on Packaged .app ===
+
+=== Mach-O Architecture & Linkage Check on Packaged .app ===
+[MACHO] Contents/Frameworks/QtCore.framework/Versions/A/QtCore -> Architectures in the fat file: build-verify-155/install/SparkNotePad.app/Contents/Frameworks/QtCore.framework/Versions/A/QtCore are: x86_64 arm64
+[MACHO] Contents/Frameworks/QtCore5Compat.framework/Versions/A/QtCore5Compat -> Architectures in the fat file: build-verify-155/install/SparkNotePad.app/Contents/Frameworks/QtCore5Compat.framework/Versions/A/QtCore5Compat are: x86_64 arm64
+[MACHO] Contents/Frameworks/QtDBus.framework/Versions/A/QtDBus -> Architectures in the fat file: build-verify-155/install/SparkNotePad.app/Contents/Frameworks/QtDBus.framework/Versions/A/QtDBus are: x86_64 arm64
+[MACHO] Contents/Frameworks/QtGui.framework/Versions/A/QtGui -> Architectures in the fat file: build-verify-155/install/SparkNotePad.app/Contents/Frameworks/QtGui.framework/Versions/A/QtGui are: x86_64 arm64
+[MACHO] Contents/Frameworks/QtNetwork.framework/Versions/A/QtNetwork -> Architectures in the fat file: build-verify-155/install/SparkNotePad.app/Contents/Frameworks/QtNetwork.framework/Versions/A/QtNetwork are: x86_64 arm64
+[MACHO] Contents/Frameworks/QtPrintSupport.framework/Versions/A/QtPrintSupport -> Architectures in the fat file: build-verify-155/install/SparkNotePad.app/Contents/Frameworks/QtPrintSupport.framework/Versions/A/QtPrintSupport are: x86_64 arm64
+[MACHO] Contents/Frameworks/QtSvg.framework/Versions/A/QtSvg -> Architectures in the fat file: build-verify-155/install/SparkNotePad.app/Contents/Frameworks/QtSvg.framework/Versions/A/QtSvg are: x86_64 arm64
+[MACHO] Contents/Frameworks/QtWidgets.framework/Versions/A/QtWidgets -> Architectures in the fat file: build-verify-155/install/SparkNotePad.app/Contents/Frameworks/QtWidgets.framework/Versions/A/QtWidgets are: x86_64 arm64
+[MACHO] Contents/MacOS/SparkNotePad -> Non-fat file: build-verify-155/install/SparkNotePad.app/Contents/MacOS/SparkNotePad is architecture: x86_64
+[MACHO] Contents/PlugIns/iconengines/libqsvgicon.dylib -> Architectures in the fat file: build-verify-155/install/SparkNotePad.app/Contents/PlugIns/iconengines/libqsvgicon.dylib are: x86_64 arm64
+[MACHO] Contents/PlugIns/imageformats/libqgif.dylib -> Architectures in the fat file: build-verify-155/install/SparkNotePad.app/Contents/PlugIns/imageformats/libqgif.dylib are: x86_64 arm64
+[MACHO] Contents/PlugIns/imageformats/libqico.dylib -> Architectures in the fat file: build-verify-155/install/SparkNotePad.app/Contents/PlugIns/imageformats/libqico.dylib are: x86_64 arm64
+[MACHO] Contents/PlugIns/imageformats/libqsvg.dylib -> Architectures in the fat file: build-verify-155/install/SparkNotePad.app/Contents/PlugIns/imageformats/libqsvg.dylib are: x86_64 arm64
+[MACHO] Contents/PlugIns/platforms/libqcocoa.dylib -> Architectures in the fat file: build-verify-155/install/SparkNotePad.app/Contents/PlugIns/platforms/libqcocoa.dylib are: x86_64 arm64
+[MACHO] Contents/PlugIns/styles/libqmacstyle.dylib -> Architectures in the fat file: build-verify-155/install/SparkNotePad.app/Contents/PlugIns/styles/libqmacstyle.dylib are: x86_64 arm64
+[MACHO] Contents/PlugIns/tls/libqsecuretransportbackend.dylib -> Architectures in the fat file: build-verify-155/install/SparkNotePad.app/Contents/PlugIns/tls/libqsecuretransportbackend.dylib are: x86_64 arm64
+Summary: 16 Mach-O binaries inspected, 27 non-Mach-O resources skipped.
+[PASS] All 16 Mach-O binaries satisfy architecture policy 'x86_64'.
+=== Packaged .app Info.plist & CLI Smoke ===
+  "CFBundleShortVersionString" => "1.5.5"
+  "CFBundleVersion" => "10505.515"
+  "LSMinimumSystemVersion" => "12.0"
+SparkNotePad 1.5.5
+Packaged .app --dump-lexers count: 139
+=== Developer ID Code Signing / Notarization Readiness ===
+     0 valid identities found
+[BLOCKED] Developer ID Application certificate & notarytool keychain profile (AC_PROFILE) unavailable locally; ad-hoc signed locally (), full Developer ID + notarization runs in CI or with maintainer certificate.

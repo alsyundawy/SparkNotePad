@@ -5,11 +5,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/alsyundawy/SparkNotePad/releases/latest"><img src="https://img.shields.io/badge/Release-v1.5.0-2ea44f?style=for-the-badge&logo=github&logoColor=white" alt="Latest Release v1.5.0"></a>
+  <a href="https://github.com/alsyundawy/SparkNotePad/releases/latest"><img src="https://img.shields.io/badge/Release-v1.5.5-2ea44f?style=for-the-badge&logo=github&logoColor=white" alt="Latest Release v1.5.5"></a>
   <a href="https://github.com/alsyundawy/SparkNotePad"><img src="https://img.shields.io/badge/Platform-macOS%20%7C%20Linux%20%7C%20FreeBSD-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Platforms"></a>
   <a href="https://isocpp.org"><img src="https://img.shields.io/badge/Standard-ISO%20C%2B%2B20-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white" alt="C++20"></a>
-  <a href="https://qt.io"><img src="https://img.shields.io/badge/Framework-Qt%206.5–6.12-41CD52?style=for-the-badge&logo=qt&logoColor=white" alt="Qt 6"></a>
-  <a href="https://www.scintilla.org"><img src="https://img.shields.io/badge/Engine-Scintilla%205.6.9%20%2B%20Lexilla%205.5.5-8957e5?style=for-the-badge" alt="Scintilla"></a>
+  <a href="https://qt.io"><img src="https://img.shields.io/badge/Framework-Qt%206.2–6.12-41CD52?style=for-the-badge&logo=qt&logoColor=white" alt="Qt 6"></a>
+  <a href="https://www.scintilla.org"><img src="https://img.shields.io/badge/Engine-Scintilla%205.7.0%20%2B%20Lexilla%205.6.0-8957e5?style=for-the-badge" alt="Scintilla"></a>
 </p>
 
 ---
@@ -30,7 +30,7 @@
 
 <p align="center">
   <b>SparkNotePad — Lightweight, blazing-fast native Scintilla &amp; Qt text and source code editor for Linux, FreeBSD and macOS.</b><br>
-  <i>Engineered with Qt 6 and native Scintilla 5.6.9 / Lexilla 5.5.5 core for maximum execution performance and minimal memory footprint</i>
+  <i>Engineered with Qt 6 and native Scintilla 5.7.0 / Lexilla 5.6.0 core (139 lexers / 181 profiles) for maximum execution performance and minimal memory footprint</i>
 </p>
 
 ---
@@ -53,7 +53,7 @@
 > **[`HARRY DERTIN SUTISNA ALSYUNDAWY (@alsyundawy)`](https://github.com/alsyundawy)** — [`ALSYUNDAWY IT SOLUTION`](https://alsyundawy.com)<br>
 >
 > 📚 **[`Official GitHub Wiki (Comprehensive Documentation)`](https://github.com/alsyundawy/SparkNotePad/wiki)** &nbsp;|&nbsp;
-> 🍏 **[`Latest Releases (v1.5.0)`](https://github.com/alsyundawy/SparkNotePad/releases/latest)** &nbsp;|&nbsp;
+> 🍏 **[`Latest Releases (v1.5.5)`](https://github.com/alsyundawy/SparkNotePad/releases/latest)** &nbsp;|&nbsp;
 > 🐧 **[`Platform Support Matrix (PLATFORM_SUPPORT.md)`](doc/PLATFORM_SUPPORT.md)** &nbsp;|&nbsp;
 > 📖 **[`Release DocNotes (DOCNOTE.md)`](DOCNOTE.md)** &nbsp;|&nbsp;
 > 📜 **[`Changelog (CHANGELOG.md)`](CHANGELOG.md)** &nbsp;|&nbsp;
@@ -77,12 +77,14 @@
 
 1. **[[01. Getting Started & Installation|01-Getting-Started]]**: Package downloads, macOS DMG installation, Ubuntu/Debian `.deb`, Fedora/RHEL `.rpm`, FreeBSD port, and default editor configuration.
 2. **[[02. Feature Overview|02-Feature-Overview]]**: Scintilla canvas, Omnibar Command Palette (`Cmd+P`), side-by-side visual diff (`FileDiffDialog`), project workspace tree dock, and multi-selection.
-3. **[[03. User Interface & Themes|03-User-Interface-and-Themes]]**: 75 curated developer themes across 25 families meeting WCAG 2.1 AA/AAA contrast, docking panels, and monoline vector SVG icons.
+3. **[[03. User Interface & Themes|03-User-Interface-and-Themes]]**: 76 curated developer themes across 26 families meeting WCAG 2.1 AA/AAA contrast, 69 icon packs, docking panels, and monoline vector SVG icons.
 4. **[[04. Military-Grade Document Encryption|04-Military-Grade-Encryption]]**: Authenticated AES-256-CBC encryption with PBKDF2 100k iterations and HMAC-SHA256 integrity verification.
 5. **[[05. Code Transformation & Forensics|05-Code-Transformation-Forensics]]**: XML/HTML and SQL formatters, JSON/CSS/JS minifiers, JWT token inspection, and Shannon Entropy document statistics.
 6. **[[06. Keyboard Shortcuts Quick Reference|06-Keyboard-Shortcuts]]**: Comprehensive cross-platform hotkeys for macOS, Linux, and Windows.
-7. **[[07. Platform Support Matrix|07-Platform-Support-Matrix]]**: Operating system compatibility matrix spanning macOS 10.15–26 (Apple Silicon & Intel), Ubuntu, Debian, Fedora, openSUSE, and FreeBSD.
+7. **[[07. Platform Support Matrix|07-Platform-Support-Matrix]]**: Operating system compatibility matrix spanning macOS 10.15–26 (canonical 12+, Apple Silicon & Intel), Ubuntu, Debian, Fedora, openSUSE, and FreeBSD.
 8. **[[08. Building from Source|08-Building-from-Source]]**: Compiling SparkNotePad natively using CMake and Qt 6.
+9. **[[09. Project Provenance & Heritage|09-Project-Provenance-and-Heritage]]**: Baseline commit attribution, upstream lineage, and architectural evolution.
+10. **[[10. GPLv3 Compliance & Licensing|10-GPLv3-Compliance-and-Licensing]]**: License governance, distribution rights, and third-party notices.
 
 ---
 
@@ -94,12 +96,14 @@
 
 1. **[[01. Memulai & Panduan Pemasangan|01-Memulai-SparkNotePad]]**: Unduhan paket biner resmi, DMG macOS, paket Debian/Ubuntu `.deb`, Fedora/RHEL `.rpm`, FreeBSD, serta skrip editor default.
 2. **[[02. Ikhtisar Fitur Lengkap|02-Ikhtisar-Fitur]]**: Mesin Scintilla, Omnibar Command Palette (`Cmd+P`), komparasi file berdampingan (`FileDiffDialog`), docking proyek, dan multi-kursor.
-3. **[[03. Antarmuka Pengguna & Tema|03-Antarmuka-dan-Tema]]**: 75 tema sintaks dalam 25 rumpun berstandar aksesibilitas WCAG 2.1 AA/AAA, panel modular ADS, dan ikon vektor SVG.
+3. **[[03. Antarmuka Pengguna & Tema|03-Antarmuka-dan-Tema]]**: 76 tema sintaks dalam 26 rumpun berstandar aksesibilitas WCAG 2.1 AA/AAA, 69 paket ikon, panel modular ADS, dan ikon vektor SVG.
 4. **[[04. Enkripsi Dokumen Standar Militer AES-256|04-Enkripsi-Dokumen-AES-256]]**: Enkripsi terotentikasi AES-256-CBC dengan derivasi kunci PBKDF2 100.000 iterasi dan verifikasi integritas HMAC-SHA256.
 5. **[[05. Transformasi Kode & Forensik Dokumen|05-Transformasi-Kode-Forensik]]**: Formatter XML/HTML/SQL, pemadat kode, inspeksi token JWT, dan analisis Shannon Entropy.
 6. **[[06. Daftar Lengkap Pintasan Keyboard|06-Daftar-Pintasan-Keyboard]]**: Panduan tombol pintas lintas sistem untuk macOS, Linux, dan Windows.
-7. **[[07. Matriks Dukungan Platform Sistem Operasi|07-Matriks-Dukungan-Platform]]**: Kompatibilitas platform mencakup macOS 10.15–26 (Apple Silicon & Intel), Ubuntu, Debian, Fedora, openSUSE, dan FreeBSD.
+7. **[[07. Matriks Dukungan Platform Sistem Operasi|07-Matriks-Dukungan-Platform]]**: Kompatibilitas platform mencakup macOS 10.15–26 (kanonikal 12+, Apple Silicon & Intel), Ubuntu, Debian, Fedora, openSUSE, dan FreeBSD.
 8. **[[08. Panduan Kompilasi dari Kode Sumber|08-Kompilasi-dari-Sumber]]**: Langkah-langkah build native menggunakan CMake dan Qt 6.
+9. **[[09. Asal-Usul & Warisan Arsitektur|09-Asal-Usul-dan-Warisan-Arsitektur]]**: Sejarah fondasi, integrasi upstream, dan kredit pengembangan.
+10. **[[10. Kepatuhan Lisensi GPLv3|10-Kepatuhan-Lisensi-GPLv3]]**: Tata kelola lisensi, hak distribusi, dan atri­busi pihak ketiga.
 
 ---
 

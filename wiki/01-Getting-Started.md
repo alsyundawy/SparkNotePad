@@ -1,6 +1,6 @@
 # 01. Getting Started & Installation
 
-Welcome to the installation guide for **SparkNotePad v1.4.7**. SparkNotePad provides native standalone binaries across macOS, Linux, and FreeBSD without web runtime overhead.
+Welcome to the installation guide for **SparkNotePad v1.5.5**. SparkNotePad provides native standalone binaries across macOS, Linux, and FreeBSD without web runtime overhead.
 
 ---
 
@@ -8,7 +8,7 @@ Welcome to the installation guide for **SparkNotePad v1.4.7**. SparkNotePad prov
 
 | Operating System             | Supported Versions                      | Minimum Architecture                       | Memory & Storage       |
 | :--------------------------- | :-------------------------------------- | :----------------------------------------- | :--------------------- |
-| **macOS**                    | macOS 10.15 (Catalina) – macOS 26.0+    | Apple Silicon (`arm64`) & Intel (`x86_64`) | 100 MB RAM, 60 MB Disk |
+| **macOS**                    | macOS 12–26+ (Intel 10.15/11 CI legacy) | Apple Silicon (`arm64`) & Intel (`x86_64`) | 100 MB RAM, 60 MB Disk |
 | **Linux (Ubuntu/Debian)**    | Ubuntu 20.04–26.04, Debian 11–14        | `x86_64` & `arm64` (glibc ≥ 2.31)          | 100 MB RAM, 50 MB Disk |
 | **Linux (Fedora/RHEL/SUSE)** | Fedora 40–44, RHEL/Rocky 9–11, openSUSE | `x86_64` & `aarch64`                       | 100 MB RAM, 50 MB Disk |
 | **FreeBSD**                  | FreeBSD 13.x, 14.x, 15.x                | `amd64` (KDE Plasma 6 & XFCE)              | 100 MB RAM, 50 MB Disk |
@@ -20,8 +20,8 @@ Welcome to the installation guide for **SparkNotePad v1.4.7**. SparkNotePad prov
 ### Method A: Standalone DMG Disk Image
 
 1. Download the appropriate `.dmg` package from [GitHub Releases](https://github.com/alsyundawy/SparkNotePad/releases/latest):
-   - **Apple Silicon (M1/M2/M3/M4):** `SparkNotePad-v1.4.7-arm64.dmg`
-   - **Intel x86_64:** `SparkNotePad-v1.4.7-x64.dmg`
+   - **Apple Silicon (M1/M2/M3/M4):** `SparkNotePad-v1.5.5-arm64.dmg`
+   - **Intel x86_64:** `SparkNotePad-v1.5.5-x64.dmg`
 2. Double-click the downloaded `.dmg` file to mount it.
 3. Drag **SparkNotePad.app** into your `/Applications` directory.
 4. Eject the DMG disk image.
@@ -35,12 +35,12 @@ Welcome to the installation guide for **SparkNotePad v1.4.7**. SparkNotePad prov
 
 ### Ubuntu 22.04 LTS+ & Debian 12+ (`.deb`)
 
-Download `sparknotepad_1.4.7_amd64.deb` and install it using `apt` with a leading `./` so all system Qt 6 dependencies are automatically resolved:
+Download `sparknotepad_1.5.5_amd64.deb` and install it using `apt` with a leading `./` so all system Qt 6 dependencies are automatically resolved:
 
 ```bash
 # Recommended high-level installation (auto-resolves dependencies):
 sudo apt update
-sudo apt install ./sparknotepad_1.4.7_amd64.deb
+sudo apt install ./sparknotepad_1.5.5_amd64.deb
 ```
 
 To remove the package:
@@ -51,10 +51,10 @@ sudo apt remove sparknotepad
 
 ### Fedora, RHEL 9+, Rocky Linux & openSUSE (`.rpm`)
 
-Download `sparknotepad-1.4.7-1.x86_64.rpm` and install it using `dnf`:
+Download `sparknotepad-1.5.5-1.x86_64.rpm` and install it using `dnf`:
 
 ```bash
-sudo dnf install ./sparknotepad-1.4.7-1.x86_64.rpm
+sudo dnf install ./sparknotepad-1.5.5-1.x86_64.rpm
 ```
 
 ---

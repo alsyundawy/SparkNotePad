@@ -1,9 +1,9 @@
 # SparkNotePad — Feature Inventory & Implementation Status
 
-- **Date:** 2026-11-19
-- **Release Version:** SparkNotePad v1.5.0
-- **Editor Engine:** Scintilla 5.6.9 + Lexilla 5.5.5 (129 lexers complete)
-- **Standard:** C++20 / Qt 6.5–6.12
+- **Date:** 2026-12-06
+- **Release Version:** SparkNotePad v1.5.5
+- **Editor Engine:** Scintilla 5.7.0 + Lexilla 5.6.0 (139 lexers / 181 audited profiles)
+- **Standard:** C++20 / Qt 6.2–6.12
 
 ---
 
@@ -12,7 +12,7 @@
 ### 1.1 Core Editor & Scintilla Integration
 
 - **ScintillaNext Wrapper**: C++ Qt wrapper encapsulating Scintilla's native document model, styles, margins, indicators, and commands.
-- **Lexilla Lexers**: Static linking to Lexilla lexers covering 125 languages (100% Lexilla parity including GDScript, AsciiDoc, BibTeX, F#, Eiffel, Modula, PO, Crontab, Conf, Hex, Raku, Stata, Clojure, Elixir, Groovy, Haxe, OCaml, Racket, GLSL, HLSL, SystemVerilog, Troff, POV-Ray).
+- **Lexilla Lexers**: Static linking to all 139 Lexilla 5.6.0 lexers covering 181 audited language profiles (`src/languages/*.lua`, including GDScript, AsciiDoc, BibTeX, F#, Eiffel, Modula, PO, Crontab, Conf, Hex, Raku, Stata, Clojure, Elixir, Groovy, Haxe, OCaml, Racket, GLSL, HLSL, SystemVerilog, Troff, POV-Ray, Crystal, Cangjie, LLVM IR, JSON5, Typst, WGSL, Nix).
 - **Lua-Based Language Definitions**: Extensible language definition system in `src/languages/*.lua` configuring keyword lists, comment characters, and style mapping.
 - **Multi-Tab & Session Management**:
   - `SessionManager`: Automatic session saving, dirty file state preservation, and tab layout restore across restarts.
@@ -108,33 +108,40 @@
 - **WCAG 2.1 Contrast Safety & Syntax Highlighting Overhaul**: Mathematical luminance calculation guaranteeing 4.0:1 contrast ratio across all 70+ themes, High-visibility Gold Badges (`#FFD700`) for TODO/FIXME markers, and theme-synchronized indicator box.
 - **Canonical 30MB–40MB Lightweight macOS DMG Standard**: Calibrated release DMG packaging strictly between 30MB and 40MB (38MB–39MB) preserving Qt frameworks and image plugins.
 
+### 1.11 Scintilla 5.7.0, Lexilla 5.6.0, Symbolic `SCE_*` Layer, 139 Lexers / 181 Profiles & Release Integrity (v1.5.5)
+
+- **Pinned Core Engines**: Upgraded `thirdparty/scintilla` (`5.6.9 -> 5.7.0`) and `thirdparty/lexilla` (`5.5.5 -> 5.6.0`), retaining patched Lua `5.5.1` (#1–#4), with SHA-256 verification (`cmake/pins.cmake`) and `LexDMIS.cxx` self-overlapping `strncpy` UB fix (`thirdparty/PATCHES.md`).
+- **Complete 139-Lexer / 181-Profile Coverage**: Reconciled 16 legacy `L.lexer` mismatches and added 52 missing profiles (`tools/gate_profiles.py --min 125`).
+- **Symbolic Style Stability & Keyword Hardening**: Generated `src/StyleNames.h` (`2,211` `SCE_*` constants), `migrations/style-id-map-1.5.5.json`, `LexerStyleHelper`, `KEYWORDSET_MAX = 8` bounds validation, `LanguageInspectorDock` keyword editing/JSON I/O, and opt-in substyle cleanup.
+- **Single-Source Versioning & QA Gates**: Centralized `VERSION` (`1.5.5`), read-only Lua `sparknotepad` metadata table, CycloneDX SBOM (`tools/gen_sbom.py`), `2,530`-entry `0`-unfinished `en`/`id` i18n catalogs, ASan+UBSan verification, and `tests/fuzz/fuzz_lexers.cpp`.
+
 ---
 
 ## 2. Capability Implementation Matrix
 
-| Capability                                  | Status in v1.4.6 | Engine / Implementation                                               |
+| Capability                                  | Status in v1.5.5 | Engine / Implementation                                               |
 | :------------------------------------------ | :--------------: | :-------------------------------------------------------------------- |
-| **Scintilla 5.6.9 Official Engine**         |   ✅ Complete    | Core text rendering canvas, fold margins, Unicode 17                  |
-| **Lexilla 5.5.5 Official Lexer Library**    |   ✅ Complete    | Complete 125 language lexers with memory safety hardening             |
+| **Scintilla 5.7.0 Official Engine**         |   ✅ Complete    | Pinned core text rendering canvas, fold margins, Unicode 17           |
+| **Lexilla 5.6.0 Official Lexer Library**    |   ✅ Complete    | 139 verified lexers / 181 audited profiles + `LexDMIS.cxx` UB patch   |
 | **Markdown Front-Matter Syntax Styling**    |   ✅ Complete    | YAML (`---`), TOML (`+++`), JSON (`{}`) front-matter styling          |
-| **Sandboxed Lua 5.5.1 Runtime**             |   ✅ Complete    | Official Lua 5.5.1 with unsafe OS/IO system APIs disabled             |
+| **Sandboxed Lua 5.5.1 Runtime**             |   ✅ Complete    | Patched Lua 5.5.1 + read-only `sparknotepad` metadata table           |
 | **Default Language for New Documents**      |   ✅ Complete    | `ApplicationSettings::DefaultLanguage` in Preferences > Editor        |
 | **Infinite-Loop Regex Fix (CWE-835)**       |   ✅ Complete    | `Finder::replaceAll()` with enforced forward cursor advancement       |
-| **Dynamic About Dialog Metadata**           |   ✅ Complete    | `AboutDialog` dynamic `APP_VERSION` binding & Scintilla 5.6.9         |
-| **Qt 6.2 LTS Universal Compatibility**      |   ✅ Complete    | macOS Catalina 10.15 & Ubuntu 20.04 support                           |
-| **Multi-Arch Linux ARM64 & x64 Matrix**     |   ✅ Complete    | 50+ binary release packages across DEB, RPM, and DMG                  |
-| **Lean macOS DMG Packaging (38–39 MB)**     |   ✅ Complete    | Strictly within 30MB–40MB ceiling with pre-baked `.DS_Store` layout   |
+| **Single-Source VERSION Metadata**          |   ✅ Complete    | Root `VERSION`, `sparknotepad/version.h`, `AboutDialog`               |
+| **Qt 6.2–6.12 Compatibility**               |   ✅ Complete    | macOS 12–26 canonical (10.15/11 Intel CI) & Ubuntu 20.04–26.04        |
+| **Multi-Arch Linux ARM64 & x64 Matrix**     |   ✅ Complete    | Binary release packages across DEB, RPM, and DMG                      |
+| **Lean macOS DMG Packaging (30–40 MB)**     |   ✅ Complete    | Strictly within 30MB–40MB ceiling with pre-baked `.DS_Store` layout   |
 | **Toolbar Icon Packs Suite (69 Packs)**     |   ✅ Complete    | `ToolbarIconManager` (69 modern and classic multi-DPI icon packs)     |
 | **Dynamic Menu & Context Menu Icon Sync**   |   ✅ Complete    | `ToolbarIconManager::applyToWindow()` & `applyToMenu()`               |
 | **Paste & Match Style & Google Search**     |   ✅ Complete    | Editor context menu ergonomics with direct UPPER/lowercase actions    |
 | **General Preferences Additions**           |   ✅ Complete    | Encoding auto-detection and save all confirmation toggle checks       |
-| **WCAG 2.1 Contrast Syntax Highlighting**   |   ✅ Complete    | 4.0:1 contrast calculation, Gold Badges `#FFD700`, indicator boxes    |
+| **WCAG 2.1 Contrast Syntax Highlighting**   |   ✅ Complete    | 76 palettes, 4.0:1 contrast calculation, Gold Badges `#FFD700`        |
 | **Tab Bar Plus (+) Button**                 |   ✅ Complete    | `DockedEditorTitleBar` (`m_plusButton`)                               |
-| **In-Tab HTML & Markdown Preview**          |   ✅ Complete    | `PreviewTabWidget` + `ads::CenterDockWidgetArea`                      |
-| **Preview in Default Web Browser**          |   ✅ Complete    | `MainWindow::openInDefaultBrowser()` via `QDesktopServices`           |
+| **In-Tab HTML & Markdown Preview**          |   ✅ Complete    | `PreviewTabWidget` + sandboxed `MarkdownSafePreviewDock`              |
+| **Symbolic `SCE_*` Style Layer**            |   ✅ Complete    | `src/StyleNames.h` (`2,211` symbols) & `LexerStyleHelper`             |
 | **Modern File Commander Browser**           |   ✅ Complete    | `FileBrowserDock` with bookmarks bar & storage metrics status bar     |
 | **Reversible Hex / Binary View**            |   ✅ Complete    | `MainWindow::toggleHexBinaryView()` (`Ctrl+Alt+H`)                    |
-| **100% Lexilla Lexers Parity (125 Lexers)** |   ✅ Complete    | `src/languages/*.lua` synced into `scripts/init.lua`                  |
+| **139 Lexilla Lexers (181 Profiles)**       |   ✅ Complete    | `src/languages/*.lua` synced with `tools/gate_profiles.py`            |
 | **Multi-DPI Icon Sizing (16x16–64x64)**     |   ✅ Complete    | `ToolbarIconManager::setIconSize()` (16, 20, 24, 32, 48, 64)          |
 | **Omnibar Command Palette & Quick Open**    |   ✅ Complete    | `CommandPaletteDialog` (`Cmd+P`, `Cmd+Shift+P`)                       |
 | **Side-by-Side Visual Diff**                |   ✅ Complete    | `FileDiffDialog` + pure C++20 `MyersDiffEngine`                       |

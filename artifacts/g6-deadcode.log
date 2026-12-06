@@ -1,0 +1,187 @@
+=== G6.1 Compiler Warnings Gate ===
+Verified: build-verify-155 compiled SparkNotePad, SparkNotePadTests, lexer_probe, profile_probe with -DSNP_WERROR=ON (-Wall -Wextra -Werror) cleanly (0 errors).
+
+=== G6.2 Cppcheck Scan (src/features/LexerStyleHelper.cpp, src/LuaState.cpp, src/main.cpp, src/widgets/MarkdownBrowser.cpp, src/dialogs/AboutDialog.cpp, src/docks/LanguageInspectorDock.cpp, tools/*.cpp, tests/test_style_migration.h, tests/test_substyles_keywords.h) ===
+Checking src/features/LexerStyleHelper.cpp ...
+Checking src/LuaState.cpp ...
+Checking src/main.cpp ...
+Checking src/widgets/MarkdownBrowser.cpp ...
+1/10 files checked 6% done
+2/10 files checked 10% done
+Checking src/dialogs/AboutDialog.cpp ...
+Checking src/docks/LanguageInspectorDock.cpp ...
+Checking src/main.cpp: Q_OS_LINUX=Q_OS_LINUX...
+Checking src/main.cpp: Q_OS_MACOS=Q_OS_MACOS...
+3/10 files checked 20% done
+4/10 files checked 32% done
+Checking tools/lexer_probe.cpp ...
+Checking tools/profile_probe.cpp ...
+5/10 files checked 38% done
+6/10 files checked 47% done
+Checking tests/test_style_migration.h ...
+Checking tests/test_substyles_keywords.h ...
+7/10 files checked 49% done
+8/10 files checked 54% done
+9/10 files checked 64% done
+10/10 files checked 100% done
+
+=== G6.3 Clang-Tidy Scan on New/Modified Modules (-p build-verify-155) ===
+[1/5] (1/2) Processing file /Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/features/LexerStyleHelper.cpp.
+[1/5] (2/2) Processing file /Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/features/LexerStyleHelper.cpp.
+[2/5] Processing file /Users/alsyundawy/Downloads/GitHub/SparkNotePad/tools/lexer_probe.cpp.
+[3/5] Processing file /Users/alsyundawy/Downloads/GitHub/SparkNotePad/tools/profile_probe.cpp.
+[4/5] Processing file /Users/alsyundawy/Downloads/GitHub/SparkNotePad/tests/test_style_migration.h.
+[5/5] Processing file /Users/alsyundawy/Downloads/GitHub/SparkNotePad/tests/test_substyles_keywords.h.
+/Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/LuaState.h:88:5: warning: variable 'b' of type 'bool' can be declared 'const' [misc-const-correctness]
+   88 |     bool b = lua_toboolean(L, 1);
+      |     ^
+      |          const 
+/Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/StyleNames.h:2239:5: warning: 'const auto it' can be declared as 'const auto *const it' [readability-qualified-auto]
+ 2239 |     const auto it = std::lower_bound(
+      |     ^~~~~~~~~~
+      |     const auto *const 
+/Users/alsyundawy/Downloads/GitHub/SparkNotePad/tests/test_style_migration.h:25:10: warning: method 'testSymbolicStyleResolution' can be made static [readability-convert-member-functions-to-static]
+   25 |     void testSymbolicStyleResolution() const {
+      |          ^                             ~~~~~
+      |     static 
+/Users/alsyundawy/Downloads/GitHub/SparkNotePad/tests/test_style_migration.h:29:19: warning: unchecked access to optional value [bugprone-unchecked-optional-access]
+   29 |         QCOMPARE(*cComment, SCE_C_COMMENT);
+      |                   ^
+/Users/alsyundawy/Downloads/GitHub/SparkNotePad/tests/test_style_migration.h:33:19: warning: unchecked access to optional value [bugprone-unchecked-optional-access]
+   33 |         QCOMPARE(*cWord, SCE_C_WORD);
+      |                   ^
+/Users/alsyundawy/Downloads/GitHub/SparkNotePad/tests/test_style_migration.h:37:19: warning: unchecked access to optional value [bugprone-unchecked-optional-access]
+   37 |         QCOMPARE(*rIdent, SCE_R_IDENTIFIER);
+      |                   ^
+/Users/alsyundawy/Downloads/GitHub/SparkNotePad/tests/test_style_migration.h:43:10: warning: method 'testLegacyMigrationDeterminismAndFallback' can be made static [readability-convert-member-functions-to-static]
+   43 |     void testLegacyMigrationDeterminismAndFallback() const {
+      |          ^                                           ~~~~~
+      |     static 
+/Users/alsyundawy/Downloads/GitHub/SparkNotePad/tests/test_style_migration.h:70:10: warning: method 'testThemePalettesAndDarkToolbarInvariant' can be made static [readability-convert-member-functions-to-static]
+   70 |     void testThemePalettesAndDarkToolbarInvariant() const {
+      |          ^                                          ~~~~~
+      |     static 
+/Users/alsyundawy/Downloads/GitHub/SparkNotePad/tests/test_substyles_keywords.h:21:10: warning: method 'testKeywordSetBounds' can be made static [readability-convert-member-functions-to-static]
+   21 |     void testKeywordSetBounds() const {
+      |          ^                      ~~~~~
+      |     static 
+/Users/alsyundawy/Downloads/GitHub/SparkNotePad/tests/test_substyles_keywords.h:56:10: warning: method 'testKeywordDeduplicationAndUnicodeSort' can be made static [readability-convert-member-functions-to-static]
+   56 |     void testKeywordDeduplicationAndUnicodeSort() const {
+      |          ^                                        ~~~~~
+      |     static 
+/Users/alsyundawy/Downloads/GitHub/SparkNotePad/tests/test_substyles_keywords.h:71:10: warning: method 'testOptInSubstylesAndLifecycleCleanup' can be made static [readability-convert-member-functions-to-static]
+   71 |     void testOptInSubstylesAndLifecycleCleanup() const {
+      |          ^                                       ~~~~~
+      |     static 
+/Users/alsyundawy/Downloads/GitHub/SparkNotePad/tests/test_substyles_keywords.h:119:10: warning: method 'testLuaKeywordBoundsWarningDoesNotCrash' can be made static [readability-convert-member-functions-to-static]
+  119 |     void testLuaKeywordBoundsWarningDoesNotCrash() const {
+      |          ^                                         ~~~~~
+      |     static 
+/Users/alsyundawy/Downloads/GitHub/SparkNotePad/tools/lexer_probe.cpp:83:5: warning: variable 'sv' of type 'std::string_view' (aka 'basic_string_view<char>') can be declared 'const' [misc-const-correctness]
+   83 |     std::string_view sv(raw);
+      |     ^
+      |                      const 
+/Users/alsyundawy/Downloads/GitHub/SparkNotePad/tools/lexer_probe.cpp:291:5: warning: an exception may be thrown in function 'main' which should not throw exceptions [bugprone-exception-escape]
+  291 | int main(int argc, const char *const argv[]) {
+      |     ^
+/usr/local/opt/llvm/bin/../include/c++/v1/__new/exceptions.h:74:3: note: frame #0: unhandled exception of type 'bad_array_new_length' may be thrown in function '__throw_bad_array_new_length' here
+   74 |   throw bad_array_new_length();
+      |   ^
+/usr/local/opt/llvm/bin/../include/c++/v1/__memory/allocator.h:88:7: note: frame #1: function 'allocate' calls function '__throw_bad_array_new_length' here
+   88 |       std::__throw_bad_array_new_length();
+      |       ^
+/usr/local/opt/llvm/bin/../include/c++/v1/__memory/allocate_at_least.h:46:86: note: frame #2: function '__allocate_at_least<std::allocator<char>, std::allocator_traits<std::allocator<char>>>' calls function 'allocate' here
+   46 |   return __allocation_result<typename _Traits::pointer, typename _Traits::size_type>(__alloc.allocate(__n), __n);
+      |                                                                                      ^
+/usr/local/opt/llvm/bin/../include/c++/v1/string:2187:21: note: frame #3: function '__allocate_long_buffer' calls function '__allocate_at_least<std::allocator<char>, std::allocator_traits<std::allocator<char>>>' here
+ 2187 |     auto __buffer = std::__allocate_at_least(__alloc, __align_allocation_size(__min_capacity));
+      |                     ^
+/usr/local/opt/llvm/bin/../include/c++/v1/string:2660:25: note: frame #4: function '__grow_by_and_replace' calls function '__allocate_long_buffer' here
+ 2660 |   __long __buffer     = __allocate_long_buffer(__alloc_, 0, __get_amortized_growth_capacity(__old_cap + __delta_cap));
+      |                         ^
+/usr/local/opt/llvm/bin/../include/c++/v1/string:2764:5: note: frame #5: function '__assign_external' calls function '__grow_by_and_replace' here
+ 2764 |     __grow_by_and_replace(__cap, __n - __cap, __size, 0, __size, __n, __s);
+      |     ^
+/usr/local/opt/llvm/bin/../include/c++/v1/string:2950:10: note: frame #6: function '__assign_external' calls function '__assign_external' here
+ 2950 |   return __assign_external(__s, traits_type::length(__s));
+      |          ^
+/usr/local/opt/llvm/bin/../include/c++/v1/string:2959:10: note: frame #7: function 'assign' calls function '__assign_external' here
+ 2959 |   return __assign_external(__s);
+      |          ^
+/usr/local/opt/llvm/bin/../include/c++/v1/string:1158:12: note: frame #8: function 'operator=' calls function 'assign' here
+ 1158 |     return assign(__s);
+      |            ^
+/Users/alsyundawy/Downloads/GitHub/SparkNotePad/tools/lexer_probe.cpp:305:25: note: frame #9: function 'main' calls function 'operator=' here
+  305 |             singleProbe = argv[++i];
+      |                         ^
+/Users/alsyundawy/Downloads/GitHub/SparkNotePad/tools/profile_probe.cpp:66:5: warning: variable 'in' of type 'std::ifstream' (aka 'basic_ifstream<char>') can be declared 'const' [misc-const-correctness]
+   66 |     std::ifstream in(path, std::ios::in | std::ios::binary);
+      |     ^
+      |                   const 
+/Users/alsyundawy/Downloads/GitHub/SparkNotePad/tools/profile_probe.cpp:133:5: warning: an exception may be thrown in function 'main' which should not throw exceptions [bugprone-exception-escape]
+  133 | int main(int argc, const char *const argv[]) {
+      |     ^
+/usr/local/opt/llvm/bin/../include/c++/v1/__new/exceptions.h:74:3: note: frame #0: unhandled exception of type 'bad_array_new_length' may be thrown in function '__throw_bad_array_new_length' here
+   74 |   throw bad_array_new_length();
+      |   ^
+/usr/local/opt/llvm/bin/../include/c++/v1/__memory/allocator.h:88:7: note: frame #1: function 'allocate' calls function '__throw_bad_array_new_length' here
+   88 |       std::__throw_bad_array_new_length();
+      |       ^
+/usr/local/opt/llvm/bin/../include/c++/v1/__memory/allocate_at_least.h:46:86: note: frame #2: function '__allocate_at_least<std::allocator<char>, std::allocator_traits<std::allocator<char>>>' calls function 'allocate' here
+   46 |   return __allocation_result<typename _Traits::pointer, typename _Traits::size_type>(__alloc.allocate(__n), __n);
+      |                                                                                      ^
+/usr/local/opt/llvm/bin/../include/c++/v1/string:2187:21: note: frame #3: function '__allocate_long_buffer' calls function '__allocate_at_least<std::allocator<char>, std::allocator_traits<std::allocator<char>>>' here
+ 2187 |     auto __buffer = std::__allocate_at_least(__alloc, __align_allocation_size(__min_capacity));
+      |                     ^
+/usr/local/opt/llvm/bin/../include/c++/v1/string:2692:25: note: frame #4: function '__grow_by' calls function '__allocate_long_buffer' here
+ 2692 |   __long __buffer     = __allocate_long_buffer(__alloc_, 0, __get_amortized_growth_capacity(__old_cap + __delta_cap));
+      |                         ^
+/usr/local/opt/llvm/bin/../include/c++/v1/string:2718:3: note: frame #5: function '__grow_by_without_replace' calls function '__grow_by' here
+ 2718 |   __grow_by(__old_cap, __delta_cap, __old_sz, __n_copy, __n_del, __n_add);
+      |   ^
+/usr/local/opt/llvm/bin/../include/c++/v1/string:1370:9: note: frame #6: function 'append<const char *, 0>' calls function '__grow_by_without_replace' here
+ 1370 |         __grow_by_without_replace(__cap, __sz + __n - __cap, __sz, __sz, 0);
+      |         ^
+/usr/local/opt/llvm/bin/../include/c++/v1/__filesystem/path.h:266:7: note: frame #7: function '__append_range<const char *>' calls function 'append<const char *, 0>' here
+  266 |       __dest.append(__b, __e);
+      |       ^
+/usr/local/opt/llvm/bin/../include/c++/v1/__filesystem/path.h:283:5: note: frame #8: function '__append_source<const char *>' calls function '__append_range<const char *>' here
+  283 |     __append_range(__dest, _Traits::__range_begin(__s), _Traits::__range_end(__s));
+      |     ^
+/usr/local/opt/llvm/bin/../include/c++/v1/__filesystem/path.h:457:5: note: frame #9: function 'assign<const char *>' calls function '__append_source<const char *>' here
+  457 |     _SourceCVT<_Source>::__append_source(__pn_, __src);
+      |     ^
+/usr/local/opt/llvm/bin/../include/c++/v1/__filesystem/path.h:451:12: note: frame #10: function 'operator=<const char *>' calls function 'assign<const char *>' here
+  451 |     return this->assign(__src);
+      |            ^
+/Users/alsyundawy/Downloads/GitHub/SparkNotePad/tools/profile_probe.cpp:138:25: note: frame #11: function 'main' calls function 'operator=<const char *>' here
+  138 |             initLuaPath = argv[++i];
+      |                         ^
+
+=== G6.4 Clangd Check ===
+I[05:47:21.379] Homebrew clangd version 23.1.6
+I[05:47:21.379] Features: mac+xpc
+I[05:47:21.379] PID: 70874
+I[05:47:21.379] Working directory: /Users/alsyundawy/Downloads/GitHub/SparkNotePad
+I[05:47:21.379] argv[0]: /usr/local/opt/llvm/bin/clangd
+I[05:47:21.379] argv[1]: --check=src/features/LexerStyleHelper.cpp
+I[05:47:21.379] argv[2]: --compile-commands-dir=build-verify-155
+I[05:47:21.380] Entering check mode (no LSP server)
+I[05:47:21.380] Testing on source file /Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/features/LexerStyleHelper.cpp
+I[05:47:21.380] Loading config file at /Users/alsyundawy/Downloads/GitHub/SparkNotePad/.clangd
+I[05:47:21.382] Loading config file at /Users/alsyundawy/Library/Preferences/clangd/config.yaml
+I[05:47:21.383] Loading compilation database...
+I[05:47:21.416] Loaded compilation database from /Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/compile_commands.json
+I[05:47:21.417] Compile command from CDB is: [/Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/src] /usr/local/Cellar/llvm/23.1.6/bin/clang++ --driver-mode=g++ -DADS_STATIC "-DAPP_COPYRIGHT=\"Copyright 2019-2026 Justin Dailey & SparkNotePad Contributors\"" "-DAPP_COPYRIGHT_BUILDER=\"Copyright 2026 HARRY DS ALSYUNDAWY (SparkNotePad Maintainer)\"" "-DAPP_DISTRIBUTION=\"\"" "-DAPP_VERSION=\"1.5.5\"" -DEXPORT_IMPORT_API= "-DLUA_CPATH_DEFAULT=\"\"" "-DLUA_PATH_DEFAULT=\"\"" -DMAKING_LIBRARY=1 -DNDEBUG=1 -DQAPPLICATION_CLASS=QApplication -DQSIMPLEUPDATER_STATIC -DQT_CORE5COMPAT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_NO_DEBUG -DQT_PRINTSUPPORT_LIB -DQT_SVG_LIB -DQT_WIDGETS_LIB -DSCINTILLA_QT=1 -DSCI_LEXER=1 -DSCI_OWNREGEX -D_CRT_SECURE_NO_DEPRECATE=1 -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/src/SparkNotePad_autogen/include -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/generated -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/decorators -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/dialogs -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/docks -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/features -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/utils -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/widgets -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/src -I/usr/local/include -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtCore -iframework /Users/alsyundawy/Qt/6.12.0/macos/lib -isystem /Users/alsyundawy/Qt/6.12.0/macos/mkspecs/macx-clang -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtGui -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtWidgets -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtNetwork -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtPrintSupport -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtCore5Compat -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtSvg -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/.cpm-cache/ads/fb9d/src -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/_deps/ads-build/src -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/.cpm-cache/qsimpleupdater/531e/include -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/.cpm-cache/qsimpleupdater/531e/src -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/.cpm-cache/singleapplication/d282 -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/.cpm-cache/editorconfig_core_qt/87f1/. -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/lua/src -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/lexilla/include -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/lexilla/access -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/lexilla/lexlib -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/scintilla/qt/ScintillaEditBase -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/scintilla/qt/ScintillaEdit -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/scintilla/include -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/scintilla/src -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/uchardet/src -O3 -DNDEBUG -std=c++20 -Wno-deprecated-pragma -Wall -Wextra -Werror -idirafter /Users/alsyundawy/Qt/6.12.0/macos/include -o CMakeFiles/SparkNotePad.dir/features/LexerStyleHelper.cpp.o -c -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wno-unknown-warning-option -Wno-pragma-once-outside-header -Wno-deprecated-pragma -F/Users/alsyundawy/Qt/6.12.0/macos/lib -iframework/Users/alsyundawy/Qt/6.12.0/macos/lib -isystem/Users/alsyundawy/Qt/6.12.0/macos/include -isystem/Users/alsyundawy/Qt/6.12.0/macos/include/QtCore -isystem/Users/alsyundawy/Qt/6.12.0/macos/include/QtGui -isystem/Users/alsyundawy/Qt/6.12.0/macos/include/QtWidgets -isystem/Users/alsyundawy/Qt/6.12.0/macos/include/QtNetwork -isystem/Users/alsyundawy/Qt/6.12.0/macos/include/QtPrintSupport -isystem/Users/alsyundawy/Qt/6.12.0/macos/include/QtCore5Compat -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/src -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/dialogs -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/features -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/decorators -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/docks -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/utils -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/widgets -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/build/src/SparkNotePad_autogen/include -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/.cpm-cache/ads/fb9d/src -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/build/_deps/ads-build/src -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/.cpm-cache/singleapplication/d282 -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/.cpm-cache/qsimpleupdater/531e/include -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/.cpm-cache/qsimpleupdater/531e/src -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/.cpm-cache/editorconfig_core_qt/87f1/. -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/lua/src -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/scintilla/include -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/scintilla/src -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/scintilla/qt/ScintillaEdit -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/scintilla/qt/ScintillaEditBase -I/Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/lexilla/include -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -DQT_NETWORK_LIB -DQT_PRINTSUPPORT_LIB -DQT_CORE5COMPAT_LIB -DSCINTILLA_QT=1 -DSCI_LEXER=1 -DADS_STATIC -DQAPPLICATION_CLASS=QApplication -DQSIMPLEUPDATER_STATIC "-DAPP_VERSION=\"1.4.6\"" "-DAPP_DISTRIBUTION=\"Source\"" -fno-modules -fno-implicit-modules -fskip-odr-check-in-gmf -Wno-module-odr-violation -xc++ -std=c++20 -std=c++20 -Wall -Wextra -Wno-unused-parameter -F/Users/alsyundawy/Qt/6.12.0/macos/lib -iframework/Users/alsyundawy/Qt/6.12.0/macos/lib -isystem/Users/alsyundawy/Qt/6.12.0/macos/include -isystem/Users/alsyundawy/Qt/6.12.0/macos/include/QtCore -isystem/Users/alsyundawy/Qt/6.12.0/macos/include/QtGui -isystem/Users/alsyundawy/Qt/6.12.0/macos/include/QtWidgets -isystem/Users/alsyundawy/Qt/6.12.0/macos/lib/QtWidgets.framework/Headers -isystem/Users/alsyundawy/Qt/6.12.0/macos/lib/QtCore.framework/Headers -isystem/Users/alsyundawy/Qt/6.12.0/macos/lib/QtGui.framework/Headers -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -resource-dir=/usr/local/Cellar/llvm/23.1.6/lib/clang/23 -- /Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/features/LexerStyleHelper.cpp
+I[05:47:21.417] Parsing command...
+I[05:47:21.419] internal (cc1) args are: -cc1 -triple x86_64-apple-macosx15.0.0 -O3 -Wundef-prefix=TARGET_OS_ -Werror=undef-prefix -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -fsyntax-only -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name LexerStyleHelper.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=all -ffp-contract=on -fno-rounding-math -funwind-tables=2 -target-sdk-version=26.2 -fdepfile-entry=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json -fcompatibility-qualified-id-block-type-checking -fvisibility-inlines-hidden-static-local-var -fdefine-target-os-macros -fno-modulemap-allow-subdirectory-search -target-cpu penryn -tune-cpu generic -debugger-tuning=lldb -fdebug-compilation-dir=/Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/src -target-linker-version 1230.1 -fcoverage-compilation-dir=/Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/src -resource-dir /usr/local/Cellar/llvm/23.1.6/lib/clang/23 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.sdk -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtCore -iframework /Users/alsyundawy/Qt/6.12.0/macos/lib -isystem /Users/alsyundawy/Qt/6.12.0/macos/mkspecs/macx-clang -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtGui -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtWidgets -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtNetwork -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtPrintSupport -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtCore5Compat -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtSvg -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/.cpm-cache/ads/fb9d/src -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/_deps/ads-build/src -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/.cpm-cache/qsimpleupdater/531e/include -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/.cpm-cache/qsimpleupdater/531e/src -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/.cpm-cache/singleapplication/d282 -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/.cpm-cache/editorconfig_core_qt/87f1/. -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/lua/src -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/lexilla/include -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/lexilla/access -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/lexilla/lexlib -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/scintilla/qt/ScintillaEditBase -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/scintilla/qt/ScintillaEdit -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/scintilla/include -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/scintilla/src -isystem /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/uchardet/src -idirafter /Users/alsyundawy/Qt/6.12.0/macos/include -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -iframework /Users/alsyundawy/Qt/6.12.0/macos/lib -isystem /Users/alsyundawy/Qt/6.12.0/macos/include -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtCore -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtGui -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtWidgets -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtNetwork -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtPrintSupport -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtCore5Compat -iframework /Users/alsyundawy/Qt/6.12.0/macos/lib -isystem /Users/alsyundawy/Qt/6.12.0/macos/include -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtCore -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtGui -isystem /Users/alsyundawy/Qt/6.12.0/macos/include/QtWidgets -isystem /Users/alsyundawy/Qt/6.12.0/macos/lib/QtWidgets.framework/Headers -isystem /Users/alsyundawy/Qt/6.12.0/macos/lib/QtCore.framework/Headers -isystem /Users/alsyundawy/Qt/6.12.0/macos/lib/QtGui.framework/Headers -D ADS_STATIC -D "APP_COPYRIGHT=\"Copyright 2019-2026 Justin Dailey & SparkNotePad Contributors\"" -D "APP_COPYRIGHT_BUILDER=\"Copyright 2026 HARRY DS ALSYUNDAWY (SparkNotePad Maintainer)\"" -D "APP_DISTRIBUTION=\"\"" -D "APP_VERSION=\"1.5.5\"" -D EXPORT_IMPORT_API= -D "LUA_CPATH_DEFAULT=\"\"" -D "LUA_PATH_DEFAULT=\"\"" -D MAKING_LIBRARY=1 -D NDEBUG=1 -D QAPPLICATION_CLASS=QApplication -D QSIMPLEUPDATER_STATIC -D QT_CORE5COMPAT_LIB -D QT_CORE_LIB -D QT_GUI_LIB -D QT_NETWORK_LIB -D QT_NO_DEBUG -D QT_PRINTSUPPORT_LIB -D QT_SVG_LIB -D QT_WIDGETS_LIB -D SCINTILLA_QT=1 -D SCI_LEXER=1 -D SCI_OWNREGEX -D _CRT_SECURE_NO_DEPRECATE=1 -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/src/SparkNotePad_autogen/include -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/build-verify-155/generated -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/decorators -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/dialogs -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/docks -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/features -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/utils -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/widgets -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/src -I /usr/local/include -D NDEBUG -F/Users/alsyundawy/Qt/6.12.0/macos/lib -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/src -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/dialogs -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/features -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/decorators -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/docks -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/utils -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/widgets -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/build/src/SparkNotePad_autogen/include -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/.cpm-cache/ads/fb9d/src -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/build/_deps/ads-build/src -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/.cpm-cache/singleapplication/d282 -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/.cpm-cache/qsimpleupdater/531e/include -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/.cpm-cache/qsimpleupdater/531e/src -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/.cpm-cache/editorconfig_core_qt/87f1/. -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/lua/src -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/scintilla/include -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/scintilla/src -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/scintilla/qt/ScintillaEdit -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/scintilla/qt/ScintillaEditBase -I /Users/alsyundawy/Downloads/GitHub/SparkNotePad/thirdparty/lexilla/include -D QT_CORE_LIB -D QT_GUI_LIB -D QT_WIDGETS_LIB -D QT_NETWORK_LIB -D QT_PRINTSUPPORT_LIB -D QT_CORE5COMPAT_LIB -D SCINTILLA_QT=1 -D SCI_LEXER=1 -D ADS_STATIC -D QAPPLICATION_CLASS=QApplication -D QSIMPLEUPDATER_STATIC -D "APP_VERSION=\"1.4.6\"" -D "APP_DISTRIBUTION=\"Source\"" -F/Users/alsyundawy/Qt/6.12.0/macos/lib -D QT_CORE_LIB -D QT_GUI_LIB -D QT_WIDGETS_LIB -internal-isystem /usr/local/Cellar/llvm/23.1.6/bin/../include/c++/v1 -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /usr/local/Cellar/llvm/23.1.6/lib/clang/23/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks -Wno-deprecated-pragma -Wall -Wextra -Werror -Wno-unknown-warning-option -Wno-pragma-once-outside-header -Wno-deprecated-pragma -Wno-module-odr-violation -Wall -Wextra -Wno-unused-parameter -std=c++20 -fdeprecated-macro -ferror-limit 19 -stack-protector 1 -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fno-implicit-modules -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -fmax-type-align=16 -vectorize-loops -vectorize-slp -no-round-trip-args -fdwarf2-cfi-asm -x c++ /Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/features/LexerStyleHelper.cpp
+I[05:47:21.419] Building preamble...
+I[05:47:24.546] Built preamble of size 32571424 for file /Users/alsyundawy/Downloads/GitHub/SparkNotePad/src/features/LexerStyleHelper.cpp version null in 3.13 seconds
+I[05:47:24.546] Indexing headers...
+I[05:47:25.148] Building AST...
+I[05:47:25.343] Indexing AST...
+I[05:47:25.344] Building inlay hints
+I[05:47:25.344] Building semantic highlighting
+I[05:47:25.345] Testing features at each token (may be slow in large files)
+E[05:47:25.496]     tweak: ExtractFunction ==> FAIL: Cannot extract break/continue without corresponding loop/switch statement.
+I[05:47:25.644] All checks completed, 1 errors

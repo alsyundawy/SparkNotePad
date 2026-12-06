@@ -1,0 +1,8 @@
+[PASS] Synchronized 181 Lua language profiles (139 distinct Lexilla lexers). Modified files: 1
+[PASS] Synchronized 181 Lua language profiles (139 distinct Lexilla lexers). Modified files: 0
+All checks passed!
+markdownlint-cli2 v0.24.2 (markdownlint v0.42.2)
+Finding: CHANGELOG.md DOCNOTE.md README.md README-id.md thirdparty/PATCHES.md doc/UPGRADE_NOTES_v1.5.5.md doc/LANGUAGES.md doc/LEXER_PROPERTIES.md doc/APPROVED_CHANGES_1.5.5.md doc/LICENSE_COMPLIANCE_1.5.5.md doc/RELEASE_NOTES_v1.5.5.md doc/RELEASE_NOTES_v1.5.5_id.md doc/PLATFORM_SUPPORT.md artifacts/pillar-review-1.5.5.md tasks/v1.5.5_tasklist.md
+Linting: 15 files
+Summary: 0 issues in 0 files
+[PASS] G15 15 Markdown docs + Python linters + idempotent doc generation clean

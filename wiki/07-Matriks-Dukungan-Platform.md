@@ -8,7 +8,7 @@ SparkNotePad dibangun menggunakan standar bahasa **C++20 modern dan kerangka ker
 
 | Sistem Operasi             | Versi / Rilis                           | Arsitektur                     | Tingkat Dukungan           | Format Paket Rekomendasi         |
 | :------------------------- | :-------------------------------------- | :----------------------------- | :------------------------- | :------------------------------- |
-| **macOS**                  | 10.15 (Catalina) hingga 26+             | Universal (`arm64` + `x86_64`) | Tingkat 1 (Rilis Resmi)    | Berkas `.dmg` resmi / Homebrew   |
+| **macOS**                  | 12 hingga 26+ (Intel 10.15/11 CI)       | Universal (`arm64` + `x86_64`) | Tingkat 1 (Rilis Resmi)    | Berkas `.dmg` resmi / Homebrew   |
 | **Ubuntu Linux**           | 20.04 LTS (Focal Fossa)                 | `x86_64` / `aarch64`           | Tingkat 1 (Matriks Qt 6.2) | Paket native `.deb` (glibc 2.31) |
 | **Ubuntu Linux**           | 22.04 LTS (Jammy Jellyfish)             | `x86_64` / `aarch64`           | Tingkat 1 (Acuan Standar)  | Paket native `.deb` (glibc 2.35) |
 | **Ubuntu Linux**           | 24.04 LTS (Noble) s.d. 26.04 LTS        | `x86_64` / `aarch64`           | Tingkat 1 (Rilis Resmi)    | Paket native `.deb`              |

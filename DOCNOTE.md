@@ -1,28 +1,32 @@
-# SparkNotePad Release DocNote — v1.5.0
+# SparkNotePad Release DocNote — v1.5.5
 
 ```text
 ================================================================================
-Release Version     : 1.5.0 (Full Developer Tools Suite [JSON/XML/HTML/CSS/JS, Encryption,
-                      JWT, Radix, UUID], GitHub Primer Markdown Safe Live Preview, Context Menu
-                      Separator, Shields.io Badge Normalizer & Scroll Synchronization)
-Release Date        : 2026-11-20
+Release Version     : 1.5.5 (Scintilla 5.7.0 & Lexilla 5.6.0 Upgrade, 139 Lexilla Lexers
+                      / 181 Verified Lua Profiles, Symbolic SCE_* Style Layer, Keyword &
+                      Substyle Hardening, Single-Source VERSION & Sanitizer Verification)
+Release Date        : 2026-12-06
 Lead Maintainer     : Harry Dertin Sutisna Alsyundawy (@alsyundawy)
 Organization        : ALSYUNDAWY IT SOLUTION (https://alsyundawy.com)
 Repository          : https://github.com/alsyundawy/SparkNotePad
-Core Editing Engine : Scintilla 5.6.9 (Vendored) & Lexilla 5.5.5 (Vendored)
-Embedded Lua Core   : Sandboxed Lua 5.5.1 (Official Patched Source 1-4)
+Core Editing Engine : Scintilla 5.7.0 (Vendored) & Lexilla 5.6.0 (Vendored)
+Embedded Lua Core   : Sandboxed Lua 5.5.1 (Official Patched Source #1–#4)
 Scripting Runtime   : Python 3.13+ Engine Bridge
-GUI Framework       : Qt 6.5 / 6.8 LTS / 6.10 / 6.11 / 6.12 (C++20 ISO Standard)
-Target Platforms    : macOS 11.0–26.0 (Apple Silicon & Intel), Linux (Ubuntu, Debian, Fedora, RHEL, openSUSE), FreeBSD 13–15
+GUI Framework       : Qt 6.2 LTS / 6.5 / 6.8 LTS / 6.10 / 6.11 / 6.12 (C++20 ISO Standard)
+Target Platforms    : macOS (x86_64 verified locally; Universal/arm64 via CI), Linux, FreeBSD
 License             : GNU General Public License v3.0 (GPL-3.0-or-later)
-Architecture        : 100% Additive Safe Enhancements Grounded in Primary Sources & 14 Review Pillars
-CI/CD Status        : 100% Passing across all release matrices, MegaLinter & CodeQL
 ================================================================================
 ```
 
 ---
 
-## 1. Executive Summary: Changes from v1.4.7 to v1.5.0
+## 0. Executive Summary: Changes from v1.5.0 to v1.5.5
+
+SparkNotePad **v1.5.5** delivers core engine upgrades (`Scintilla 5.7.0` / `Lexilla 5.6.0`), `139` verified Lexilla lexers (`181` Lua profiles), symbolic `SCE_*` style stability (`src/StyleNames.h`, `2,211` constants, `0` ID regressions vs `v1.5.0`), bounded multi-set keyword hardening (`0..8`), opt-in substyles, single-source `VERSION` (`1.5.5`) propagation, upstream `LexDMIS.cxx` ASan UB remediation, CWE-674 recursion bounds and CWE-362 descriptor-based `fchmod` hardening, shared `ThemeManager::resolveColor`, full `clang-tidy`/`flawfinder`/`trunk` zero-warning compliance, `2,530`-entry `en`/`id` i18n parity, CycloneDX SBOM generation, synchronized `README*.md`/guides/`wiki/` documentation, and strict 30–40 MB macOS DMG validation.
+
+---
+
+## 1. Previous Release Summary: v1.5.0
 
 SparkNotePad **v1.5.0** delivers major enhancements across developer tooling, Markdown preview fidelity, context menu ergonomics, translations, and macOS packaging:
 

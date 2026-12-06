@@ -7,6 +7,29 @@ dan proyek ini sepenuhnya mematuhi [Semantic Versioning](https://semver.org/spec
 
 ---
 
+## [1.5.5] - 2026-12-06
+
+### ⚡ Rilis: Pembaruan Engine Scintilla 5.7.0 & Lexilla 5.6.0, 139 Lexer / 181 Profil Terverifikasi, Stabilitas Gaya Simbolik `SCE_*` & Integritas Rilis
+
+#### 🆕 Ditambahkan (Added)
+
+- **Sumber Tunggal Versi (`G5`)**: Menambahkan berkas `VERSION` (`1.5.5`), generator `sparknotepad/version.h`, templat `deploy/macos/info.plist.in`, serta tabel read-only Lua `sparknotepad.*`.
+- **Perkakas Audit & Verifikasi (`G0`–`G12`)**: Menambahkan `tools/verify_pins.py`, `tools/lexer_probe`, `tools/profile_probe`, `tools/compare_lexer_catalogs.py`, `tools/gen_profiles.py`, `tools/gate_profiles.py`, `tools/gen_style_names.py`, `tools/verify_versions.py`, `tools/bench_155.py`, `tools/gen_sbom.py`, `tools/check_i18n.py`, dan target libFuzzer `tests/fuzz/fuzz_lexers.cpp`.
+- **Stabilitas Gaya & Keyword (`G4`, `F4`)**: Menambahkan `src/features/LexerStyleHelper.{h,cpp}`, `src/StyleNames.h` (`2.211` konstanta `SCE_*`), `migrations/style-id-map-1.5.5.json`, serta dukungan sunting/ekspor/impor set kata kunci di `LanguageInspectorDock`.
+
+#### 🔄 Diubah (Changed)
+
+- Memperbarui `thirdparty/scintilla` (`5.6.9 -> 5.7.0`) dan `thirdparty/lexilla` (`5.5.5 -> 5.6.0`); mempertahankan Lua `5.5.1` ter-patch.
+- Menyelaraskan cakupan penuh `139` lexer Lexilla (`181` profil bahasa Lua teraudit) serta menyelesaikan `2.530` entri terjemahan `en`/`id` (`0` unfinished).
+- Menambahkan batas kedalaman rekursi CWE-674 (`MathEvaluator`, `InlineMathEvaluator`, `ShortcutCustomizerDialog`), pengerasan deskriptor `fchmod` CWE-362 (`ScintillaNext`, `SparkTransferManager`, `PosixFileInspector`), helper terpadu `ThemeManager::resolveColor`, serta aturan `.clang-format` multi-bahasa (`Cpp` + `ObjC`).
+- Menyelaraskan `updates.json`, `README*.md`, `DOCNOTE.md`, panduan `doc/`, dan seluruh halaman `wiki/` dwi-bahasa ke `v1.5.5`.
+
+#### 🐛 Diperbaiki (Fixed)
+
+- Menambal perilaku tidak terdefinisi `strncpy-param-overlap` pada `thirdparty/lexilla/lexers/LexDMIS.cxx` yang terdeteksi oleh AddressSanitizer (`G8`).
+
+---
+
 ## [1.5.0] - 2026-11-19
 
 ### 🌟 Rilis: Rangkaian Fitur Lengkap Developer Tools (JSON/XML/HTML/CSS/JS, Enkripsi, JWT, Radiks), Restrukturisasi Menu, Pratinjau Markdown GitHub Primer & Peningkatan Tampilan

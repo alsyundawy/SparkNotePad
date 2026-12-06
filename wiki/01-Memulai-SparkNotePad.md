@@ -9,7 +9,7 @@ Selamat datang di dokumentasi resmi **SparkNotePad**! Panduan ini dirancang untu
 Sebelum melakukan instalasi, pastikan sistem komputer Anda memenuhi spesifikasi berikut:
 
 - **Sistem Operasi:**
-  - macOS 10.15 (Catalina) hingga macOS 26+ (Apple Silicon M1–M4 & Intel 64-bit)
+  - macOS 12 (Monterey) hingga macOS 26+ (kanonikal Qt 6.8–6.12; dukungan Intel 10.15/11 via Qt 6.2/6.5)
   - Distribusi Linux modern 64-bit dengan glibc 2.31+ (Ubuntu 20.04+, Debian 11+, Fedora 40+, Arch Linux)
   - FreeBSD 13.x, 14.x, atau 15-CURRENT (arsitektur `amd64` / `aarch64`)
 - **Memori (RAM):** Minimal 256 MB (Direkomendasikan 1 GB+ untuk pengolahan file log berukuran besar)
@@ -21,7 +21,7 @@ Sebelum melakukan instalasi, pastikan sistem komputer Anda memenuhi spesifikasi 
 
 ### Menggunakan Paket Biner Resmi (.dmg)
 
-1. Unduh berkas disk image terbaru: `SparkNotePad-v1.4.7-x64.dmg` atau `SparkNotePad-v1.4.7-arm64.dmg` dari halaman [GitHub Releases](https://github.com/alsyundawy/SparkNotePad/releases).
+1. Unduh berkas disk image terbaru: `SparkNotePad-v1.5.5-x64.dmg` atau `SparkNotePad-v1.5.5-arm64.dmg` dari halaman [GitHub Releases](https://github.com/alsyundawy/SparkNotePad/releases).
 2. Klik dua kali pada berkas `.dmg` untuk membukanya.
 3. Seret ikon **SparkNotePad** ke dalam folder **Applications** Anda.
 4. Buka SparkNotePad melalui Spotlight (`Cmd + Spasi`) atau Launchpad.
@@ -39,11 +39,11 @@ SparkNotePad menyediakan paket native `.deb` yang kompatibel dengan Ubuntu 22.04
 
 ```bash
 # Unduh berkas .deb terbaru dari rilis resmi
-wget https://github.com/alsyundawy/SparkNotePad/releases/download/v1.4.7/sparknotepad_1.4.7_amd64.deb
+wget https://github.com/alsyundawy/SparkNotePad/releases/download/v1.5.5/sparknotepad_1.5.5_amd64.deb
 
 # Pasang dengan resolusi dependensi otomatis menggunakan APT
 sudo apt update
-sudo apt install ./sparknotepad_1.4.7_amd64.deb
+sudo apt install ./sparknotepad_1.5.5_amd64.deb
 ```
 
 > [!TIP]
@@ -55,10 +55,10 @@ Untuk distribusi berbasis RPM (Fedora 40+, AlmaLinux 9+, Rocky Linux 9+):
 
 ```bash
 # Unduh paket .rpm resmi
-wget https://github.com/alsyundawy/SparkNotePad/releases/download/v1.4.7/sparknotepad-1.4.7-1.x86_64.rpm
+wget https://github.com/alsyundawy/SparkNotePad/releases/download/v1.5.5/sparknotepad-1.5.5-1.x86_64.rpm
 
 # Pasang menggunakan manajer paket DNF
-sudo dnf install ./sparknotepad-1.4.7-1.x86_64.rpm
+sudo dnf install ./sparknotepad-1.5.5-1.x86_64.rpm
 ```
 
 ### Eksekusi Portabel: AppImage
@@ -67,10 +67,10 @@ Bagi pengguna distribusi Linux lain (seperti openSUSE, Solus, Void) atau sistem 
 
 ```bash
 # Berikan izin eksekusi pada berkas AppImage
-chmod +x SparkNotePad-1.4.7-x86_64.AppImage
+chmod +x SparkNotePad-1.5.5-x86_64.AppImage
 
 # Jalankan langsung
-./SparkNotePad-1.4.7-x86_64.AppImage
+./SparkNotePad-1.5.5-x86_64.AppImage
 ```
 
 ---

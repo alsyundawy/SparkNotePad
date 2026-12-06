@@ -1,0 +1,4 @@
+Source Lexilla.cxx lexers : 139
+lexer_probe runtime set   : 139
+SparkNotePad --dump-lexers: 139
+[PASS] Exact 1:1 lexer catalog parity verified across source, probe, and stripped app (139 lexers).

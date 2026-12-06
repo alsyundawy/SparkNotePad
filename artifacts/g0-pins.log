@@ -1,0 +1,16 @@
+=== G0 PIN VERIFICATION ===
+Sat Dec  5 21:52:14 UTC 2026
+[PASS] Scintilla archive SHA-256 verified: cc9a20bb7ce9fdd8f4ef32a7ba69fa252fcab47f80a149acaa4f5dd597ea1d01
+[PASS] Lexilla archive SHA-256 verified: 25a093ead6b57eb0babbc0b6726e2b6919b1449441a86c476184ee1d24ecd730
+[PASS] Lua archive SHA-256 verified: 1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce
+[PASS] Dependency pins verification succeeded.
+[PASS] Scintilla archive SHA-256 verified: cc9a20bb7ce9fdd8f4ef32a7ba69fa252fcab47f80a149acaa4f5dd597ea1d01
+[PASS] Lexilla archive SHA-256 verified: 25a093ead6b57eb0babbc0b6726e2b6919b1449441a86c476184ee1d24ecd730
+[PASS] Lua archive SHA-256 verified: 1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce
+[PASS] Vendored Scintilla version.txt == 570
+[PASS] Vendored Lexilla version.txt == 560
+[PASS] Vendored Lua version == 5.5.1
+[PASS] License file present: thirdparty/scintilla/License.txt
+[PASS] License file present: thirdparty/lexilla/License.txt
+[PASS] License file present: thirdparty/uchardet/COPYING
+[PASS] Dependency pins verification succeeded.

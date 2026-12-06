@@ -1,9 +1,9 @@
 # SparkNotePad — Operating System & Platform Support Matrix
 
-- **Release Target:** SparkNotePad v1.4.7+
-- **Release Date:** 2026-11-14
+- **Release Target:** SparkNotePad v1.5.5+
+- **Release Date:** 2026-12-06
 - **Baseline Standard:** C++20 / Qt 6.2–6.12
-- **Binary Baseline:** Ubuntu 22.04 LTS (glibc 2.35, GCC 12) & Ubuntu 20.04 LTS (glibc 2.31, Qt 6.2 LTS)
+- **Binary Baseline:** Ubuntu 22.04 LTS (glibc 2.35, GCC 12) & Ubuntu 20.04 LTS (glibc 2.31, Qt 6.2 LTS); Local Verification Host: macOS 15.8.3 (`x86_64`) with Qt 6.12.0 & LLVM Clang 23.1.6
 - **Lead Maintainer:** HARRY DERTIN SUTISNA ALSYUNDAWY (`@alsyundawy`)
 
 ---

@@ -1,0 +1,14 @@
+=== G10 Performance Benchmark (v1.5.0 Baseline vs v1.5.5 Candidate) ===
+CLI --version (cold / warm median / RSS):
+  v1.5.0: 105.73 ms / 53.23 ms / 8468 KB
+  v1.5.5: 53.37 ms / 54.48 ms / 8408 KB
+Test suite total runtime (v1.5.0 = 24 suites, v1.5.5 = 28 suites incl. 139 lexers + 102 MiB buffer):
+  v1.5.0: median 4877.63 ms / RSS 124320 KB
+  v1.5.5: median 5484.96 ms / RSS 756876 KB
+v1.5.5 Lexilla 5.6.0 pure lexer & cycle RSS checks:
+  cpp_10mb_mb_per_s: 48.9538
+  python_10mb_mb_per_s: 56.124
+  json_10mb_mb_per_s: 55.5992
+  markdown_10mb_mb_per_s: 58.7922
+  cycles_50_ms: 0.312471
+Warm CLI startup delta (1.5.5 - 1.5.0): +1.25 ms

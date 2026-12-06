@@ -45,10 +45,11 @@ Every modification to SparkNotePad must strictly respect these architectural inv
 ```text
 SparkNotePad/
 ├── CMakeLists.txt                # Root CMake project configuration
-├── TASK_LIST.md                  # Master roadmap and tracking task list
-├── WORKGROUND.md                 # Architectural guidelines & execution rules
+├── VERSION                       # Single-source semantic version (1.5.5)
+├── AGENTS.md                     # Build, DMG ceiling, and workspace guidelines
 ├── README.md                     # Project overview and entry point
-├── cmake/                        # Build & packaging helper modules
+├── cmake/                        # Build, pin, & packaging helper modules
+│   ├── pins.cmake                # Upstream Scintilla/Lexilla/Lua SHA-256 pins
 │   └── PackagingLinux.cmake      # CPack rules for .deb and .rpm
 ├── deploy/                       # Platform deployment artifacts
 │   ├── macos/                    # Info.plist, entitlements, app icon (.icns)
@@ -166,12 +167,12 @@ Follow this checklist whenever you implement a new feature:
    Place dialogs in `src/dialogs/`. Ensure all controls have explicit object names and accessibility descriptions.
 4. **Wire Menus & Shortcuts:**
    In `src/dialogs/MainWindow.cpp`, instantiate the action, assign a distinct shortcut using `QKeySequence`, and connect it to a dedicated slot.
-5. **Static Verification:**
-   Run the static balance verification script (`python3 scratch/verify_static.py`) to confirm zero unbalanced braces or parentheses.
+5. **Static & Gate Verification:**
+   Run pin, version, profile, and i18n gates (`python3 tools/verify_pins.py --strict`, `python3 tools/verify_versions.py --build-dir build --strict`, `python3 tools/gate_profiles.py --min 125`, `python3 tools/check_i18n.py --i18n-dir i18n --qm-dir build/src`).
 6. **Documentation & ADR:**
    Create `doc/<FEATURE_NAME>.md` and append a formal Architectural Decision Record (ADR) to `doc/DECISIONS.md`.
-7. **Task Tracking:**
-   Update `TASK_LIST.md` to mark the task complete.
+7. **Changelog & DocNotes:**
+   Update `CHANGELOG.md`, `DOCNOTE.md`, and run `python3 scripts/build_localized_docs.py` before marking the release ready.
 
 ---
 
@@ -180,7 +181,7 @@ Follow this checklist whenever you implement a new feature:
 SparkNotePad interfaces with Scintilla through `src/ScintillaNext.cpp` which subclasses `QsciScintillaBase` / `ScintillaEditBase`:
 
 - **Sending Messages:** Use the Scintilla messaging interface (`send(SCI_..., wParam, lParam)`).
-- **Styling & Lexers:** Lexers are loaded from `thirdparty/lexilla`. The `LanguageInspectorDock` provides real-time introspection into token indices and styling bytes.
+- **Styling & Lexers:** Lexers are loaded from `thirdparty/lexilla` (`139` lexers in Lexilla `5.6.0`). The `LanguageInspectorDock` provides real-time introspection into token indices, keywords (`0..8`), and styling bytes.
 - **DPI Scaling:** Scintilla rasterizes text using `devicePixelRatioF()`. When moving windows across monitors with different pixel ratios, `ScreenDisplayManager` notifies Scintilla editors to trigger an update cycle.
 
 ---

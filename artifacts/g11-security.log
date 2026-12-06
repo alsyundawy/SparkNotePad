@@ -1,0 +1,30 @@
+=== G11 Security & SBOM Audit ===
+======================================================================
+⚡ SparkNotePad Static Security & Threat Audit
+======================================================================
+[1/4] Checking for dangerous process spawning (system, popen, execvp)...
+[PASS] Zero dangerous raw process execution calls found in features/utils.
+[2/4] Verifying JavaScriptCore sandbox isolation...
+[PASS] JsEvaluator properly creates and releases isolated JS contexts.
+[3/4] Checking for XSS escaping in release and about dialogs...
+[PASS] ReleaseManager uses toHtmlEscaped() on external release notes.
+[4/4] Verifying PBKDF2 iteration strength in CryptoManager...
+[PASS] PBKDF2 iteration count is set to 100,000 rounds.
+======================================================================
+✅ SECURITY AUDIT PASSED: Zero vulnerabilities detected.
+
+[OK] Wrote CycloneDX 1.5 SBOM with 10 components -> artifacts/sbom-1.5.5.cdx.json
+[PASS] sbom-1.5.5.cdx.json valid JSON
+
+=== G11 Third-Party Vulnerability Scanner Check ===
+[PARTIAL/BLOCKED] osv-scanner not installed in offline local environment; SBOM generated cleanly for CI OSV/Trivy scan.
+[PARTIAL/BLOCKED] trivy not installed in offline local environment; SBOM generated cleanly for CI OSV/Trivy scan.
+[PARTIAL/BLOCKED] grype not installed in offline local environment; SBOM generated cleanly for CI OSV/Trivy scan.
+=== G11 Pin & Sandbox Verification ===
+[PASS] Vendored Scintilla version.txt == 570
+[PASS] Vendored Lexilla version.txt == 560
+[PASS] Vendored Lua version == 5.5.1
+[PASS] License file present: thirdparty/scintilla/License.txt
+[PASS] License file present: thirdparty/lexilla/License.txt
+[PASS] License file present: thirdparty/uchardet/COPYING
+[PASS] Dependency pins verification succeeded.

@@ -1,0 +1,327 @@
+===================================================
+⚡ SparkNotePad Unit & Integration Test Suite
+===================================================
+********* Start testing of TestBase64 *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestBase64::initTestCase()
+PASS   : TestBase64::testStandardVectors()
+PASS   : TestBase64::testUrlSafe()
+PASS   : TestBase64::cleanupTestCase()
+Totals: 4 passed, 0 failed, 0 skipped, 0 blacklisted, 1ms
+********* Finished testing of TestBase64 *********
+********* Start testing of TestMimeTools *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestMimeTools::initTestCase()
+PASS   : TestMimeTools::testBase64Suite()
+PASS   : TestMimeTools::testQuotedPrintableSuite()
+PASS   : TestMimeTools::testUrlEncodingSuite()
+PASS   : TestMimeTools::cleanupTestCase()
+Totals: 5 passed, 0 failed, 0 skipped, 0 blacklisted, 1ms
+********* Finished testing of TestMimeTools *********
+********* Start testing of TestNumberConverter *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestNumberConverter::initTestCase()
+PASS   : TestNumberConverter::testConversions()
+PASS   : TestNumberConverter::cleanupTestCase()
+Totals: 3 passed, 0 failed, 0 skipped, 0 blacklisted, 1ms
+********* Finished testing of TestNumberConverter *********
+********* Start testing of TestGuidTimestamp *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestGuidTimestamp::initTestCase()
+PASS   : TestGuidTimestamp::testGuidGeneration()
+PASS   : TestGuidTimestamp::testIsoTimestamp()
+PASS   : TestGuidTimestamp::cleanupTestCase()
+Totals: 4 passed, 0 failed, 0 skipped, 0 blacklisted, 1ms
+********* Finished testing of TestGuidTimestamp *********
+********* Start testing of TestCaseConverter *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestCaseConverter::initTestCase()
+PASS   : TestCaseConverter::testConversions()
+PASS   : TestCaseConverter::testApplicationSettingsEncodingAndSaveAll()
+PASS   : TestCaseConverter::testThemeManagerContrastAndSafety()
+PASS   : TestCaseConverter::cleanupTestCase()
+Totals: 5 passed, 0 failed, 0 skipped, 0 blacklisted, 3ms
+********* Finished testing of TestCaseConverter *********
+********* Start testing of TestMathEvaluator *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestMathEvaluator::initTestCase()
+PASS   : TestMathEvaluator::testEvaluation()
+PASS   : TestMathEvaluator::cleanupTestCase()
+Totals: 3 passed, 0 failed, 0 skipped, 0 blacklisted, 0ms
+********* Finished testing of TestMathEvaluator *********
+********* Start testing of TestCryptoManager *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestCryptoManager::initTestCase()
+PASS   : TestCryptoManager::testAesRoundtrip()
+PASS   : TestCryptoManager::testWrongPassphraseRejection()
+PASS   : TestCryptoManager::testTamperedCiphertextHmacRejection()
+PASS   : TestCryptoManager::testTamperedMacRejection()
+PASS   : TestCryptoManager::testTamperedIvRejection()
+PASS   : TestCryptoManager::testTamperedSaltRejection()
+PASS   : TestCryptoManager::testMagicHeaderRecognition()
+PASS   : TestCryptoManager::testEmptyPassphraseAndCorruptedInput()
+PASS   : TestCryptoManager::testPasswordStrengthEvaluator()
+PASS   : TestCryptoManager::cleanupTestCase()
+Totals: 11 passed, 0 failed, 0 skipped, 0 blacklisted, 1148ms
+********* Finished testing of TestCryptoManager *********
+********* Start testing of TestCodeCompressPretty *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestCodeCompressPretty::initTestCase()
+PASS   : TestCodeCompressPretty::testJsonMinifyPrettify()
+PASS   : TestCodeCompressPretty::testCssMinify()
+PASS   : TestCodeCompressPretty::cleanupTestCase()
+Totals: 4 passed, 0 failed, 0 skipped, 0 blacklisted, 17ms
+********* Finished testing of TestCodeCompressPretty *********
+********* Start testing of TestLuaSecurity *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestLuaSecurity::initTestCase()
+PASS   : TestLuaSecurity::testExtensionPayloadsReturnLiteralResult()
+PASS   : TestLuaSecurity::testSetVariableCreatesInertGlobal()
+PASS   : TestLuaSecurity::testRestrictDangerousApisRemovesPrimitives()
+PASS   : TestLuaSecurity::cleanupTestCase()
+Totals: 5 passed, 0 failed, 0 skipped, 0 blacklisted, 1ms
+********* Finished testing of TestLuaSecurity *********
+********* Start testing of TestLuaSandbox *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestLuaSandbox::initTestCase()
+QINFO  : TestLuaSandbox::testOsExecuteBlocked() LuaState::LuaState()
+PASS   : TestLuaSandbox::testOsExecuteBlocked()
+QINFO  : TestLuaSandbox::testIoBlocked() LuaState::LuaState()
+PASS   : TestLuaSandbox::testIoBlocked()
+QINFO  : TestLuaSandbox::testDebugLibraryBlocked() LuaState::LuaState()
+PASS   : TestLuaSandbox::testDebugLibraryBlocked()
+QINFO  : TestLuaSandbox::testDynamicLoadlibBlocked() LuaState::LuaState()
+PASS   : TestLuaSandbox::testDynamicLoadlibBlocked()
+QINFO  : TestLuaSandbox::testSafeStandardLibrariesWork() LuaState::LuaState()
+PASS   : TestLuaSandbox::testSafeStandardLibrariesWork()
+PASS   : TestLuaSandbox::cleanupTestCase()
+Totals: 7 passed, 0 failed, 0 skipped, 0 blacklisted, 2ms
+********* Finished testing of TestLuaSandbox *********
+********* Start testing of TestToolbarIconManager *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestToolbarIconManager::initTestCase()
+PASS   : TestToolbarIconManager::testBuiltInPacksExist()
+PASS   : TestToolbarIconManager::testCanonicalActionNameMapping()
+PASS   : TestToolbarIconManager::testIconSizeSwitching()
+PASS   : TestToolbarIconManager::testIconResolutionAcrossPacks()
+PASS   : TestToolbarIconManager::testApplyToToolbar()
+PASS   : TestToolbarIconManager::testApplyToWindow()
+PASS   : TestToolbarIconManager::cleanupTestCase()
+Totals: 8 passed, 0 failed, 0 skipped, 0 blacklisted, 141ms
+********* Finished testing of TestToolbarIconManager *********
+********* Start testing of TestClosedTabsManager *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestClosedTabsManager::initTestCase()
+PASS   : TestClosedTabsManager::testEmptyStack()
+PASS   : TestClosedTabsManager::testPushPopLIFO()
+PASS   : TestClosedTabsManager::testMaxCapacityCappedAt25()
+PASS   : TestClosedTabsManager::testJsonSerialization()
+PASS   : TestClosedTabsManager::testClear()
+PASS   : TestClosedTabsManager::cleanupTestCase()
+Totals: 7 passed, 0 failed, 0 skipped, 0 blacklisted, 1ms
+********* Finished testing of TestClosedTabsManager *********
+********* Start testing of TestTabColorManager *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestTabColorManager::initTestCase()
+PASS   : TestTabColorManager::testDefaultPaletteCount()
+PASS   : TestTabColorManager::testSetAndGetColor()
+PASS   : TestTabColorManager::testClearColor()
+PASS   : TestTabColorManager::testPersistence()
+PASS   : TestTabColorManager::testUntitledBufferNameColor()
+PASS   : TestTabColorManager::cleanupTestCase()
+Totals: 7 passed, 0 failed, 0 skipped, 0 blacklisted, 10ms
+********* Finished testing of TestTabColorManager *********
+********* Start testing of TestAutosaveRecoveryManager *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestAutosaveRecoveryManager::initTestCase()
+PASS   : TestAutosaveRecoveryManager::testSnapshotWritingAndPermissions()
+PASS   : TestAutosaveRecoveryManager::testUntitledDraftRecovery()
+PASS   : TestAutosaveRecoveryManager::cleanupTestCase()
+Totals: 4 passed, 0 failed, 0 skipped, 0 blacklisted, 3ms
+********* Finished testing of TestAutosaveRecoveryManager *********
+********* Start testing of TestExtendedSearchParser *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestExtendedSearchParser::initTestCase()
+PASS   : TestExtendedSearchParser::testBasicEscapes()
+PASS   : TestExtendedSearchParser::testHexEscapes()
+PASS   : TestExtendedSearchParser::testDecimalEscapes()
+PASS   : TestExtendedSearchParser::testEscapedBackslashPreservation()
+PASS   : TestExtendedSearchParser::testMixedString()
+PASS   : TestExtendedSearchParser::cleanupTestCase()
+Totals: 7 passed, 0 failed, 0 skipped, 0 blacklisted, 1ms
+********* Finished testing of TestExtendedSearchParser *********
+********* Start testing of TestLanguageLexerCoverage *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestLanguageLexerCoverage::initTestCase()
+PASS   : TestLanguageLexerCoverage::testLexerFilesCountAtLeast125()
+PASS   : TestLanguageLexerCoverage::testModernLanguagesPresent()
+QINFO  : TestLanguageLexerCoverage::testLuaStateLoadsLanguagesAndValidatesCreateLexer() LuaState::LuaState()
+PASS   : TestLanguageLexerCoverage::testLuaStateLoadsLanguagesAndValidatesCreateLexer()
+PASS   : TestLanguageLexerCoverage::cleanupTestCase()
+Totals: 5 passed, 0 failed, 0 skipped, 0 blacklisted, 18ms
+********* Finished testing of TestLanguageLexerCoverage *********
+********* Start testing of TestDocumentExportManager *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestDocumentExportManager::initTestCase()
+PASS   : TestDocumentExportManager::testMarkdownToHtmlConversion()
+PASS   : TestDocumentExportManager::testHtmlStylingAndCssEmbedding()
+PASS   : TestDocumentExportManager::testExportMarkdownToHtmlFile()
+PASS   : TestDocumentExportManager::testExportToPdfFile()
+PASS   : TestDocumentExportManager::testPandocDetection()
+PASS   : TestDocumentExportManager::cleanupTestCase()
+Totals: 7 passed, 0 failed, 0 skipped, 0 blacklisted, 254ms
+********* Finished testing of TestDocumentExportManager *********
+********* Start testing of TestMarkdownPreviewEnhancer *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestMarkdownPreviewEnhancer::initTestCase()
+PASS   : TestMarkdownPreviewEnhancer::testProcessMermaidBlocks()
+PASS   : TestMarkdownPreviewEnhancer::testProcessBlockMath()
+PASS   : TestMarkdownPreviewEnhancer::testProcessInlineMath()
+PASS   : TestMarkdownPreviewEnhancer::testPreserveCurrencyAndEscapedDollars()
+PASS   : TestMarkdownPreviewEnhancer::testMathDoesNotSwallowListsOrVariables()
+PASS   : TestMarkdownPreviewEnhancer::testXssSanitization()
+PASS   : TestMarkdownPreviewEnhancer::testMarkdownPathRegex()
+PASS   : TestMarkdownPreviewEnhancer::testMarkdownOnlyPathRegex()
+PASS   : TestMarkdownPreviewEnhancer::testMarkdownItExtensions()
+PASS   : TestMarkdownPreviewEnhancer::testTaskLists()
+PASS   : TestMarkdownPreviewEnhancer::testFootnotes()
+PASS   : TestMarkdownPreviewEnhancer::testCodeBlockProtection()
+PASS   : TestMarkdownPreviewEnhancer::testThemeManagerCatalog()
+PASS   : TestMarkdownPreviewEnhancer::testProcessCallouts()
+PASS   : TestMarkdownPreviewEnhancer::testProcessTableOfContents()
+PASS   : TestMarkdownPreviewEnhancer::testProcessHeadingsWithIds()
+PASS   : TestMarkdownPreviewEnhancer::testProcessEmoji()
+PASS   : TestMarkdownPreviewEnhancer::testProcessKeyboardTags()
+PASS   : TestMarkdownPreviewEnhancer::testSlugifyHeading()
+PASS   : TestMarkdownPreviewEnhancer::testRenderMarkdownToHtmlPreservesHtmlBlocks()
+PASS   : TestMarkdownPreviewEnhancer::testRenderMarkdownFencedCodeBlocks()
+PASS   : TestMarkdownPreviewEnhancer::testSanitizeCodeForTerminal()
+PASS   : TestMarkdownPreviewEnhancer::testCopyCodeSnippetAndAnchors()
+PASS   : TestMarkdownPreviewEnhancer::testZimbraProductionGuideRender()
+PASS   : TestMarkdownPreviewEnhancer::cleanupTestCase()
+Totals: 26 passed, 0 failed, 0 skipped, 0 blacklisted, 542ms
+********* Finished testing of TestMarkdownPreviewEnhancer *********
+********* Start testing of TestDeveloperToolsEngine *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestDeveloperToolsEngine::initTestCase()
+PASS   : TestDeveloperToolsEngine::testJsonPrettifyAndMinify()
+PASS   : TestDeveloperToolsEngine::testUrlEncodeAndDecode()
+PASS   : TestDeveloperToolsEngine::testUnicodeEscapeAndUnescape()
+PASS   : TestDeveloperToolsEngine::testUuidV4Generation()
+PASS   : TestDeveloperToolsEngine::testTimestampConversion()
+PASS   : TestDeveloperToolsEngine::testXmlFormatAndMinify()
+PASS   : TestDeveloperToolsEngine::testHtmlFormatAndMinify()
+PASS   : TestDeveloperToolsEngine::testCssFormatAndMinify()
+PASS   : TestDeveloperToolsEngine::testJsFormatAndMinify()
+PASS   : TestDeveloperToolsEngine::testHtmlEncryptionModes()
+PASS   : TestDeveloperToolsEngine::testJwtParsing()
+PASS   : TestDeveloperToolsEngine::testHexConversions()
+PASS   : TestDeveloperToolsEngine::testRadixConversion()
+PASS   : TestDeveloperToolsEngine::testCaseConversions()
+PASS   : TestDeveloperToolsEngine::testPasswordStrengthEvaluation()
+PASS   : TestDeveloperToolsEngine::cleanupTestCase()
+Totals: 17 passed, 0 failed, 0 skipped, 0 blacklisted, 23ms
+********* Finished testing of TestDeveloperToolsEngine *********
+********* Start testing of TestCorrespondingFileSwitcher *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestCorrespondingFileSwitcher::initTestCase()
+PASS   : TestCorrespondingFileSwitcher::testSameDirectoryCppHeaderToggle()
+PASS   : TestCorrespondingFileSwitcher::testIncludeAndSrcDirectoryMatching()
+PASS   : TestCorrespondingFileSwitcher::testTypeScriptTestFileMatching()
+PASS   : TestCorrespondingFileSwitcher::testNonExistingFileReturnsEmpty()
+PASS   : TestCorrespondingFileSwitcher::cleanupTestCase()
+Totals: 6 passed, 0 failed, 0 skipped, 0 blacklisted, 4ms
+********* Finished testing of TestCorrespondingFileSwitcher *********
+********* Start testing of TestEditorConfigParser *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestEditorConfigParser::initTestCase()
+PASS   : TestEditorConfigParser::testBasicResolutionAndRootStopping()
+PASS   : TestEditorConfigParser::testBraceExpansionAndInheritance()
+PASS   : TestEditorConfigParser::testChildDirectoryOverride()
+PASS   : TestEditorConfigParser::cleanupTestCase()
+Totals: 5 passed, 0 failed, 0 skipped, 0 blacklisted, 4ms
+********* Finished testing of TestEditorConfigParser *********
+********* Start testing of TestClipboardHistoryDock *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestClipboardHistoryDock::initTestCase()
+PASS   : TestClipboardHistoryDock::testFifoQueueAndCapacity()
+PASS   : TestClipboardHistoryDock::testDeduplicationConsecutive()
+PASS   : TestClipboardHistoryDock::testClearHistory()
+PASS   : TestClipboardHistoryDock::testIgnoreEmptyClips()
+QWARN  : TestClipboardHistoryDock::testCharacterInfoDockCodePoints() qt.qpa.fonts: Populating font family aliases took 1333 ms. Replace uses of missing font family "Monospace" with one that exists to avoid this cost. 
+PASS   : TestClipboardHistoryDock::testCharacterInfoDockCodePoints()
+PASS   : TestClipboardHistoryDock::cleanupTestCase()
+Totals: 7 passed, 0 failed, 0 skipped, 0 blacklisted, 1371ms
+********* Finished testing of TestClipboardHistoryDock *********
+********* Start testing of TestQuickSwitcher *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestQuickSwitcher::initTestCase()
+PASS   : TestQuickSwitcher::testFuzzyMatchingSubsequence()
+PASS   : TestQuickSwitcher::testNonMatchingAndOrderSensitivity()
+PASS   : TestQuickSwitcher::testExactAndPrefixScoring()
+PASS   : TestQuickSwitcher::testFilenameVsPathBonus()
+PASS   : TestQuickSwitcher::testCaseInsensitivity()
+PASS   : TestQuickSwitcher::testFilterItemsSorting()
+PASS   : TestQuickSwitcher::cleanupTestCase()
+Totals: 8 passed, 0 failed, 0 skipped, 0 blacklisted, 1ms
+********* Finished testing of TestQuickSwitcher *********
+********* Start testing of TestV147Features *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+QDEBUG : TestV147Features::initTestCase() Initializing TestV147Features suite...
+PASS   : TestV147Features::initTestCase()
+PASS   : TestV147Features::testZipSlipRejection()
+PASS   : TestV147Features::testTransferBundleExportAndImportRoundtrip()
+PASS   : TestV147Features::testTamperedBundleHmacRejection()
+PASS   : TestV147Features::testPosixFileInspectorShebangs()
+PASS   : TestV147Features::testPosixFileInspectorPermissionsAndTouch()
+PASS   : TestV147Features::testUtf32BomDetection()
+PASS   : TestV147Features::test3PointSampling()
+QDEBUG : TestV147Features::cleanupTestCase() Completed TestV147Features suite.
+PASS   : TestV147Features::cleanupTestCase()
+Totals: 9 passed, 0 failed, 0 skipped, 0 blacklisted, 1113ms
+********* Finished testing of TestV147Features *********
+********* Start testing of TestStyleMigration *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestStyleMigration::initTestCase()
+PASS   : TestStyleMigration::testSymbolicStyleResolution()
+PASS   : TestStyleMigration::testLegacyMigrationDeterminismAndFallback()
+PASS   : TestStyleMigration::testThemePalettesAndDarkToolbarInvariant()
+PASS   : TestStyleMigration::cleanupTestCase()
+Totals: 5 passed, 0 failed, 0 skipped, 0 blacklisted, 2ms
+********* Finished testing of TestStyleMigration *********
+********* Start testing of TestSubstylesKeywords *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestSubstylesKeywords::initTestCase()
+PASS   : TestSubstylesKeywords::testKeywordSetBounds()
+PASS   : TestSubstylesKeywords::testKeywordDeduplicationAndUnicodeSort()
+PASS   : TestSubstylesKeywords::testOptInSubstylesAndLifecycleCleanup()
+QINFO  : TestSubstylesKeywords::testLuaKeywordBoundsWarningDoesNotCrash() LuaState::LuaState()
+[SparkNotePad] Warning: ignoring out-of-range keyword set index '-1' (valid 0..8)
+[SparkNotePad] Warning: ignoring out-of-range keyword set index '9' (valid 0..8)
+PASS   : TestSubstylesKeywords::testLuaKeywordBoundsWarningDoesNotCrash()
+PASS   : TestSubstylesKeywords::cleanupTestCase()
+Totals: 6 passed, 0 failed, 0 skipped, 0 blacklisted, 29ms
+********* Finished testing of TestSubstylesKeywords *********
+********* Start testing of TestInvariantsV155 *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestInvariantsV155::initTestCase()
+PASS   : TestInvariantsV155::testByteForByteRoundtripAndEolPreservation()
+PASS   : TestInvariantsV155::testUndoRedoGroupIntegrity()
+QINFO  : TestInvariantsV155::testLuaMetadataAndSandboxInvariants() LuaState::LuaState()
+PASS   : TestInvariantsV155::testLuaMetadataAndSandboxInvariants()
+PASS   : TestInvariantsV155::testDarkToolbarAndPaletteInvariants()
+PASS   : TestInvariantsV155::testLargeBufferAndUnicodeCombining()
+PASS   : TestInvariantsV155::testIsolatedSettingsPersistence()
+PASS   : TestInvariantsV155::cleanupTestCase()
+Totals: 8 passed, 0 failed, 0 skipped, 0 blacklisted, 488ms
+********* Finished testing of TestInvariantsV155 *********
+********* Start testing of TestLexerMatrix *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-lp64 shared (dynamic) release build; by Apple LLVM 17.0.0 (clang-1700.3.19.1)), macos 15.8.3
+PASS   : TestLexerMatrix::initTestCase()
+PASS   : TestLexerMatrix::testAll139LexillaLexersColouriseWithoutCrash()
+PASS   : TestLexerMatrix::testUpstreamLexillaExamplesCorpus()
+QINFO  : TestLexerMatrix::testAll181LuaProfilesInstantiateCleanly() LuaState::LuaState()
+PASS   : TestLexerMatrix::testAll181LuaProfilesInstantiateCleanly()
+PASS   : TestLexerMatrix::cleanupTestCase()
+Totals: 5 passed, 0 failed, 0 skipped, 0 blacklisted, 80ms
+********* Finished testing of TestLexerMatrix *********

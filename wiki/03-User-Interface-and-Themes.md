@@ -4,9 +4,9 @@ SparkNotePad is crafted for visual comfort, accessibility, and high productivity
 
 ---
 
-## 1. 75 Developer Themes Across 25 Families
+## 1. 76 Developer Themes Across 26 Families
 
-SparkNotePad features a curated library of **75 high-contrast syntax color themes** grouped into 25 distinct developer theme families:
+SparkNotePad features a curated library of **76 high-contrast syntax color themes** grouped across 25 developer theme families plus SparkNotePad Default (26 families total):
 
 | Theme Family         | Dark Mode Variants             | Light Mode Variants       |
 | :------------------- | :----------------------------- | :------------------------ |
@@ -54,7 +54,7 @@ All side panels in SparkNotePad use the **Qt Advanced Docking System**:
 
 ## 4. Toolbar Icon Packs Suite (69 Built-In Packs), Plus (+) Tab Button & Visual Customizer
 
-SparkNotePad v1.4.6 features a comprehensive toolbar theming and customization architecture with 69 curated icon packs, full high-DPI (2x Retina) multi-resolution support, and dynamic Dark Mode luminance adaptation:
+SparkNotePad provides a comprehensive toolbar theming and customization architecture with 69 curated icon packs, full high-DPI (2x Retina) multi-resolution support, and dynamic Dark Mode luminance adaptation (`#mainToolBar` locked permanently to dark background `#21252b`):
 
 ### Built-in Toolbar Icon Packs (69 Packs)
 

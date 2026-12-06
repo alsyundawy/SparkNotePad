@@ -1,0 +1,52 @@
+{
+  "platform": "darwin",
+  "page_size_bytes": 4096,
+  "runs": 5,
+  "startup_version": {
+    "v1.5.0": {
+      "cold_ms": 105.73,
+      "warm_median_ms": 53.23,
+      "all_median_ms": 54.29,
+      "min_ms": 51.99,
+      "max_ms": 105.73,
+      "rss_median_kb": 8468,
+      "rss_max_kb": 8600
+    },
+    "v1.5.5": {
+      "cold_ms": 53.37,
+      "warm_median_ms": 54.48,
+      "all_median_ms": 54.32,
+      "min_ms": 53.37,
+      "max_ms": 54.82,
+      "rss_median_kb": 8408,
+      "rss_max_kb": 8472
+    }
+  },
+  "unit_suite_full": {
+    "v1.5.0": {
+      "cold_ms": 4877.63,
+      "warm_median_ms": 5044.63,
+      "all_median_ms": 4877.63,
+      "min_ms": 4752.67,
+      "max_ms": 5336.59,
+      "rss_median_kb": 124320,
+      "rss_max_kb": 126324
+    },
+    "v1.5.5": {
+      "cold_ms": 5402.26,
+      "warm_median_ms": 5490.5,
+      "all_median_ms": 5484.96,
+      "min_ms": 5402.26,
+      "max_ms": 5496.04,
+      "rss_median_kb": 756876,
+      "rss_max_kb": 764852
+    }
+  },
+  "v1.5.5_lexer_bench": {
+    "cpp_10mb_mb_per_s": 48.9538,
+    "python_10mb_mb_per_s": 56.124,
+    "json_10mb_mb_per_s": 55.5992,
+    "markdown_10mb_mb_per_s": 58.7922,
+    "cycles_50_ms": 0.312471
+  }
+}

@@ -1,12 +1,12 @@
-# Desain Antarmuka, Ergonomi & Koleksi 75 Tema
+# Desain Antarmuka, Ergonomi & Koleksi 76 Tema
 
 SparkNotePad menghadirkan estetika visual modern yang dipadukan dengan standar aksesibilitas internasional. Antarmuka aplikasi dirancang untuk memberikan kenyamanan mata maksimal bagi para pengembang perangkat lunak, analis data, maupun penulis teknis.
 
 ---
 
-## 1. Koleksi 75 Tema Pengembang (25 Rumpun Tema)
+## 1. Koleksi 76 Tema Pengembang (26 Rumpun Tema)
 
-SparkNotePad menyediakan **75 tema bawaan** yang dikelompokkan ke dalam **25 rumpun desain terpopuler**:
+SparkNotePad menyediakan **76 tema bawaan** yang dikelompokkan ke dalam 25 rumpun desain terpopuler ditambah SparkNotePad Default (total 26 rumpun):
 
 | Rumpun Desain        | Varian Tema yang Tersedia                | Karakteristik Visual                                                 |
 | :------------------- | :--------------------------------------- | :------------------------------------------------------------------- |
@@ -55,7 +55,7 @@ SparkNotePad mengintegrasikan pustaka docking modern (ADS):
 
 ## 5. Rangkaian Paket Ikon Toolbar (69 Paket Ikon Bawaan), Tombol Plus (+) Tab dan Kustomisasi Tombol
 
-SparkNotePad v1.4.6 menghadirkan arsitektur personalisasi toolbar lengkap terinspirasi oleh Notepad++ dengan 69 paket ikon bawaan, dukungan High-DPI (2x Retina), dan adaptasi luminans cerdas untuk Tema Gelap:
+SparkNotePad menghadirkan arsitektur personalisasi toolbar lengkap terinspirasi oleh Notepad++ dengan 69 paket ikon bawaan, dukungan High-DPI (2x Retina), bilah alat gelap permanen (`#mainToolBar` terkunci pada `#21252b`), dan adaptasi luminans cerdas untuk Tema Gelap:
 
 ### Paket Ikon Toolbar Bawaan (69 Paket)
 

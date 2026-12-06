@@ -4,9 +4,9 @@ SparkNotePad dirancang untuk memadukan kecepatan eksekusi editor teks native C++
 
 ---
 
-## 1. Mesin Penyunting Tingkat Tinggi: Scintilla 5.6.9 & Lexilla 5.5.5
+## 1. Mesin Penyunting Tingkat Tinggi: Scintilla 5.7.0 & Lexilla 5.6.0
 
-Jantung penyuntingan SparkNotePad ditenagai oleh mesin Scintilla 5.6.9 dan pemroses sintaksis Lexilla 5.5.5 terbaru:
+Jantung penyuntingan SparkNotePad ditenagai oleh mesin Scintilla 5.7.0 dan pemroses sintaksis Lexilla 5.6.0:
 
 - **Dukungan Sintaksis Luas:** Pewarnaan sintaksis untuk lebih dari 80 bahasa pemrograman, format konfigurasi, dan markup (C/C++, Rust, Python, Go, TypeScript, JSON, YAML, Markdown, SQL, Shell, HTML/CSS, Lua, dan lainnya).
 - **Deteksi Encoding Cerdas:** Mengintegrasikan pustaka `uchardet` untuk mendeteksi secara instan set karakter UTF-8, UTF-16, ISO-8859, Windows-1252, hingga Shift-JIS tanpa risiko teks rusak (_garbled text_).
@@ -88,9 +88,9 @@ SparkNotePad v1.3.9 menyatukan utilitas pengembang tingkat lanjut ke dalam menu 
 
 ---
 
-## 10. Koleksi Lengkap 125 Lexer Lexilla 5.5.5
+## 10. Koleksi Lengkap 139 Lexer Lexilla 5.6.0 (181 Profil Lua)
 
-SparkNotePad mengadopsi 125 lexer Lexilla secara lengkap, mendukung bahasa modern dan klasik termasuk AsciiDoc, BibTeX, Bicep, Clojure, Elixir, GDScript, GLSL, HLSL, Mojo, OCaml, Raku, Solidity, SystemVerilog, WebAssembly, dan Zig.
+SparkNotePad mengadopsi seluruh **139 lexer resmi Lexilla 5.6.0** ke dalam **181 profil bahasa Lua teraudit**, mencakup bahasa modern dan klasik seperti AsciiDoc, BibTeX, Bicep, Cangjie, Clojure, Crystal, Elixir, GDScript, GLSL, HLSL, JSON5, LLVM IR, Mojo, Nix, OCaml, Raku, Solidity, SystemVerilog, Typst, WebAssembly, WGSL, dan Zig.
 
 ---
 
@@ -226,6 +226,13 @@ SparkNotePad v1.4.5 menghadirkan 12 fitur pilar utama:
   - Penegakan `line-height: 34px` dan margin proporsional pada paragraf yang memuat lencana/badge Shields.io (seperti pada README SparkleSFTP), melenyapkan tuntas pemotongan vertikal dan tumpang tindih lencana.
 - **Lokalisasi Penuh Bahasa Indonesia & Inggris (i18n)**:
   - Cakupan terjemahan 100% tuntas untuk Bahasa Indonesia (`SparkNotePad_id.ts`, 2.347 entri) dan Bahasa Inggris (`SparkNotePad_en.ts`, 2.376 entri) dengan 0 entri unfinished, terkompilasi langsung ke pustaka biner `.qm`.
+
+## 16. Pembaruan Engine Inti v1.5.5 (`Scintilla 5.7.0` / `Lexilla 5.6.0`), 139 Lexer & Integritas Rilis
+
+- **Pembaruan Engine Terpin**: Sinkronisasi `Scintilla 5.7.0` dan `Lexilla 5.6.0` (terverifikasi SHA-256 melalui `cmake/pins.cmake`), mempertahankan Lua `5.5.1` ter-patch (#1–#4) serta perbaikan UB `strncpy-param-overlap` pada `LexDMIS.cxx` (`thirdparty/PATCHES.md`).
+- **139 Lexer & 181 Profil Teraudit**: Perbaikan 16 ketidaksesuaian `L.lexer` lama dan penambahan 52 profil bahasa yang hilang (`tools/gate_profiles.py --min 125`), lengkap dengan batas keyword aman (`0..8`) dan dukungan substyle opt-in.
+- **Stabilitas Gaya Simbolik (`SCE_*`)**: Penambahan `src/StyleNames.h` (`2.211` konstanta), `migrations/style-id-map-1.5.5.json` (`0` regresi ID numerik dibanding `v1.5.0`), dan helper `LexerStyleHelper`.
+- **Sumber Tunggal Versi & Gerbang Kualitas**: Konsolidasi versi di berkas `VERSION` (`1.5.5`), tabel metadata Lua read-only `sparknotepad.*`, cakupan terjemahan `en`/`id` `2.530` entri (`0` unfinished), kelulusan penuh `28` suite `SparkNotePadTests` (`ASan+UBSan` + libFuzzer smoke), serta `0` peringatan di `clang-tidy`, `cppcheck`, dan `flawfinder`.
 
 ---
 
