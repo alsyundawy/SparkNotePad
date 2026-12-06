@@ -18,6 +18,40 @@
 #include <algorithm>
 
 namespace {
+bool containsUnescapedCommandSubstitution(const QString &cmd) {
+    bool inSingleQuote = false;
+    bool inDoubleQuote = false;
+    for (qsizetype i = 0; i < cmd.size(); ++i) {
+        const QChar ch = cmd.at(i);
+        if (ch == QLatin1Char('\\') && !inSingleQuote) {
+            ++i;  // Skip escaped character (e.g. \$ or \` from quoted expansion)
+            continue;
+        }
+        if (ch == QLatin1Char('\'') && !inDoubleQuote) {
+            inSingleQuote = !inSingleQuote;
+            continue;
+        }
+        if (ch == QLatin1Char('"') && !inSingleQuote) {
+            inDoubleQuote = !inDoubleQuote;
+            continue;
+        }
+        if (inSingleQuote) {
+            continue;
+        }
+        if (ch == QLatin1Char('`')) {
+            return true;
+        }
+        if (ch == QLatin1Char('$') && i + 1 < cmd.size() && cmd.at(i + 1) == QLatin1Char('(')) {
+            return true;
+        }
+        if ((ch == QLatin1Char('<') || ch == QLatin1Char('>')) && i + 1 < cmd.size() &&
+            cmd.at(i + 1) == QLatin1Char('(')) {
+            return true;
+        }
+    }
+    return false;
+}
+
 bool isXmlDepthSafe(const QByteArray &data, int maxDepth, QString *errorMsg) {
     QXmlStreamReader reader(data);
     int currentDepth = 0;
@@ -57,31 +91,54 @@ bool ConfigIntegrityGuard::isExternalCommandSafe(const QString &commandLine, QSt
         return false;
     }
 
-    // List of banned binary / privilege escalation targets (CVE-2026-48778 / CVE-2026-48800)
-    static const QStringList kBannedPrefixes = {
-        QStringLiteral("sudo "),   QStringLiteral("sudo\t"),         QStringLiteral("doas "),
-        QStringLiteral("su "),     QStringLiteral("su\t"),           QStringLiteral("pkexec "),
-        QStringLiteral("cmd.exe"), QStringLiteral("powershell.exe"), QStringLiteral("powershell "),
-        QStringLiteral("pwsh "),   QStringLiteral("pwsh.exe")};
-
-    const QString lower = trimmed.toLower();
-
-    if (const auto bannedIt = std::ranges::find_if(
-            kBannedPrefixes,
-            [&lower](const QString &banned) { return lower.startsWith(banned) || lower == banned.trimmed(); });
-        bannedIt != kBannedPrefixes.cend()) {
+    if (trimmed.contains(QLatin1Char('\0')) || trimmed.contains(QLatin1Char('\n')) ||
+        trimmed.contains(QLatin1Char('\r'))) {
         if (rejectedReason) {
-            *rejectedReason = QCoreApplication::translate(
-                                  "ConfigIntegrityGuard",
-                                  "Execution of interpreter/privilege escalation '%1' is blocked for security.")
-                                  .arg(bannedIt->trimmed());
+            *rejectedReason = QCoreApplication::translate("ConfigIntegrityGuard",
+                                                          "Multiline or NUL-byte control characters are blocked.");
         }
         return false;
     }
 
-    // Check for suspicious direct shell chaining attempting pipe injection
+    // Reject path-prefixed or wrapped privilege escalation / Windows interpreter invocation (CVE-2026-48778 / 48800)
+    static const QRegularExpression kBannedLeadingCommand(
+        QStringLiteral("^(?:[\"']?(?:/[\\w./+-]+/)?(?:env(?:\\s+-[^\\s]+)*\\s+)?)?(?:[\"']?(?:/[\\w./+-]+/)?(?:sudo|"
+                       "doas|su|pkexec|cmd\\.exe|powershell(?:\\.exe)?|pwsh(?:\\.exe)?))(?:\\s|$)"),
+        QRegularExpression::CaseInsensitiveOption);
+    if (const auto bannedMatch = kBannedLeadingCommand.match(trimmed); bannedMatch.hasMatch()) {
+        if (rejectedReason) {
+            *rejectedReason = QCoreApplication::translate(
+                                  "ConfigIntegrityGuard",
+                                  "Execution of interpreter/privilege escalation '%1' is blocked for security.")
+                                  .arg(bannedMatch.captured(0).trimmed());
+        }
+        return false;
+    }
+
+    // Reject shell inline-script wrappers (bash -c, /bin/sh -c, env sh -c, zsh -lc)
+    static const QRegularExpression kInlineShellWrapper(
+        QStringLiteral(
+            "(?:^|[;&|]\\s*)(?:(?:env\\s+)?(?:/[\\w./+-]+/)?(?:bash|zsh|dash|ksh|ash|sh))\\s+-[a-zA-Z]*c\\b"),
+        QRegularExpression::CaseInsensitiveOption);
+    if (kInlineShellWrapper.match(trimmed).hasMatch()) {
+        if (rejectedReason) {
+            *rejectedReason = QCoreApplication::translate(
+                "ConfigIntegrityGuard", "Inline shell sub-interpreter execution (-c) is blocked for security.");
+        }
+        return false;
+    }
+
+    if (containsUnescapedCommandSubstitution(trimmed)) {
+        if (rejectedReason) {
+            *rejectedReason = QCoreApplication::translate(
+                "ConfigIntegrityGuard", "Unescaped subshell or command substitution is blocked for security.");
+        }
+        return false;
+    }
+
+    // Check for suspicious direct shell chaining attempting pipe injection or destructive root erase
     if (static const QRegularExpression kDangerousChaining(
-            QStringLiteral("(^|[;&|])\\s*(sudo|doas|pkexec|su|rm\\s+-rf\\s+/)\\b"),
+            QStringLiteral("(^|[;&|])\\s*(?:/[\\w./+-]+/)?(sudo|doas|pkexec|su|rm\\s+-rf\\s+/)\\b"),
             QRegularExpression::CaseInsensitiveOption);
         kDangerousChaining.match(trimmed).hasMatch()) {
         if (rejectedReason) {

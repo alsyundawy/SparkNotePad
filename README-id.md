@@ -168,7 +168,7 @@ Keputusan untuk membangun SparkNotePad sebagai proyek mandiri (_independent proj
 - [Dokumentasi Lengkap & GitHub Wiki](#-dokumentasi-lengkap--github-wiki)
 - [Ikhtisar & Nilai Keunggulan](#ikhtisar--nilai-keunggulan)
 - [Fitur Utama & Matriks Kapabilitas](#fitur-utama--matriks-kapabilitas)
-- [Koleksi 25 Rumpun Tema Pengembang](#koleksi-25-rumpun-tema-pengembang)
+- [Koleksi 26 Rumpun Tema Pengembang (76 Tema)](#koleksi-26-rumpun-tema-pengembang-76-tema)
 - [Arsitektur Sistem & Topologi Komponen](#arsitektur-sistem--topologi-komponen)
 - [Downloads & Artifact Catalogs](#downloads--artifact-catalogs)
 - [macOS Gatekeeper & Quarantine Removal](#macos-gatekeeper--quarantine-removal)
@@ -210,7 +210,7 @@ Ketika editor teks desktop modern kerap menghabiskan lebih dari 500 MB RAM hanya
 2. **Konsumsi Memori Sangat Rendah**: Resident Set Size (RSS) saat idle **kurang dari 35 MB**, memungkinkan ratusan dokumen dibuka bersamaan tanpa menurunkan performa sistem.
 3. **Waktu Mulai Kilat**: Waktu peluncuran dingin (cold launch) **di bawah 200 milidetik**, menjadikannya solusi ideal untuk inspeksi cepat berkas log, pengubahan konfigurasi, maupun sesi pemrograman harian intensif.
 4. **Bebas Telemetri & 100% Offline**: SparkNotePad tidak memiliki pelacakan data, analisis pengguna, atau koneksi latar belakang tanpa izin. Seluruh operasi kriptografi dan evaluasi skrip berjalan sepenuhnya secara lokal.
-5. **Dukungan Multi-Platform Universal**: Terkompilasi secara native untuk macOS (Apple Silicon M1/M2/M3/M4 dan Intel x86_64) serta berbagai distribusi Linux (Ubuntu, Debian, Fedora, Arch Linux).
+5. **Dukungan Multi-Platform Universal**: Terkompilasi secara native untuk macOS (Apple Silicon M1/M2/M3/M4 dan Intel x86_64), distribusi Linux utama (Ubuntu, Debian, Fedora, Arch Linux), serta FreeBSD 13.x–15.x (KDE Plasma 6 & XFCE).
 
 ---
 
@@ -278,9 +278,9 @@ Ketika editor teks desktop modern kerap menghabiskan lebih dari 500 MB RAM hanya
 
 ---
 
-## Koleksi 25 Rumpun Tema Pengembang
+## Koleksi 26 Rumpun Tema Pengembang (76 Tema)
 
-SparkNotePad menyertakan pengelola tema terintegrasi ([`ThemeManager.cpp`](src/features/ThemeManager.cpp)) yang menyediakan 25 rumpun tema pengembang profesional:
+SparkNotePad menyertakan pengelola tema terintegrasi ([`ThemeManager.cpp`](src/features/ThemeManager.cpp)) yang menyediakan 76 palet tema WCAG dalam 26 rumpun (25 suite pengembang + SparkNotePad Default):
 
 ```text
 Catppuccin   Dracula      Tokyo Night   Nord         One Dark
@@ -309,7 +309,7 @@ Andromeda    Nightfox     Cobalt2       Alabaster    Tomorrow
 │              ▼                                  ▼                      │
 │  ┌──────────────────────────────────────────────────────────────────┐  │
 │  │                     Modular Feature Controllers                  │  │
-│  │  - ThemeManager             (25 Developer Theme Families)        │  │
+│  │  - ThemeManager             (76 Tema / 26 Rumpun)              │  │
 │  │  - CryptoManager            (AES-256-CBC + HMAC-SHA256)          │  │
 │  │  - TailMonitoringManager    (Debounced Background tail -f)       │  │
 │  │  - ScreenDisplayManager     (Multi-Monitor & Retina Geometry)    │  │
@@ -447,10 +447,11 @@ trunk check -n -j 2
 
 Riwayat rilis lengkap dan kronologis terdokumentasi pada berkas [CHANGELOG.md](CHANGELOG.md).
 
-### [v1.5.5] — Pembaruan Engine Scintilla 5.7.0 & Lexilla 5.6.0, 139 Lexer / 181 Profil Terverifikasi, Stabilitas Gaya Simbolik & Integritas Rilis (2026-12-06)
+### [v1.5.5] — Pembaruan Engine Scintilla 5.7.0 & Lexilla 5.6.0, 139 Lexer / 181 Profil Terverifikasi, Stabilitas Gaya Simbolik & Addendum Keamanan Lintas-OS (2026-12-06)
 
 - Pembaruan `Scintilla 5.7.0` & `Lexilla 5.6.0` (mempertahankan Lua `5.5.1` ter-patch) dengan provenans SHA-256 terpin (`cmake/pins.cmake`) serta perbaikan UB ASan `LexDMIS.cxx` (`thirdparty/PATCHES.md`).
-- Audit `181` profil bahasa Lua mencakup seluruh `139` lexer Lexilla, tabel simbol `src/StyleNames.h` (`2.211` konstanta `SCE_*`), validasi set keyword `0..8`, substyles opt-in, sumber tunggal `VERSION = 1.5.5`, SBOM CycloneDX, paritas i18n `en`/`id` (`2.530` entri, `0` unfinished), dan verifikasi ASan/UBSan + libFuzzer.
+- Audit `181` profil bahasa Lua mencakup seluruh `139` lexer Lexilla, tabel simbol `src/StyleNames.h` (`2.211` konstanta `SCE_*`), validasi set keyword `0..8`, substyles opt-in, sumber tunggal `VERSION = 1.5.5`, SBOM CycloneDX, paritas i18n `en`/`id` (`2.536` entri, `0` unfinished), dan penyelarasan ikon menu `16x16`.
+- **Addendum v1.5.5 (`ADD-155-01`..`ADD-155-10`)**: Mengunci penuh sandbox Lua `5.5.1` (alokator 32 MiB, instruction limit hook, `sandboxPanic` non-fatal, `require` terkunci ke QRC), menegakkan mode offline ketat/TLS/batas `10 MiB` pada `MarkdownBrowser`, mengganti `/bin/bash` hardcode ke fallback POSIX `/bin/sh` + quoting aman + paritas `Q_OS_FREEBSD` di 6 berkas, validasi token constant-time `LocalMcpServer` (tetap non-aktif hingga `v1.6.0`), carry-over seam multi-byte UTF-8/UTF-16/UTF-32 `4 MiB` & keamanan `writeToDisk()`, atomisitas `QSaveFile` (`0600` + UUID unik) di `AutosaveRecoveryManager`, algoritma Hirschberg LCS linear-space berbatas pada `MyersDiffEngine`, penghentian ReDoS pada seluruh aksi `FindReplaceDialog`, watcher `TailMonitoringManager` refcounted, kontras tema `SearchResultsDock`, serta verifikasi `32` test suite (`224` uji) dan `0` isu pada `clang-tidy`, `cppcheck`, dan `trunk check`.
 
 ### [v1.5.0] — Rangkaian Fitur Lengkap Developer Tools (JSON/XML/HTML/CSS/JS, Enkripsi, JWT, Radiks), Restrukturisasi Menu, Pratinjau Markdown GitHub Primer & Peningkatan Tampilan (2026-11-19)
 
@@ -735,7 +736,7 @@ Ya. Berkat arsitektur segmentasi buffer Scintilla dan pengindeksan baris 64-bit,
 
 ### Apakah SparkNotePad mendukung Mode Gelap (Dark Mode) macOS dan Linux?
 
-Ya. SparkNotePad menyinkronkan tampilan dengan mode terang/gelap sistem operasi secara otomatis, serta menyediakan 75 palet tema pilihan melalui menu Themes.
+Ya. SparkNotePad menyinkronkan tampilan dengan mode terang/gelap sistem operasi secara otomatis, serta menyediakan 76 palet tema pilihan (dalam 26 rumpun) melalui menu Themes sambil mengunci bilah alat utama (`#mainToolBar`) tetap gelap (`#21252b`).
 
 ---
 

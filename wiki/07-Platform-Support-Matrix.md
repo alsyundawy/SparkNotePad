@@ -49,6 +49,11 @@ SparkNotePad integrates natively with the primary window managers and desktop en
 - **XFCE & MATE:** Standard FreeDesktop desktop entries with Thunar and Caja context menu support.
 - **Wayland Display Server:** Fully functional on Wayland native sessions without requiring XWayland bridging.
 
+### FreeBSD Desktop Environments (13.x / 14.x / 15.x)
+
+- **KDE Plasma 6 & XFCE (Native ELF):** Runs natively via Qt 6 (`qt6-base`, `qt6-5compat`) without Linuxulator or Wine, featuring hardware detection (`sysctlbyname("hw.model")`), POSIX `/bin/sh` external tool fallback, and `kqueue`-backed refcounted tail monitoring.
+- **Standard XDG Paths:** Installs under `/usr/local/bin/SparkNotePad` and `/usr/local/share/applications/` with settings persisted at `~/.config/SparkNotePad/SparkNotePad.ini`.
+
 ---
 
 ## 4. Hardware Requirements

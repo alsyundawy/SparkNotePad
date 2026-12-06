@@ -77,11 +77,21 @@ chmod +x SparkNotePad-1.5.5-x86_64.AppImage
 
 ## 4. Instalasi di FreeBSD
 
-Pengguna FreeBSD dapat memasang SparkNotePad langsung melalui sistem ports atau repositori biner `pkg`:
+Pada FreeBSD 13.x–15.x (KDE Plasma 6 & XFCE), SparkNotePad dikompilasi dan dijalankan secara native sebagai biner ELF murni tanpa lapisan kompatibilitas Linuxulator maupun Wine:
 
 ```bash
-sudo pkg update
-sudo pkg install sparknotepad
+# 1. Pasang dependensi build via pkg
+sudo pkg install -y git cmake pkgconf qt6 qt6-base qt6-5compat qt6-tools python3 uchardet libxkbcommon libxcb desktop-file-utils
+
+# 2. Klon repositori & kompilasi (Unix Makefiles, -j 4)
+git clone https://github.com/alsyundawy/SparkNotePad.git
+cd SparkNotePad
+export CMAKE_PREFIX_PATH=/usr/local
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/usr/local -DCMAKE_INSTALL_PREFIX=/usr/local
+cmake --build build -j 4
+
+# 3. Pasang ke sistem lokal
+sudo cmake --install build
 ```
 
 ---

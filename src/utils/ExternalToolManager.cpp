@@ -26,6 +26,58 @@
 #include <QStandardPaths>
 #include <QUuid>
 
+namespace {
+QString stripShellControlChars(QString s) {
+    s.remove(QLatin1Char('\0'));
+    s.replace(QLatin1Char('\r'), QLatin1Char(' '));
+    s.replace(QLatin1Char('\n'), QLatin1Char(' '));
+    return s;
+}
+
+QString escapeForDoubleQuotes(const QString &raw) {
+    QString out = stripShellControlChars(raw);
+    out.replace(QLatin1Char('\\'), QStringLiteral("\\\\"));
+    out.replace(QLatin1Char('"'), QStringLiteral("\\\""));
+    out.replace(QLatin1Char('$'), QStringLiteral("\\$"));
+    out.replace(QLatin1Char('`'), QStringLiteral("\\`"));
+    return out;
+}
+
+QString quoteForPosixShell(const QString &raw) {
+    QString clean = stripShellControlChars(raw);
+    clean.replace(QLatin1Char('\''), QStringLiteral("'\\''"));
+    return QStringLiteral("'") + clean + QStringLiteral("'");
+}
+
+void replacePlaceholderContextually(QString &target, const QString &placeholder, const QString &rawValue) {
+    qsizetype searchPos = 0;
+    while (true) {
+        const qsizetype idx = target.indexOf(placeholder, searchPos);
+        if (idx < 0) {
+            break;
+        }
+        const qsizetype afterIdx = idx + placeholder.size();
+        const bool wrappedInDoubleQuotes = (idx > 0 && target.at(idx - 1) == QLatin1Char('"') &&
+                                            afterIdx < target.size() && target.at(afterIdx) == QLatin1Char('"'));
+        const QString replacement =
+            wrappedInDoubleQuotes ? escapeForDoubleQuotes(rawValue) : quoteForPosixShell(rawValue);
+        target.replace(idx, placeholder.size(), replacement);
+        searchPos = idx + replacement.size();
+    }
+}
+}  // namespace
+
+QString ExternalToolManager::posixShellExecutable() {
+    QString shellExe = QStandardPaths::findExecutable(QStringLiteral("bash"));
+    if (shellExe.isEmpty()) {
+        shellExe = QStandardPaths::findExecutable(QStringLiteral("sh"));
+    }
+    if (shellExe.isEmpty()) {
+        shellExe = QStringLiteral("/bin/sh");
+    }
+    return shellExe;
+}
+
 QString ExternalToolManager::getSelectedOrCurrentWord(ScintillaNext *editor) {
     if (!editor) {
         return {};
@@ -91,16 +143,16 @@ QString ExternalToolManager::expandVariables(const QString &cmdTemplate, Scintil
     const QString currentWord = getSelectedOrCurrentWord(editor);
     const QString appDir = QCoreApplication::applicationDirPath();
 
-    result.replace(QStringLiteral("$(FULL_CURRENT_PATH)"), fullPath);
-    result.replace(QStringLiteral("$(CURRENT_DIRECTORY)"), dirPath);
-    result.replace(QStringLiteral("$(FILE_NAME)"), fileName);
-    result.replace(QStringLiteral("$(NAME_PART)"), namePart);
-    result.replace(QStringLiteral("$(EXT_PART)"), extPart);
-    result.replace(QStringLiteral("$(CURRENT_WORD)"), currentWord);
+    replacePlaceholderContextually(result, QStringLiteral("$(FULL_CURRENT_PATH)"), fullPath);
+    replacePlaceholderContextually(result, QStringLiteral("$(CURRENT_DIRECTORY)"), dirPath);
+    replacePlaceholderContextually(result, QStringLiteral("$(FILE_NAME)"), fileName);
+    replacePlaceholderContextually(result, QStringLiteral("$(NAME_PART)"), namePart);
+    replacePlaceholderContextually(result, QStringLiteral("$(EXT_PART)"), extPart);
+    replacePlaceholderContextually(result, QStringLiteral("$(CURRENT_WORD)"), currentWord);
     result.replace(QStringLiteral("$(CURRENT_LINE)"), QString::number(line));
     result.replace(QStringLiteral("$(CURRENT_COLUMN)"), QString::number(col));
-    result.replace(QStringLiteral("$(APP_DIR)"), appDir);
-    result.replace(QStringLiteral("$(NOTEPAD_DIR)"), appDir);
+    replacePlaceholderContextually(result, QStringLiteral("$(APP_DIR)"), appDir);
+    replacePlaceholderContextually(result, QStringLiteral("$(NOTEPAD_DIR)"), appDir);
 
     return result;
 }
@@ -129,7 +181,7 @@ bool ExternalToolManager::executeCommand(const QString &commandLine, const QStri
 #ifdef Q_OS_WIN
     bool ok = QProcess::startDetached(QStringLiteral("cmd.exe"), {QStringLiteral("/c"), trimmed}, workingDir);
 #else
-    bool const ok = QProcess::startDetached(QStringLiteral("/bin/bash"), {QStringLiteral("-c"), trimmed}, workingDir);
+    bool const ok = QProcess::startDetached(posixShellExecutable(), {QStringLiteral("-c"), trimmed}, workingDir);
 #endif
 
     if (!ok && errorOut) {
@@ -163,12 +215,13 @@ void ExternalToolManager::openTerminal(const QString &dirPath, const QString &cm
     if (cmdToRun.isEmpty()) {
         QProcess::startDetached(QStringLiteral("open"), {QStringLiteral("-a"), QStringLiteral("Terminal"), workDir});
     } else {
-        QString escapedCmd = cmdToRun;
+        QString fullShellCmd = cmdToRun;
+        if (!workDir.isEmpty()) {
+            fullShellCmd = QStringLiteral("cd %1 && %2").arg(quoteForPosixShell(workDir), cmdToRun);
+        }
+        QString escapedCmd = fullShellCmd;
         escapedCmd.replace(QLatin1Char('\\'), QStringLiteral("\\\\"));
         escapedCmd.replace(QLatin1Char('"'), QStringLiteral("\\\""));
-        if (!workDir.isEmpty()) {
-            escapedCmd = QStringLiteral("cd \"%1\" && %2").arg(workDir, escapedCmd);
-        }
         QString const appleScript = QStringLiteral("tell application \"Terminal\" to do script \"%1\"").arg(escapedCmd);
         QProcess::startDetached(QStringLiteral("osascript"),
                                 {QStringLiteral("-e"), QStringLiteral("tell application \"Terminal\" to activate"),
@@ -201,21 +254,20 @@ void ExternalToolManager::openTerminal(const QString &dirPath, const QString &cm
         term = QStringLiteral("xterm");
     }
 
+    const QString shellExe = posixShellExecutable();
+    const QString interactiveScript = QStringLiteral("%1; exec %2").arg(cmdToRun, quoteForPosixShell(shellExe));
+
     if (cmdToRun.isEmpty()) {
         QProcess::startDetached(term, {}, workDir);
     } else {
         if (term.contains(QStringLiteral("gnome-terminal"))) {
-            QProcess::startDetached(
-                term, {QStringLiteral("--working-directory=") + workDir, QStringLiteral("--"), QStringLiteral("bash"),
-                       QStringLiteral("-c"), cmdToRun + QStringLiteral("; exec bash")});
+            QProcess::startDetached(term, {QStringLiteral("--working-directory=") + workDir, QStringLiteral("--"),
+                                           shellExe, QStringLiteral("-c"), interactiveScript});
         } else if (term.contains(QStringLiteral("konsole"))) {
-            QProcess::startDetached(term,
-                                    {QStringLiteral("--workdir"), workDir, QStringLiteral("-e"), QStringLiteral("bash"),
-                                     QStringLiteral("-c"), cmdToRun + QStringLiteral("; exec bash")});
+            QProcess::startDetached(term, {QStringLiteral("--workdir"), workDir, QStringLiteral("-e"), shellExe,
+                                           QStringLiteral("-c"), interactiveScript});
         } else {
-            QProcess::startDetached(term,
-                                    {QStringLiteral("-e"), QStringLiteral("bash"), QStringLiteral("-c"),
-                                     cmdToRun + QStringLiteral("; exec bash")},
+            QProcess::startDetached(term, {QStringLiteral("-e"), shellExe, QStringLiteral("-c"), interactiveScript},
                                     workDir);
         }
     }
@@ -298,7 +350,12 @@ QString resolveInterpreterCommand(const QString &ext, const QString &filePath, S
                                                     {QStringLiteral("go"), QStringLiteral("go run \"%1\"")}};
 
     if (const auto it = s_extMap.constFind(ext); it != s_extMap.constEnd()) {
-        return it.value().arg(filePath);
+        QString tmpl = it.value();
+        if ((ext == QLatin1String("sh") || ext == QLatin1String("bash")) &&
+            QStandardPaths::findExecutable(QStringLiteral("bash")).isEmpty()) {
+            tmpl = QStringLiteral("sh \"%1\"");
+        }
+        return tmpl.arg(escapeForDoubleQuotes(filePath));
     }
 
     if (!editor) {
@@ -326,7 +383,11 @@ QString resolveInterpreterCommand(const QString &ext, const QString &filePath, S
                                                                                                   {"lua", "lua"}}};
     for (const auto &[name, interp] : shebangInterpreters) {
         if (shebang.contains(QLatin1String(name))) {
-            return QStringLiteral("%1 \"%2\"").arg(QLatin1String(interp), filePath);
+            QString chosen = QString::fromLatin1(interp);
+            if (chosen == QLatin1String("bash") && QStandardPaths::findExecutable(QStringLiteral("bash")).isEmpty()) {
+                chosen = QStringLiteral("sh");
+            }
+            return QStringLiteral("%1 \"%2\"").arg(chosen, escapeForDoubleQuotes(filePath));
         }
     }
     return {};
@@ -365,7 +426,7 @@ bool ExternalToolManager::runCurrentFileWithInterpreter(ScintillaNext *editor, Q
     QString cmd = resolveInterpreterCommand(ext, filePath, editor);
     if (cmd.isEmpty()) {
         // Fallback: execute file directly if executable, or open in terminal
-        cmd = QStringLiteral("\"%1\"").arg(filePath);
+        cmd = QStringLiteral("\"%1\"").arg(escapeForDoubleQuotes(filePath));
     }
 
     openTerminal(workDir, cmd);
@@ -398,8 +459,10 @@ QList<ExternalTool> ExternalToolManager::loadCustomTools() {
 
         ExternalTool t3;
         t3.id = QStringLiteral("preset-bash");
-        t3.name = QStringLiteral("Run in Bash");
-        t3.command = QStringLiteral("bash \"$(FULL_CURRENT_PATH)\"");
+        t3.name = QStringLiteral("Run in Shell");
+        t3.command = QStandardPaths::findExecutable(QStringLiteral("bash")).isEmpty()
+                         ? QStringLiteral("sh \"$(FULL_CURRENT_PATH)\"")
+                         : QStringLiteral("bash \"$(FULL_CURRENT_PATH)\"");
         t3.runInTerminal = true;
         t3.saveBeforeRun = true;
         tools.append(t3);

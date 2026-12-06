@@ -31,8 +31,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Fixed 16 legacy `L.lexer` mismatches and added 52 missing Lexilla `5.6.0` language profiles (`181` audited Lua profiles across all `139` distinct Lexilla lexers).
   - Hardened `KEYWORDSET_MAX = 8` (`0..8`) bounds checking in Lua `SetStyle` and `LexerStyleHelper`, added `LanguageInspectorDock` keyword edit/deduplication/sorting and JSON import/export, and added strictly opt-in substyle lifecycle cleanup.
 - **Localization & Documentation Completeness (`G12`)**:
-  - Updated `i18n/SparkNotePad_en.ts` and `i18n/SparkNotePad_id.ts` to `2,530` active entries with `0` unfinished strings and `100%` placeholder parity.
-  - Synchronized `updates.json`, `README*.md`, `DOCNOTE.md`, `doc/` guides, and all bilingual `wiki/` chapters (`01`–`08`, `Home`, `_Sidebar`, `_Footer`) to `v1.5.5` with corrected GitHub Wiki chapter links and live `PerformanceProfiler` Scintilla/Lexilla/GetLexerCount() telemetry.
+  - Updated `i18n/SparkNotePad_en.ts` and `i18n/SparkNotePad_id.ts` to `2,536` active entries with `0` unfinished strings and `100%` placeholder parity (including new Addendum security/diff/ReDoS/tail diagnostics), and fixed `tools/sync_translations.py` to preserve `vanished`/`obsolete` TS attributes.
+  - Synchronized `updates.json` (adding `freebsd`, `freebsd-x64`, and `freebsd-arm64`), `README*.md`, `DOCNOTE.md`, `doc/` guides (`USER_GUIDE.md`, `DEVELOPER_GUIDE.md`, `BUILD_UBUNTU_DEBIAN.md`, `RELEASE_NOTES_v1.5.5*.md`), and all bilingual `wiki/` chapters (`01`–`08`, `Home`, `_Sidebar`, `_Footer`) to `v1.5.5` with corrected GitHub Wiki chapter links and live `PerformanceProfiler` Scintilla/Lexilla/GetLexerCount() telemetry.
 
 #### 🔒 Security & Quality Hardening
 
@@ -40,6 +40,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Added explicit recursion depth guards (`kMaxParseDepth` / UI tree depth caps) in `MathEvaluator`, `InlineMathEvaluator`, and `ShortcutCustomizerDialog` (`CWE-674`).
   - Converted post-write `chmod` paths to descriptor-based `::fchmod` (`O_RDONLY | O_NOFOLLOW | O_NONBLOCK`) in `ScintillaNext`, `SparkTransferManager`, and `PosixFileInspector` (`CWE-362`).
   - Consolidated shared fallback theme color lookup into `ThemeManager::resolveColor` and refactored `tests/.clang-tidy` + multi-language `.clang-format` (`Cpp` + `ObjC`) with 0 `clang-tidy`, `flawfinder --minlevel=4`, and `trunk` issues on first-party code.
+- **v1.5.5 Security, Data-Safety & 3-OS Parity Addendum**:
+  - Closed Lua `5.5.1` `require("debug")` / `require("os")` / `require("io")` cache/preload bypasses (`package.searchers` restricted strictly to `:/languages/*.lua`), eliminated double `luaL_openlibs()` resets in `LuaExtension::InitGlobalScope()`, enforced 3-arg `lua_newstate` (`32 MiB` quota + instruction hook), removed `qFatal` aborts, upgraded `LuaConsoleDock` to UTF-8 `QByteArray`, and migrated `TestLuaSecurity` / `TestLuaSandbox` to live VM execution.
+  - Enforced `NetworkSecurityPolicy` strict-offline gate, TLS 1.2+, and `10 MiB` cap in `MarkdownBrowser`.
+  - Replaced hardcoded `/bin/bash` in `ExternalToolManager` with `bash -> /bin/sh` resolution for FreeBSD, added contextual POSIX shell quoting against `CWE-78`, and strengthened `ConfigIntegrityGuard` against `-c` subshell/wrapper bypasses.
+  - Added constant-time Bearer token validation, `1 MiB` frame caps, and `1..262144` `max_bytes` clamping to `LocalMcpServer` (kept inactive by default until `v1.6.0` Preferences UI).
+  - Migrated `AutosaveRecoveryManager` to atomic `QSaveFile` (`0700` dir / `::fchmod 0600`) with per-tab UUID draft isolation from `MainWindow` so untitled `"new 1"` drafts never collide.
+  - Added overlapping alternation ReDoS detection (`(a|a)+`) in `RegexSafetyEngine` and updated `FindReplaceDialog::prepareToPerformSearch()` to return `bool` and abort cleanly across all 8 call sites.
 
 #### 🐛 Fixed
 
@@ -47,6 +54,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed line-splice `-Wcomment` warning in `tests/test_extended_search_parser.h` and unused capture under `UNIT_TESTING` in `src/docks/DocumentMinimapDock.cpp`.
 - Fixed macOS and Qt menu icon/text column misalignment across all menubar dropdowns (`File`, `Edit`, `Search`, `View`, `Tools`, `Macro`, `Window`, `Help`) and popup context menus: replaced legacy `SparkNotePad.svg` badge on `File -> New Window` with active icon pack `newfile.svg`, repaired broken `:/icons/save.svg` and `:/icons/wrench.svg` menu icon paths, added `QMenu::icon { width: 16px; height: 16px; }` in `ThemeManager.cpp`, wired `aboutToShow` and `ToolTipTranslucentFilter` menu alignment hooks across `MainWindow`, `RecentFilesListMenuBuilder`, and `SparkNotePadApplication`, and added unit tests in `TestToolbarIconManager`.
 - Fixed stale `Q_OS_MACOS` UI fallbacks, `LuaPanicFunction` callback mutability, integer narrowing across Scintilla/Qt boundaries, XXE-safe Expat parsing in `tools/check_i18n.py`, and shellcheck/ruff/yamllint script diagnostics.
+- Fixed UTF-8, UTF-16 surrogate pair, and UTF-32 multi-byte sequence splitting across `4 MiB` chunks in `EncodingDetector` & `ScintillaNext::readFromDisk()`, and hardened `writeToDisk()` against short writes and premature target deletion on rename failures.
+- Replaced unbounded `O(N*M)` DP diff matrix in `MyersDiffEngine` with bounded iterative linear-space Hirschberg LCS + truncation warning banner in `FileDiffDialog`.
+- Completed `Q_OS_FREEBSD` / `__FreeBSD__` parity in `main.cpp`, `MainWindow.cpp` PDF export, `ReleaseManager.cpp` (`freebsd-*`, `QPointer<QWidget>`, `10 MiB` JSON limit), `UpdateDialog.cpp`, and `PerformanceProfiler.cpp` (`sysctlbyname("hw.model")`, `getrusage`).
+- Added refcounted parent-directory watching and debounced `QSaveFile` rename re-arming to `TailMonitoringManager`, plus `qApp` null-check & dark-palette row contrast to `SearchResultsDock`.
+- Hid the unwired `actionFindInFiles` menu item in `1.5.5` (deferred to `v1.6.0`), fixed `.vscode/settings.json` duplicate `sonarlint.analysisExcludesStandalone` overrides (restoring `i18n/**, **/*.ts, src/stylesheets/**` exclusions) alongside `764`-entry enriched `compile_commands.json`, modernized `.trunk/configs/ruff.toml` `[lint]`, fixed `.github/workflows/*.yml` comment spacing, and resolved remaining `clang-tidy` (182 TUs) & strict `cppcheck` items across test suites (`32` suites / `224` passing cases).
 
 ---
 
@@ -346,9 +358,8 @@ SparkNotePad v1.4.0 introduces essential productivity features inspired by Nextp
 - **Batch Macro Execution Across All Open Documents**:
   - Added execution scope selector to Macro Run Dialog: "Current Document" or "All Open Documents".
   - Executes recorded macros sequentially across all tabs in a single invocation.
-- **High-Integrity Local Loopback MCP Server**:
-  - Added `LocalMcpServer` exposing local loopback JSON-RPC Model Context Protocol tools (`list_open_tabs`, `read_active_tab`).
-  - Authenticated via secure cryptographically random bearer token.
+- **High-Integrity Local Loopback MCP Server (`Opt-In UI Slated for v1.6.0`)**:
+  - Loopback-only JSON-RPC backend (`LocalMcpServer`) bound to `127.0.0.1` (`list_open_tabs`, `read_active_tab`); fortified in `v1.5.5` with constant-time Bearer token auth and `1 MiB` / `max_bytes` bounds while kept inactive by default until `v1.6.0` Preferences UI wiring.
 - **One-Click Debug Diagnostics Clipboard Copy**:
   - Help > Debug Info (`actionDebugInfo`) copies full runtime configuration, Scintilla 5.6.9, Lexilla 5.5.5, Lua 5.5.1, Qt version, and OS details directly to the system clipboard.
 

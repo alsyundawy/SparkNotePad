@@ -35,6 +35,10 @@
 #include "test_substyles_keywords.h"           // F4 keyword bounds & opt-in substyle lifecycle
 #include "test_invariants_v155.h"              // G7 Class A invariants (roundtrip, EOL, Lua, toolbar, 100MB)
 #include "test_lexer_matrix.h"                 // G7 139 Lexilla lexers + upstream corpus matrix
+#include "test_external_tool_security.h"       // ADD-155-03 FreeBSD /bin/sh & shell quoting security
+#include "test_local_mcp_server.h"             // ADD-155-04 LocalMcpServer token auth & bounds
+#include "test_encoding_seam_diff.h"
+#include "test_tail_monitoring.h"
 #include <QApplication>
 
 int runAllTests(int argc, char *argv[]) {
@@ -149,6 +153,22 @@ int runAllTests(int argc, char *argv[]) {
     }
     {
         TestLexerMatrix t;  // G7 139 Lexilla lexers, upstream examples, 181 Lua profiles
+        status |= QTest::qExec(&t, argc, argv);
+    }
+    {
+        TestExternalToolSecurity t;  // ADD-155-03 FreeBSD shell fallback & POSIX quoting
+        status |= QTest::qExec(&t, argc, argv);
+    }
+    {
+        TestLocalMcpServer t;  // ADD-155-04 LocalMcpServer Bearer auth & bounds
+        status |= QTest::qExec(&t, argc, argv);
+    }
+    {
+        TestEncodingSeamDiff t;
+        status |= QTest::qExec(&t, argc, argv);
+    }
+    {
+        TestTailAndSearchDock t;
         status |= QTest::qExec(&t, argc, argv);
     }
     return status;

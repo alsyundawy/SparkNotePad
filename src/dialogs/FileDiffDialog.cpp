@@ -326,12 +326,17 @@ void FileDiffDialog::onCompareClicked() {
     m_editorA->setReadOnly(true);
     m_editorB->setReadOnly(true);
 
-    m_lblSummary->setText(tr("<b>Diff Summary:</b> <font color='#28a745'>+%1 Added</font> | "
+    QString summaryHtml = tr("<b>Diff Summary:</b> <font color='#28a745'>+%1 Added</font> | "
                              "<font color='#d73a49'>-%2 Removed</font> | "
                              "<font color='#d9a300'>~%3 Modified</font>")
                               .arg(diffResult.additions)
                               .arg(diffResult.deletions)
-                              .arg(diffResult.modifications));
+                              .arg(diffResult.modifications);
+    if (diffResult.isTruncated && !diffResult.warningMessage.isEmpty()) {
+        summaryHtml +=
+            QStringLiteral(" &nbsp; <font color='#d9a300'>⚠ %1</font>").arg(diffResult.warningMessage.toHtmlEscaped());
+    }
+    m_lblSummary->setText(summaryHtml);
 
     const bool hasDiff = !m_diffLineIndices.isEmpty();
     m_btnNextDiff->setEnabled(hasDiff);

@@ -132,7 +132,9 @@ FindReplaceDialog::FindReplaceDialog(ISearchResultsHandler *searchResults, MainW
     connect(ui->buttonFind, &QPushButton::clicked, this, &FindReplaceDialog::find);
     connect(ui->buttonCount, &QPushButton::clicked, this, &FindReplaceDialog::count);
     connect(ui->buttonFindAllInCurrent, &QPushButton::clicked, this, [this] {
-        prepareToPerformSearch();
+        if (!prepareToPerformSearch()) {
+            return;
+        }
 
         searchResultsHandler->newSearch(findString());
 
@@ -143,7 +145,9 @@ FindReplaceDialog::FindReplaceDialog(ISearchResultsHandler *searchResults, MainW
         close();
     });
     connect(ui->buttonFindAllInDocuments, &QPushButton::clicked, this, [this] {
-        prepareToPerformSearch();
+        if (!prepareToPerformSearch()) {
+            return;
+        }
 
         searchResultsHandler->newSearch(findString());
 
@@ -156,7 +160,9 @@ FindReplaceDialog::FindReplaceDialog(ISearchResultsHandler *searchResults, MainW
     connect(ui->buttonReplace, &QPushButton::clicked, this, &FindReplaceDialog::replace);
     connect(ui->buttonReplaceAll, &QPushButton::clicked, this, &FindReplaceDialog::replaceAll);
     connect(ui->buttonReplaceAllInDocuments, &QPushButton::clicked, this, [this] {
-        prepareToPerformSearch(true);
+        if (!prepareToPerformSearch(true)) {
+            return;
+        }
 
         QString replaceText = replaceString();
 
@@ -266,7 +272,9 @@ void FindReplaceDialog::find() {
 void FindReplaceDialog::performFind(SearchDirection direction) {
     qInfo(Q_FUNC_INFO);
 
-    prepareToPerformSearch();
+    if (!prepareToPerformSearch()) {
+        return;
+    }
 
     const FindResult result = direction == SearchDirection::Forwards ? finder->findNext() : finder->findPrev();
 
@@ -333,7 +341,9 @@ void FindReplaceDialog::findAllInDocuments() {
 void FindReplaceDialog::replace() {
     qInfo(Q_FUNC_INFO);
 
-    prepareToPerformSearch();
+    if (!prepareToPerformSearch()) {
+        return;
+    }
 
     QString replaceText = replaceString();
 
@@ -359,7 +369,9 @@ void FindReplaceDialog::replace() {
 void FindReplaceDialog::replaceAll() {
     qInfo(Q_FUNC_INFO);
 
-    prepareToPerformSearch(true);
+    if (!prepareToPerformSearch(true)) {
+        return;
+    }
 
     QString replaceText = replaceString();
 
@@ -374,7 +386,9 @@ void FindReplaceDialog::replaceAll() {
 void FindReplaceDialog::count() {
     qInfo(Q_FUNC_INFO);
 
-    prepareToPerformSearch();
+    if (!prepareToPerformSearch()) {
+        return;
+    }
 
     const int total = finder->count();
 
@@ -547,7 +561,7 @@ void FindReplaceDialog::setSearchResultsHandler(ISearchResultsHandler *searchRes
     this->searchResultsHandler = searchResults;
 }
 
-void FindReplaceDialog::prepareToPerformSearch(bool isReplace) {
+bool FindReplaceDialog::prepareToPerformSearch(bool isReplace) {
     qInfo(Q_FUNC_INFO);
 
     QString findText = findString();
@@ -563,9 +577,9 @@ void FindReplaceDialog::prepareToPerformSearch(bool isReplace) {
     if (ui->radioRegexSearch->isChecked()) {
         QString redosWarning;
         if (!RegexSafetyEngine::isSafeRegex(findText, &redosWarning)) {
-            statusBar->showMessage(redosWarning, 5000);
+            showMessage(redosWarning, MessageType::Error);
             qWarning("Regex ReDoS guard triggered: %s", qUtf8Printable(redosWarning));
-            return;
+            return false;
         }
     }
 
@@ -574,6 +588,7 @@ void FindReplaceDialog::prepareToPerformSearch(bool isReplace) {
     }
 
     finder->options() = findOptions();
+    return true;
 }
 
 void FindReplaceDialog::loadSettings() {
@@ -754,7 +769,9 @@ void FindReplaceDialog::clearAllBookmarks() const {
 void FindReplaceDialog::markAll() {
     qInfo(Q_FUNC_INFO);
 
-    prepareToPerformSearch();
+    if (!prepareToPerformSearch()) {
+        return;
+    }
     const int markIndicator = ensureMarkIndicator();
 
     editor->setIndicatorCurrent(markIndicator);

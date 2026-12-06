@@ -29,7 +29,7 @@
 - **QuickFindWidget**: In-buffer search bar with forward/backward find and incremental search.
 - **Find / Replace Dialog**: Extended search with case sensitivity, whole word, wrap around, and regular expressions (`SCI_OWNREGEX`). Strictly enforces 1 search input box on Find and Mark tabs.
 - **Goto Line / Position**: Modal dialog for direct buffer navigation.
-- **Find in Files**: Multi-threaded directory search across project files.
+- **Find in Files**: UI action (`actionFindInFiles`, cleanly hidden from `Search` menu in `1.5.5`) and results dock frame present; full background multi-threaded workspace crawler & Preferences opt-in `LocalMcpServer` UI integration are scheduled for **`v1.6.0`**.
 - **Mark All Occurrences**: Real-time Scintilla indicator marking with match count display in status bar.
 
 ### 1.3 Text Editing & Transformation Utilities
@@ -58,7 +58,7 @@
 - **RegexSafetyEngine**: Detecting catastrophic nested quantifiers before regex evaluation (CVE-2026-4744).
 - **MarkdownSafePreviewDock**: Isolated preview with safe URI scheme whitelisting (CVE-2026-20841).
 - **Real-Time Cryptographic Hash Integrity**: Multi-hash calculator (SHA-256, SHA-512, SHA-3) via `HashIntegrityDialog`.
-- **Vector Toolbar Suite**: 24x24 monoline vector SVG toolbar icons replacing raster bitmaps.
+- **2025–2026 CVE Hardening & Addendum (`v1.5.5`)**: Closes Lua `require("debug")` / `luaL_openlibs` sandbox resets with `32 MiB` & instruction-limit quotas, enforces `NetworkSecurityPolicy` offline/TLS/`10 MiB` caps in `MarkdownBrowser`, swaps `/bin/bash` to `bash -> /bin/sh` with contextual POSIX escaping in `ExternalToolManager`, adds constant-time Bearer token/framing bounds to inactive `LocalMcpServer`, fixes `4 MiB` UTF-8/UTF-16/UTF-32 decoding seams & `writeToDisk()` target preservation, converts `AutosaveRecoveryManager` to atomic `QSaveFile` (`0700`/`0600`) with unique untitled keys, replaces `O(N*M)` diff DP with bounded linear-space Hirschberg, enforces `FindReplaceDialog` ReDoS abort, adds refcounted `TailMonitoringManager` watchers, adapts `SearchResultsDock` for dark themes, and completes FreeBSD 6-file parity.
 
 ### 1.6 High-Velocity Ergonomics, Diff & Forensics (v1.3.7)
 

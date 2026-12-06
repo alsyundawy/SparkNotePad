@@ -28,12 +28,16 @@
 #include <QString>
 #include <QStringList>
 #include <QtGlobal>
+#include <cstddef>
+#include <memory>
 #include "lua.hpp"
 
 struct lua_State;
 
 class LuaState {
 public:
+    struct LuaSandboxContext;
+
     LuaState();
     ~LuaState();
 
@@ -46,7 +50,7 @@ public:
     void setVariable(const char *name, const char *value) const;
     void setVariable(const char *name, bool value) const;
 
-    void executeFile(const QString &fileName);
+    void executeFile(const QString &fileName) const;
     void clearStack() const;
 
     // Security sandbox: strips dangerous OS/IO/debug primitives and dynamic loaders
@@ -55,7 +59,9 @@ public:
     //              io.popen, io.open, io.lines, io.input, io.output, io.tmpfile,
     //              debug library (debug = nil), package.loadlib, package.loadclib, package.cpath = "".
     // Safe standard libraries (math, string, table, utf8) remain intact for syntax definitions.
-    void restrictDangerousApis();
+    void restrictDangerousApis() const;
+    static void restrictDangerousApis(lua_State *state);
+    static void resetExecutionBudget(lua_State *state, size_t maxInstructions = 10000000ULL);
 
     void raiseError(const char *errorMessage = Q_NULLPTR) const;
 
@@ -78,14 +84,22 @@ private:
 
     template <typename T>
     T internal_executeAndReturn(const char *statement);
+
+    std::unique_ptr<LuaSandboxContext> sandboxCtx;
 };
 
 template <>
 inline bool LuaState::internal_executeAndReturn<bool>(const char *statement) {
+    if (!L) {
+        return false;
+    }
     internal_execute(statement, false);
-    luaL_checktype(L, 1, LUA_TBOOLEAN);
+    if (lua_gettop(L) < 1 || !lua_isboolean(L, 1)) {
+        clearStack();
+        return false;
+    }
 
-    bool const b = lua_toboolean(L, 1);
+    bool const b = lua_toboolean(L, 1) != 0;
     lua_pop(L, 1);
 
     return b;
@@ -93,8 +107,14 @@ inline bool LuaState::internal_executeAndReturn<bool>(const char *statement) {
 
 template <>
 inline QString LuaState::internal_executeAndReturn<QString>(const char *statement) {
+    if (!L) {
+        return {};
+    }
     internal_execute(statement, false);
-    luaL_checktype(L, 1, LUA_TSTRING);
+    if (lua_gettop(L) < 1 || !lua_isstring(L, 1)) {
+        clearStack();
+        return {};
+    }
 
     QString s = QString::fromUtf8(lua_tostring(L, 1));
     lua_pop(L, 1);
@@ -104,15 +124,23 @@ inline QString LuaState::internal_executeAndReturn<QString>(const char *statemen
 
 template <>
 inline QStringList LuaState::internal_executeAndReturn<QStringList>(const char *statement) {
+    if (!L) {
+        return {};
+    }
     internal_execute(statement, false);
-    luaL_checktype(L, 1, LUA_TTABLE);
+    if (lua_gettop(L) < 1 || !lua_istable(L, 1)) {
+        clearStack();
+        return {};
+    }
 
     QStringList list;
 
     /* table is in the stack at index 't' */
     lua_pushnil(L); /* first key */
     while (lua_next(L, 1) != 0) {
-        list << QString::fromUtf8(lua_tostring(L, -1));
+        if (lua_isstring(L, -1)) {
+            list << QString::fromUtf8(lua_tostring(L, -1));
+        }
         lua_pop(L, 1);
     }
     lua_pop(L, 1);

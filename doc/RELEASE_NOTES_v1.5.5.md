@@ -13,13 +13,13 @@
 
 <p align="center">
   <a href="https://github.com/alsyundawy/SparkNotePad">
-    <img src="assets/sparknotepad-desktop-banner.jpg" width="100%" alt="SparkNotePad Desktop Suite — Native Scintilla &amp; Qt Text and Source Code Editor for Linux &amp; macOS" />
+    <img src="../assets/sparknotepad-desktop-banner.jpg" width="100%" alt="SparkNotePad Desktop Suite — Native Scintilla &amp; Qt Text and Source Code Editor for Linux &amp; macOS" />
   </a>
 </p>
 
 <p align="center">
   <a href="https://github.com/alsyundawy/SparkNotePad">
-    <img src="logo.png" width="128" height="128" alt="SparkNotePad Native macOS &amp; Linux Application Icon" />
+    <img src="../logo.png" width="128" height="128" alt="SparkNotePad Native macOS &amp; Linux Application Icon" />
   </a>
 </p>
 
@@ -36,9 +36,9 @@
 > **[`HARRY DERTIN SUTISNA ALSYUNDAWY (@alsyundawy)`](https://github.com/alsyundawy)** — [`ALSYUNDAWY IT SOLUTION`](https://alsyundawy.com)<br>
 >
 > 🍏 **[`Latest Releases (v1.5.5)`](https://github.com/alsyundawy/SparkNotePad/releases/latest)** &nbsp;|&nbsp;
-> 📖 **[`Release DocNotes (DOCNOTE.md)`](DOCNOTE.md)** &nbsp;|&nbsp;
-> 📜 **[`Changelog (CHANGELOG.md)`](CHANGELOG.md)** &nbsp;|&nbsp;
-> 🌐 **[`Platform Support Matrix`](doc/PLATFORM_SUPPORT.md)** &nbsp;|&nbsp;
+> 📖 **[`Release DocNotes (DOCNOTE.md)`](../DOCNOTE.md)** &nbsp;|&nbsp;
+> 📜 **[`Changelog (CHANGELOG.md)`](../CHANGELOG.md)** &nbsp;|&nbsp;
+> 🌐 **[`Platform Support Matrix`](PLATFORM_SUPPORT.md)** &nbsp;|&nbsp;
 > 🐛 **[`Issue Tracker`](https://github.com/alsyundawy/SparkNotePad/issues)** &nbsp;|&nbsp;
 > 💖 **[`Support via PayPal`](https://www.paypal.me/alsyundawy)**
 
@@ -67,14 +67,16 @@ SparkNotePad **v1.5.5** upgrades the core editing and syntax engines from `v1.5.
 
 4. **Single-Source Versioning (`VERSION = 1.5.5`), Localization & Static Analysis (`G5`, `G6`, `G12`)**:
    - Consolidated scattered hardcoded literals behind root `VERSION`, `src/version.h.in`, `deploy/macos/info.plist.in`, and read-only Lua `sparknotepad.{VERSION,SCINTILLA_VERSION,LEXILLA_VERSION,LUA_VERSION}`.
-   - Completed all `2,530` active entries in `SparkNotePad_en.ts` and `SparkNotePad_id.ts` (`0` unfinished, `100%` placeholder parity).
-   - Standardized uniform `16x16` (`@1x`/`@2x`) menu icon sizing and transparent alignment columns across all native Cocoa menubar dropdowns, dynamic submenus, and context menus (replacing legacy `SparkNotePad.svg` on `File -> New Window` and fixing broken `:/icons/save.svg` & `:/icons/wrench.svg` paths).
-   - Verified `-DSNP_WERROR=ON`, `182`-CU `run-clang-tidy` (`0` warnings), `cppcheck`, `flawfinder`, `mypy`, `ruff`, `shellcheck`, and `markdownlint-cli2`.
+   - Completed all `2,536` active entries in `SparkNotePad_en.ts` and `SparkNotePad_id.ts` (`0` unfinished, `100%` placeholder parity).
+   - Standardized uniform `16x16` (`@1x`/`@2x`) menu icon sizing and transparent alignment columns across all native Cocoa menubar dropdowns, dynamic submenus, and context menus (replacing legacy `SparkNotePad.svg` on `File -> New Window` and fixing broken `:/icons/save.svg` & `:/icons/wrench.svg` paths), and hid the inert `actionFindInFiles` item in `1.5.5`.
+   - Verified `-DSNP_WERROR=ON`, `182`-CU `clang-tidy` (`0` issues), strict `cppcheck` (`0` issues), `flawfinder` (`0` hits), `ruff`, `yamllint`, `actionlint`, and `trunk check --all --no-fix` (`0` issues across 664 files), plus deduplicated `.vscode/settings.json` SonarLint exclusions and `764`-entry enriched `compile_commands.json`.
 
-5. **Sanitizers, Upstream UB Fix & LibFuzzer Smoke (`G7`–`G10`, `G13`)**:
+5. **Security/Data-Safety Addendum, Sanitizers, Upstream UB Fix & macOS DMG (`G7`–`G10`, `G13`, `ADD-155-01`..`ADD-155-10`)**:
+   - **Lua `5.5.1` Sandbox & Stability**: Locked `package.searchers` to QRC resources, blocked `require("debug")` / `os.*` / `io.*` even across `LuaExtension` re-init, added 3-arg `lua_newstate` `32 MiB` quota + instruction hook + non-fatal panic (`0` `qFatal`), updated `LuaConsoleDock`, and upgraded live VM tests (`TestLuaSecurity`, `TestLuaSandbox`).
+   - **Network, POSIX Tools, Seam & Compute Hardening**: Enforced strict-offline mode / TLS / `10 MiB` cap in `MarkdownBrowser`, replaced `/bin/bash` hardcode with POSIX `/bin/sh` fallback + quoting + `Q_OS_FREEBSD` parity across 6 files, secured `LocalMcpServer` tokens & framing (inactive in `1.5.5`), implemented `4 MiB` UTF-8/UTF-16/UTF-32 seam carry-over + symlink-safe `writeToDisk()`, migrated `AutosaveRecoveryManager` to `QSaveFile` (`0600` + UUIDs), replaced `O(N*M)` diff matrix with bounded iterative Hirschberg LCS + `FindReplaceDialog` ReDoS abort, added refcounted `TailMonitoringManager` watching, and applied dark-mode contrast in `SearchResultsDock`.
    - Caught and patched `strncpy-param-overlap` UB in upstream `thirdparty/lexilla/lexers/LexDMIS.cxx` (`thirdparty/PATCHES.md`).
-   - All `28` `SparkNotePadTests` suites (`100%` pass) clean under Release `-Werror` and `ASan + UBSan` (`halt_on_error=1`).
-   - Built verified `37M` (`38,893,589` B) macOS `x64` DMG via `scripts/package-dmg.sh` preserving `.background/dmg-background*.png` and `backgroundImageAlias`.
+   - All `32` `SparkNotePadTests` suites (`224` test cases, `100%` pass) clean under Release `-Werror` and `ASan + UBSan` (`halt_on_error=1`).
+   - Built verified `40M` macOS `x64` DMG (`41,463,775` B, strictly within `30–40 MB`) via `scripts/package-dmg.sh` preserving `.background/dmg-background*.png` and `backgroundImageAlias`.
 
 ---
 

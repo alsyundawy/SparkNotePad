@@ -37,12 +37,15 @@ public:
         int deletions{0};
         int modifications{0};
         bool hasDifferences{false};
+        bool isTruncated{false};
+        QString warningMessage;
     };
 
     static DiffResult compare(const QString &textA, const QString &textB);
 
 private:
-    static QVector<DiffLine> computeLcs(const QStringList &linesA, const QStringList &linesB);
+    static QVector<DiffLine> computeLcs(const QStringList &linesA, const QStringList &linesB,
+                                        bool *truncated = nullptr);
 };
 
 #endif  // MYERSDIFFENGINE_H

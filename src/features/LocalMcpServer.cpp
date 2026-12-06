@@ -15,11 +15,31 @@
 #include "EditorManager.h"
 #include "ScintillaNext.h"
 
+#include <QHostAddress>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QJsonArray>
 #include <QUuid>
-#include <QHostAddress>
+#include <algorithm>
+
+namespace {
+bool constantTimeEqual(const QByteArray &a, const QByteArray &b) {
+    const qsizetype maxLen = std::max(a.size(), b.size());
+    unsigned int diff = static_cast<unsigned int>(a.size() ^ b.size());
+    for (qsizetype i = 0; i < maxLen; ++i) {
+        const unsigned char ca = (i < a.size()) ? static_cast<unsigned char>(a.at(i)) : 0U;
+        const unsigned char cb = (i < b.size()) ? static_cast<unsigned char>(b.at(i)) : 0U;
+        diff |= static_cast<unsigned int>(ca ^ cb);
+    }
+    return diff == 0U;
+}
+
+QByteArray wrapHttpResponse(int statusCode, const char *statusText, const QByteArray &jsonBody) {
+    return QByteArrayLiteral("HTTP/1.1 ") + QByteArray::number(statusCode) + " " + statusText +
+           "\r\nContent-Type: application/json\r\nContent-Length: " + QByteArray::number(jsonBody.size()) +
+           "\r\nConnection: close\r\n\r\n" + jsonBody;
+}
+}  // namespace
 
 LocalMcpServer::LocalMcpServer(EditorManager *editorManager, QObject *parent)
     : QObject(parent),
@@ -42,6 +62,7 @@ bool LocalMcpServer::start(quint16 targetPort) {
 }
 
 void LocalMcpServer::stop() {
+    clientBuffers.clear();
     if (tcpServer->isListening()) {
         tcpServer->close();
     }
@@ -57,6 +78,31 @@ quint16 LocalMcpServer::port() const {
 
 const QString &LocalMcpServer::authToken() const {
     return token;
+}
+
+bool LocalMcpServer::isTokenValid(const QString &presentedToken) const {
+    if (token.isEmpty() || presentedToken.isEmpty()) {
+        return false;
+    }
+    return constantTimeEqual(presentedToken.toUtf8(), token.toUtf8());
+}
+
+int LocalMcpServer::clampReadMaxBytes(int requestedBytes) {
+    if (requestedBytes <= 0) {
+        return kDefaultReadMaxBytes;
+    }
+    return std::clamp(requestedBytes, 1, kAllowedMaxReadBytes);
+}
+
+QByteArray LocalMcpServer::buildErrorResponse(const QJsonValue &id, int code, const QString &message) {
+    QJsonObject errObj;
+    errObj[QStringLiteral("jsonrpc")] = QStringLiteral("2.0");
+    errObj[QStringLiteral("id")] = id;
+    QJsonObject errDetails;
+    errDetails[QStringLiteral("code")] = code;
+    errDetails[QStringLiteral("message")] = message;
+    errObj[QStringLiteral("error")] = errDetails;
+    return QJsonDocument(errObj).toJson(QJsonDocument::Compact) + "\n";
 }
 
 void LocalMcpServer::onNewConnection() {
@@ -86,41 +132,121 @@ void LocalMcpServer::onClientReadyRead() {
         return;
     }
 
-    const QByteArray requestData = socket->readAll();
-    const QByteArray responseData = processJsonRpcRequest(requestData);
+    QByteArray &buffer = clientBuffers[socket];
+    buffer.append(socket->read(kMaxRequestBytes - buffer.size() + 1));
 
-    if (!responseData.isEmpty()) {
-        socket->write(responseData);
+    if (buffer.size() > kMaxRequestBytes) {
+        const QByteArray err = buildErrorResponse(QJsonValue::Null, -32600, QStringLiteral("Request too large"));
+        socket->write(err);
         socket->flush();
+        clientBuffers.remove(socket);
+        socket->disconnectFromHost();
+        return;
+    }
+
+    // Handle HTTP POST framing (with Authorization: Bearer <token>) if detected
+    if (buffer.startsWith("POST ") || buffer.startsWith("GET ")) {
+        const qsizetype headerEnd = buffer.indexOf("\r\n\r\n");
+        if (headerEnd < 0) {
+            return;
+        }
+
+        const QByteArray headerBlock = buffer.left(headerEnd);
+        const qsizetype bodyOffset = headerEnd + 4;
+        QString bearerToken;
+        qsizetype contentLength = 0;
+
+        for (const QByteArray &line : headerBlock.split('\n')) {
+            const QByteArray trimmedLine = line.trimmed();
+            const qsizetype colon = trimmedLine.indexOf(':');
+            if (colon <= 0) {
+                continue;
+            }
+            const QByteArray key = trimmedLine.left(colon).trimmed().toLower();
+            const QByteArray val = trimmedLine.mid(colon + 1).trimmed();
+            if (key == "authorization" && val.toLower().startsWith("bearer ")) {
+                bearerToken = QString::fromUtf8(val.mid(7).trimmed());
+            } else if (key == "content-length") {
+                bool ok = false;
+                const qsizetype parsed = val.toLongLong(&ok);
+                if (!ok || parsed < 0 || bodyOffset + parsed > kMaxRequestBytes) {
+                    const QByteArray err =
+                        buildErrorResponse(QJsonValue::Null, -32600, QStringLiteral("Invalid Content-Length"));
+                    socket->write(wrapHttpResponse(400, "Bad Request", err));
+                    socket->flush();
+                    clientBuffers.remove(socket);
+                    socket->disconnectFromHost();
+                    return;
+                }
+                contentLength = parsed;
+            }
+        }
+
+        if (buffer.size() < bodyOffset + contentLength) {
+            return;
+        }
+
+        const QByteArray body = buffer.mid(bodyOffset, contentLength);
+        buffer.remove(0, bodyOffset + contentLength);
+
+        const QByteArray jsonResp = processJsonRpcRequest(body, bearerToken);
+        const bool isUnauth = jsonResp.contains("-32001");
+        socket->write(wrapHttpResponse(isUnauth ? 401 : 200, isUnauth ? "Unauthorized" : "OK", jsonResp));
+        socket->flush();
+        return;
+    }
+
+    // Otherwise consume complete newline-delimited JSON-RPC frames (NDJSON)
+    while (true) {
+        const qsizetype nlPos = buffer.indexOf('\n');
+        if (nlPos < 0) {
+            break;
+        }
+        const QByteArray frame = buffer.left(nlPos).trimmed();
+        buffer.remove(0, nlPos + 1);
+        if (frame.isEmpty()) {
+            continue;
+        }
+        const QByteArray responseData = processJsonRpcRequest(frame);
+        if (!responseData.isEmpty()) {
+            socket->write(responseData);
+            socket->flush();
+        }
     }
 }
 
 void LocalMcpServer::onClientDisconnected() {
     if (auto *socket = qobject_cast<QTcpSocket *>(sender())) {
+        clientBuffers.remove(socket);
         socket->deleteLater();
     }
 }
 
-QByteArray LocalMcpServer::processJsonRpcRequest(const QByteArray &requestData) {
+QByteArray LocalMcpServer::processJsonRpcRequest(const QByteArray &requestData, const QString &headerToken) {
     QJsonParseError parseError;
     const QJsonDocument doc = QJsonDocument::fromJson(requestData, &parseError);
 
     if (parseError.error != QJsonParseError::NoError || !doc.isObject()) {
-        QJsonObject errObj;
-        errObj[QStringLiteral("jsonrpc")] = QStringLiteral("2.0");
-        errObj[QStringLiteral("id")] = QJsonValue::Null;
-        QJsonObject errDetails;
-        errDetails[QStringLiteral("code")] = -32700;
-        errDetails[QStringLiteral("message")] = QStringLiteral("Parse error");
-        errObj[QStringLiteral("error")] = errDetails;
-        return QJsonDocument(errObj).toJson(QJsonDocument::Compact) + "\n";
+        return buildErrorResponse(QJsonValue::Null, -32700, QStringLiteral("Parse error"));
     }
 
     const QJsonObject req = doc.object();
-    const QString method = req.value(QStringLiteral("method")).toString();
-    const QJsonObject params = req.value(QStringLiteral("params")).toObject();
     const QJsonValue id = req.value(QStringLiteral("id"));
+    const QJsonObject params = req.value(QStringLiteral("params")).toObject();
 
+    QString presentedToken = headerToken;
+    if (presentedToken.isEmpty()) {
+        presentedToken = req.value(QStringLiteral("auth_token")).toString();
+    }
+    if (presentedToken.isEmpty()) {
+        presentedToken = params.value(QStringLiteral("_auth_token")).toString();
+    }
+
+    if (!isTokenValid(presentedToken)) {
+        return buildErrorResponse(id, -32001, QStringLiteral("Unauthorized: valid Bearer token required"));
+    }
+
+    const QString method = req.value(QStringLiteral("method")).toString();
     const QJsonObject resp = handleRpcMethod(method, params, id);
     return QJsonDocument(resp).toJson(QJsonDocument::Compact) + "\n";
 }
@@ -156,13 +282,13 @@ QJsonObject LocalMcpServer::handleToolsList() {
     QJsonObject t2;
     t2[QStringLiteral("name")] = QStringLiteral("read_active_tab");
     t2[QStringLiteral("description")] = QStringLiteral("Read text content of the currently active editor tab");
-    t2[QStringLiteral("inputSchema")] =
-        QJsonObject{{QStringLiteral("type"), QStringLiteral("object")},
-                    {QStringLiteral("properties"),
-                     QJsonObject{{QStringLiteral("max_bytes"),
-                                  QJsonObject{{QStringLiteral("type"), QStringLiteral("integer")},
-                                              {QStringLiteral("description"),
-                                               QStringLiteral("Maximum bytes to read (default: 65536)")}}}}}};
+    t2[QStringLiteral("inputSchema")] = QJsonObject{
+        {QStringLiteral("type"), QStringLiteral("object")},
+        {QStringLiteral("properties"),
+         QJsonObject{{QStringLiteral("max_bytes"),
+                      QJsonObject{{QStringLiteral("type"), QStringLiteral("integer")},
+                                  {QStringLiteral("description"),
+                                   QStringLiteral("Maximum bytes to read (1..262144, default: 65536)")}}}}}};
     tools.append(t2);
 
     QJsonObject result;
@@ -201,7 +327,8 @@ QJsonObject LocalMcpServer::callReadActiveTab(const QJsonObject &arguments) {
     if (editorManager != nullptr) {
         const auto eds = editorManager->getEditors();
         if (!eds.isEmpty() && eds.first() != nullptr) {
-            const int maxBytes = arguments.value(QStringLiteral("max_bytes")).toInt(65536);
+            const int maxBytes =
+                clampReadMaxBytes(arguments.value(QStringLiteral("max_bytes")).toInt(kDefaultReadMaxBytes));
             QByteArray raw = eds.first()->getText();
             if (raw.size() > maxBytes) {
                 raw.truncate(maxBytes);

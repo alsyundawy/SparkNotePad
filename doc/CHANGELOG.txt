@@ -22,14 +22,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### 🔄 Changed
 
 - Upgraded vendored `thirdparty/scintilla` (`5.6.9 -> 5.7.0`) and `thirdparty/lexilla` (`5.5.5 -> 5.6.0`); retained Lua `5.5.1` + official upstream patches #1–#4.
-- Reconciled all `139` Lexilla lexers (`181` audited Lua profiles), added `KEYWORDSET_MAX = 8` bounds validation and opt-in substyle helpers, and finished `2,530` bilingual `en`/`id` localization entries (`0` unfinished).
+- Reconciled all `139` Lexilla lexers (`181` audited Lua profiles), added `KEYWORDSET_MAX = 8` bounds validation and opt-in substyle helpers, finished `2,536` active bilingual `en`/`id` localization entries (`0` unfinished, covering new Addendum security/diff/ReDoS/tail diagnostics), and fixed `tools/sync_translations.py` so `vanished`/`obsolete` TS attributes are preserved.
 - Added CWE-674 recursion depth guards (`MathEvaluator`, `InlineMathEvaluator`, `ShortcutCustomizerDialog`), CWE-362 descriptor-based `fchmod` hardening (`ScintillaNext`, `SparkTransferManager`, `PosixFileInspector`), shared `ThemeManager::resolveColor`, and multi-language `.clang-format` (`Cpp` + `ObjC`).
-- Synchronized `updates.json`, `README*.md`, `DOCNOTE.md`, `doc/` guides, and all bilingual `wiki/` chapters (`01`–`08`, `Home`, `_Sidebar`, `_Footer`) to `v1.5.5`.
+- Synchronized `updates.json` (adding `freebsd`, `freebsd-x64`, and `freebsd-arm64`), `README*.md`, `DOCNOTE.md`, `doc/` guides (`USER_GUIDE.md`, `DEVELOPER_GUIDE.md`, `BUILD_UBUNTU_DEBIAN.md`, `RELEASE_NOTES_v1.5.5*.md`), and all bilingual `wiki/` chapters (`01`–`08`, `Home`, `_Sidebar`, `_Footer`) to `v1.5.5`.
+
+#### 🛡️ Security & Hardening (`v1.5.5 Addendum`)
+
+- Closed `require("debug")`/`require("os")`/`require("io")` bypasses and double `luaL_openlibs()` resets across `LuaState` & `LuaExtension`, switched VM allocation to 3-arg `lua_newstate` with a `32 MiB` quota + instruction hook, replaced `qFatal` with non-fatal warnings, modernized `LuaConsoleDock` to UTF-8 `QByteArray`, and converted `TestLuaSecurity` & `TestLuaSandbox` to live VM execution.
+- Enforced strict-offline mode, TLS 1.2+, and `10 MiB` image caps in `MarkdownBrowser`.
+- Replaced hardcoded `/bin/bash` in `ExternalToolManager` with `bash -> /bin/sh` resolution for FreeBSD, added contextual POSIX shell quoting against `CWE-78`, and strengthened `ConfigIntegrityGuard` against `-c` subshell/wrapper bypasses.
+- Added constant-time Bearer token validation, `1 MiB` frame caps, and `1..262144` `max_bytes` clamping to `LocalMcpServer` (kept inactive by default until `v1.6.0` Preferences UI).
+- Migrated `AutosaveRecoveryManager` to atomic `QSaveFile` (`0700` dir / `::fchmod 0600`) with per-tab UUID keys so untitled `"new 1"` drafts never collide.
+- Added overlapping alternation ReDoS detection (`(a|a)+`) in `RegexSafetyEngine` and updated `FindReplaceDialog::prepareToPerformSearch()` to abort search/replace cleanly across all 8 call sites.
 
 #### 🐛 Fixed
 
 - Patched `strncpy-param-overlap` undefined behavior in upstream `thirdparty/lexilla/lexers/LexDMIS.cxx` (`G8` ASan).
 - Aligned icons and labels into uniform vertical columns across all native macOS menubar menus, dynamic submenus, and QWidget context menus via `16x16` (`@1x`/`@2x`) normalized icons and transparent alignment spacers in `ToolbarIconManager`, `MainWindow`, `RecentFilesListMenuBuilder`, `SparkNotePadApplication`, and `ThemeManager`; replaced legacy `SparkNotePad.svg` badge on `File -> New Window` with pack-aware `newfile.svg`, repaired broken `:/icons/save.svg` and `:/icons/wrench.svg` paths, and added unit coverage in `TestToolbarIconManager`.
+- Fixed UTF-8, UTF-16 surrogate pair, and UTF-32 multi-byte sequence splitting across `4 MiB` chunks in `EncodingDetector` & `ScintillaNext::readFromDisk()`, and hardened `writeToDisk()` against short writes and premature target removal on rename failures.
+- Replaced unbounded `O(N*M)` DP diff matrix in `MyersDiffEngine` with bounded iterative linear-space Hirschberg LCS + truncation warning banner in `FileDiffDialog`.
+- Completed `Q_OS_FREEBSD` / `__FreeBSD__` parity in `main.cpp`, `MainWindow.cpp` PDF export, `ReleaseManager.cpp` (`freebsd-*`, `QPointer<QWidget>`, `10 MiB` JSON cap), `UpdateDialog.cpp`, and `PerformanceProfiler.cpp` (`sysctlbyname("hw.model")`, `getrusage`).
+- Added refcounted parent-directory watching and debounced `QSaveFile` rename re-arming to `TailMonitoringManager`, plus `qApp` null-check & dark-palette row contrast to `SearchResultsDock`.
+- Hid the unwired `actionFindInFiles` menu item in `1.5.5` (deferred to `v1.6.0`), fixed `.vscode/settings.json` duplicate `sonarlint.analysisExcludesStandalone` overrides (restoring `i18n/**, **/*.ts, src/stylesheets/**` exclusions) alongside `764`-entry enriched `compile_commands.json`, modernized `.trunk/configs/ruff.toml` `[lint]`, fixed `.github/workflows/*.yml` comment spacing, and resolved remaining `clang-tidy` (182 TUs) & strict `cppcheck` items across test suites (`32` suites / `224` passing cases).
 
 ---
 
@@ -329,9 +343,8 @@ SparkNotePad v1.4.0 introduces essential productivity features inspired by Nextp
 - **Batch Macro Execution Across All Open Documents**:
   - Added execution scope selector to Macro Run Dialog: "Current Document" or "All Open Documents".
   - Executes recorded macros sequentially across all tabs in a single invocation.
-- **High-Integrity Local Loopback MCP Server**:
-  - Added `LocalMcpServer` exposing local loopback JSON-RPC Model Context Protocol tools (`list_open_tabs`, `read_active_tab`).
-  - Authenticated via secure cryptographically random bearer token.
+- **High-Integrity Local Loopback MCP Server (`Opt-In UI Slated for v1.6.0`)**:
+  - Loopback-only JSON-RPC backend (`LocalMcpServer`) bound to `127.0.0.1` (`list_open_tabs`, `read_active_tab`); fortified in `v1.5.5` with constant-time Bearer token auth and `1 MiB` / `max_bytes` bounds while kept inactive by default until `v1.6.0` Preferences UI wiring.
 - **One-Click Debug Diagnostics Clipboard Copy**:
   - Help > Debug Info (`actionDebugInfo`) copies full runtime configuration, Scintilla 5.6.9, Lexilla 5.5.5, Lua 5.5.1, Qt version, and OS details directly to the system clipboard.
 

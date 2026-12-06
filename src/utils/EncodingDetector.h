@@ -49,6 +49,9 @@ public:
     static QByteArray decodeToUtf8(const QByteArray &data, const QString &encodingName, ScintillaNext::BomType bom,
                                    bool *ok = nullptr);
 
+    // Strips trailing incomplete multi-byte/surrogate bytes across fixed chunk boundaries
+    static QByteArray extractIncompleteTail(QByteArray &chunk, const QString &encodingName, bool isFinalChunk);
+
     // Encodes UTF-8 data from Scintilla into target encoding, prepending BOM if specified
     static QByteArray encodeFromUtf8(const QByteArray &utf8Data, const QString &encodingName,
                                      ScintillaNext::BomType bom, bool *ok = nullptr);

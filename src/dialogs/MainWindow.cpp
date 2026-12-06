@@ -88,6 +88,7 @@
 #include <QWindow>
 #include <QPushButton>
 #include <QAbstractButton>
+#include <QUuid>
 #include <QTimer>
 #include <QInputDialog>
 #include <QPrintPreviewDialog>
@@ -1948,6 +1949,8 @@ MainWindow::MainWindow(SparkNotePadApplication *app)  // NOSONAR(cpp:S3776, cpp:
     connect(ClipboardMonitor::instance(), &ClipboardMonitor::clipCaptured, this, &MainWindow::onClipboardClipCaptured);
 
     connect(ui->actionFind, &QAction::triggered, this, [this] { showFindReplaceDialog(FindReplaceDialog::FIND_TAB); });
+    // Full workspace Find in Files dialog is deferred to v1.6.0; hide the inert menu item in 1.5.5.
+    ui->actionFindInFiles->setVisible(false);
 
     connect(ui->actionFindNext, &QAction::triggered, this, [this] {
         FindReplaceDialog *f = findChild<FindReplaceDialog *>(QString(), Qt::FindDirectChildrenOnly);
@@ -2824,9 +2827,17 @@ MainWindow::MainWindow(SparkNotePadApplication *app)  // NOSONAR(cpp:S3776, cpp:
             if (ed->canSaveToDisk()) {
                 const QString text = QString::fromUtf8(ed->getText());
                 if (!text.isEmpty()) {
+                    QString draftKey;
+                    if (!ed->isFile()) {
+                        draftKey = ed->qtProperty("recoveryId").toString();
+                        if (draftKey.isEmpty()) {
+                            draftKey = QUuid::createUuid().toString(QUuid::WithoutBraces);
+                            ed->setQtProperty("recoveryId", draftKey);
+                        }
+                    }
                     AutosaveRecoveryManager::instance()->saveSnapshot(ed->isFile() ? ed->getFilePath() : QString(),
                                                                       ed->getName(), text,
-                                                                      static_cast<qint64>(ed->currentPos()));
+                                                                      static_cast<qint64>(ed->currentPos()), draftKey);
                 }
             } else if (ed->isFile()) {
                 AutosaveRecoveryManager::instance()->removeSnapshot(ed->getFilePath());
@@ -3234,6 +3245,10 @@ void MainWindow::closeFile(ScintillaNext *editor) {
         closedInfo.isUntitled = false;
     }
     ClosedTabsManager::instance()->pushClosedTab(closedInfo);
+    const QString recoveryKey = pEditor->qtProperty("recoveryId").toString();
+    if (!recoveryKey.isEmpty()) {
+        AutosaveRecoveryManager::instance()->removeSnapshot(recoveryKey);
+    }
     AutosaveRecoveryManager::instance()->removeSnapshot(closedInfo.filePath.isEmpty() ? closedInfo.untitledName
                                                                                       : closedInfo.filePath);
 
@@ -3383,6 +3398,9 @@ bool MainWindow::saveFile(ScintillaNext *editor) {
 
     const QFileDevice::FileError error = editor->save(preserve);
     if (error == QFileDevice::NoError) {
+        if (const QString recId = editor->qtProperty("recoveryId").toString(); !recId.isEmpty()) {
+            AutosaveRecoveryManager::instance()->removeSnapshot(recId);
+        }
         AutosaveRecoveryManager::instance()->removeSnapshot(editor->getFilePath());
         if (preserve) {
             ui->statusBar->showMessage(
@@ -4476,7 +4494,7 @@ void MainWindow::exportPdf() {
 #ifdef Q_OS_MACOS
     docFont.setFamilies({QStringLiteral("SF Mono"), QStringLiteral("Menlo"), QStringLiteral("JetBrains Mono"),
                          QStringLiteral("Courier New")});
-#elif defined(Q_OS_LINUX)
+#elif defined(Q_OS_LINUX) || defined(Q_OS_FREEBSD)
     docFont.setFamilies({QStringLiteral("Inter"), QStringLiteral("DejaVu Sans Mono"), QStringLiteral("Liberation Mono"),
                          QStringLiteral("JetBrains Mono"), QStringLiteral("Monospace")});
 #endif

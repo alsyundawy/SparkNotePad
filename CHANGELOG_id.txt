@@ -20,14 +20,27 @@ dan proyek ini sepenuhnya mematuhi [Semantic Versioning](https://semver.org/spec
 #### 🔄 Diubah (Changed)
 
 - Memperbarui `thirdparty/scintilla` (`5.6.9 -> 5.7.0`) dan `thirdparty/lexilla` (`5.5.5 -> 5.6.0`); mempertahankan Lua `5.5.1` ter-patch.
-- Menyelaraskan cakupan penuh `139` lexer Lexilla (`181` profil bahasa Lua teraudit) serta menyelesaikan `2.530` entri terjemahan `en`/`id` (`0` unfinished).
+- Menyelaraskan cakupan penuh `139` lexer Lexilla (`181` profil bahasa Lua teraudit) serta menyelesaikan `2.536` entri terjemahan aktif `en`/`id` (`0` unfinished, termasuk string diagnostik keamanan/diff/ReDoS/tail dari Addendum) sambil memperbaiki `tools/sync_translations.py` agar tidak mengaktifkan kembali entri `vanished`/`obsolete`.
 - Menambahkan batas kedalaman rekursi CWE-674 (`MathEvaluator`, `InlineMathEvaluator`, `ShortcutCustomizerDialog`), pengerasan deskriptor `fchmod` CWE-362 (`ScintillaNext`, `SparkTransferManager`, `PosixFileInspector`), helper terpadu `ThemeManager::resolveColor`, serta aturan `.clang-format` multi-bahasa (`Cpp` + `ObjC`).
-- Menyelaraskan `updates.json`, `README*.md`, `DOCNOTE.md`, panduan `doc/`, dan seluruh halaman `wiki/` dwi-bahasa ke `v1.5.5`.
+- Menyelaraskan `updates.json` (termasuk target `freebsd`, `freebsd-x64`, `freebsd-arm64`), `README*.md`, `DOCNOTE.md`, panduan `doc/` (`USER_GUIDE.md`, `DEVELOPER_GUIDE.md`, `BUILD_UBUNTU_DEBIAN.md`, `RELEASE_NOTES_v1.5.5*.md`), dan seluruh halaman `wiki/` dwi-bahasa ke `v1.5.5`.
+
+#### 🛡️ Keamanan & Integritas (`v1.5.5 Addendum`)
+
+- Menutup celah `require("debug")` / `package.preload` & reset `luaL_openlibs()` pada `LuaState` + `LuaExtension`, menerapkan kuota memori `32 MiB` + kait batas instruksi anti-hang (`lua_sethook`), menghapus `qFatal`, memodernisasi buffer `LuaConsoleDock` ke `QByteArray` UTF-8, dan mengaktifkan tes VM live (`TestLuaSecurity`, `TestLuaSandbox`).
+- Menegakkan mode offline ketat, TLS 1.2+, dan batas unduhan `10 MiB` di `MarkdownBrowser`.
+- Mengganti hardcode `/bin/bash` pada `ExternalToolManager` dengan pencarian `bash` fallback `/bin/sh` untuk FreeBSD, menambah quoting/escaping POSIX kontekstual terhadap `CWE-78`, dan memperketat `ConfigIntegrityGuard` terhadap pembungkus `-c`, `env`, path absolut priv-esc, serta subshell `$(...)`/backtick.
+- Menambahkan validasi token konstan, framing batas `1 MiB`, dan pembatasan `max_bytes` (`1..262144`) pada `LocalMcpServer` (tetap non-aktif secara default hingga integrasi UI Preferences di `v1.6.0`).
+- Meningkatkan ketahanan `AutosaveRecoveryManager` melalui `QSaveFile` atomik (`fchmod 0600` pra-commit + direktori `0700`) dan UUID unik tab untitled dari `MainWindow` tanpa menimpa draf `"new 1"`.
+- Mencegah hang ReDoS alternasi `(a|a)+` pada `RegexSafetyEngine` dan mengubah `FindReplaceDialog::prepareToPerformSearch()` menjadi boolean abort di ke-8 titik pemanggilnya.
 
 #### 🐛 Diperbaiki (Fixed)
 
 - Menambal perilaku tidak terdefinisi `strncpy-param-overlap` pada `thirdparty/lexilla/lexers/LexDMIS.cxx` yang terdeteksi oleh AddressSanitizer (`G8`).
 - Menyeragamkan perataan ikon dan label secara vertikal di seluruh menu bilah utama macOS, submenu dinamis, dan menu konteks melalui normalisasi ikon `16x16` (`@1x`/`@2x`) serta spacer transparan pada `ToolbarIconManager`, `MainWindow`, `RecentFilesListMenuBuilder`, `SparkNotePadApplication`, dan `ThemeManager`; mengganti ikon lawas `SparkNotePad.svg` pada `File -> New Window` dengan `newfile.svg` yang mengikuti paket ikon aktif, memperbaiki jalur ikon `:/icons/save.svg` dan `:/icons/wrench.svg`, serta menambahkan uji unit pada `TestToolbarIconManager`.
+- Menambahkan carry-over byte terpotong lintas batas chunk `4 MiB` pada `EncodingDetector` & `ScintillaNext::readFromDisk()` (UTF-8, UTF-16 surrogate pair, UTF-32) serta memastikan `writeToDisk()` mengecek penulisan penuh dan tidak menghapus berkas asli bila `rename()` gagal (`QSaveFile`/symlink-aware).
+- Mengganti matriks DP `O(N*M)` di `MyersDiffEngine` menjadi algoritma Hirschberg linear-space iteratif dengan batas kerja aman dan peringatan truncasi di `FileDiffDialog` (mencegah risiko OOM diff besar).
+- Melengkapi dukungan `Q_OS_FREEBSD` (`__FreeBSD__`) di `main.cpp`, ekspor PDF `MainWindow.cpp`, `ReleaseManager.cpp` (`freebsd-*`, `QPointer<QWidget>`, batas JSON `10 MiB`), `UpdateDialog.cpp`, dan `PerformanceProfiler.cpp` (`sysctlbyname("hw.model")`, `getrusage`).
+- Memperbaiki manajemen watcher refcounted parent-dir + debounce atomic save di `TailMonitoringManager`, null-check `qApp` + kontras tema gelap pada `SearchResultsDock`, menyembunyikan aksi menu non-aktif `actionFindInFiles` pada `1.5.5` (dijadwalkan di `v1.6.0`), serta menuntaskan 100% diagnostik `clang-tidy` (182 TU), `cppcheck` ketat, `yamllint`, `ruff.toml`, kunci JSON duplikat `.vscode/settings.json` (`sonarlint.analysisExcludesStandalone`), dan pengayaan 764 entri `compile_commands.json`.
 
 ---
 

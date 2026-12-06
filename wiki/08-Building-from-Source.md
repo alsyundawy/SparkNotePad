@@ -131,16 +131,17 @@ cmake --build build
 ```bash
 sudo pkg update
 sudo pkg install -y \
-    cmake pkgconf \
-    qt6-base qt6-5compat qt6-tools \
-    libxkbcommon fontconfig freetype2
+    git cmake pkgconf \
+    qt6 qt6-base qt6-5compat qt6-tools \
+    python3 uchardet libxkbcommon libxcb fontconfig freetype2 desktop-file-utils
 ```
 
 ### Step 2: Configure & Compile
 
 ```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j "$(sysctl -n hw.ncpu)"
+export CMAKE_PREFIX_PATH=/usr/local
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/usr/local -DCMAKE_INSTALL_PREFIX=/usr/local
+cmake --build build -j 4
 ```
 
 ---

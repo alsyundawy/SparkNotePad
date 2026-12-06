@@ -48,6 +48,11 @@ SparkNotePad menyatu secara harmonis dengan antarmuka grafis sistem operasi:
 - **XFCE & MATE:** Pendaftaran menu konteks pengelola berkas Thunar dan Caja melalui standar FreeDesktop.
 - **Protokol Wayland:** Berjalan murni pada sesi native Wayland tanpa memerlukan lapisan perantara XWayland.
 
+### Lingkungan Desktop FreeBSD (13.x / 14.x / 15.x)
+
+- **KDE Plasma 6 & XFCE (ELF Native):** Berjalan murni melalui Qt 6 (`qt6-base`, `qt6-5compat`) tanpa Linuxulator maupun Wine, lengkap dengan deteksi perangkat keras (`sysctlbyname("hw.model")`), fallback shell POSIX `/bin/sh`, dan pemantauan tail refcounted berbasis `kqueue`.
+- **Jalur Standar XDG:** Terpasang ke `/usr/local/bin/SparkNotePad` dan `/usr/local/share/applications/` dengan konfigurasi tersimpan di `~/.config/SparkNotePad/SparkNotePad.ini`.
+
 ---
 
 ## 4. Persyaratan Perangkat Keras

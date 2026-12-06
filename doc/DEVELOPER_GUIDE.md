@@ -131,6 +131,17 @@ sudo dnf install gcc-c++ cmake \
     uchardet-devel mesa-libGL-devel
 ```
 
+### 3.4 FreeBSD (13.x – 15.x, KDE Plasma 6 & XFCE)
+
+```bash
+sudo pkg install -y git cmake pkgconf qt6 qt6-base qt6-5compat qt6-tools python3 uchardet libxkbcommon libxcb desktop-file-utils
+export CMAKE_PREFIX_PATH=/usr/local
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/usr/local -DCMAKE_INSTALL_PREFIX=/usr/local
+cmake --build build -j 4
+```
+
+_(Always use `Unix Makefiles` generators and `-j 4` bounded parallelism; do not invoke Ninja.)_
+
 ---
 
 ## 4. Building SparkNotePad
@@ -200,23 +211,38 @@ SparkNotePad interfaces with Scintilla through `src/ScintillaNext.cpp` which sub
 
 ## 8. Static Verification & Testing Protocols
 
-We maintain high codebase reliability through automated verification scripts:
+We maintain codebase reliability through automated CI and verification tooling:
 
-- **Brace & Parenthesis Balance Scanner:**
-  Ensures every source file maintains balanced scope brackets, string literal delimiters, and comments.
-
-  ```bash
-  python3 scratch/verify_static.py
-  ```
-
-- **High-DPI & Multi-Monitor Check:**
+- **Compilation Database Enrichment (`compile_commands.json`):**
 
   ```bash
-  python3 scratch/verify_multimonitor.py
+  python3 scripts/generate_compilation_database.py
   ```
 
-- **Cryptographic Sanity Check:**
-  Verifies AES-256 roundtrip encryption, PKCS7 padding validity, and PBKDF2 key consistency.
+- **Dependency Pins, Engine Invariants & Version Gates:**
+
+  ```bash
+  python3 tools/verify_pins.py --check-vendored --strict
+  bash scripts/verify-engine-invariants.sh
+  python3 tools/verify_versions.py --build-dir build --strict
+  ```
+
+- **Lexer, Language Profile & i18n Gates:**
+
+  ```bash
+  ./build/tools/lexer_probe --self-test
+  python3 tools/compare_lexer_catalogs.py --probe build/tools/lexer_probe --app-bin build/src/SparkNotePad --min 125
+  python3 tools/gate_profiles.py --manifest build/manifest.json --profiles build/profiles.json --min 125
+  python3 tools/check_i18n.py --i18n-dir i18n --qm-dir build/src
+  ```
+
+- **Security Audit, Unit Tests & Linters:**
+
+  ```bash
+  bash scripts/run-security-audit.sh
+  QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure
+  trunk check --all --no-fix
+  ```
 
 ---
 

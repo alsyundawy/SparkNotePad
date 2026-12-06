@@ -13,13 +13,13 @@
 
 <p align="center">
   <a href="https://github.com/alsyundawy/SparkNotePad">
-    <img src="assets/sparknotepad-desktop-banner.jpg" width="100%" alt="SparkNotePad Desktop Suite — Native Scintilla &amp; Qt Text and Source Code Editor for Linux &amp; macOS" />
+    <img src="../assets/sparknotepad-desktop-banner.jpg" width="100%" alt="SparkNotePad Desktop Suite — Native Scintilla &amp; Qt Text and Source Code Editor for Linux &amp; macOS" />
   </a>
 </p>
 
 <p align="center">
   <a href="https://github.com/alsyundawy/SparkNotePad">
-    <img src="logo.png" width="128" height="128" alt="SparkNotePad Native macOS &amp; Linux Application Icon" />
+    <img src="../logo.png" width="128" height="128" alt="SparkNotePad Native macOS &amp; Linux Application Icon" />
   </a>
 </p>
 
@@ -36,9 +36,9 @@
 > **[`HARRY DERTIN SUTISNA ALSYUNDAWY (@alsyundawy)`](https://github.com/alsyundawy)** — [`ALSYUNDAWY IT SOLUTION`](https://alsyundawy.com)<br>
 >
 > 🍏 **[`Rilis Terbaru (v1.5.5)`](https://github.com/alsyundawy/SparkNotePad/releases/latest)** &nbsp;|&nbsp;
-> 📖 **[`DocNotes Rilis (DOCNOTE.md)`](DOCNOTE.md)** &nbsp;|&nbsp;
-> 📜 **[`Riwayat Perubahan (CHANGELOG.md)`](CHANGELOG.md)** &nbsp;|&nbsp;
-> 🌐 **[`Matriks Dukungan Platform`](doc/PLATFORM_SUPPORT.md)** &nbsp;|&nbsp;
+> 📖 **[`DocNotes Rilis (DOCNOTE.md)`](../DOCNOTE.md)** &nbsp;|&nbsp;
+> 📜 **[`Riwayat Perubahan (CHANGELOG.md)`](../CHANGELOG.md)** &nbsp;|&nbsp;
+> 🌐 **[`Matriks Dukungan Platform`](PLATFORM_SUPPORT.md)** &nbsp;|&nbsp;
 > 🐛 **[`Pelacak Masalah (Issue Tracker)`](https://github.com/alsyundawy/SparkNotePad/issues)** &nbsp;|&nbsp;
 > 💖 **[`Dukungan via PayPal`](https://www.paypal.me/alsyundawy)**
 
@@ -64,14 +64,16 @@ SparkNotePad **v1.5.5** memperbarui engine inti dari `v1.5.0` (`Scintilla 5.6.9`
 
 4. **Sumber Tunggal Versi (`VERSION = 1.5.5`), Lokalisasi & Audit Statis (`G5`, `G6`, `G12`)**:
    - Menghilangkan konstanta versi usang dengan mengarahkan CMake, header C++, `Info.plist`, Windows `.rc`, AppStream metainfo, dan tabel read-only Lua `sparknotepad.*` ke berkas `VERSION`.
-   - Menyelesaikan seluruh `2.530` entri aktif pada `SparkNotePad_en.ts` dan `SparkNotePad_id.ts` (`0` belum diterjemahkan, paritas placeholder `100%`).
-   - Menyeragamkan ukuran ikon menu `16x16` (`@1x`/`@2x`) dan kolom perataan vertikal teks di seluruh menu bilah utama macOS, submenu dinamis, dan menu konteks (mengganti ikon lawas `SparkNotePad.svg` pada `File -> New Window` serta memperbaiki jalur ikon `:/icons/save.svg` & `:/icons/wrench.svg`).
-   - Lolos `-DSNP_WERROR=ON`, `182`-CU `run-clang-tidy` (`0` peringatan), `cppcheck`, `flawfinder`, `mypy`, `ruff`, `shellcheck`, dan `markdownlint-cli2`.
+   - Menyelesaikan seluruh `2.536` entri aktif pada `SparkNotePad_en.ts` dan `SparkNotePad_id.ts` (`0` belum diterjemahkan, paritas placeholder `100%`).
+   - Menyeragamkan ukuran ikon menu `16x16` (`@1x`/`@2x`) dan kolom perataan vertikal teks di seluruh menu bilah utama macOS, submenu dinamis, dan menu konteks (mengganti ikon lawas `SparkNotePad.svg` pada `File -> New Window` serta memperbaiki jalur ikon `:/icons/save.svg` & `:/icons/wrench.svg`), dan menyembunyikan aksi menu non-aktif `actionFindInFiles` pada `1.5.5`.
+   - Lolos `-DSNP_WERROR=ON`, `clang-tidy` 182 unit translasi (`0` isu), `cppcheck` ketat (`0` isu), `flawfinder` (`0` hits), `ruff`, `yamllint`, `actionlint`, dan `trunk check --all --no-fix` (`0` isu lintas 664 berkas), disertai perbaikan kunci duplikat `.vscode/settings.json` dan pengayaan `764` entri `compile_commands.json`.
 
-5. **Sanitizer, Perbaikan UB Upstream & DMG macOS (`G7`–`G10`, `G13`)**:
+5. **Addendum Keamanan/Integritas Data, Sanitizer, Perbaikan UB Upstream & DMG macOS (`G7`–`G10`, `G13`, `ADD-155-01`..`ADD-155-10`)**:
+   - **Sandbox Lua `5.5.1` & Stabilitas**: Mengunci `package.searchers` ke resource QRC, memblokir `require("debug")` / `os.*` / `io.*` pasca-reinitialisasi `LuaExtension`, menerapkan kuota alokator `32 MiB` + hook instruksi + panic non-fatal (`0` `qFatal`), memperbarui `LuaConsoleDock`, dan mengaktifkan uji VM live (`TestLuaSecurity`, `TestLuaSandbox`).
+   - **Jaringan, Alat POSIX, Seam `4 MiB` & Paritas FreeBSD**: Menegakkan mode offline ketat / TLS / batas `10 MiB` pada `MarkdownBrowser`, mengganti hardcode `/bin/bash` ke fallback `/bin/sh` + quoting aman + paritas `Q_OS_FREEBSD` di 6 berkas, mengamankan token `LocalMcpServer` (tetap non-aktif di `1.5.5`), menambah carry-over UTF-8/UTF-16/UTF-32 `4 MiB` + `writeToDisk()` symlink-safe, memigrasikan `AutosaveRecoveryManager` ke `QSaveFile` (`0600` + UUID unik), mengganti diff `O(N*M)` dengan Hirschberg LCS terbatasi + ReDoS abort di `FindReplaceDialog`, menambah watcher refcounted `TailMonitoringManager`, dan memperbaiki kontras tema gelap `SearchResultsDock`.
    - Mendeteksi dan menambal perilaku tidak terdefinisi `strncpy-param-overlap` pada `thirdparty/lexilla/lexers/LexDMIS.cxx` (`thirdparty/PATCHES.md`).
-   - Seluruh `28` suite uji `SparkNotePadTests` (`100%` lulus) lolos di bawah Release `-Werror` serta `ASan + UBSan` (`halt_on_error=1`).
-   - Menghasilkan installer DMG macOS `x64` terverifikasi `37M` (`38.893.589` B) via `scripts/package-dmg.sh` dengan `.background/dmg-background*.png` dan `backgroundImageAlias`.
+   - Seluruh `32` suite uji `SparkNotePadTests` (`224` kasus uji, `100%` lulus) lolos di bawah Release `-Werror` serta `ASan + UBSan` (`halt_on_error=1`).
+   - Menghasilkan installer DMG macOS `x64` terverifikasi `40M` (`41.463.775` B, dalam rentang `30–40 MB`) via `scripts/package-dmg.sh` dengan `.background/dmg-background*.png` dan `backgroundImageAlias`.
 
 ---
 

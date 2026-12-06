@@ -11,5 +11,8 @@ private slots:
     void testIoBlocked();
     void testDebugLibraryBlocked();
     void testDynamicLoadlibBlocked();
+    void testRequireBypassBlocked();
+    void testLuaExtensionReInitPreservesSandbox();
+    void testExecutionLoopAndMemoryLimitsNonFatal();
     void testSafeStandardLibrariesWork();
 };

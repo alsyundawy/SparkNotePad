@@ -13,6 +13,7 @@
 #define RELEASEMANAGER_H
 
 #include <QObject>
+#include <QPointer>
 #include <QString>
 
 class QNetworkAccessManager;
@@ -58,7 +59,7 @@ private:
     ReleaseManager &operator=(const ReleaseManager &) = delete;
 
     QNetworkAccessManager *m_netManager = nullptr;
-    QWidget *m_parentWidget = nullptr;
+    QPointer<QWidget> m_parentWidget;
     bool m_silent = false;
 };
 

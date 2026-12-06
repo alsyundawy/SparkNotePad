@@ -165,7 +165,7 @@ cmake -B build \
 Jalankan build menggunakan seluruh core CPU yang tersedia di FreeBSD:
 
 ```bash
-cmake --build build -j$(sysctl -n hw.ncpu)
+cmake --build build -j 4
 ```
 
 Proses kompilasi akan membangun:
@@ -291,8 +291,8 @@ cmake -B build \
     -DCMAKE_PREFIX_PATH=/usr/local \
     -DCMAKE_INSTALL_PREFIX=/usr/local
 
-# 4. Kompilasi (LANGKAH WAJIB)
-cmake --build build -j$(sysctl -n hw.ncpu)
+# 4. Kompilasi (LANGKAH WAJIB, gunakan Unix Makefiles & maksimal -j 4)
+cmake --build build -j 4
 
 # 5. Instalasi ke sistem & registrasi menu desktop
 sudo cmake --install build

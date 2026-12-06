@@ -10,4 +10,6 @@ rules:
   key-duplicates: {}
   octal-values:
     forbid-implicit-octal: true
+  comments:
+    min-spaces-from-content: 1
   document-start: disable

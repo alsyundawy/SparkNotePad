@@ -113,7 +113,13 @@ void ReleaseManager::onUpdatesJsonFinished(QNetworkReply *reply) {
         return;
     }
 
-    const QByteArray data = reply->readAll();
+    constexpr qint64 kMaxJsonBytes = 10LL * 1024LL * 1024LL;
+    const QByteArray data = reply->read(kMaxJsonBytes + 1);
+    if (data.size() > kMaxJsonBytes) {
+        qWarning() << "[ReleaseManager] updates.json response exceeded 10 MiB safety cap.";
+        queryGitHubApi();
+        return;
+    }
     QJsonParseError parseErr;
     const QJsonDocument doc = QJsonDocument::fromJson(data, &parseErr);
     if (parseErr.error != QJsonParseError::NoError || !doc.isObject()) {
@@ -142,6 +148,13 @@ void ReleaseManager::onUpdatesJsonFinished(QNetworkReply *reply) {
     } else {
         targetKey = QStringLiteral("linux-deb-x64");
     }
+#elif defined(Q_OS_FREEBSD)
+    const QString arch = QSysInfo::currentCpuArchitecture().toLower();
+    if (arch.contains(QStringLiteral("arm")) || arch.contains(QStringLiteral("aarch64"))) {
+        targetKey = QStringLiteral("freebsd-arm64");
+    } else {
+        targetKey = QStringLiteral("freebsd-x64");
+    }
 #else
     targetKey = QStringLiteral("linux");
 #endif
@@ -150,6 +163,11 @@ void ReleaseManager::onUpdatesJsonFinished(QNetworkReply *reply) {
     if (platformObj.isEmpty()) {
 #ifdef Q_OS_MACOS
         platformObj = updatesObj.value(QStringLiteral("macos")).toObject();
+#elif defined(Q_OS_FREEBSD)
+        platformObj = updatesObj.value(QStringLiteral("freebsd")).toObject();
+        if (platformObj.isEmpty()) {
+            platformObj = updatesObj.value(QStringLiteral("linux")).toObject();
+        }
 #else
         platformObj = updatesObj.value(QStringLiteral("linux")).toObject();
 #endif
@@ -252,7 +270,13 @@ void ReleaseManager::onReplyFinished(QNetworkReply *reply) {
         settings.setValue(QStringLiteral("ReleaseManager/LatestETag"), QString::fromUtf8(etag));
     }
 
-    QByteArray const data = reply->readAll();
+    constexpr qint64 kMaxJsonBytes = 10LL * 1024LL * 1024LL;
+    QByteArray const data = reply->read(kMaxJsonBytes + 1);
+    if (data.size() > kMaxJsonBytes) {
+        qWarning() << "[ReleaseManager] GitHub API JSON response exceeded 10 MiB safety cap.";
+        triggerWebFallback();
+        return;
+    }
     QJsonParseError parseErr;
     QJsonDocument const doc = QJsonDocument::fromJson(data, &parseErr);
     if (parseErr.error != QJsonParseError::NoError || !doc.isObject()) {

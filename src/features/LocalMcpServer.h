@@ -15,12 +15,14 @@
 #ifndef LOCALMCPSERVER_H
 #define LOCALMCPSERVER_H
 
+#include <QByteArray>
+#include <QHash>
+#include <QJsonArray>
+#include <QJsonObject>
 #include <QObject>
+#include <QString>
 #include <QTcpServer>
 #include <QTcpSocket>
-#include <QJsonObject>
-#include <QJsonArray>
-#include <QString>
 
 class EditorManager;
 
@@ -28,6 +30,10 @@ class LocalMcpServer : public QObject {
     Q_OBJECT
 
 public:
+    static constexpr qsizetype kMaxRequestBytes = 1024LL * 1024LL;
+    static constexpr int kDefaultReadMaxBytes = 65536;
+    static constexpr int kAllowedMaxReadBytes = 262144;
+
     explicit LocalMcpServer(EditorManager *editorManager, QObject *parent = nullptr);
     ~LocalMcpServer() override;
 
@@ -37,23 +43,28 @@ public:
     quint16 port() const;
     const QString &authToken() const;
 
+    [[nodiscard]] bool isTokenValid(const QString &presentedToken) const;
+    static int clampReadMaxBytes(int requestedBytes);
+
 private slots:
     void onNewConnection();
     void onClientReadyRead();
     void onClientDisconnected();
 
 private:
-    QByteArray processJsonRpcRequest(const QByteArray &requestData);
+    QByteArray processJsonRpcRequest(const QByteArray &requestData, const QString &headerToken = QString());
     QJsonObject handleRpcMethod(const QString &method, const QJsonObject &params, const QJsonValue &id);
     static QJsonObject handleInitialize();
     static QJsonObject handleToolsList();
     QJsonObject handleToolCall(const QString &toolName, const QJsonObject &arguments);
     QJsonObject callListOpenTabs();
     QJsonObject callReadActiveTab(const QJsonObject &arguments);
+    static QByteArray buildErrorResponse(const QJsonValue &id, int code, const QString &message);
 
     EditorManager *editorManager;
     QTcpServer *tcpServer;
     QString token;
+    QHash<QTcpSocket *, QByteArray> clientBuffers;
 };
 
 #endif  // LOCALMCPSERVER_H

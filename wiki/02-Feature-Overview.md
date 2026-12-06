@@ -239,12 +239,16 @@ SparkNotePad v1.4.5 introduces 12 major foundational features:
 - **Complete i18n Localization**:
   - 100% translation coverage for Indonesian (`SparkNotePad_id.ts`, 2,347 strings) and English (`SparkNotePad_en.ts`, 2,376 strings) with 0 unfinished entries, compiled to binary `.qm` packages.
 
-## 16. v1.5.5 Core Engine Upgrade (`Scintilla 5.7.0` / `Lexilla 5.6.0`), 139 Lexers & Release Integrity
+## 16. v1.5.5 Core Engine Upgrade (`Scintilla 5.7.0` / `Lexilla 5.6.0`), 139 Lexers & Addendum Hardening
 
 - **Pinned Core Engines**: Synchronized vendored `Scintilla 5.7.0` and `Lexilla 5.6.0` (with SHA-256 verification via `cmake/pins.cmake`), retaining patched `Lua 5.5.1` (#1–#4) plus upstream `LexDMIS.cxx` self-overlapping `strncpy` UB remediation (`thirdparty/PATCHES.md`).
 - **139 Lexers & 181 Audited Profiles**: Fixed 16 legacy `L.lexer` mismatches and added 52 missing profiles (`tools/gate_profiles.py --min 125`), with bounded keyword sets (`0..8`) and opt-in substyle lifecycle support.
 - **Symbolic Style Stability (`SCE_*`)**: Added `src/StyleNames.h` (`2,211` constants) and `migrations/style-id-map-1.5.5.json` (`0` numeric ID regressions vs `v1.5.0`) alongside `LexerStyleHelper`.
-- **Single-Source Versioning & QA Gates**: Consolidated version metadata in root `VERSION` (`1.5.5`), exposed read-only Lua `sparknotepad` metadata, achieved `2,530`-entry `0`-unfinished `en`/`id` i18n parity, passed `28` `SparkNotePadTests` suites (including `ASan+UBSan` + libFuzzer smoke), and maintained 0 warnings across `clang-tidy`, `cppcheck`, and `flawfinder`.
+- **v1.5.5 Addendum Security, Cross-OS & Stability Hardening (`ADD-155-01`..`ADD-155-10`)**:
+  - **Sealed Lua `5.5.1` Sandbox & Non-Fatal Panic**: Restricted `package.searchers` to QRC resources, blocked `require("debug")` / `os.*` / `io.*` even across `LuaExtension` re-init, added a `32 MiB` bounded allocator + instruction limit hook, and eliminated `qFatal` aborts.
+  - **Strict Offline `MarkdownBrowser` & FreeBSD Parity**: Blocked outbound `http`/`https` requests in Offline Mode, enforced TLS 1.2+ and `10 MiB` image/SVG size caps, replaced `/bin/bash` hardcoding with POSIX `/bin/sh` fallback and safe quoting, and implemented `Q_OS_FREEBSD` / `__FreeBSD__` parity across 6 files.
+  - **Large-File Encoding Seam, Atomic Recovery & Bounded Compute**: Added UTF-8/UTF-16/UTF-32 carry-over across `4 MiB` disk read boundaries, hardened `writeToDisk()` for writable symlinks and short writes, converted `AutosaveRecoveryManager` to `QSaveFile` (`0600` + unique tab UUIDs), replaced the `O(N*M)` diff matrix with bounded iterative Hirschberg LCS, enforced ReDoS guard aborts across all `FindReplaceDialog` operations, added refcounted `TailMonitoringManager` watching, and applied theme-adaptive row contrast in `SearchResultsDock`.
+- **Single-Source Versioning & QA Gates**: Consolidated version metadata in root `VERSION` (`1.5.5`), synchronized `2,536`-entry `0`-unfinished `en`/`id` i18n parity, passed all `32` `SparkNotePadTests` suites (`224` test cases across Release & `ASan+UBSan` + libFuzzer smoke), and achieved `0` issues across `clang-tidy`, `cppcheck`, `flawfinder`, and `trunk check`.
 
 ---
 

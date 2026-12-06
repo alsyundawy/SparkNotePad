@@ -330,6 +330,30 @@ ID_MAP = {
     # Markdown docks & preview
     "Code Copied!": "Kode Disalin!",
     "CODE COPIED!": "KODE DISALIN!",
+    # v1.5.5 Addendum security, diff, regex & tail diagnostics
+    "Multiline or NUL-byte control characters are blocked.": (
+        "Karakter kontrol multibaris atau byte NUL diblokir."
+    ),
+    "Inline shell sub-interpreter execution (-c) is blocked for security.": (
+        "Eksekusi sub-interpreter shell sebaris (-c) diblokir demi keamanan."
+    ),
+    "Unescaped subshell or command substitution is blocked for security.": (
+        "Subshell atau substitusi perintah tanpa escape diblokir demi keamanan."
+    ),
+    "Diff exceeded linear computation budget and was safely bounded.": (
+        "Perbandingan melebihi batas komputasi linier dan dibatasi secara aman."
+    ),
+    "Catastrophic backtracking vulnerability detected: nested quantifiers inside group can hang the application (ReDoS).": (
+        "Terdeteksi kerentanan backtracking katastropik: quantifier bersarang di dalam grup dapat membuat aplikasi macet (ReDoS)."
+    ),
+    "Ambiguous alternation under repetition quantifier can cause exponential backtracking (ReDoS).": (
+        "Alternasi ambigu di bawah quantifier pengulangan dapat menyebabkan backtracking eksponensial (ReDoS)."
+    ),
+    "Monitoring (tail -f) started on %1": "Pemantauan (tail -f) dimulai pada %1",
+    "Tail: File rotated or truncated, reloaded (%1)": (
+        "Tail: Berkas dirotasi atau dipotong, dimuat ulang (%1)"
+    ),
+    "Tail: +%1 lines streamed (%2 bytes)": "Tail: +%1 baris baru dialirkan (%2 byte)",
 }
 
 
@@ -357,17 +381,20 @@ def process_ts_file(filepath, is_id=True):
                     del trans.attrib["type"]
                     updated += 1
             else:
-                # English TS: translation is source text itself (unless numerus="yes")
+                # English TS: translation is source text itself (unless numerus="yes"),
+                # but preserve vanished/obsolete flags so dead entries do not resurrect.
+                if trans.attrib.get("type") in {"vanished", "obsolete"}:
+                    continue
                 if (
                     msg.attrib.get("numerus") == "yes"
                     or len(trans.findall("numerusform")) > 0
                 ):
-                    if "type" in trans.attrib:
+                    if trans.attrib.get("type") == "unfinished":
                         del trans.attrib["type"]
                     trans.text = None
                 else:
                     trans.text = src
-                    if "type" in trans.attrib:
+                    if trans.attrib.get("type") == "unfinished":
                         del trans.attrib["type"]
                 updated += 1
 

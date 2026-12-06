@@ -21,7 +21,7 @@ private slots:
         settings.remove(QStringLiteral("TabColors"));
     }
 
-    void testDefaultPaletteCount() const {
+    static void testDefaultPaletteCount() {
         TabColorManager const manager;
         const auto palette = TabColorManager::paletteColors();
         QCOMPARE(palette.size(), 8);

@@ -44,7 +44,7 @@ private slots:
     }
 
     void testLuaStateLoadsLanguagesAndValidatesCreateLexer() const {
-        LuaState state;
+        const LuaState state;
         state.executeFile(QStringLiteral(":/scripts/init.lua"));
 
         lua_State *const L = state.L;

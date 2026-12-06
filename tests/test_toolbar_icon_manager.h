@@ -306,7 +306,7 @@ private slots:
 
     // NOLINTNEXTLINE(readability-convert-member-functions-to-static)
     void testNewWindowActionUsesPackIconNotLegacyBadge() const {
-        auto *manager = ToolbarIconManager::instance();
+        const auto *manager = ToolbarIconManager::instance();
         QVERIFY(manager->canonicalNameForAction(QStringLiteral("actionNewWindow")) == QStringLiteral("newfile"));
         const QIcon newWinIcon = manager->getActionIcon(QStringLiteral("actionNewWindow"), QStringLiteral("fluentUi"));
         const QIcon newIcon = manager->getActionIcon(QStringLiteral("actionNew"), QStringLiteral("fluentUi"));
@@ -396,8 +396,8 @@ private slots:
 
         // 3. Standalone pure-text menu must NOT receive spacers
         QMenu pureTextMenu;
-        auto *pt1 = pureTextMenu.addAction(QStringLiteral("Only Text 1"));
-        auto *pt2 = pureTextMenu.addAction(QStringLiteral("Only Text 2"));
+        const auto *pt1 = pureTextMenu.addAction(QStringLiteral("Only Text 1"));
+        const auto *pt2 = pureTextMenu.addAction(QStringLiteral("Only Text 2"));
         manager->applyToMenu(&pureTextMenu);
         QVERIFY(pt1->icon().isNull());
         QVERIFY(pt2->icon().isNull());

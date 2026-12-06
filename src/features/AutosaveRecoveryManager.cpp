@@ -19,6 +19,9 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QSaveFile>
+#ifdef Q_OS_UNIX
+#include <sys/stat.h>
+#endif
 
 AutosaveRecoveryManager::AutosaveRecoveryManager(QObject *parent)
     : QObject(parent), m_recoveryDir(defaultRecoveryPath()) {
@@ -38,6 +41,8 @@ QString AutosaveRecoveryManager::defaultRecoveryPath() {
 void AutosaveRecoveryManager::setRecoveryDirectory(const QString &dirPath) {
     m_recoveryDir = dirPath;
     (void)QDir().mkpath(m_recoveryDir);
+    (void)QFile::setPermissions(m_recoveryDir,
+                                QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
 }
 
 const QString &AutosaveRecoveryManager::recoveryDirectory() const {
@@ -50,14 +55,19 @@ QString AutosaveRecoveryManager::sanitizeKey(const QString &raw) {
 }
 
 QString AutosaveRecoveryManager::saveSnapshot(const QString &originalPath, const QString &title, const QString &content,
-                                              qint64 cursorPosition) const {
+                                              qint64 cursorPosition, const QString &draftKey) const {
     const QDir dir(m_recoveryDir);
     if (!dir.exists()) {
         (void)dir.mkpath(QStringLiteral("."));
     }
+    (void)QFile::setPermissions(m_recoveryDir,
+                                QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
 
     const bool isUntitled = originalPath.isEmpty();
-    const QString identifier = isUntitled ? title : originalPath;
+    QString identifier = isUntitled ? title : originalPath;
+    if (!draftKey.isEmpty()) {
+        identifier = draftKey;
+    }
     const QString fileName = QStringLiteral("draft_%1.json").arg(sanitizeKey(identifier));
     QString targetPath = dir.filePath(fileName);
 
@@ -71,15 +81,23 @@ QString AutosaveRecoveryManager::saveSnapshot(const QString &originalPath, const
 
     const QByteArray data = QJsonDocument(obj).toJson(QJsonDocument::Compact);
 
-    if (QFile file(targetPath); file.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
-        (void)file.write(data);
-        file.flush();
-        file.close();
-        file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
-        return targetPath;
+    QSaveFile saveFile(targetPath);
+    saveFile.setDirectWriteFallback(false);
+    if (!saveFile.open(QIODevice::WriteOnly)) {
+        return QString();
     }
-
-    return QString();
+#ifdef Q_OS_UNIX
+    ::fchmod(saveFile.handle(), S_IRUSR | S_IWUSR);
+#endif
+    if (saveFile.write(data) != data.size()) {
+        saveFile.cancelWriting();
+        return QString();
+    }
+    if (!saveFile.commit()) {
+        return QString();
+    }
+    (void)QFile::setPermissions(targetPath, QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+    return targetPath;
 }
 
 void AutosaveRecoveryManager::removeSnapshot(const QString &identifier) const {

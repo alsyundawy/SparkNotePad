@@ -8,7 +8,7 @@ SparkNotePad dirancang untuk memadukan kecepatan eksekusi editor teks native C++
 
 Jantung penyuntingan SparkNotePad ditenagai oleh mesin Scintilla 5.7.0 dan pemroses sintaksis Lexilla 5.6.0:
 
-- **Dukungan Sintaksis Luas:** Pewarnaan sintaksis untuk lebih dari 80 bahasa pemrograman, format konfigurasi, dan markup (C/C++, Rust, Python, Go, TypeScript, JSON, YAML, Markdown, SQL, Shell, HTML/CSS, Lua, dan lainnya).
+- **Dukungan Sintaksis Luas:** Pewarnaan sintaksis untuk **139 lexer resmi Lexilla 5.6.0** (**181 profil bahasa Lua**), format konfigurasi, dan markup (C/C++, Rust, Python, Go, TypeScript, JSON, YAML, Markdown, SQL, Shell, HTML/CSS, Lua, Zig, Cangjie, dan lainnya).
 - **Deteksi Encoding Cerdas:** Mengintegrasikan pustaka `uchardet` untuk mendeteksi secara instan set karakter UTF-8, UTF-16, ISO-8859, Windows-1252, hingga Shift-JIS tanpa risiko teks rusak (_garbled text_).
 - **Indikator Garis & Lipatan Kode (Code Folding):** Visualisasi blok fungsi, struktur percabangan, dan penanda indentasi yang memudahkan penjelajahan berkas kode yang panjang.
 
@@ -60,7 +60,7 @@ SparkNotePad menyertakan dialog visual perbandingan berkas bawaan (`FileDiffDial
 
 ---
 
-## 7. Rangkaian Menu Tools Gaya Notepad++
+## 6. Rangkaian Menu Tools Gaya Notepad++
 
 SparkNotePad v1.3.9 menyatukan utilitas pengembang tingkat lanjut ke dalam menu utama **Tools**:
 
@@ -72,7 +72,7 @@ SparkNotePad v1.3.9 menyatukan utilitas pengembang tingkat lanjut ke dalam menu 
 
 ---
 
-## 8. Tombol Plus (+) pada Tab & Pratinjau dalam Tab (v1.3.9)
+## 7. Tombol Plus (+) pada Tab & Pratinjau dalam Tab (v1.3.9)
 
 - **Tombol Plus Bilah Tab**: Tombol `+` terintegrasi di samping bilah tab untuk membuka dokumen baru secara instan dengan satu klik.
 - **Pratinjau Markdown dalam Tab**: Klik kanan tab `.md` menyediakan opsi pratinjau langsung di dalam tab editor dengan gaya resmi GitHub tanpa harus membuka jendela luar. Dilengkapi antrean unduhan asinkron sehingga lencana daring dan gambar remote ditampilkan secara utuh saat terhubung ke internet.
@@ -81,20 +81,20 @@ SparkNotePad v1.3.9 menyatukan utilitas pengembang tingkat lanjut ke dalam menu 
 
 ---
 
-## 9. Skalabilitas Universal High-DPI, Retina & Multi-Monitor (v1.3.9)
+## 8. Skalabilitas Universal High-DPI, Retina & Multi-Monitor (v1.3.9)
 
 - **Rendering Font Teroptimasi LCD**: Mengaktifkan `SC_EFF_QUALITY_LCD_OPTIMIZED` dan double-buffered drawing (`setBufferedDraw(true)`) demi ketajaman teks maksimal pada layar MacBook Retina (Apple Silicon & Intel), layar 4K/5K/6K eksternal, dan resolusi generik 1366×768 / 1080p.
 - **Adaptasi Skala Otomatis**: Menghitung ulang metrik font dan geometri canvas seketika saat terjadi perubahan rasio piksel atau perpindahan layar (`DevicePixelRatioChange` dan `ScreenChangeInternal`).
 
 ---
 
-## 10. Koleksi Lengkap 139 Lexer Lexilla 5.6.0 (181 Profil Lua)
+## 9. Koleksi Lengkap 139 Lexer Lexilla 5.6.0 (181 Profil Lua)
 
 SparkNotePad mengadopsi seluruh **139 lexer resmi Lexilla 5.6.0** ke dalam **181 profil bahasa Lua teraudit**, mencakup bahasa modern dan klasik seperti AsciiDoc, BibTeX, Bicep, Cangjie, Clojure, Crystal, Elixir, GDScript, GLSL, HLSL, JSON5, LLVM IR, Mojo, Nix, OCaml, Raku, Solidity, SystemVerilog, Typst, WebAssembly, WGSL, dan Zig.
 
 ---
 
-## 11. Tab Khusus Preferensi & Ergonomi Menu Desktop
+## 10. Tab Khusus Preferensi & Ergonomi Menu Desktop
 
 - **Tab Themes & Toolbar (Tab 3)**: Menggabungkan konfigurasi tema visual, penggeser transparansi jendela, interval `tail -f`, proteksi penempatan multi-layar, serta manajer 28 paket ikon toolbar dengan kartu deskripsi elegan, ukuran dinamis 16x16 hingga 64x64, pratinjau langsung, dan pemuat paket eksternal.
 - **Tab Custom Toolbar Config (Tab 4)**: Editor visual bilah alat terintegrasi langsung dalam Preferensi (`CustomizeToolbarWidget`) lengkap dengan filter pencarian, tambah/hapus aksi, pengurutan tombol, pemisah kustom, dan hot-reload instan.
@@ -102,7 +102,7 @@ SparkNotePad mengadopsi seluruh **139 lexer resmi Lexilla 5.6.0** ke dalam **181
 
 ---
 
-## 12. Peningkatan Mesin Inti v1.3.9 & Pengemasan Handal
+## 11. Peningkatan Mesin Inti v1.3.9 & Pengemasan Handal
 
 - **Inti Resmi Scintilla 5.6.9 & Lexilla 5.5.5**: Akselerasi kueri posisi baris awal, peningkatan kapasitas buffer lexeme 40-byte, pemetaan kategori Unicode 17, dan pengerasan keamanan memori pada seluruh lexer.
 - **Pewarnaan Sintaksis Markdown Front-Matter**: Dukungan pewarnaan bawaan untuk pembatas metadata (`---`, `+++`, `{}`), kunci atribut, dan nilai payload pada `src/languages/markdown.lua`.
@@ -227,12 +227,16 @@ SparkNotePad v1.4.5 menghadirkan 12 fitur pilar utama:
 - **Lokalisasi Penuh Bahasa Indonesia & Inggris (i18n)**:
   - Cakupan terjemahan 100% tuntas untuk Bahasa Indonesia (`SparkNotePad_id.ts`, 2.347 entri) dan Bahasa Inggris (`SparkNotePad_en.ts`, 2.376 entri) dengan 0 entri unfinished, terkompilasi langsung ke pustaka biner `.qm`.
 
-## 16. Pembaruan Engine Inti v1.5.5 (`Scintilla 5.7.0` / `Lexilla 5.6.0`), 139 Lexer & Integritas Rilis
+## 16. Pembaruan Engine Inti v1.5.5 (`Scintilla 5.7.0` / `Lexilla 5.6.0`), 139 Lexer & Addendum Keamanan Lintas-OS
 
 - **Pembaruan Engine Terpin**: Sinkronisasi `Scintilla 5.7.0` dan `Lexilla 5.6.0` (terverifikasi SHA-256 melalui `cmake/pins.cmake`), mempertahankan Lua `5.5.1` ter-patch (#1–#4) serta perbaikan UB `strncpy-param-overlap` pada `LexDMIS.cxx` (`thirdparty/PATCHES.md`).
 - **139 Lexer & 181 Profil Teraudit**: Perbaikan 16 ketidaksesuaian `L.lexer` lama dan penambahan 52 profil bahasa yang hilang (`tools/gate_profiles.py --min 125`), lengkap dengan batas keyword aman (`0..8`) dan dukungan substyle opt-in.
 - **Stabilitas Gaya Simbolik (`SCE_*`)**: Penambahan `src/StyleNames.h` (`2.211` konstanta), `migrations/style-id-map-1.5.5.json` (`0` regresi ID numerik dibanding `v1.5.0`), dan helper `LexerStyleHelper`.
-- **Sumber Tunggal Versi & Gerbang Kualitas**: Konsolidasi versi di berkas `VERSION` (`1.5.5`), tabel metadata Lua read-only `sparknotepad.*`, cakupan terjemahan `en`/`id` `2.530` entri (`0` unfinished), kelulusan penuh `28` suite `SparkNotePadTests` (`ASan+UBSan` + libFuzzer smoke), serta `0` peringatan di `clang-tidy`, `cppcheck`, dan `flawfinder`.
+- **Addendum v1.5.5 — Penguatan Keamanan, Stabilitas & Paritas Lintas-OS (`ADD-155-01`..`ADD-155-10`)**:
+  - **Sandbox Lua `5.5.1` Ketat & Panic Non-Fatal**: Membatasi `package.searchers` ke resource QRC, memblokir `require("debug")` / `os.*` / `io.*` bahkan sesudah reinisialisasi `LuaExtension`, menegakkan alokator terbatas `32 MiB` + hook batas instruksi, dan menghapus `qFatal`.
+  - **Strict Offline `MarkdownBrowser` & Paritas FreeBSD**: Memblokir request `http`/`https` saat mode offline aktif, menegakkan TLS 1.2+ serta batas gambar/SVG `10 MiB`, mengganti hardcode `/bin/bash` ke fallback POSIX `/bin/sh` + quoting aman, serta menghadirkan paritas `Q_OS_FREEBSD` di 6 berkas sumber.
+  - **Keamanan Seam `4 MiB`, Pemulihan Atomik & Komputasi Terbatas**: Menambahkan carry-over UTF-8/UTF-16/UTF-32 lintas batas pembacaan `4 MiB`, memperkuat `writeToDisk()` terhadap symlink & short write, memigrasikan `AutosaveRecoveryManager` ke `QSaveFile` (`0600` + UUID unik), mengganti matriks diff `O(N*M)` dengan Hirschberg LCS iteratif berbatas, membatalkan pencarian/ganti berisiko ReDoS di `FindReplaceDialog`, menambah watcher `TailMonitoringManager` refcounted, dan menyelaraskan kontras warna `SearchResultsDock`.
+- **Sumber Tunggal Versi & Gerbang Kualitas**: Konsolidasi versi di berkas `VERSION` (`1.5.5`), cakupan terjemahan `en`/`id` `2.536` entri (`0` unfinished), kelulusan penuh `32` suite `SparkNotePadTests` (`224` kasus uji pada Release & `ASan+UBSan` + libFuzzer smoke), serta `0` isu pada `clang-tidy`, `cppcheck`, `flawfinder`, dan `trunk check`.
 
 ---
 

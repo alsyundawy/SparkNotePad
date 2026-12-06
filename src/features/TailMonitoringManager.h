@@ -5,7 +5,7 @@
  * Implements Monitoring / Tail Mode (tail -f).
  * Adapted from Notepad++ and Notepad4 monitoring architectures.
  * Provides live disk monitoring, zero-modal log streaming, atomic chunk appending,
- * and automatic scrolling for log files.
+ * refcounted directory watchers, and automatic scrolling for log files.
  *
  * SparkNotePad is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -16,13 +16,15 @@
 #ifndef TAILMONITORINGMANAGER_H
 #define TAILMONITORINGMANAGER_H
 
-#include <QObject>
-#include <QString>
 #include <QDateTime>
-#include <QMap>
-#include <QPointer>
-#include <QTimer>
 #include <QFileSystemWatcher>
+#include <QHash>
+#include <QMap>
+#include <QObject>
+#include <QPointer>
+#include <QSet>
+#include <QString>
+#include <QTimer>
 
 class ScintillaNext;
 
@@ -30,8 +32,12 @@ class TailMonitoringManager : public QObject {
     Q_OBJECT
 
 public:
+    static constexpr int kMaxWatchedPaths = 64;
+    static constexpr int kRearmDelayMs = 175;
+
     struct MonitoredDocState {
         QString filePath;
+        QString parentDir;
         qint64 lastSize{0};
         QDateTime lastModified;
         bool wasReadOnly{false};
@@ -60,6 +66,9 @@ public:
 
     void forceCheck(ScintillaNext *editor);
 
+    [[nodiscard]] int monitoredFileWatchCount() const;
+    [[nodiscard]] int monitoredDirectoryWatchCount() const;
+
 signals:
     void monitoringStateChanged(const ScintillaNext *editor, bool isMonitoring);
     void fileTailed(ScintillaNext *editor, qint64 bytesAdded, int newLines);
@@ -69,17 +78,26 @@ signals:
 private slots:
     void onHeartbeatTimer();
     void onFileSystemChanged(const QString &path);
+    void onDirectoryChanged(const QString &dirPath);
+    void onRearmWatchesTimeout();
     void onEditorDestroyed(const QObject *obj);
 
 private:
     explicit TailMonitoringManager(QObject *parent = nullptr);
+    void acquireWatch(const QString &filePath, const QString &dirPath);
+    void releaseWatch(const QString &filePath, const QString &dirPath);
+    void detachMonitoredEditor(ScintillaNext *editor, bool restoreReadOnly);
     void checkEditorFile(ScintillaNext *editor);
 
     static TailMonitoringManager *s_instance;
 
     QMap<ScintillaNext *, MonitoredDocState> m_monitored;
+    QHash<QString, int> m_watchedFileRefs;
+    QHash<QString, int> m_watchedDirRefs;
+    QSet<QString> m_pendingRearmDirs;
     QFileSystemWatcher *m_fileWatcher;
     QTimer *m_timer;
+    QTimer *m_rearmTimer;
 
     int m_pollIntervalMs{750};
     bool m_readOnlyLock{true};

@@ -7,11 +7,14 @@
  */
 
 #include <QObject>
-#include <QTest>
+#include <QTcpServer>
+#include <QTcpSocket>
 #include <QTextBrowser>
-#include <QFile>
+#include <QTest>
 #include "utils/MarkdownPreviewEnhancer.h"
 #include "utils/MarkdownThemeManager.h"
+#include "utils/NetworkSecurityPolicy.h"
+#include "widgets/MarkdownBrowser.h"
 
 class TestMarkdownPreviewEnhancer : public QObject {
     Q_OBJECT
@@ -437,5 +440,30 @@ private slots:
         // Verify closest anchor for line 5954
         const int anchor5954 = MarkdownPreviewEnhancer::findClosestAnchorLine(5954);
         QVERIFY(anchor5954 > 0 && anchor5954 <= 5954);
+    }
+
+    // NOLINTNEXTLINE(readability-convert-member-functions-to-static)
+    void testOfflineModeBlocksRemoteImageRequests() {
+        QTcpServer server;
+        QVERIFY(server.listen(QHostAddress::LocalHost, 0));
+        int incomingCount = 0;
+        QObject::connect(&server, &QTcpServer::newConnection, &server, [&server, &incomingCount] {
+            ++incomingCount;
+            while (auto *sock = server.nextPendingConnection()) {
+                sock->close();
+                sock->deleteLater();
+            }
+        });
+
+        const bool prevOffline = NetworkSecurityPolicy::isOfflineModeEnabled();
+        NetworkSecurityPolicy::setOfflineModeEnabled(true);
+
+        MarkdownBrowser browser;
+        const QUrl blockedUrl(QStringLiteral("http://127.0.0.1:%1/remote.png").arg(server.serverPort()));
+        (void)browser.loadResource(QTextDocument::ImageResource, blockedUrl);
+        QTest::qWait(120);
+
+        NetworkSecurityPolicy::setOfflineModeEnabled(prevOffline);
+        QCOMPARE(incomingCount, 0);
     }
 };

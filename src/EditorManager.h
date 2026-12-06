@@ -25,6 +25,7 @@
 #ifndef EDITORMANAGER_H
 #define EDITORMANAGER_H
 
+#include <QMutableListIterator>
 #include <QObject>
 #include <QPointer>
 
@@ -43,7 +44,10 @@ public:
     ScintillaNext *getEditorByFilePath(const QString &filePath);
 
     void manageEditor(ScintillaNext *editor);
-    QList<QPointer<ScintillaNext>> getEditors();
+    QList<QPointer<ScintillaNext>> getEditors() {
+        purgeOldEditorPointers();
+        return editors;
+    }
 
 signals:
     void editorCreated(ScintillaNext *editor);
@@ -58,7 +62,14 @@ private:
     void setupUrlDecoratorConnections();
     void setupFeatureDecoratorConnections();
     void setupLineSpacingConnections();
-    void purgeOldEditorPointers();
+    void purgeOldEditorPointers() {
+        QMutableListIterator it(editors);
+        while (it.hasNext()) {
+            if (it.next().isNull()) {
+                it.remove();
+            }
+        }
+    }
     static int detectEOLMode(const ScintillaNext *editor);
 
     QList<QPointer<ScintillaNext>> editors;

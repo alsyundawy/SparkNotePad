@@ -332,16 +332,16 @@ void LuaConsoleDock::runCurrentCommand() {
     Sci_TextRange tr;
     tr.chrg.cpMin = 0;
     tr.chrg.cpMax = input->length();
-    tr.lpstrText = new char[(2 * (tr.chrg.cpMax - tr.chrg.cpMin)) + 2];  // See documentation
-    input->send(SCI_GETSTYLEDTEXT, 0, (sptr_t)&tr);
+    const sptr_t span = std::max<sptr_t>(0, tr.chrg.cpMax - tr.chrg.cpMin);
+    QByteArray styledBuffer(static_cast<qsizetype>((2 * span) + 2), '\0');
+    tr.lpstrText = styledBuffer.data();
+    input->send(SCI_GETSTYLEDTEXT, 0, reinterpret_cast<sptr_t>(&tr));
 
     output->documentEnd();
     output->setReadOnly(false);
-    output->addStyledText(2 * (tr.chrg.cpMax - tr.chrg.cpMin), tr.lpstrText);
+    output->addStyledText(2 * span, styledBuffer.constData());
 
     writeToOutput("\r\n");
-
-    delete[] tr.lpstrText;
 
     newLastLine = static_cast<int>(output->lineCount());
 
@@ -350,8 +350,7 @@ void LuaConsoleDock::runCurrentCommand() {
         output->marginSetStyle(i - 1, STYLE_LINENUMBER);
     }
 
-    // NOLINTNEXTLINE(performance-no-int-to-ptr)
-    QString const text(reinterpret_cast<const char *>(input->characterPointer()));
+    const QString text = QString::fromUtf8(input->getText(input->length() + 1));
     historyAdd(text);
 
     input->clearAll();
@@ -359,7 +358,8 @@ void LuaConsoleDock::runCurrentCommand() {
     input->marginSetText(0, ">");
     input->marginSetStyle(0, STYLE_LINENUMBER);
 
-    LuaExtension::OnExecute(text.toLatin1().constData());
+    const QByteArray utf8Command = text.toUtf8();
+    LuaExtension::OnExecute(utf8Command.constData());
 }
 
 bool LuaConsoleDock::eventFilter(QObject *obj, QEvent *event) {

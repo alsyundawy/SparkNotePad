@@ -63,6 +63,7 @@ public:
 
     // Helper
     static QString getSelectedOrCurrentWord(ScintillaNext *editor);
+    static QString posixShellExecutable();
 };
 
 #endif  // EXTERNALTOOLMANAGER_H

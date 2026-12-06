@@ -31,6 +31,10 @@ set(TEST_HEADERS
     test_substyles_keywords.h
     test_invariants_v155.h
     test_lexer_matrix.h
+    test_external_tool_security.h
+    test_local_mcp_server.h
+    test_encoding_seam_diff.h
+    test_tail_monitoring.h
 )
 
 set(TEST_SOURCES
@@ -42,6 +46,9 @@ set(TEST_SOURCES
     ${CMAKE_SOURCE_DIR}/src/features/ClosedTabsManager.cpp
     ${CMAKE_SOURCE_DIR}/src/features/TabColorManager.cpp
     ${CMAKE_SOURCE_DIR}/src/features/AutosaveRecoveryManager.cpp
+    ${CMAKE_SOURCE_DIR}/src/features/TailMonitoringManager.cpp
+    ${CMAKE_SOURCE_DIR}/src/docks/SearchResultsDock.cpp
+    ${CMAKE_SOURCE_DIR}/src/SearchResultHighlighterDelegate.cpp
     ${CMAKE_SOURCE_DIR}/src/features/DocumentExportManager.cpp
     ${CMAKE_SOURCE_DIR}/src/features/DeveloperToolsEngine.cpp
     ${CMAKE_SOURCE_DIR}/src/features/CorrespondingFileSwitcher.cpp
@@ -67,7 +74,25 @@ set(TEST_SOURCES
     ${CMAKE_SOURCE_DIR}/src/SparkTransferManager.cpp
     ${CMAKE_SOURCE_DIR}/src/PosixFileInspector.cpp
     ${CMAKE_SOURCE_DIR}/src/utils/EncodingDetector.cpp
+    ${CMAKE_SOURCE_DIR}/src/utils/FileTimeUtils.cpp
+    ${CMAKE_SOURCE_DIR}/src/utils/ConfigIntegrityGuard.cpp
+    ${CMAKE_SOURCE_DIR}/src/utils/ExternalToolManager.cpp
+    ${CMAKE_SOURCE_DIR}/src/utils/NetworkSecurityPolicy.cpp
+    ${CMAKE_SOURCE_DIR}/src/utils/RegexSafetyEngine.cpp
+    ${CMAKE_SOURCE_DIR}/src/utils/MyersDiffEngine.cpp
+    ${CMAKE_SOURCE_DIR}/src/widgets/MarkdownBrowser.cpp
+    ${CMAKE_SOURCE_DIR}/src/features/LocalMcpServer.cpp
+    ${CMAKE_SOURCE_DIR}/src/Finder.cpp
+    ${CMAKE_SOURCE_DIR}/src/RangeAllocator.cpp
+    ${CMAKE_SOURCE_DIR}/src/UndoAction.cpp
+    ${CMAKE_SOURCE_DIR}/src/ScintillaCommenter.cpp
+    ${CMAKE_SOURCE_DIR}/src/SelectionTracker.cpp
+    ${CMAKE_SOURCE_DIR}/src/ScintillaNext.cpp
     ${CMAKE_SOURCE_DIR}/src/QRegexSearch.cpp
+    ${CMAKE_SOURCE_DIR}/src/IFaceTable.cpp
+    ${CMAKE_SOURCE_DIR}/src/IFaceTableMixer.cpp
+    ${CMAKE_SOURCE_DIR}/src/SciIFaceTable.cpp
+    ${CMAKE_SOURCE_DIR}/src/LuaExtension.cpp
     ${CMAKE_SOURCE_DIR}/src/LuaState.cpp
     TestLuaSandbox.cpp
 )
@@ -83,6 +108,9 @@ target_include_directories(SparkNotePadTests PRIVATE
     ${CMAKE_BINARY_DIR}/generated
     ${CMAKE_SOURCE_DIR}/src
     ${CMAKE_SOURCE_DIR}/src/utils
+    ${CMAKE_SOURCE_DIR}/src/features
+    ${CMAKE_SOURCE_DIR}/src/docks
+    ${CMAKE_SOURCE_DIR}/src/widgets
     ${CMAKE_SOURCE_DIR}/thirdparty/lua/src
     ${CMAKE_SOURCE_DIR}/thirdparty/uchardet/src
     ${CMAKE_SOURCE_DIR}/thirdparty/scintilla/include

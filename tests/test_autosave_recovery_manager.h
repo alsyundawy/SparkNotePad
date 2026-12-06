@@ -82,4 +82,35 @@ private slots:
         manager.clearSnapshots();
         QCOMPARE(manager.recoverableSnapshots().size(), 0);
     }
+
+    void testMultipleUntitledDraftsWithSameNameDoNotCollide() const {
+        QTemporaryDir const tempDir;
+        QVERIFY(tempDir.isValid());
+
+        AutosaveRecoveryManager manager;
+        manager.setRecoveryDirectory(tempDir.path());
+
+#ifndef Q_OS_WIN
+        const auto dirPerms = QFileInfo(tempDir.path()).permissions();
+        QVERIFY(!(dirPerms & QFileDevice::ReadGroup));
+        QVERIFY(!(dirPerms & QFileDevice::WriteGroup));
+        QVERIFY(!(dirPerms & QFileDevice::ReadOther));
+        QVERIFY(!(dirPerms & QFileDevice::WriteOther));
+#endif
+
+        const QString snapA = manager.saveSnapshot(QString(), QStringLiteral("new 1"), QStringLiteral("tab A body"), 3,
+                                                   QStringLiteral("tab-uuid-alpha"));
+        const QString snapB = manager.saveSnapshot(QString(), QStringLiteral("new 1"), QStringLiteral("tab B body"), 7,
+                                                   QStringLiteral("tab-uuid-beta"));
+        QVERIFY(!snapA.isEmpty());
+        QVERIFY(!snapB.isEmpty());
+        QVERIFY(snapA != snapB);
+
+        const auto snaps = manager.recoverableSnapshots();
+        QCOMPARE(snaps.size(), 2);
+
+        manager.removeSnapshot(QStringLiteral("tab-uuid-alpha"));
+        QCOMPARE(manager.recoverableSnapshots().size(), 1);
+        QCOMPARE(manager.recoverableSnapshots().first().content, QStringLiteral("tab B body"));
+    }
 };

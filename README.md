@@ -168,7 +168,7 @@ A deliberate and conscious decision was made to establish SparkNotePad as an ind
 - [Official GitHub Wiki & Documentation Hub](#-official-github-wiki--documentation-hub)
 - [Overview & Value Proposition](#overview--value-proposition)
 - [Key Features & Capabilities Matrix](#key-features--capabilities-matrix)
-- [Curated 25 Developer Theme Families](#curated-25-developer-theme-families)
+- [Curated 26 Developer Theme Families (76 Themes)](#curated-26-developer-theme-families-76-themes)
 - [System Architecture & Component Topology](#system-architecture--component-topology)
 - [Downloads & Artifact Catalogs](#downloads--artifact-catalogs)
 - [macOS Gatekeeper & Quarantine Removal](#macos-gatekeeper--quarantine-removal)
@@ -210,7 +210,7 @@ Where modern desktop text editors frequently consume upwards of 500 MB of RAM si
 2. **Minimal Memory Footprint**: Idle Resident Set Size (RSS) stays **under 35 MB**, allowing hundreds of documents to remain open simultaneously without system degradation.
 3. **Instant Launch Time**: Cold launch latency is **under 200 milliseconds**, making it optimal for quick log inspection, configuration file edits, or daily coding sessions.
 4. **Telemetry-Free & 100% Offline**: SparkNotePad contains zero user analytics, tracking beacons, or unsolicited network activity. Cryptographic routines and script evaluations run strictly on the local machine.
-5. **Universal Multi-Platform Support**: Natively compiled for macOS (Apple Silicon M1/M2/M3/M4 and Intel x86_64) as well as major Linux distributions (Ubuntu, Debian, Fedora, Arch Linux).
+5. **Universal Multi-Platform Support**: Natively compiled for macOS (Apple Silicon M1/M2/M3/M4 and Intel x86_64), major Linux distributions (Ubuntu, Debian, Fedora, Arch Linux), and FreeBSD 13.x–15.x (KDE Plasma 6 & XFCE).
 
 ---
 
@@ -278,9 +278,9 @@ Where modern desktop text editors frequently consume upwards of 500 MB of RAM si
 
 ---
 
-## Curated 25 Developer Theme Families
+## Curated 26 Developer Theme Families (76 Themes)
 
-SparkNotePad includes a comprehensive built-in theme manager ([`ThemeManager.cpp`](src/features/ThemeManager.cpp)) providing 25 professional developer theme suites:
+SparkNotePad includes a comprehensive built-in theme manager ([`ThemeManager.cpp`](src/features/ThemeManager.cpp)) providing 76 WCAG-audited themes across 26 families (25 curated developer suites + SparkNotePad Default):
 
 ```text
 Catppuccin   Dracula      Tokyo Night   Nord         One Dark
@@ -309,7 +309,7 @@ Andromeda    Nightfox     Cobalt2       Alabaster    Tomorrow
 │              ▼                                  ▼                      │
 │  ┌──────────────────────────────────────────────────────────────────┐  │
 │  │                     Modular Feature Controllers                  │  │
-│  │  - ThemeManager             (25 Developer Theme Families)        │  │
+│  │  - ThemeManager             (76 Themes / 26 Families)          │  │
 │  │  - CryptoManager            (AES-256-CBC + HMAC-SHA256)          │  │
 │  │  - TailMonitoringManager    (Debounced Background tail -f)       │  │
 │  │  - ScreenDisplayManager     (Multi-Monitor & Retina Geometry)    │  │
@@ -447,10 +447,11 @@ trunk check -n -j 2
 
 Full chronological release history is documented in [CHANGELOG.md](CHANGELOG.md).
 
-### [v1.5.5] — Scintilla 5.7.0 & Lexilla 5.6.0 Engine Upgrade, 139 Verified Lexers / 181 Profiles, Symbolic `SCE_*` Style Layer & Release Integrity (2026-12-06)
+### [v1.5.5] — Scintilla 5.7.0 & Lexilla 5.6.0 Engine Upgrade, 139 Verified Lexers / 181 Profiles, Symbolic `SCE_*` Style Layer & Security/Cross-OS Hardening Addendum (2026-12-06)
 
 - Upgraded vendored `Scintilla 5.7.0` & `Lexilla 5.6.0` (retaining patched `Lua 5.5.1`) with pinned SHA-256 provenance (`cmake/pins.cmake`) and `LexDMIS.cxx` ASan UB patch (`thirdparty/PATCHES.md`).
-- Audited `181` Lua language profiles covering all `139` Lexilla lexers, added `src/StyleNames.h` (`2,211` `SCE_*` symbols), bounded `KEYWORDSET_MAX = 8`, opt-in substyles, single-source `VERSION = 1.5.5`, CycloneDX SBOM, `2,530`-entry `0`-unfinished bilingual i18n parity, and ASan/UBSan + libFuzzer smoke verification.
+- Audited `181` Lua language profiles covering all `139` Lexilla lexers, added `src/StyleNames.h` (`2,211` `SCE_*` symbols), bounded `KEYWORDSET_MAX = 8`, opt-in substyles, single-source `VERSION = 1.5.5`, CycloneDX SBOM, `2,536`-entry `0`-unfinished bilingual i18n parity, and uniform `16x16` menu icon alignment.
+- **v1.5.5 Addendum (`ADD-155-01`..`ADD-155-10`)**: Sealed Lua `5.5.1` sandbox (`lua_newstate` 32 MiB allocator, instruction hook, non-fatal panic, `require` locked to QRC resources), enforced strict offline/TLS/`10 MiB` caps in `MarkdownBrowser`, replaced `/bin/bash` hardcoding with POSIX `/bin/sh` fallback + quoting + `Q_OS_FREEBSD` parity across 6 files, added constant-time token validation & `1 MiB` bounds in `LocalMcpServer` (kept uninstantiated until `v1.6.0`), implemented `4 MiB` UTF-8/UTF-16/UTF-32 seam carry-over & symlink-safe `writeToDisk()`, converted `AutosaveRecoveryManager` to atomic `QSaveFile` (`0600` + per-tab UUID), replaced `O(N*M)` diff matrix with bounded iterative Hirschberg LCS, enforced ReDoS abort across all `FindReplaceDialog` actions, added refcounted `TailMonitoringManager` watching, fixed `SearchResultsDock` theme contrast, and verified `32` test suites (`224` test cases) + `0`-issue `clang-tidy`/`cppcheck`/`trunk check`.
 
 ### [v1.5.0] — Full Developer Tools Suite (JSON/XML/HTML/CSS/JS, Encryption, JWT, Radix), Re-Architected Menus, GitHub Primer Markdown Preview & View Enhancements (2026-11-19)
 
@@ -735,7 +736,7 @@ Yes. Thanks to Scintilla's segmented buffer architecture and 64-bit line indexin
 
 ### Does SparkNotePad support macOS and Linux Dark Mode?
 
-Yes. SparkNotePad automatically syncs with system-wide light/dark appearance preferences, and offers 75 curated developer themes via the Themes menu.
+Yes. SparkNotePad automatically syncs with system-wide light/dark appearance preferences, and offers 76 curated developer themes (across 26 families) via the Themes menu while keeping the primary `#mainToolBar` permanently dark (`#21252b`).
 
 ---
 

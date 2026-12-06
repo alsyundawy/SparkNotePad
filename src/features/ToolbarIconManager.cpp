@@ -1361,6 +1361,7 @@ bool actionHasAssociatedToolBar(const QAction *action) {
                                [](const QObject *obj) { return qobject_cast<const QToolBar *>(obj) != nullptr; });
 }
 
+#ifdef Q_OS_MACOS
 bool isNativeMenubarMenu(const QMenu *menu) {
     if (!menu || QCoreApplication::testAttribute(Qt::AA_DontUseNativeMenuBar)) {
         return false;
@@ -1398,6 +1399,7 @@ bool isNativeMenubarMenu(const QMenu *menu) {
     }
     return false;
 }
+#endif
 
 bool canUseSpacerOnAction(const QAction *act, const QMenu *menu, bool &nativeCached, bool &nativeValid) {
     if (!act->isCheckable()) {

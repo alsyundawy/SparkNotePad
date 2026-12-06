@@ -61,4 +61,5 @@ private:
 
     static constexpr int s_maxCacheEntries = 256;
     static constexpr int s_maxConcurrentDownloads = 16;
+    static constexpr qint64 s_maxRemoteImageBytes = 10LL * 1024LL * 1024LL;
 };

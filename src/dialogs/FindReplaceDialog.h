@@ -99,7 +99,7 @@ private slots:
 private:
     QString findString() const;
     void performFind(SearchDirection direction);
-    void prepareToPerformSearch(bool isReplace = false);
+    [[nodiscard]] bool prepareToPerformSearch(bool isReplace = false);
     void loadSettings();
     void saveSettings() const;
 

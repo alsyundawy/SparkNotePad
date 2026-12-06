@@ -12,6 +12,7 @@
  */
 
 #include "MarkdownBrowser.h"
+#include "../utils/NetworkSecurityPolicy.h"
 #include "sparknotepad/version.h"
 #include <QAbstractTextDocumentLayout>
 #include <QFile>
@@ -41,11 +42,11 @@ QByteArray normalizeSvgForRendering(const QByteArray &data) {
     svg.replace(QStringLiteral("font-family=\"Verdana,Geneva,DejaVu Sans,sans-serif\""),
                 QStringLiteral("font-family=\"'Helvetica Neue', Helvetica, Arial, sans-serif\""));
 
-    static const QRegularExpression textTagRegex(QStringLiteral(R"(<text\b([^>]*?)>)"),
+    static const QRegularExpression textTagRegex(QStringLiteral("<text\\b([^>]*?)>"),
                                                  QRegularExpression::CaseInsensitiveOption);
-    static const QRegularExpression transformScaleRegex(QStringLiteral(R"(\s*transform\s*=\s*["']scale\(0?\.1\)["'])"),
-                                                        QRegularExpression::CaseInsensitiveOption);
-    static const QRegularExpression numAttrRegex(QStringLiteral(R"(\b(x|y|textLength)\s*=\s*["']([0-9.]+)["'])"),
+    static const QRegularExpression transformScaleRegex(
+        QStringLiteral("\\s*transform\\s*=\\s*[\"']scale\\(0?\\.1\\)[\"']"), QRegularExpression::CaseInsensitiveOption);
+    static const QRegularExpression numAttrRegex(QStringLiteral("\\b(x|y|textLength)\\s*=\\s*[\"']([0-9.]+)[\"']"),
                                                  QRegularExpression::CaseInsensitiveOption);
 
     auto matchIt = textTagRegex.globalMatch(svg);
@@ -176,12 +177,25 @@ QImage MarkdownBrowser::renderSvgFileToImage(const QString &filePath, qreal devi
     if (!file.open(QIODevice::ReadOnly)) {
         return QImage();
     }
-    const QByteArray rawData = file.readAll();
+    if (file.size() > s_maxRemoteImageBytes) {
+        return QImage();
+    }
+    const QByteArray rawData = file.read(s_maxRemoteImageBytes);
     file.close();
     return renderSvgToImage(rawData, devicePixelRatio);
 }
 
 void MarkdownBrowser::fetchRemoteImage(const QUrl &url) {
+    if (NetworkSecurityPolicy::isOfflineModeEnabled()) {
+        m_downloadQueue.clear();
+        return;
+    }
+
+    if (!NetworkSecurityPolicy::isSafeUriScheme(url)) {
+        m_failedUrls.insert(url);
+        return;
+    }
+
     if (m_pendingUrls.contains(url) || m_failedUrls.contains(url)) {
         return;
     }
@@ -196,6 +210,8 @@ void MarkdownBrowser::fetchRemoteImage(const QUrl &url) {
     m_pendingUrls.insert(url);
 
     QNetworkRequest request(url);
+    NetworkSecurityPolicy::applySecureTlsConfiguration(request);
+    request.setTransferTimeout(15000);
     request.setHeader(QNetworkRequest::UserAgentHeader,
                       QStringLiteral("SparkNotePad/%1 (%2; %3; Scintilla/%4)")
                           .arg(QStringLiteral(APP_VERSION), QSysInfo::kernelType(), QSysInfo::currentCpuArchitecture(),
@@ -203,10 +219,26 @@ void MarkdownBrowser::fetchRemoteImage(const QUrl &url) {
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
 
     QNetworkReply *reply = m_networkManager->get(request);
+    connect(reply, &QNetworkReply::metaDataChanged, this, [reply] {
+        bool ok = false;
+        const qint64 contentLen = reply->header(QNetworkRequest::ContentLengthHeader).toLongLong(&ok);
+        if (ok && contentLen > s_maxRemoteImageBytes) {
+            reply->abort();
+        }
+    });
+    connect(reply, &QNetworkReply::downloadProgress, this, [reply](qint64 bytesReceived, qint64 bytesTotal) {
+        if (bytesReceived > s_maxRemoteImageBytes || bytesTotal > s_maxRemoteImageBytes) {
+            reply->abort();
+        }
+    });
     connect(reply, &QNetworkReply::finished, this, [this, reply, url] { handleImageReply(reply, url); });
 }
 
 void MarkdownBrowser::processDownloadQueue() {
+    if (NetworkSecurityPolicy::isOfflineModeEnabled()) {
+        m_downloadQueue.clear();
+        return;
+    }
     while (!m_downloadQueue.isEmpty() && m_pendingUrls.size() < s_maxConcurrentDownloads) {
         const QUrl nextUrl = m_downloadQueue.dequeue();
         if (!m_imageCache.contains(nextUrl) && !m_failedUrls.contains(nextUrl) && !m_pendingUrls.contains(nextUrl)) {
@@ -218,17 +250,17 @@ void MarkdownBrowser::processDownloadQueue() {
 void MarkdownBrowser::handleImageReply(QNetworkReply *reply, const QUrl &url) {
     m_pendingUrls.remove(url);
 
-    if (reply->error() != QNetworkReply::NoError) {
+    if (reply->error() != QNetworkReply::NoError || NetworkSecurityPolicy::isOfflineModeEnabled()) {
         m_failedUrls.insert(url);
         reply->deleteLater();
         processDownloadQueue();
         return;
     }
 
-    const QByteArray data = reply->readAll();
+    const QByteArray data = reply->read(s_maxRemoteImageBytes + 1);
     reply->deleteLater();
 
-    if (data.isEmpty()) {
+    if (data.isEmpty() || data.size() > s_maxRemoteImageBytes) {
         m_failedUrls.insert(url);
         processDownloadQueue();
         return;
@@ -284,6 +316,10 @@ QVariant MarkdownBrowser::loadResource(int type, const QUrl &name) {
         if (scheme == QStringLiteral("http") || scheme == QStringLiteral("https")) {
             if (const auto it = m_imageCache.constFind(name); it != m_imageCache.constEnd()) {
                 return QVariant::fromValue(*it);
+            }
+
+            if (NetworkSecurityPolicy::isOfflineModeEnabled()) {
+                return QVariant();
             }
 
             if (!m_failedUrls.contains(name)) {

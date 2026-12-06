@@ -505,6 +505,42 @@
       "platform": "Linux Fedora / RHEL (.rpm ARM64 aarch64, Qt 6.12)",
       "arch": "arm64"
     },
+    "freebsd": {
+      "open-url": "https://github.com/alsyundawy/SparkNotePad/releases/latest",
+      "latest-version": "1.5.5",
+      "download-url": "https://github.com/alsyundawy/SparkNotePad/releases/tag/v1.5.5",
+      "changelog": "https://github.com/alsyundawy/SparkNotePad/releases/tag/v1.5.5",
+      "mandatory": true,
+      "mandatory-update": true,
+      "force-update": true,
+      "minimum-supported-version": "1.5.5",
+      "platform": "FreeBSD 13.x–15.x (KDE Plasma 6 / XFCE Native Build)",
+      "arch": "amd64"
+    },
+    "freebsd-x64": {
+      "open-url": "https://github.com/alsyundawy/SparkNotePad/releases/latest",
+      "latest-version": "1.5.5",
+      "download-url": "https://github.com/alsyundawy/SparkNotePad/releases/tag/v1.5.5",
+      "changelog": "https://github.com/alsyundawy/SparkNotePad/releases/tag/v1.5.5",
+      "mandatory": true,
+      "mandatory-update": true,
+      "force-update": true,
+      "minimum-supported-version": "1.5.5",
+      "platform": "FreeBSD 13.x–15.x amd64 (KDE Plasma 6 / XFCE)",
+      "arch": "x86_64"
+    },
+    "freebsd-arm64": {
+      "open-url": "https://github.com/alsyundawy/SparkNotePad/releases/latest",
+      "latest-version": "1.5.5",
+      "download-url": "https://github.com/alsyundawy/SparkNotePad/releases/tag/v1.5.5",
+      "changelog": "https://github.com/alsyundawy/SparkNotePad/releases/tag/v1.5.5",
+      "mandatory": true,
+      "mandatory-update": true,
+      "force-update": true,
+      "minimum-supported-version": "1.5.5",
+      "platform": "FreeBSD 13.x–15.x aarch64 (KDE Plasma 6 / XFCE)",
+      "arch": "arm64"
+    },
     "script-default-editor-mac": {
       "open-url": "https://github.com/alsyundawy/SparkNotePad/releases/latest",
       "latest-version": "1.5.5",

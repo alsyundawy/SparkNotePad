@@ -131,9 +131,9 @@ int main(int argc, char *argv[]) {
 #ifdef Q_OS_MACOS
         defaultGuiFont.setFamilies({"SF Pro Text", ".AppleSystemUIFont", "Helvetica Neue", "Arial", "sans-serif"});
         defaultGuiFont.setPointSize(12);
-#elif defined(Q_OS_LINUX)
+#elif defined(Q_OS_LINUX) || defined(Q_OS_FREEBSD)
         defaultGuiFont.setFamilies(
-            {"Inter", "Ubuntu", "Roboto", "Segoe UI", "DejaVu Sans", "Liberation Sans", "sans-serif"});
+            {"Inter", "Ubuntu", "Roboto", "Liberation Sans", "DejaVu Sans", "Noto Sans", "Segoe UI", "sans-serif"});
         defaultGuiFont.setPointSize(10);
 #else
         defaultGuiFont.setFamilies({"Segoe UI", "Arial", "sans-serif"});

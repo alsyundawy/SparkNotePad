@@ -50,7 +50,16 @@ QFileDevice::FileError writeToDisk(const QByteArray &data, const QString &path, 
                                    const QString &encoding) {
     qInfo(Q_FUNC_INFO);
 
-    const QFileInfo targetInfo(path);
+    QFileInfo targetInfo(path);
+    QString writeTarget = path;
+    if (targetInfo.isSymLink()) {
+        if (const QString canonical = targetInfo.canonicalFilePath();
+            !canonical.isEmpty() && QFile::exists(canonical)) {
+            writeTarget = canonical;
+            targetInfo.setFile(writeTarget);
+        }
+    }
+
     const QString dirPath = targetInfo.dir().absolutePath();
     const QString fileName = targetInfo.fileName();
     const QString tempPath = QDir(dirPath).filePath(QStringLiteral(".%1.sparktmp").arg(fileName));
@@ -59,7 +68,7 @@ QFileDevice::FileError writeToDisk(const QByteArray &data, const QString &path, 
 
 #ifdef Q_OS_UNIX
     struct stat origStat{};
-    const bool origExists = (::stat(QFile::encodeName(path).constData(), &origStat) == 0);
+    const bool origExists = (::stat(QFile::encodeName(writeTarget).constData(), &origStat) == 0);
 #endif
 
     QFile tempFile(tempPath);
@@ -71,16 +80,23 @@ QFileDevice::FileError writeToDisk(const QByteArray &data, const QString &path, 
 
 #ifdef Q_OS_UNIX
     // Enforce 0600 owner-only permissions on temporary file
-    fchmod(tempFile.handle(), S_IRUSR | S_IWUSR);
+    ::fchmod(tempFile.handle(), S_IRUSR | S_IWUSR);
 #endif
 
-    if (tempFile.write(encodedData) == -1) {
-        qWarning("writeToDisk() failed writing to temp file %s: %s", qPrintable(tempPath),
-                 qPrintable(tempFile.errorString()));
-        const QFileDevice::FileError err = tempFile.error();
-        tempFile.close();
-        QFile::remove(tempPath);
-        return err;
+    qint64 totalWritten = 0;
+    while (totalWritten < encodedData.size()) {
+        const qint64 chunkWritten =
+            tempFile.write(encodedData.constData() + totalWritten, encodedData.size() - totalWritten);
+        if (chunkWritten <= 0) {
+            qWarning("writeToDisk() failed writing to temp file %s: %s", qPrintable(tempPath),
+                     qPrintable(tempFile.errorString()));
+            const QFileDevice::FileError err =
+                (tempFile.error() != QFileDevice::NoError) ? tempFile.error() : QFileDevice::WriteError;
+            tempFile.close();
+            QFile::remove(tempPath);
+            return err;
+        }
+        totalWritten += chunkWritten;
     }
 
     tempFile.flush();
@@ -93,20 +109,31 @@ QFileDevice::FileError writeToDisk(const QByteArray &data, const QString &path, 
     tempFile.close();
 
 #ifdef Q_OS_UNIX
-    if (::rename(QFile::encodeName(tempPath).constData(), QFile::encodeName(path).constData()) != 0) {
-        QFile::remove(path);
-        if (!QFile::rename(tempPath, path)) {
-            qWarning("writeToDisk() atomic rename failed for %s", qPrintable(path));
+    if (::rename(QFile::encodeName(tempPath).constData(), QFile::encodeName(writeTarget).constData()) != 0) {
+        qWarning("writeToDisk() atomic rename failed for %s (preserving existing target)", qPrintable(writeTarget));
+        QFile::remove(tempPath);
+        return QFileDevice::WriteError;
+    }
+#else
+    const QString backupPath = QDir(dirPath).filePath(QStringLiteral(".%1.sparkbak").arg(fileName));
+    const bool hadExisting = QFile::exists(writeTarget);
+    if (hadExisting) {
+        QFile::remove(backupPath);
+        if (!QFile::rename(writeTarget, backupPath)) {
             QFile::remove(tempPath);
             return QFileDevice::WriteError;
         }
     }
-#else
-    QFile::remove(path);
-    if (!tempFile.rename(path)) {
-        qWarning("writeToDisk() failed to rename %s to %s", qPrintable(tempPath), qPrintable(path));
+    if (!tempFile.rename(writeTarget)) {
+        if (hadExisting) {
+            QFile::rename(backupPath, writeTarget);
+        }
+        qWarning("writeToDisk() failed to rename %s to %s", qPrintable(tempPath), qPrintable(writeTarget));
         QFile::remove(tempPath);
         return QFileDevice::WriteError;
+    }
+    if (hadExisting) {
+        QFile::remove(backupPath);
     }
 #endif
 
@@ -719,17 +746,17 @@ bool ScintillaNext::readFromDisk(QFile &file) {
     fileEncoding = det.encoding;
 
     QByteArray chunk;
+    QByteArray carryOver;
     qint64 bytesRead = 0;
     bool first_read = true;
 
     do {
         chunk.resize(CHUNK_SIZE);
         bytesRead = file.read(chunk.data(), CHUNK_SIZE);
-        chunk.resize(bytesRead);
-
         if (bytesRead <= 0) {
             break;
         }
+        chunk.resize(bytesRead);
 
         int offset = 0;
         if (first_read) {
@@ -737,11 +764,25 @@ bool ScintillaNext::readFromDisk(QFile &file) {
             offset = det.bomLength;
         }
 
-        const QByteArray rawChunk = (offset > 0) ? chunk.mid(offset) : chunk;
-        const QByteArray utf8 = EncodingDetector::decodeToUtf8(rawChunk, fileEncoding, BomType::None);
+        QByteArray rawChunk = (offset > 0) ? chunk.mid(offset) : chunk;
+        if (!carryOver.isEmpty()) {
+            rawChunk.prepend(carryOver);
+            carryOver.clear();
+        }
 
-        appendText(utf8.size(), utf8.constData());
+        const bool isFinalChunk = file.atEnd() || (bytesRead < CHUNK_SIZE);
+        carryOver = EncodingDetector::extractIncompleteTail(rawChunk, fileEncoding, isFinalChunk);
+
+        if (!rawChunk.isEmpty()) {
+            const QByteArray utf8 = EncodingDetector::decodeToUtf8(rawChunk, fileEncoding, BomType::None);
+            appendText(utf8.size(), utf8.constData());
+        }
     } while (!file.atEnd() && status() == SC_STATUS_OK);
+
+    if (!carryOver.isEmpty() && status() == SC_STATUS_OK) {
+        const QByteArray remUtf8 = EncodingDetector::decodeToUtf8(carryOver, fileEncoding, BomType::None);
+        appendText(remUtf8.size(), remUtf8.constData());
+    }
 
     file.close();
 

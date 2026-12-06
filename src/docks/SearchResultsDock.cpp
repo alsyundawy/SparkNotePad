@@ -22,18 +22,50 @@
  */
 
 #include "ApplicationSettings.h"
-#include "SparkNotePadApplication.h"
 #include "SearchResultHighlighterDelegate.h"
 #include "SearchResultData.h"
 #include "SearchResultsDock.h"
 #include "ScintillaNext.h"
 #include "ui_SearchResultsDock.h"
 
-#include <QKeyEvent>
-#include <QPointer>
-#include <QMenu>
-#include <QShortcut>
+#include <QApplication>
 #include <QClipboard>
+#include <QKeyEvent>
+#include <QMenu>
+#include <QPalette>
+#include <QPointer>
+#include <QShortcut>
+
+namespace {
+enum class SearchRowRole { SearchHeader, FileHeader, LineBadge };
+
+void applyThemeRowColors(QTreeWidgetItem *item, int column, SearchRowRole role, const QPalette &palette) {
+    if (!item) {
+        return;
+    }
+    const bool isDark = palette.color(QPalette::Base).lightness() < 128;
+    QColor bg;
+    QColor fg;
+
+    switch (role) {
+        case SearchRowRole::SearchHeader:
+            bg = isDark ? QColor(QStringLiteral("#263042")) : QColor(232, 232, 255);
+            fg = isDark ? QColor(QStringLiteral("#93c5fd")) : QColor(0, 0, 170);
+            break;
+        case SearchRowRole::FileHeader:
+            bg = isDark ? QColor(QStringLiteral("#1f3328")) : QColor(213, 255, 213);
+            fg = isDark ? QColor(QStringLiteral("#6ee7b7")) : QColor(0, 128, 0);
+            break;
+        case SearchRowRole::LineBadge:
+            bg = isDark ? QColor(QStringLiteral("#2c313a")) : QColor(220, 220, 220);
+            fg = isDark ? QColor(QStringLiteral("#abb2bf")) : QColor(QStringLiteral("#1f2328"));
+            break;
+    }
+
+    item->setBackground(column, QBrush(bg));
+    item->setForeground(column, QBrush(fg));
+}
+}  // namespace
 
 SearchResultsDock::SearchResultsDock(QWidget *parent) : QDockWidget(parent), ui(new Ui::SearchResultsDock) {
     ui->setupUi(this);
@@ -68,15 +100,17 @@ SearchResultsDock::SearchResultsDock(QWidget *parent) : QDockWidget(parent), ui(
 
     ui->treeWidget->setItemDelegate(new SearchResultHighlighterDelegate(ui->treeWidget));
 
-    ApplicationSettings const *settings = qobject_cast<SparkNotePadApplication *>(qApp)->getSettings();
-    auto const updateTreeWidgetFont = [=, this] {
-        QFont const f(settings->fontName(), settings->fontSize());
-        ui->treeWidget->setFont(f);
-        ui->treeWidget->resizeColumnToContents(0);
-    };
-    connect(settings, &ApplicationSettings::fontNameChanged, this, updateTreeWidgetFont);
-    connect(settings, &ApplicationSettings::fontSizeChanged, this, updateTreeWidgetFont);
-    updateTreeWidgetFont();
+    ApplicationSettings const *settings = qApp ? qApp->findChild<ApplicationSettings *>() : nullptr;
+    if (settings) {
+        auto const updateTreeWidgetFont = [this, settings] {
+            QFont const f(settings->fontName(), settings->fontSize());
+            ui->treeWidget->setFont(f);
+            ui->treeWidget->resizeColumnToContents(0);
+        };
+        connect(settings, &ApplicationSettings::fontNameChanged, this, updateTreeWidgetFont);
+        connect(settings, &ApplicationSettings::fontSizeChanged, this, updateTreeWidgetFont);
+        updateTreeWidgetFont();
+    }
 }
 
 SearchResultsDock::~SearchResultsDock() {
@@ -96,8 +130,7 @@ void SearchResultsDock::newSearch(const QString &term) {
     currentSearch = new QTreeWidgetItem();
     ui->treeWidget->insertTopLevelItem(0, currentSearch);
 
-    currentSearch->setBackground(0, QColor(232, 232, 255));
-    currentSearch->setForeground(0, QColor(0, 0, 170));
+    applyThemeRowColors(currentSearch, 0, SearchRowRole::SearchHeader, ui->treeWidget->palette());
     currentSearch->setExpanded(true);
     currentSearch->setFirstColumnSpanned(true);
 
@@ -114,8 +147,7 @@ void SearchResultsDock::newFileEntry(ScintillaNext *editor) {
     currentFile = new QTreeWidgetItem(currentSearch);
     currentFile->setData(0, Qt::UserRole, QVariant::fromValue(editor_pointer));
 
-    currentFile->setBackground(0, QColor(213, 255, 213));
-    currentFile->setForeground(0, QColor(0, 128, 0));
+    applyThemeRowColors(currentFile, 0, SearchRowRole::FileHeader, ui->treeWidget->palette());
     currentFile->setExpanded(true);
     currentFile->setFirstColumnSpanned(true);
 
@@ -129,7 +161,7 @@ void SearchResultsDock::newResultsEntry(const QString &line, int lineNumber, int
 
     // Scintilla internally references line numbers starting at 0, however it needs displayed starting at 1
     item->setText(0, QString::number(lineNumber + 1));
-    item->setBackground(0, QBrush(QColor(220, 220, 220)));
+    applyThemeRowColors(item, 0, SearchRowRole::LineBadge, ui->treeWidget->palette());
     item->setTextAlignment(0, Qt::AlignRight);
 
     item->setData(1, SearchResultData::LineNumber, lineNumber);

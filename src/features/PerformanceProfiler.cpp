@@ -28,6 +28,10 @@
 #include <sys/sysctl.h>
 #elif defined(__linux__)
 #include <unistd.h>
+#elif defined(__FreeBSD__)
+#include <sys/resource.h>
+#include <sys/sysctl.h>
+#include <sys/types.h>
 #endif
 
 PerformanceProfiler::SystemInfo PerformanceProfiler::getSystemInfo() {
@@ -70,6 +74,14 @@ PerformanceProfiler::SystemInfo PerformanceProfiler::getSystemInfo() {
     if (info.cpuModel.isEmpty()) {
         info.cpuModel = info.cpuArchitecture;
     }
+#elif defined(__FreeBSD__)
+    char brand[256] = {0};
+    size_t sz = sizeof(brand);
+    if (sysctlbyname("hw.model", brand, &sz, nullptr, 0) == 0 && brand[0] != '\0') {
+        info.cpuModel = QString::fromUtf8(brand).trimmed();
+    } else {
+        info.cpuModel = info.cpuArchitecture;
+    }
 #else
     info.cpuModel = info.cpuArchitecture;
 #endif
@@ -99,6 +111,11 @@ PerformanceProfiler::MemoryMetrics PerformanceProfiler::getMemoryMetrics() {
             m.rssBytes = rssPages * pageSize;
             m.virtualBytes = vmsPages * pageSize;
         }
+    }
+#elif defined(__FreeBSD__)
+    struct rusage ru{};
+    if (getrusage(RUSAGE_SELF, &ru) == 0) {
+        m.rssBytes = static_cast<qint64>(ru.ru_maxrss) * 1024LL;
     }
 #endif
 

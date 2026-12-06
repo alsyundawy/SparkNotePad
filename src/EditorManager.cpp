@@ -477,22 +477,6 @@ void EditorManager::setupEditor(ScintillaNext *editor) const {
     new HTMLAutoCompleteDecorator(editor);
 }
 
-void EditorManager::purgeOldEditorPointers() {
-    QMutableListIterator it(editors);
-
-    while (it.hasNext()) {
-        QPointer<ScintillaNext> const pointer = it.next();
-        if (pointer.isNull()) {
-            it.remove();
-        }
-    }
-}
-
-QList<QPointer<ScintillaNext>> EditorManager::getEditors() {
-    purgeOldEditorPointers();
-    return editors;
-}
-
 int EditorManager::detectEOLMode(const ScintillaNext *editor) {
     qInfo(Q_FUNC_INFO);
 

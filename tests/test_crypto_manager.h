@@ -130,7 +130,7 @@ private slots:
         QVERIFY(!res3.success);
     }
 
-    void testPasswordStrengthEvaluator() const {
+    static void testPasswordStrengthEvaluator() {
         auto const weak = CryptoManager::evaluatePasswordStrength("12345");
         QVERIFY(weak.score < 50);
 

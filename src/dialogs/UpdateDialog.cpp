@@ -506,6 +506,8 @@ void UpdateDialog::setupUpToDateUi(const QString &curVer) {
     const QString platformName = QStringLiteral("macOS");
 #elif defined(Q_OS_LINUX)
     const QString platformName = QStringLiteral("Linux");
+#elif defined(Q_OS_FREEBSD)
+    const QString platformName = QStringLiteral("FreeBSD");
 #else
     const QString platformName = QStringLiteral("Desktop");
 #endif
@@ -589,6 +591,8 @@ void UpdateDialog::setupUpToDateUi(const QString &curVer) {
     }
 #elif defined(Q_OS_LINUX)
     const QString archStr = QStringLiteral("Linux (%1)").arg(QSysInfo::currentCpuArchitecture());
+#elif defined(Q_OS_FREEBSD)
+    const QString archStr = QStringLiteral("FreeBSD (%1)").arg(QSysInfo::currentCpuArchitecture());
 #elif defined(Q_OS_WIN)
     const QString archStr = QStringLiteral("Windows (%1)").arg(QSysInfo::currentCpuArchitecture());
 #else

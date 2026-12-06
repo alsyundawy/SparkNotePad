@@ -175,26 +175,41 @@ fi
 MIN_ALLOWED_BYTES=31457280 # 30 MB (31,457,280 bytes) per AGENTS.md Rule 3 floor
 MAX_ALLOWED_BYTES=41943040 # 40 MB (41,943,040 bytes) per AGENTS.md Rule 3 ceiling
 
+create_dmg_with_retry() {
+	local format="$1"
+	shift
+	local attempt=1
+	local max_attempts=4
+	local rc=0
+	while ((attempt <= max_attempts)); do
+		if hdiutil create \
+			-volname "${VOL_NAME}" \
+			-srcfolder "${STAGE_DIR}" \
+			-fs "HFS+" \
+			-ov \
+			-format "${format}" \
+			"$@" \
+			"${DMG_OUTPUT}"; then
+			return 0
+		else
+			rc=$?
+		fi
+		if ((attempt < max_attempts)); then
+			echo "[*] Warning: hdiutil create (${format}) failed with exit ${rc} on attempt ${attempt}/${max_attempts}; retrying in 3s..." >&2
+			sleep 3
+		fi
+		((attempt++))
+	done
+	return "${rc}"
+}
+
 echo "[*] Packaging styled lightweight DMG via native hdiutil..."
-hdiutil create \
-	-volname "${VOL_NAME}" \
-	-srcfolder "${STAGE_DIR}" \
-	-fs "HFS+" \
-	-ov \
-	-format UDZO \
-	-imagekey zlib-level=9 \
-	"${DMG_OUTPUT}"
+create_dmg_with_retry "UDZO" -imagekey zlib-level=9
 
 DMG_SIZE_BYTES="$(stat -f%z "${DMG_OUTPUT}" 2>/dev/null || wc -c <"${DMG_OUTPUT}")"
 if ((DMG_SIZE_BYTES > MAX_ALLOWED_BYTES)); then
 	echo "[*] Notice: UDZO image (${DMG_SIZE_BYTES} bytes) exceeds 40MB ceiling. Re-compressing via native UDBZ..."
-	hdiutil create \
-		-volname "${VOL_NAME}" \
-		-srcfolder "${STAGE_DIR}" \
-		-fs "HFS+" \
-		-ov \
-		-format UDBZ \
-		"${DMG_OUTPUT}"
+	create_dmg_with_retry "UDBZ"
 	DMG_SIZE_BYTES="$(stat -f%z "${DMG_OUTPUT}" 2>/dev/null || wc -c <"${DMG_OUTPUT}")"
 fi
 

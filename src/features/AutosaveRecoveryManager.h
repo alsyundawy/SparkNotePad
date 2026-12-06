@@ -44,7 +44,7 @@ public:
     [[nodiscard]] const QString &recoveryDirectory() const;
 
     QString saveSnapshot(const QString &originalPath, const QString &title, const QString &content,
-                         qint64 cursorPosition = 0) const;
+                         qint64 cursorPosition = 0, const QString &draftKey = QString()) const;
     void removeSnapshot(const QString &identifier) const;
     [[nodiscard]] QList<RecoverySnapshot> recoverableSnapshots() const;
     void clearSnapshots() const;

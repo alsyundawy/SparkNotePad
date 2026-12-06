@@ -13,8 +13,9 @@
 #include "TailMonitoringManager.h"
 #include "ScintillaNext.h"
 
-#include <QFileInfo>
+#include <QDir>
 #include <QFile>
+#include <QFileInfo>
 
 TailMonitoringManager *TailMonitoringManager::s_instance = nullptr;
 
@@ -26,11 +27,89 @@ TailMonitoringManager *TailMonitoringManager::instance() {
 }
 
 TailMonitoringManager::TailMonitoringManager(QObject *parent)
-    : QObject(parent), m_fileWatcher(new QFileSystemWatcher(this)), m_timer(new QTimer(this)) {
+    : QObject(parent),
+      m_fileWatcher(new QFileSystemWatcher(this)),
+      m_timer(new QTimer(this)),
+      m_rearmTimer(new QTimer(this)) {
     connect(m_fileWatcher, &QFileSystemWatcher::fileChanged, this, &TailMonitoringManager::onFileSystemChanged);
+    connect(m_fileWatcher, &QFileSystemWatcher::directoryChanged, this, &TailMonitoringManager::onDirectoryChanged);
 
     connect(m_timer, &QTimer::timeout, this, &TailMonitoringManager::onHeartbeatTimer);
     m_timer->setInterval(m_pollIntervalMs);
+
+    m_rearmTimer->setSingleShot(true);
+    m_rearmTimer->setInterval(kRearmDelayMs);
+    connect(m_rearmTimer, &QTimer::timeout, this, &TailMonitoringManager::onRearmWatchesTimeout);
+}
+
+int TailMonitoringManager::monitoredFileWatchCount() const {
+    return static_cast<int>(m_watchedFileRefs.size());
+}
+
+int TailMonitoringManager::monitoredDirectoryWatchCount() const {
+    return static_cast<int>(m_watchedDirRefs.size());
+}
+
+void TailMonitoringManager::acquireWatch(const QString &filePath, const QString &dirPath) {
+    const auto activeWatchTotal = [this] {
+        return static_cast<int>(m_watchedFileRefs.size() + m_watchedDirRefs.size());
+    };
+
+    const int nextFileRef = m_watchedFileRefs.value(filePath, 0) + 1;
+    m_watchedFileRefs.insert(filePath, nextFileRef);
+    if (nextFileRef == 1 && activeWatchTotal() <= kMaxWatchedPaths && QFile::exists(filePath)) {
+        (void)m_fileWatcher->addPath(filePath);
+    }
+
+    if (!dirPath.isEmpty()) {
+        const int nextDirRef = m_watchedDirRefs.value(dirPath, 0) + 1;
+        m_watchedDirRefs.insert(dirPath, nextDirRef);
+        if (nextDirRef == 1 && activeWatchTotal() <= kMaxWatchedPaths && QDir(dirPath).exists()) {
+            (void)m_fileWatcher->addPath(dirPath);
+        }
+    }
+}
+
+void TailMonitoringManager::releaseWatch(const QString &filePath, const QString &dirPath) {
+    if (const int fileRef = m_watchedFileRefs.value(filePath, 0); fileRef <= 1) {
+        m_watchedFileRefs.remove(filePath);
+        (void)m_fileWatcher->removePath(filePath);
+    } else {
+        m_watchedFileRefs.insert(filePath, fileRef - 1);
+    }
+
+    if (!dirPath.isEmpty()) {
+        if (const int dirRef = m_watchedDirRefs.value(dirPath, 0); dirRef <= 1) {
+            m_watchedDirRefs.remove(dirPath);
+            (void)m_fileWatcher->removePath(dirPath);
+        } else {
+            m_watchedDirRefs.insert(dirPath, dirRef - 1);
+        }
+    }
+}
+
+void TailMonitoringManager::detachMonitoredEditor(ScintillaNext *editor, bool restoreReadOnly) {
+    if (!editor || !m_monitored.contains(editor)) {
+        return;
+    }
+
+    const MonitoredDocState state = m_monitored.take(editor);
+    releaseWatch(state.filePath, state.parentDir);
+
+    if (restoreReadOnly && m_readOnlyLock) {
+        editor->setReadOnly(state.wasReadOnly);
+    }
+
+    if (m_monitored.isEmpty()) {
+        m_timer->stop();
+        m_rearmTimer->stop();
+        m_pendingRearmDirs.clear();
+    }
+
+    if (restoreReadOnly) {
+        emit monitoringStateChanged(editor, false);
+        emit statusMessage(tr("Monitoring (tail -f) stopped for %1").arg(QFileInfo(state.filePath).fileName()));
+    }
 }
 
 bool TailMonitoringManager::isMonitoring(const ScintillaNext *editor) const {
@@ -50,15 +129,20 @@ bool TailMonitoringManager::startMonitoring(ScintillaNext *editor) {
         return false;
     }
 
+    if (m_monitored.contains(editor)) {
+        return true;
+    }
+
     const QString filePath = editor->getFilePath();
     if (filePath.isEmpty() || !QFile::exists(filePath)) {
         emit statusMessage(tr("Cannot monitor: File is not saved to disk."));
         return false;
     }
 
-    QFileInfo const info(filePath);
+    const QFileInfo info(filePath);
     MonitoredDocState state;
     state.filePath = filePath;
+    state.parentDir = info.dir().absolutePath();
     state.lastSize = info.size();
     state.lastModified = info.lastModified();
     state.wasReadOnly = editor->readOnly();
@@ -72,7 +156,7 @@ bool TailMonitoringManager::startMonitoring(ScintillaNext *editor) {
     editor->scrollCaret();
 
     m_monitored.insert(editor, state);
-    m_fileWatcher->addPath(filePath);
+    acquireWatch(state.filePath, state.parentDir);
 
     connect(editor, &QObject::destroyed, this, &TailMonitoringManager::onEditorDestroyed, Qt::UniqueConnection);
 
@@ -81,39 +165,12 @@ bool TailMonitoringManager::startMonitoring(ScintillaNext *editor) {
     }
 
     emit monitoringStateChanged(editor, true);
-    emit statusMessage(tr("👁️ Monitoring (tail -f) started on %1").arg(info.fileName()));
+    emit statusMessage(tr("Monitoring (tail -f) started on %1").arg(info.fileName()));
     return true;
 }
 
 void TailMonitoringManager::stopMonitoring(ScintillaNext *editor) {
-    if (!editor || !m_monitored.contains(editor)) {
-        return;
-    }
-
-    auto const state = m_monitored.take(editor);
-
-    bool pathStillUsed = false;
-    for (auto it = m_monitored.constBegin(); it != m_monitored.constEnd(); ++it) {
-        if (it.value().filePath == state.filePath) {
-            pathStillUsed = true;
-            break;
-        }
-    }
-    if (!pathStillUsed) {
-        m_fileWatcher->removePath(state.filePath);
-    }
-
-    if (m_readOnlyLock) {
-        editor->setReadOnly(state.wasReadOnly);
-    }
-
-    if (m_monitored.isEmpty()) {
-        m_timer->stop();
-    }
-
-    emit monitoringStateChanged(editor, false);
-    QFileInfo const info(state.filePath);
-    emit statusMessage(tr("Monitoring (tail -f) stopped for %1").arg(info.fileName()));
+    detachMonitoredEditor(editor, true);
 }
 
 void TailMonitoringManager::stopAll() {
@@ -160,34 +217,50 @@ void TailMonitoringManager::onHeartbeatTimer() {
 
 void TailMonitoringManager::onFileSystemChanged(const QString &path) {
     if (QFile::exists(path)) {
-        m_fileWatcher->addPath(path);
+        (void)m_fileWatcher->addPath(path);
+    } else if (const QString parentDir = QFileInfo(path).dir().absolutePath(); m_watchedDirRefs.contains(parentDir)) {
+        m_pendingRearmDirs.insert(parentDir);
+        m_rearmTimer->start(kRearmDelayMs);
     }
 
-    for (auto it = m_monitored.begin(); it != m_monitored.end(); ++it) {
-        if (it.value().filePath == path) {
-            checkEditorFile(it.key());
+    const auto editors = m_monitored.keys();
+    for (auto *ed : editors) {
+        if (m_monitored.value(ed).filePath == path) {
+            checkEditorFile(ed);
         }
     }
 }
 
+void TailMonitoringManager::onDirectoryChanged(const QString &dirPath) {
+    if (!m_watchedDirRefs.contains(dirPath)) {
+        return;
+    }
+    m_pendingRearmDirs.insert(dirPath);
+    m_rearmTimer->start(kRearmDelayMs);
+}
+
+void TailMonitoringManager::onRearmWatchesTimeout() {
+    const QSet<QString> dirs = m_pendingRearmDirs;
+    m_pendingRearmDirs.clear();
+
+    const QStringList watchedFiles = m_fileWatcher->files();
+    const auto editors = m_monitored.keys();
+    for (auto *ed : editors) {
+        const auto state = m_monitored.value(ed);
+        if (!dirs.isEmpty() && !dirs.contains(state.parentDir)) {
+            continue;
+        }
+        if (QFile::exists(state.filePath) && !watchedFiles.contains(state.filePath) &&
+            static_cast<int>(m_watchedFileRefs.size() + m_watchedDirRefs.size()) <= kMaxWatchedPaths) {
+            (void)m_fileWatcher->addPath(state.filePath);
+        }
+        checkEditorFile(ed);
+    }
+}
+
 void TailMonitoringManager::onEditorDestroyed(const QObject *obj) {
-    const auto *editor = static_cast<const ScintillaNext *>(obj);
-    if (m_monitored.contains(const_cast<ScintillaNext *>(editor))) {
-        auto const state = m_monitored.take(const_cast<ScintillaNext *>(editor));
-        bool pathStillUsed = false;
-        for (auto it = m_monitored.constBegin(); it != m_monitored.constEnd(); ++it) {
-            if (it.value().filePath == state.filePath) {
-                pathStillUsed = true;
-                break;
-            }
-        }
-        if (!pathStillUsed) {
-            m_fileWatcher->removePath(state.filePath);
-        }
-    }
-    if (m_monitored.isEmpty()) {
-        m_timer->stop();
-    }
+    auto *editor = static_cast<ScintillaNext *>(const_cast<QObject *>(obj));
+    detachMonitoredEditor(editor, false);
 }
 
 void TailMonitoringManager::checkEditorFile(ScintillaNext *editor) {
@@ -222,7 +295,7 @@ void TailMonitoringManager::checkEditorFile(ScintillaNext *editor) {
             editor->scrollCaret();
         }
         emit fileRotatedOrTruncated(editor);
-        emit statusMessage(tr("👁️ Tail: File rotated or truncated, reloaded (%1)").arg(info.fileName()));
+        emit statusMessage(tr("Tail: File rotated or truncated, reloaded (%1)").arg(info.fileName()));
         return;
     }
 
@@ -250,7 +323,7 @@ void TailMonitoringManager::checkEditorFile(ScintillaNext *editor) {
             }
 
             emit fileTailed(editor, newBytes.length(), addedLines);
-            emit statusMessage(tr("👁️ Tail: +%1 lines streamed (%2 bytes)").arg(addedLines).arg(newBytes.length()));
+            emit statusMessage(tr("Tail: +%1 lines streamed (%2 bytes)").arg(addedLines).arg(newBytes.length()));
         }
     }
 }

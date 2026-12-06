@@ -485,6 +485,76 @@ bool EncodingDetector::detectUchardet(const QByteArray &data, DetectionResult &r
     return false;
 }
 
+QByteArray EncodingDetector::extractIncompleteTail(QByteArray &chunk, const QString &encodingName, bool isFinalChunk) {
+    if (isFinalChunk || chunk.isEmpty()) {
+        return {};
+    }
+
+    const QString encUpper = encodingName.toUpper();
+    const qsizetype size = chunk.size();
+
+    if (encUpper == QStringLiteral("UTF-8")) {
+        // Scan at most 3 trailing bytes for an incomplete UTF-8 sequence
+        qsizetype leadIdx = size - 1;
+        qsizetype contCount = 0;
+        while (leadIdx >= 0 && contCount < 3 && (static_cast<unsigned char>(chunk.at(leadIdx)) & 0xC0U) == 0x80U) {
+            --leadIdx;
+            ++contCount;
+        }
+        if (leadIdx >= 0 && leadIdx >= size - 3) {
+            const auto leadByte = static_cast<unsigned char>(chunk.at(leadIdx));
+            qsizetype expectedLen = 0;
+            if ((leadByte & 0xE0U) == 0xC0U) {
+                expectedLen = 2;
+            } else if ((leadByte & 0xF0U) == 0xE0U) {
+                expectedLen = 3;
+            } else if ((leadByte & 0xF8U) == 0xF0U) {
+                expectedLen = 4;
+            }
+            const qsizetype availableLen = size - leadIdx;
+            if (expectedLen > 0 && availableLen < expectedLen) {
+                const QByteArray tail = chunk.mid(leadIdx);
+                chunk.truncate(leadIdx);
+                return tail;
+            }
+        }
+        return {};
+    }
+
+    if (encUpper == QStringLiteral("UTF-16LE") || encUpper == QStringLiteral("UTF-16BE")) {
+        const bool isBE = (encUpper == QStringLiteral("UTF-16BE"));
+        const qsizetype odd = size % 2;
+        const qsizetype alignedLen = size - odd;
+        qsizetype cutLen = odd;
+        if (alignedLen >= 2) {
+            const auto b0 = static_cast<unsigned char>(chunk.at(alignedLen - 2));
+            const auto b1 = static_cast<unsigned char>(chunk.at(alignedLen - 1));
+            const auto codeUnit = static_cast<quint16>(isBE ? ((b0 << 8U) | b1) : (b0 | (b1 << 8U)));
+            if (codeUnit >= 0xD800U && codeUnit <= 0xDBFFU) {
+                cutLen += 2;
+            }
+        }
+        if (cutLen > 0 && cutLen < size) {
+            const qsizetype cutStart = size - cutLen;
+            const QByteArray tail = chunk.mid(cutStart);
+            chunk.truncate(cutStart);
+            return tail;
+        }
+        return {};
+    }
+
+    if (encUpper == QStringLiteral("UTF-32LE") || encUpper == QStringLiteral("UTF-32BE")) {
+        const qsizetype rem = size % 4;
+        if (rem > 0 && rem < size) {
+            const QByteArray tail = chunk.mid(size - rem);
+            chunk.truncate(size - rem);
+            return tail;
+        }
+    }
+
+    return {};
+}
+
 QByteArray EncodingDetector::decodeToUtf8(const QByteArray &data, const QString &encodingName,
                                           ScintillaNext::BomType bom, bool *ok) {
     if (ok) {

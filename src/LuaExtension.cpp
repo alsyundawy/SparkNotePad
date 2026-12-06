@@ -30,6 +30,7 @@
 
 #include "Scintilla.h"
 #include "LuaExtension.h"
+#include "LuaState.h"
 
 #include "IFaceTableMixer.h"
 #include "SciIFaceTable.h"
@@ -674,8 +675,15 @@ bool InitGlobalScope() {
 
     ifacemixer.AddIFaceTable(&SciIFaceTable);
 
-    // ...register standard libraries
-    luaL_openlibs(luaState);
+    // Open standard libraries only if the caller provided an uninitialized state,
+    // and ALWAYS re-enforce dangerous API restrictions so SparkNotePad's sandbox cannot be reset.
+    lua_getglobal(luaState, "table");
+    const bool stdlibsPresent = lua_istable(luaState, -1) != 0;
+    lua_pop(luaState, 1);
+    if (!stdlibsPresent) {
+        luaL_openlibs(luaState);
+    }
+    LuaState::restrictDangerousApis(luaState);
 
     // override a library function whose default impl uses stdout
     lua_register(luaState, "print", cf_global_print);
@@ -733,6 +741,7 @@ bool LuaExtension::Finalise() {
 
 bool LuaExtension::RunString(const char *s) {
     if (luaState || InitGlobalScope()) {
+        LuaState::resetExecutionBudget(luaState);
         int status = luaL_loadbuffer(luaState, s, strlen(s), "=File");
 
         if (status == LUA_OK) {
@@ -755,6 +764,7 @@ bool LuaExtension::RunString(const char *s) {
 
 bool LuaExtension::OnExecute(const char *s) {
     if (luaState || InitGlobalScope()) {
+        LuaState::resetExecutionBudget(luaState);
         static bool isFirstLine = true;
         static std::string chunk;
         int status = 0;
