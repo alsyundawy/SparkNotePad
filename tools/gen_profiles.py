@@ -8,6 +8,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 LEXER_LINE_RE = re.compile(r'^(L\.lexer\s*=\s*)"([^"]+)"', re.MULTILINE)
 METADATA_BLOCK_RE = re.compile(
@@ -775,8 +776,8 @@ def update_init_lua_and_qrc(
 
 def write_generated_docs(
     repo_root: Path,
-    manifest: dict[str, object],
-    profiles_summary: list[dict[str, object]],
+    manifest: dict[str, Any],
+    profiles_summary: list[dict[str, Any]],
     check_only: bool,
 ) -> list[str]:
     """Deterministically generate doc/LANGUAGES.md and doc/LEXER_PROPERTIES.md."""
@@ -930,7 +931,7 @@ def main() -> int:
         new_registrations.append((display_name, stem))
 
     # 2. Repair broken L.lexer values, gui4cli missing extensions, and inject metadata block.
-    profiles_summary: list[dict[str, object]] = []
+    profiles_summary: list[dict[str, Any]] = []
     all_lua_paths = sorted(lang_dir.glob("*.lua"))
     for lua_path in all_lua_paths:
         stem = lua_path.stem

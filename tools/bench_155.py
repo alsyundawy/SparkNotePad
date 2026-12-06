@@ -13,13 +13,14 @@ import subprocess  # nosec B404 - controlled benchmark binary execution
 import sys
 import time
 from pathlib import Path
+from typing import Any
 
 RSS_RE = re.compile(r"^\s*(\d+)\s+maximum resident set size", re.MULTILINE)
 
 
 def measure_cmd(
     cmd: list[str], runs: int = 5, env: dict[str, str] | None = None
-) -> dict[str, object]:
+) -> dict[str, Any]:
     """Run command `runs` times via /usr/bin/time -l; return cold/warm latencies and median RSS."""
     latencies_ms: list[float] = []
     rss_kb: list[int] = []
@@ -86,22 +87,24 @@ def main() -> int:
     cand_app = resolve_app_bin(cand_dir)
 
     headless_env = {"QT_QPA_PLATFORM": "offscreen"}
-    results: dict[str, object] = {
+    startup_version: dict[str, dict[str, Any]] = {
+        "v1.5.0": measure_cmd([str(base_app), "--version"], runs=args.runs),
+        "v1.5.5": measure_cmd([str(cand_app), "--version"], runs=args.runs),
+    }
+    unit_suite_full: dict[str, dict[str, Any]] = {
+        "v1.5.0": measure_cmd(
+            [str(base_dir / "tests/SparkNotePadTests")], runs=3, env=headless_env
+        ),
+        "v1.5.5": measure_cmd(
+            [str(cand_dir / "tests/SparkNotePadTests")], runs=3, env=headless_env
+        ),
+    }
+    results: dict[str, Any] = {
         "platform": sys.platform,
         "page_size_bytes": resource.getpagesize(),
         "runs": args.runs,
-        "startup_version": {
-            "v1.5.0": measure_cmd([str(base_app), "--version"], runs=args.runs),
-            "v1.5.5": measure_cmd([str(cand_app), "--version"], runs=args.runs),
-        },
-        "unit_suite_full": {
-            "v1.5.0": measure_cmd(
-                [str(base_dir / "tests/SparkNotePadTests")], runs=3, env=headless_env
-            ),
-            "v1.5.5": measure_cmd(
-                [str(cand_dir / "tests/SparkNotePadTests")], runs=3, env=headless_env
-            ),
-        },
+        "startup_version": startup_version,
+        "unit_suite_full": unit_suite_full,
     }
 
     cand_probe = cand_dir / "tools/lexer_probe"
@@ -113,10 +116,10 @@ def main() -> int:
             results["v1.5.5_lexer_bench"] = json.loads(proc.stdout)
 
     # Report human-readable summary
-    s0 = results["startup_version"]["v1.5.0"]
-    s5 = results["startup_version"]["v1.5.5"]
-    t0 = results["unit_suite_full"]["v1.5.0"]
-    t5 = results["unit_suite_full"]["v1.5.5"]
+    s0 = startup_version["v1.5.0"]
+    s5 = startup_version["v1.5.5"]
+    t0 = unit_suite_full["v1.5.0"]
+    t5 = unit_suite_full["v1.5.5"]
 
     print("=== G10 Performance Benchmark (v1.5.0 Baseline vs v1.5.5 Candidate) ===")
     print("CLI --version (cold / warm median / RSS):")
@@ -131,8 +134,8 @@ def main() -> int:
     )
     print(f"  v1.5.0: median {t0['all_median_ms']} ms / RSS {t0['rss_median_kb']} KB")
     print(f"  v1.5.5: median {t5['all_median_ms']} ms / RSS {t5['rss_median_kb']} KB")
-    if "v1.5.5_lexer_bench" in results:
-        lb = results["v1.5.5_lexer_bench"]
+    lb = results.get("v1.5.5_lexer_bench")
+    if isinstance(lb, dict):
         print("v1.5.5 Lexilla 5.6.0 pure lexer & cycle RSS checks:")
         for key, val in lb.items():
             print(f"  {key}: {val}")

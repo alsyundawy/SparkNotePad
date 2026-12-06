@@ -549,7 +549,7 @@ jobs:
           version: "6.8"
           host: linux
           target: desktop
-          arch: linux_x86_64
+          arch: linux_gcc_64
           modules: qt5compat
           cache: true
 
@@ -609,7 +609,7 @@ jobs:
           version: "6.8"
           host: linux
           target: desktop
-          arch: linux_x86_64
+          arch: linux_gcc_64
           modules: qt5compat
           cache: true
 

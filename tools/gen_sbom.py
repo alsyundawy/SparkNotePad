@@ -9,6 +9,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 PIN_RE = re.compile(r'set\(\s*(SNP_[A-Z0-9_]+)\s+"([^"]+)"\s*\)')
 
@@ -28,7 +29,7 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def build_sbom(repo_root: Path) -> dict[str, object]:
+def build_sbom(repo_root: Path) -> dict[str, Any]:
     """Build CycloneDX 1.5 SBOM dictionary from verified repository pins and files."""
     version = (repo_root / "VERSION").read_text(encoding="utf-8").strip()
     pins = parse_pins(repo_root / "cmake/pins.cmake")

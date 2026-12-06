@@ -233,10 +233,9 @@ def scan_stale_strings(repo_root: Path) -> list[str]:
         for lineno, line in enumerate(text.splitlines(), 1):
             if should_skip_line(rel, line):
                 continue
-            m_app = STALE_APP_RE.search(line)
-            m_eng = STALE_ENGINE_RE.search(line)
-            if m_app or m_eng:
-                token = m_app.group(0) if m_app else m_eng.group(0)
+            matched = STALE_APP_RE.search(line) or STALE_ENGINE_RE.search(line)
+            if matched is not None:
+                token = matched.group(0)
                 hits.append(
                     f"{rel}:{lineno}: stale token {token!r}: {line.strip()[:120]}"
                 )
