@@ -45,7 +45,9 @@ warn() { printf "%b[WARN]%b %s\n" "${YELLOW}" "${NC}" "$*" >&2; }
 err() { printf "%b[ERR ]%b %s\n" "${RED}" "${NC}" "$*" >&2; }
 
 cleanup() {
-	if security list-keychains 2>/dev/null | grep -q "${KEYCHAIN_NAME}"; then
+	local keychains
+	keychains="$(security list-keychains 2>/dev/null || true)"
+	if grep -q "${KEYCHAIN_NAME}" <<<"${keychains}"; then
 		info "Cleaning up temporary keychain..."
 		security default-keychain -s login.keychain 2>/dev/null || true
 		security delete-keychain "${KEYCHAIN_NAME}" 2>/dev/null || true
@@ -162,7 +164,8 @@ if [[ -n ${APP_BUNDLE} ]] && [[ -d ${APP_BUNDLE} ]]; then
 	step "Deep-signing application bundle: ${APP_BUNDLE}..."
 
 	find "${APP_BUNDLE}/Contents" \( -name "*.dylib" -o -name "*.so" -o -type f -perm +111 \) -print0 | while IFS= read -r -d '' binary; do
-		if file "${binary}" | grep -q "Mach-O"; then
+		file_desc="$(file "${binary}" || true)"
+		if grep -q "Mach-O" <<<"${file_desc}"; then
 			codesign --force --verify --verbose=1 \
 				--options runtime \
 				--timestamp \

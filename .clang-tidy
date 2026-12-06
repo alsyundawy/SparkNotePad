@@ -23,5 +23,5 @@ Checks: >
   -readability-function-size,
   -readability-redundant-access-specifiers
 WarningsAsErrors: ''
-HeaderFilterRegex: '^(src/|tests/|.*/SparkNotePad/(src|tests)/).*'
+HeaderFilterRegex: ^(src/|tests/|.*/SparkNotePad/(src|tests)/).*
 FormatStyle: none

@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: "Release Tag (e.g. v1.5.0)"
+        description: Release Tag (e.g. v1.5.5)
         required: false
-        default: "v1.5.0"
+        default: v1.5.5
 
 permissions:
   contents: write
@@ -154,7 +154,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          PROJECT_VER=$(grep -E "set\(APP_VERSION" CMakeLists.txt | cut -d'"' -f2)
+          PROJECT_VER=$(tr -d '[:space:]' < VERSION)
           if [ -n "${{ inputs.tag_name }}" ]; then
             TAG="${{ inputs.tag_name }}"
           elif [ "${{ github.ref_type }}" = "tag" ]; then
@@ -294,7 +294,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          PROJECT_VER=$(grep -E "set\(APP_VERSION" CMakeLists.txt | cut -d'"' -f2)
+          PROJECT_VER=$(tr -d '[:space:]' < VERSION)
           if [ -n "${{ inputs.tag_name }}" ]; then
             TAG="${{ inputs.tag_name }}"
           elif [ "${{ github.ref_type }}" = "tag" ]; then
@@ -456,7 +456,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          PROJECT_VER=$(grep -E "set\(APP_VERSION" CMakeLists.txt | cut -d'"' -f2)
+          PROJECT_VER=$(tr -d '[:space:]' < VERSION)
           if [ -n "${{ inputs.tag_name }}" ]; then
             TAG="${{ inputs.tag_name }}"
           elif [ "${{ github.ref_type }}" = "tag" ]; then
@@ -620,7 +620,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          PROJECT_VER=$(grep -E "set\(APP_VERSION" CMakeLists.txt | cut -d'"' -f2)
+          PROJECT_VER=$(tr -d '[:space:]' < VERSION)
           if [ -n "${{ inputs.tag_name }}" ]; then
             TAG="${{ inputs.tag_name }}"
           elif [ "${{ github.ref_type }}" = "tag" ]; then
@@ -667,7 +667,7 @@ jobs:
       - name: Resolve Release Tag
         shell: bash
         run: |
-          PROJECT_VER=$(grep -E "set\(APP_VERSION" CMakeLists.txt | cut -d'"' -f2)
+          PROJECT_VER=$(tr -d '[:space:]' < VERSION)
           if [ -n "${{ inputs.tag_name }}" ]; then
             TAG="${{ inputs.tag_name }}"
           elif [ "${{ github.ref_type }}" = "tag" ]; then

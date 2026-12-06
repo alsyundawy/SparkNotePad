@@ -1,15 +1,21 @@
+import importlib
 import sys
 from pathlib import Path
 
-# Ensure Scintilla scripts directory is in python search path
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 _SCINTILLA_SCRIPTS_DIR = _REPO_ROOT / "thirdparty" / "scintilla" / "scripts"
-if str(_SCINTILLA_SCRIPTS_DIR) not in sys.path:
-    sys.path.insert(0, str(_SCINTILLA_SCRIPTS_DIR))
 
-import Face  # type: ignore
-import FileGenerator  # type: ignore
-import HFacer  # type: ignore
+
+def _load_scintilla_modules():
+    scripts_path = str(_SCINTILLA_SCRIPTS_DIR)
+    if scripts_path not in sys.path:
+        sys.path.insert(0, scripts_path)
+    return (
+        importlib.import_module("Face"),
+        importlib.import_module("FileGenerator"),
+        importlib.import_module("HFacer"),
+    )
+
 
 DEAD_VALUES = {
     "INDIC_CONTAINER",
@@ -41,7 +47,9 @@ def _resolve_enum_value_name(f, value_name, prefix_matched):
     return name_without_prefix
 
 
-def _generate_single_enum(f, name, value_prefixes):
+def _generate_single_enum(f, name, value_prefixes, face_mod=None):
+    if face_mod is None:
+        face_mod, _, _ = _load_scintilla_modules()
     prefixes = value_prefixes.split()
     lines = ["", f"enum class {name} {{"]
 
@@ -55,7 +63,7 @@ def _generate_single_enum(f, name, value_prefixes):
         if prefix_matched:
             v_enum = f.features[value_name]
             name_no_prefix = _resolve_enum_value_name(f, value_name, prefix_matched)
-            pascal_name = Face.PascalCase(name_no_prefix)
+            pascal_name = face_mod.PascalCase(name_no_prefix)
             lines.append(f"    {pascal_name} = {v_enum['Value']},")
 
     lines.append("};")
@@ -63,7 +71,7 @@ def _generate_single_enum(f, name, value_prefixes):
     return lines
 
 
-def h_enumerations(f):
+def h_enumerations(f, face_mod=None):
     out = []
     for name in f.order:
         v = f.features[name]
@@ -72,7 +80,7 @@ def h_enumerations(f):
             and v["FeatureType"] == "enu"
             and name != "Lexer"
         ):
-            out.extend(_generate_single_enum(f, name, v["Value"]))
+            out.extend(_generate_single_enum(f, name, v["Value"], face_mod=face_mod))
 
     out.append("\t")
     out.append("\tenum class Notification {")
@@ -86,13 +94,16 @@ def h_enumerations(f):
 
 
 def regenerate_all(root):
+    face_mod, file_generator_mod, hfacer_mod = _load_scintilla_modules()
     scintilla_dir = root / "thirdparty" / "scintilla"
-    HFacer.RegenerateAll(scintilla_dir, False)
+    hfacer_mod.RegenerateAll(scintilla_dir, False)
 
-    f = Face.Face()
+    f = face_mod.Face()
     f.ReadFromFile(scintilla_dir / "include" / "Scintilla.iface")
     output_header = root / "src" / "ScintillaEnums.h"
-    FileGenerator.Regenerate(output_header, "/* ", h_messages(f) + h_enumerations(f))
+    file_generator_mod.Regenerate(
+        output_header, "/* ", h_messages(f) + h_enumerations(f, face_mod=face_mod)
+    )
 
 
 # Backwards compatibility aliases

@@ -10,10 +10,11 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+SNP_VERSION="$(tr -d '[:space:]' <"${REPO_ROOT}/VERSION" 2>/dev/null || echo "1.5.5")"
 
 # Input parameters
 APP_DIR="${1:-${REPO_ROOT}/build/install/SparkNotePad.app}"
-DMG_OUTPUT="${2:-${REPO_ROOT}/build/SparkNotePad-v1.5.0-x64.dmg}"
+DMG_OUTPUT="${2:-${REPO_ROOT}/build/SparkNotePad-v${SNP_VERSION}-x64.dmg}"
 VOL_NAME="${3:-SparkNotePad}"
 
 # Ensure absolute paths
@@ -117,16 +118,18 @@ rm -rf "${STAGE_DIR}/SparkNotePad.app/Contents/Frameworks/QtPdf.framework" \
 
 # Safe removal of QtOpenGL.framework: only prune if no bundle component links to it
 if [[ -d "${STAGE_DIR}/SparkNotePad.app/Contents/Frameworks/QtOpenGL.framework" ]]; then
-	if ! otool -L "${STAGE_DIR}/SparkNotePad.app/Contents/MacOS/SparkNotePad" \
+	otool_gl_out="$(otool -L "${STAGE_DIR}/SparkNotePad.app/Contents/MacOS/SparkNotePad" \
 		"${STAGE_DIR}/SparkNotePad.app/Contents/Frameworks/"* \
-		"${STAGE_DIR}/SparkNotePad.app/Contents/PlugIns/platforms/"* 2>/dev/null | grep -q "QtOpenGL"; then
+		"${STAGE_DIR}/SparkNotePad.app/Contents/PlugIns/platforms/"* 2>/dev/null || true)"
+	if ! grep -q "QtOpenGL" <<<"${otool_gl_out}"; then
 		rm -rf "${STAGE_DIR}/SparkNotePad.app/Contents/Frameworks/QtOpenGL.framework"
 	fi
 fi
 
 # Ensure @executable_path/../Frameworks LC_RPATH exists and strip binaries (per AGENTS.md Rule 3)
 if [[ -f "${STAGE_DIR}/SparkNotePad.app/Contents/MacOS/SparkNotePad" ]]; then
-	if ! otool -l "${STAGE_DIR}/SparkNotePad.app/Contents/MacOS/SparkNotePad" 2>/dev/null | grep -q "@executable_path/../Frameworks"; then
+	rpath_out="$(otool -l "${STAGE_DIR}/SparkNotePad.app/Contents/MacOS/SparkNotePad" 2>/dev/null || true)"
+	if ! grep -q "@executable_path/../Frameworks" <<<"${rpath_out}"; then
 		install_name_tool -add_rpath "@executable_path/../Frameworks" "${STAGE_DIR}/SparkNotePad.app/Contents/MacOS/SparkNotePad" 2>/dev/null || true
 	fi
 	strip -x "${STAGE_DIR}/SparkNotePad.app/Contents/MacOS/SparkNotePad" 2>/dev/null || true
@@ -219,7 +222,8 @@ fi
 # Strict background & layout integrity gate
 VERIFY_MOUNT="$(mktemp -d /tmp/sparknotepad-verify-mount.XXXXXX)"
 if hdiutil attach "${DMG_OUTPUT}" -mountpoint "${VERIFY_MOUNT}" -nobrowse >/dev/null 2>&1; then
-	if ! strings "${VERIFY_MOUNT}/.DS_Store" | grep -q "backgroundImageAlias"; then
+	ds_strings="$(strings "${VERIFY_MOUNT}/.DS_Store" || true)"
+	if ! grep -q "backgroundImageAlias" <<<"${ds_strings}"; then
 		hdiutil detach "${VERIFY_MOUNT}" -force >/dev/null 2>&1 || true
 		rm -rf "${VERIFY_MOUNT}"
 		echo "[-] FATAL ERROR: Built DMG .DS_Store is missing backgroundImageAlias! Background image was lost." >&2

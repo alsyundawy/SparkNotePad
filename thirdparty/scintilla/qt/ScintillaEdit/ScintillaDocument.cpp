@@ -6,6 +6,7 @@
 #include <cstdint>
 
 #include <stdexcept>
+#include <compare>
 #include <string_view>
 #include <vector>
 #include <map>
@@ -49,6 +50,7 @@ using namespace Scintilla::Internal;
 
 class WatcherHelper : public DocWatcher {
     ScintillaDocument *owner;
+
 public:
     explicit WatcherHelper(ScintillaDocument *owner_);
 
@@ -61,8 +63,7 @@ public:
     void NotifyGroupCompleted(Document *doc, void *userData) noexcept override;
 };
 
-WatcherHelper::WatcherHelper(ScintillaDocument *owner_) : owner(owner_) {
-}
+WatcherHelper::WatcherHelper(ScintillaDocument *owner_) : owner(owner_) {}
 
 void WatcherHelper::NotifyModifyAttempt(Document *, void *) {
     emit owner->modify_attempt();
@@ -77,12 +78,11 @@ void WatcherHelper::NotifyModified(Document *, DocModification mh, void *) {
     if (!mh.text)
         length = 0;
     QByteArray ba = QByteArray::fromRawData(mh.text, length);
-    emit owner->modified(mh.position, static_cast<int>(mh.modificationType), ba, length,
-			 mh.linesAdded, mh.line, static_cast<int>(mh.foldLevelNow), static_cast<int>(mh.foldLevelPrev));
+    emit owner->modified(mh.position, static_cast<int>(mh.modificationType), ba, length, mh.linesAdded, mh.line,
+                         static_cast<int>(mh.foldLevelNow), static_cast<int>(mh.foldLevelPrev));
 }
 
-void WatcherHelper::NotifyDeleted(Document *, void *) noexcept {
-}
+void WatcherHelper::NotifyDeleted(Document *, void *) noexcept {}
 
 void WatcherHelper::NotifyStyleNeeded(Document *, void *, Sci::Position endPos) {
     emit owner->style_needed(endPos);
@@ -96,10 +96,10 @@ void WatcherHelper::NotifyGroupCompleted(Document *, void *) noexcept {
     // Needed to satisfy protocol. May implement an event in future.
 }
 
-ScintillaDocument::ScintillaDocument(QObject *parent, void *pdoc_) :
-    QObject(parent), pdoc(static_cast<Scintilla::IDocumentEditable *>(pdoc_)), docWatcher(nullptr) {
+ScintillaDocument::ScintillaDocument(QObject *parent, void *pdoc_)
+    : QObject(parent), pdoc(static_cast<Scintilla::IDocumentEditable *>(pdoc_)), docWatcher(nullptr) {
     if (!pdoc) {
-	pdoc = new Document(DocumentOption::Default);
+        pdoc = new Document(DocumentOption::Default);
     }
     docWatcher = new WatcherHelper(this);
     Document *doc = static_cast<Document *>(pdoc);

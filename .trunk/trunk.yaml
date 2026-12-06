@@ -30,7 +30,7 @@ lint:
           batch: true
       environment:
         - name: PATH
-          list: ["/Users/alsyundawy/Library/FlyEnv/env/node/bin", "${env.PATH}"]
+          list: [/Users/alsyundawy/Library/FlyEnv/env/node/bin, "${env.PATH}"]
       suggest_if: files_present
       known_good_version: 2.22.0
   disabled:
@@ -40,11 +40,17 @@ lint:
       paths:
         - i18n/**
         - thirdparty/**
-        - build/**
+        - .cpm-cache/**
+        - artifacts/**
+        - build*/**
+        - build-*/**
         - build-test-fixtures/**
         - installer/**
         - deploy/windows/**
         - .trunk/**
+        - .superpowers/**
+        - .cache/**
+        - migrations/**
         - src/languages/**
         - src/icons/**
         - assets/**

@@ -159,6 +159,9 @@ qt_add_executable(SparkNotePad
 	features/ScrollbarNavigationMarkers.cpp
 	features/EditorConfigParser.h
 	features/EditorConfigParser.cpp
+	features/LexerStyleHelper.h
+	features/LexerStyleHelper.cpp
+	StyleNames.h
 	dialogs/CrashRecoveryDialog.h
 	dialogs/CrashRecoveryDialog.cpp
 	dialogs/DeveloperToolsDialog.h
@@ -401,7 +404,7 @@ qt_add_executable(SparkNotePad
 set_target_properties(SparkNotePad PROPERTIES
     OUTPUT_NAME SparkNotePad
     MACOSX_BUNDLE_BUNDLE_NAME SparkNotePad
-    MACOSX_BUNDLE_INFO_PLIST ${CMAKE_SOURCE_DIR}/deploy/macos/info.plist
+    MACOSX_BUNDLE_INFO_PLIST "${CMAKE_BINARY_DIR}/generated/Info.plist"
 )
 
 file(GLOB TS_FILES
@@ -417,6 +420,7 @@ qt_add_translations(SparkNotePad
 
 target_include_directories(SparkNotePad
     PRIVATE
+        ${CMAKE_BINARY_DIR}/generated
         ${CMAKE_CURRENT_BINARY_DIR}/SparkNotePad_autogen/include
         ${CMAKE_CURRENT_SOURCE_DIR}/decorators
         ${CMAKE_CURRENT_SOURCE_DIR}/dialogs
@@ -503,5 +507,7 @@ target_compile_definitions(SparkNotePad
         APP_COPYRIGHT_BUILDER="${APP_COPYRIGHT_BUILDER}"
         APP_DISTRIBUTION="${APP_DISTRIBUTION}"
 )
+
+snp_apply_project_warnings(SparkNotePad)
 
 # SparkNotePad Primary Executable Target

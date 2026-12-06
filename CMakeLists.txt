@@ -1,7 +1,14 @@
 cmake_minimum_required(VERSION 3.21)
 
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" _SNP_RAW_VERSION)
+string(STRIP "${_SNP_RAW_VERSION}" SNP_APP_VERSION)
+if(NOT SNP_APP_VERSION MATCHES "^([0-9]+)\\.([0-9]+)\\.([0-9]+)(-([0-9A-Za-z.-]+))?$")
+    message(FATAL_ERROR "Invalid semantic version in VERSION file: '${SNP_APP_VERSION}'")
+endif()
+set(_SNP_BASE_VERSION "${CMAKE_MATCH_1}.${CMAKE_MATCH_2}.${CMAKE_MATCH_3}")
+
 project(SparkNotePad
-    VERSION 1.5.0
+    VERSION ${_SNP_BASE_VERSION}
     DESCRIPTION "Lightweight Scintilla-based text and source code editor for macOS and Linux"
     LANGUAGES C CXX
 )
@@ -10,7 +17,7 @@ if(APPLE)
     enable_language(OBJCXX)
 endif()
 
-set(APP_VERSION "1.5.0")
+set(APP_VERSION "${SNP_APP_VERSION}")
 set(APP_DISTRIBUTION "" CACHE STRING "Distribution type")
 string(TIMESTAMP CURRENT_YEAR "%Y")
 set(APP_COPYRIGHT "Copyright 2019-${CURRENT_YEAR} Justin Dailey & SparkNotePad Contributors")
@@ -20,6 +27,68 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+include(${CMAKE_SOURCE_DIR}/cmake/pins.cmake)
+string(REGEX REPLACE "^([0-9]+\\.[0-9]+)\\..*$" "\\1.x" SNP_SCINTILLA_SERIES "${SNP_SCINTILLA_VERSION}")
+string(REGEX REPLACE "^([0-9]+\\.[0-9]+)\\..*$" "\\1.x" SNP_LEXILLA_SERIES "${SNP_LEXILLA_VERSION}")
+
+execute_process(
+    COMMAND git rev-parse --short=8 HEAD
+    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+    OUTPUT_VARIABLE SNP_GIT_COMMIT
+    ERROR_QUIET
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+    RESULT_VARIABLE _snp_git_rev_rc
+)
+if(NOT _snp_git_rev_rc EQUAL 0 OR "${SNP_GIT_COMMIT}" STREQUAL "")
+    set(SNP_GIT_COMMIT "unknown")
+endif()
+
+execute_process(
+    COMMAND git rev-list --count HEAD
+    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+    OUTPUT_VARIABLE SNP_BUILD_NUMBER
+    ERROR_QUIET
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+    RESULT_VARIABLE _snp_git_cnt_rc
+)
+if(NOT _snp_git_cnt_rc EQUAL 0 OR NOT SNP_BUILD_NUMBER MATCHES "^[0-9]+$")
+    set(SNP_BUILD_NUMBER "1")
+endif()
+
+math(EXPR _SNP_VERSION_CODE "${PROJECT_VERSION_MAJOR} * 10000 + ${PROJECT_VERSION_MINOR} * 100 + ${PROJECT_VERSION_PATCH}")
+set(SNP_MACOS_BUNDLE_VERSION "${_SNP_VERSION_CODE}.${SNP_BUILD_NUMBER}")
+if(DEFINED CMAKE_OSX_DEPLOYMENT_TARGET AND NOT "${CMAKE_OSX_DEPLOYMENT_TARGET}" STREQUAL "")
+    set(SNP_MACOS_MIN_VERSION "${CMAKE_OSX_DEPLOYMENT_TARGET}")
+else()
+    set(SNP_MACOS_MIN_VERSION "12.0")
+endif()
+
+file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/generated/sparknotepad")
+configure_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/version.h.in"
+    "${CMAKE_BINARY_DIR}/generated/sparknotepad/version.h"
+    @ONLY
+)
+if(APPLE AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/deploy/macos/info.plist.in")
+    configure_file(
+        "${CMAKE_CURRENT_SOURCE_DIR}/deploy/macos/info.plist.in"
+        "${CMAKE_BINARY_DIR}/generated/Info.plist"
+        @ONLY
+    )
+endif()
+include_directories("${CMAKE_BINARY_DIR}/generated")
+option(SNP_WERROR "Enable warnings-as-errors for SparkNotePad-owned C++ targets" OFF)
+
+function(snp_apply_project_warnings target_name)
+    if(SNP_WERROR AND TARGET ${target_name})
+        if(MSVC)
+            target_compile_options(${target_name} PRIVATE /W4 /WX)
+        else()
+            target_compile_options(${target_name} PRIVATE -Wall -Wextra -Werror -Wno-deprecated-pragma)
+        endif()
+    endif()
+endfunction()
 
 add_compile_definitions(SCI_OWNREGEX)
 
@@ -136,7 +205,23 @@ endif()
 set(CPM_SOURCE_CACHE "${CMAKE_SOURCE_DIR}/.cpm-cache" CACHE PATH "CPM source cache directory")
 
 add_subdirectory(thirdparty)
+
+if(SNP_WERROR)
+    foreach(_tp_target scintilla lexilla lua uchardet qtadvanceddocking-qt6 QSimpleUpdater SingleApplication editorconfig-core-qt)
+        if(TARGET ${_tp_target})
+            get_target_property(_tp_incs ${_tp_target} INTERFACE_INCLUDE_DIRECTORIES)
+            if(_tp_incs)
+                set_target_properties(${_tp_target} PROPERTIES INTERFACE_SYSTEM_INCLUDE_DIRECTORIES "${_tp_incs}")
+            endif()
+        endif()
+    endforeach()
+endif()
+
 add_subdirectory(src)
+add_subdirectory(tools)
+if(DEFINED SNP_BUILD_TESTS)
+    set(BUILD_TESTS "${SNP_BUILD_TESTS}" CACHE BOOL "Build SparkNotePad unit tests" FORCE)
+endif()
 option(BUILD_TESTS "Build SparkNotePad unit tests" ON)
 if(BUILD_TESTS)
     enable_testing()

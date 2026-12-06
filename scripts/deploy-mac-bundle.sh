@@ -40,7 +40,9 @@ REAL_OTOOL="$(xcrun --find otool 2>/dev/null || type -P otool || echo "/usr/bin/
 
 ensure_rpath() {
 	local bin_path="$1"
-	if ! "${REAL_OTOOL}" -l "${bin_path}" 2>/dev/null | grep -q "@executable_path/../Frameworks"; then
+	local rpaths
+	rpaths="$("${REAL_OTOOL}" -l "${bin_path}" 2>/dev/null || true)"
+	if ! grep -q "@executable_path/../Frameworks" <<<"${rpaths}"; then
 		printf '[*] Injecting @executable_path/../Frameworks LC_RPATH into %s...\n' "${bin_path##*/}"
 		install_name_tool -add_rpath "@executable_path/../Frameworks" "${bin_path}" 2>/dev/null || true
 	fi
@@ -179,9 +181,10 @@ rm -rf \
 
 # Safe removal of QtOpenGL.framework: only prune if no bundle component links to it
 if [[ -d "${APP_PATH}/Contents/Frameworks/QtOpenGL.framework" ]]; then
-	if ! "${REAL_OTOOL}" -L "${MAIN_BIN}" \
+	gl_refs="$("${REAL_OTOOL}" -L "${MAIN_BIN}" \
 		"${APP_PATH}/Contents/Frameworks/"* \
-		"${APP_PATH}/Contents/PlugIns/platforms/"* 2>/dev/null | grep -q "QtOpenGL"; then
+		"${APP_PATH}/Contents/PlugIns/platforms/"* 2>/dev/null || true)"
+	if ! grep -q "QtOpenGL" <<<"${gl_refs}"; then
 		echo "[*] QtOpenGL.framework is not linked by any component. Pruning..."
 		rm -rf -- "${APP_PATH}/Contents/Frameworks/QtOpenGL.framework"
 	else

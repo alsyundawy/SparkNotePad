@@ -11,59 +11,56 @@
 namespace Scintilla::Internal {
 
 struct FontSpecification {
-	static constexpr int sensibleFontSize = 10;
-	static constexpr int defaultFontSize = 10 * Scintilla::FontSizeMultiplier;
-	// fontName is allocated by a ViewStyle container object and may be null
-	const char *fontName = nullptr;
-	int size = defaultFontSize;
-	Scintilla::FontWeight weight = Scintilla::FontWeight::Normal;
-	Scintilla::FontStretch stretch = Scintilla::FontStretch::Normal;
-	bool italic = false;
-	Scintilla::CharacterSet characterSet = Scintilla::CharacterSet::Default;
-	Scintilla::FontQuality extraFontFlag = Scintilla::FontQuality::QualityDefault;
-	bool checkMonospaced = false;
+    static constexpr int sensibleFontSize = 10;
+    static constexpr int defaultFontSize = 10 * Scintilla::FontSizeMultiplier;
+    // fontName is allocated by a ViewStyle container object and may be null
+    const char *fontName = nullptr;
+    int size = defaultFontSize;
+    Scintilla::FontWeight weight = Scintilla::FontWeight::Normal;
+    Scintilla::FontStretch stretch = Scintilla::FontStretch::Normal;
+    bool italic = false;
+    Scintilla::CharacterSet characterSet = Scintilla::CharacterSet::Default;
+    Scintilla::FontQuality extraFontFlag = Scintilla::FontQuality::QualityDefault;
+    bool checkMonospaced = false;
 
-	constexpr FontSpecification(const char *fontName_, int size_) noexcept :
-		fontName(fontName_), size(size_) {
-	}
-	bool operator==(const FontSpecification &other) const noexcept;
-	bool operator<(const FontSpecification &other) const noexcept;
+    constexpr FontSpecification(const char *fontName_, int size_) noexcept : fontName(fontName_), size(size_) {}
+    auto operator<=>(const FontSpecification &) const = default;
 };
 
 struct FontMeasurements {
-	XYPOSITION ascent = 1;
-	XYPOSITION descent = 1;
-	XYPOSITION capitalHeight = 1;	// Top of capital letter to baseline: ascent - internal leading
-	XYPOSITION aveCharWidth = 1;
-	XYPOSITION monospaceCharacterWidth = 1;
-	XYPOSITION spaceWidth = 1;
-	bool monospaceASCII = false;
-	int sizeZoomed = 2;
+    XYPOSITION ascent = 1;
+    XYPOSITION descent = 1;
+    XYPOSITION capitalHeight = 1;  // Top of capital letter to baseline: ascent - internal leading
+    XYPOSITION aveCharWidth = 1;
+    XYPOSITION monospaceCharacterWidth = 1;
+    XYPOSITION spaceWidth = 1;
+    bool monospaceASCII = false;
+    int sizeZoomed = 2;
 };
 
 /**
  */
 class Style : public FontSpecification, public FontMeasurements {
 public:
-	ColourRGBA fore = black;
-	ColourRGBA back = white;
-	bool eolFilled = false;
-	bool underline = false;
-	enum class CaseForce {mixed, upper, lower, camel};
-	CaseForce caseForce = CaseForce::mixed;
-	bool visible = true;
-	bool changeable = true;
-	bool hotspot = false;
-	static constexpr size_t maxRepresentationLength = 5;	// UTF-8 + NUL
-	char invisibleRepresentation[maxRepresentationLength] {};
+    ColourRGBA fore = black;
+    ColourRGBA back = white;
+    bool eolFilled = false;
+    bool underline = false;
+    enum class CaseForce { mixed, upper, lower, camel };
+    CaseForce caseForce = CaseForce::mixed;
+    bool visible = true;
+    bool changeable = true;
+    bool hotspot = false;
+    static constexpr size_t maxRepresentationLength = 5;  // UTF-8 + NUL
+    char invisibleRepresentation[maxRepresentationLength]{};
 
-	std::shared_ptr<Font> font;
+    std::shared_ptr<Font> font;
 
-	explicit Style(const char *fontName_=nullptr) noexcept;
-	void Copy(std::shared_ptr<Font> font_, const FontMeasurements &fm_) noexcept;
-	[[nodiscard]] bool IsProtected() const noexcept { return !(changeable && visible);}
+    explicit Style(const char *fontName_ = nullptr) noexcept;
+    void Copy(std::shared_ptr<Font> font_, const FontMeasurements &fm_) noexcept;
+    [[nodiscard]] bool IsProtected() const noexcept { return !(changeable && visible); }
 };
 
-}
+}  // namespace Scintilla::Internal
 
 #endif

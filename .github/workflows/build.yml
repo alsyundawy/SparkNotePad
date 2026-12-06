@@ -520,3 +520,121 @@ jobs:
           path: build/SparkNotePad*.dmg
           if-no-files-found: warn
           retention-days: 90
+
+  # ─── Automated v1.5.5 Release Verification Gates ───────────────────
+  verify-gates:
+    name: Verify Gates (Pins, Lexers, Versions, Security, i18n, Unit Tests)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Linux Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake pkg-config clang llvm \
+            libgl1-mesa-dev libxkbcommon-dev libxkbcommon-x11-0 \
+            libfontconfig1-dev libfreetype6-dev \
+            libxcb-cursor0 libxcb-glx0 libxcb-icccm4 libxcb-image0 \
+            libxcb-keysyms1 libxcb-randr0 libxcb-render0 \
+            libxcb-render-util0 libxcb-shape0 libxcb-sync1 libxcb-xfixes0
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
+        with:
+          version: "6.8"
+          host: linux
+          target: desktop
+          arch: linux_x86_64
+          modules: qt5compat
+          cache: true
+
+      - name: Run Static & Metadata Gates (G0, G11, G12)
+        shell: bash
+        run: |
+          python3 tools/verify_pins.py --check-vendored --strict
+          bash scripts/verify-engine-invariants.sh
+          bash scripts/run-security-audit.sh
+          python3 tools/gen_sbom.py --out artifacts/sbom-1.5.5.cdx.json
+          python3 tools/check_i18n.py --i18n-dir i18n
+
+      - name: Configure & Build With Warnings-as-Errors (G6)
+        shell: bash
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSNP_WERROR=ON
+          cmake --build build --target SparkNotePad SparkNotePadTests lexer_probe profile_probe -j2
+
+      - name: Run Unit Matrix, Lexer Catalog & Anti-Drift Gates (G3, G5, G7, G12)
+        shell: bash
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          ctest --test-dir build --output-on-failure
+          ./build/tools/lexer_probe --self-test
+          ./build/tools/lexer_probe --emit-manifest > build/manifest.json
+          ./build/tools/profile_probe --init src/scripts/init.lua --languages-dir src/languages > build/profiles.json
+          python3 tools/compare_lexer_catalogs.py --probe build/tools/lexer_probe --app-bin build/src/SparkNotePad --min 125
+          python3 tools/gate_profiles.py --manifest build/manifest.json --profiles build/profiles.json --min 125
+          python3 tools/verify_versions.py --build-dir build --strict
+          python3 tools/check_i18n.py --i18n-dir i18n --qm-dir build/src
+
+  verify-sanitizers-fuzz:
+    name: Verify Sanitizers (ASan+UBSan) & LibFuzzer Smoke (G8, G9)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake pkg-config clang llvm \
+            libgl1-mesa-dev libxkbcommon-dev libxkbcommon-x11-0 \
+            libfontconfig1-dev libfreetype6-dev \
+            libxcb-cursor0 libxcb-glx0 libxcb-icccm4 libxcb-image0 \
+            libxcb-keysyms1 libxcb-randr0 libxcb-render0 \
+            libxcb-render-util0 libxcb-shape0 libxcb-sync1 libxcb-xfixes0
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
+        with:
+          version: "6.8"
+          host: linux
+          target: desktop
+          arch: linux_x86_64
+          modules: qt5compat
+          cache: true
+
+      - name: Run ASan + UBSan Suite (G8)
+        shell: bash
+        env:
+          QT_QPA_PLATFORM: offscreen
+          ASAN_OPTIONS: detect_leaks=1
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+        run: |
+          cmake -S . -B build-asan \
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+            -DCMAKE_CXX_COMPILER=clang++ \
+            -DCMAKE_C_COMPILER=clang \
+            -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer" \
+            -DCMAKE_C_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer" \
+            -DSNP_WERROR=ON
+          cmake --build build-asan --target SparkNotePadTests lexer_probe profile_probe -j2
+          ctest --test-dir build-asan --output-on-failure
+          ./build-asan/tools/lexer_probe --self-test
+          ./build-asan/tools/profile_probe --init src/scripts/init.lua --languages-dir src/languages >/dev/null
+
+      - name: Run Bounded Lexer LibFuzzer Smoke (G9)
+        shell: bash
+        run: |
+          cmake -S tests/fuzz -B build-fuzz -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_COMPILER=clang++
+          cmake --build build-fuzz -j2
+          ./build-fuzz/fuzz_lexers -max_total_time=180 -timeout=2 -max_len=8192 -rss_limit_mb=2048

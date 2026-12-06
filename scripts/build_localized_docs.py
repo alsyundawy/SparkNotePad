@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate and synchronize localized DOCNOTE and CHANGELOG files for SparkNotePad v1.5.0.
+Generate and synchronize localized DOCNOTE and CHANGELOG files for SparkNotePad v1.5.5.
 Synchronizes:
   - doc/DOCNOTE_id.txt, doc/DOCNOTE_en.txt
   - doc/CHANGELOG_id.txt, doc/CHANGELOG_en.txt

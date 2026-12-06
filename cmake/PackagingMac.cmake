@@ -4,7 +4,7 @@ set(INSTALL_DIR ${CMAKE_BINARY_DIR}/install)
 
 # Custom Info.plist and guaranteed @executable_path/../Frameworks RPATH (crucial for Qt 6.2)
 set_target_properties(SparkNotePad PROPERTIES
-    MACOSX_BUNDLE_INFO_PLIST ${CMAKE_SOURCE_DIR}/deploy/macos/info.plist
+    MACOSX_BUNDLE_INFO_PLIST "${CMAKE_BINARY_DIR}/generated/Info.plist"
     MACOSX_RPATH TRUE
     INSTALL_RPATH "@executable_path/../Frameworks"
     BUILD_WITH_INSTALL_RPATH FALSE

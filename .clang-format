@@ -1,6 +1,5 @@
+---
 BasedOnStyle: Google
-Language: Cpp
-Standard: c++20
 IndentWidth: 4
 TabWidth: 4
 UseTab: Never
@@ -30,3 +29,10 @@ SpaceAfterCStyleCast: false
 SpaceBeforeAssignmentOperators: true
 SpaceBeforeParens: ControlStatements
 SpacesBeforeTrailingComments: 2
+---
+Language: Cpp
+Standard: c++20
+---
+Language: ObjC
+ObjCSpaceAfterProperty: true
+...

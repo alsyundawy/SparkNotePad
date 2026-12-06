@@ -10,7 +10,6 @@
 #include <cstdlib>
 #include <cassert>
 #include <cstring>
-#include <cctype>
 
 #include <string>
 #include <string_view>
@@ -109,7 +108,7 @@ char * SCI_METHOD LexerDMIS::UpperCase(char *item)
 
 	itemStart = item;
 	while (item && *item) {
-		*item = toupper(*item);
+		*item = MakeUpperCase(*item);
 		item++;
 	};
 	return itemStart;
@@ -253,13 +252,7 @@ void SCI_METHOD LexerDMIS::Lex(Sci_PositionU startPos, Sci_Position lengthDoc, i
 					char tmpStr[MAX_STR_LEN];
 					memset(tmpStr, 0, MAX_STR_LEN*sizeof(char));
 					scCTX.GetCurrent(tmpStr, (MAX_STR_LEN-1));
-					// The following strncpy is copying from a string back onto itself which is weird and causes warnings
-					// but is harmless so turn off the warning
-#if defined(__GNUC__) && !defined(__clang__)
-// Disable warning for strncpy
-#pragma GCC diagnostic ignored "-Wrestrict"
-#endif
-					strncpy(tmpStr, this->UpperCase(tmpStr), (MAX_STR_LEN-1));
+					this->UpperCase(tmpStr);
 
 					if (this->m_minorWords.InList(tmpStr)) {
 						scCTX.ChangeState(SCE_DMIS_MINORWORD);
