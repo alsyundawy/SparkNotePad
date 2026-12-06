@@ -27,6 +27,14 @@ using namespace Scintilla;
 
 Macro::Macro() : name("<Current Recorded Macro>") {}
 
+Macro::Macro(const Macro &) = default;
+
+Macro &Macro::operator=(const Macro &) = default;
+
+Macro::Macro(Macro &&) noexcept = default;
+
+Macro &Macro::operator=(Macro &&) noexcept = default;
+
 Macro::~Macro() = default;
 
 void Macro::addMacroStep(Message message, uptr_t wParam, sptr_t lParam) {

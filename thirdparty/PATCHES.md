@@ -24,6 +24,7 @@ This document records every vendored or pinned third-party component in `thirdpa
 - **Added:** `thirdparty/lexilla/CMakeLists.txt` — builds static library `lexilla` (`LEXILLA_NO_EXPORT`) compiling `src/Lexilla.cxx`, `access/LexillaAccess.cxx`, `lexlib/*.cxx`, and `lexers/*.cxx` (`125` lexer implementation files exposing `140` `LexerModule` definitions).
 - **Core C++ Source Patches:**
   1. `lexers/LexDMIS.cxx`: Replaced redundant self-overlapping `strncpy(tmpStr, this->UpperCase(tmpStr), MAX_STR_LEN - 1)` in `LexerDMIS::Lex()` with `this->UpperCase(tmpStr)` (since `UpperCase()` already mutates `tmpStr` in place, mirroring line 333 in `LexerDMIS::Fold()`); eliminates ASan `strncpy-param-overlap` undefined behavior caught during `G8` verification.
+  2. `lexers/LexMagik.cxx`: Fixed infinite loop in `ColouriseMagikDoc()` when a `#` comment sits on the final line without a trailing newline (`sc.atLineEnd == true` at `#` skipped `for(; sc.More() && !(sc.atLineEnd); sc.Forward())` and jumped back via `goto repeat` indefinitely). Advancing `sc.Forward()` unconditionally on `#` and breaking when `!sc.More()` at `repeat:` eliminates the CWE-835 hang caught by `G9` libFuzzer (`0x45 0x5f 0x00 0x23`).
 
 ### 2.3 Lua (`thirdparty/lua/`)
 

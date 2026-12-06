@@ -86,9 +86,9 @@ void MacroManager::loadSettings() {
     for (int i = 0; i < size; ++i) {
         settings.setArrayIndex(i);
 
-        if (settings.value("Macro").canConvert<Macro>()) {
-            Macro *m = new Macro(settings.value("Macro").value<Macro>());
-            macros.append(m);
+        const QVariant macroValue = settings.value("Macro");
+        if (macroValue.canConvert<Macro>()) {
+            macros.append(new Macro(macroValue.value<Macro>()));
         } else {
             qWarning("MacroManager: Skipping invalid Macro");
         }

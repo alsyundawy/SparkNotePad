@@ -30,7 +30,10 @@
 class Macro {
 public:
     Macro();
-
+    Macro(const Macro &);
+    Macro &operator=(const Macro &);
+    Macro(Macro &&) noexcept;
+    Macro &operator=(Macro &&) noexcept;
     ~Macro();
 
     void addMacroStep(Scintilla::Message message, Scintilla::uptr_t wParam, Scintilla::sptr_t lParam);

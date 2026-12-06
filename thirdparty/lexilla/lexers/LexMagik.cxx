@@ -103,11 +103,14 @@ static void ColouriseMagikDoc(Sci_PositionU startPos, Sci_Position length, int i
 	for (; sc.More(); sc.Forward()) {
 
     repeat:
+        if (!sc.More()) {
+            break;
+        }
 
         if(sc.ch == '#') {
             if (sc.chNext == '#') sc.SetState(SCE_MAGIK_HYPER_COMMENT);
             else sc.SetState(SCE_MAGIK_COMMENT);
-            for(; sc.More() && !(sc.atLineEnd); sc.Forward());
+            for(sc.Forward(); sc.More() && !(sc.atLineEnd); sc.Forward());
             sc.SetState(SCE_MAGIK_DEFAULT);
             goto repeat;
         }
