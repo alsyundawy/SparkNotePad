@@ -121,8 +121,12 @@ def check_positive_assertions(
                     errors.append(f'{gen_h} missing #define {macro} "{expected}"')
 
         gen_plist_path = build_dir / "generated/Info.plist"
+        is_macos_build = (build_dir / "src/SparkNotePad.app").exists() or (
+            sys.platform == "darwin"
+        )
         if not gen_plist_path.exists():
-            errors.append(f"Generated Info.plist missing: {gen_plist_path}")
+            if is_macos_build:
+                errors.append(f"Generated Info.plist missing: {gen_plist_path}")
         else:
             gp = plistlib.loads(gen_plist_path.read_bytes())
             if gp.get("CFBundleShortVersionString") != version:
