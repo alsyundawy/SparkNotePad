@@ -27,6 +27,7 @@ dan proyek ini sepenuhnya mematuhi [Semantic Versioning](https://semver.org/spec
 #### 🐛 Diperbaiki (Fixed)
 
 - Menambal perilaku tidak terdefinisi `strncpy-param-overlap` pada `thirdparty/lexilla/lexers/LexDMIS.cxx` yang terdeteksi oleh AddressSanitizer (`G8`).
+- Menyeragamkan perataan ikon dan label secara vertikal di seluruh menu bilah utama macOS, submenu dinamis, dan menu konteks melalui normalisasi ikon `16x16` (`@1x`/`@2x`) serta spacer transparan pada `ToolbarIconManager`, `MainWindow`, `RecentFilesListMenuBuilder`, `SparkNotePadApplication`, dan `ThemeManager`; mengganti ikon lawas `SparkNotePad.svg` pada `File -> New Window` dengan `newfile.svg` yang mengikuti paket ikon aktif, memperbaiki jalur ikon `:/icons/save.svg` dan `:/icons/wrench.svg`, serta menambahkan uji unit pada `TestToolbarIconManager`.
 
 ---
 

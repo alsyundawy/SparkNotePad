@@ -68,6 +68,7 @@ SparkNotePad **v1.5.5** upgrades the core editing and syntax engines from `v1.5.
 4. **Single-Source Versioning (`VERSION = 1.5.5`), Localization & Static Analysis (`G5`, `G6`, `G12`)**:
    - Consolidated scattered hardcoded literals behind root `VERSION`, `src/version.h.in`, `deploy/macos/info.plist.in`, and read-only Lua `sparknotepad.{VERSION,SCINTILLA_VERSION,LEXILLA_VERSION,LUA_VERSION}`.
    - Completed all `2,530` active entries in `SparkNotePad_en.ts` and `SparkNotePad_id.ts` (`0` unfinished, `100%` placeholder parity).
+   - Standardized uniform `16x16` (`@1x`/`@2x`) menu icon sizing and transparent alignment columns across all native Cocoa menubar dropdowns, dynamic submenus, and context menus (replacing legacy `SparkNotePad.svg` on `File -> New Window` and fixing broken `:/icons/save.svg` & `:/icons/wrench.svg` paths).
    - Verified `-DSNP_WERROR=ON`, `182`-CU `run-clang-tidy` (`0` warnings), `cppcheck`, `flawfinder`, `mypy`, `ruff`, `shellcheck`, and `markdownlint-cli2`.
 
 5. **Sanitizers, Upstream UB Fix & LibFuzzer Smoke (`G7`–`G10`, `G13`)**:

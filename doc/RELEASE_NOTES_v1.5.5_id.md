@@ -65,6 +65,7 @@ SparkNotePad **v1.5.5** memperbarui engine inti dari `v1.5.0` (`Scintilla 5.6.9`
 4. **Sumber Tunggal Versi (`VERSION = 1.5.5`), Lokalisasi & Audit Statis (`G5`, `G6`, `G12`)**:
    - Menghilangkan konstanta versi usang dengan mengarahkan CMake, header C++, `Info.plist`, Windows `.rc`, AppStream metainfo, dan tabel read-only Lua `sparknotepad.*` ke berkas `VERSION`.
    - Menyelesaikan seluruh `2.530` entri aktif pada `SparkNotePad_en.ts` dan `SparkNotePad_id.ts` (`0` belum diterjemahkan, paritas placeholder `100%`).
+   - Menyeragamkan ukuran ikon menu `16x16` (`@1x`/`@2x`) dan kolom perataan vertikal teks di seluruh menu bilah utama macOS, submenu dinamis, dan menu konteks (mengganti ikon lawas `SparkNotePad.svg` pada `File -> New Window` serta memperbaiki jalur ikon `:/icons/save.svg` & `:/icons/wrench.svg`).
    - Lolos `-DSNP_WERROR=ON`, `182`-CU `run-clang-tidy` (`0` peringatan), `cppcheck`, `flawfinder`, `mypy`, `ruff`, `shellcheck`, dan `markdownlint-cli2`.
 
 5. **Sanitizer, Perbaikan UB Upstream & DMG macOS (`G7`–`G10`, `G13`)**:

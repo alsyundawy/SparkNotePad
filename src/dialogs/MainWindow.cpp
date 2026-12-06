@@ -662,6 +662,7 @@ MainWindow::MainWindow(SparkNotePadApplication *app)  // NOSONAR(cpp:S3776, cpp:
 
     // Side-by-side Visual Diff (Notepad-- / Kate DiffWidget style)
     auto *actionCompareFiles = new QAction(tr("&Compare Files / Tabs (Diff)..."), this);
+    actionCompareFiles->setObjectName(QStringLiteral("actionCompareFiles"));
     actionCompareFiles->setIcon(QIcon(QStringLiteral(":/icons/list_with_icons.svg")));
     actionCompareFiles->setIconVisibleInMenu(true);
     actionCompareFiles->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_C));
@@ -1120,6 +1121,7 @@ MainWindow::MainWindow(SparkNotePadApplication *app)  // NOSONAR(cpp:S3776, cpp:
     // NOLINTEND(bugprone-easily-swappable-parameters)
 
     auto *actionRegexHelper = new QAction(tr("Regular Expression &Tester && Reference..."), this);
+    actionRegexHelper->setObjectName(QStringLiteral("actionRegexHelper"));
     actionRegexHelper->setIcon(QIcon(QStringLiteral(":/icons/find.svg")));
     actionRegexHelper->setShortcut(QKeySequence(Qt::CTRL | Qt::ALT | Qt::SHIFT | Qt::Key_R));
     connect(actionRegexHelper, &QAction::triggered, this, &MainWindow::onRegexHelperTriggered);
@@ -1185,7 +1187,8 @@ MainWindow::MainWindow(SparkNotePadApplication *app)  // NOSONAR(cpp:S3776, cpp:
     menuTools = new QMenu(tr("&Tools"), this);
 
     auto *actionToolsHub = new QAction(tr("Tools &Hub & Utilities Suite..."), this);
-    actionToolsHub->setIcon(QIcon(QStringLiteral(":/icons/wrench.svg")));
+    actionToolsHub->setObjectName(QStringLiteral("actionToolsHub"));
+    actionToolsHub->setIcon(QIcon(QStringLiteral(":/icons/settings.svg")));
 #ifdef Q_OS_MACOS
     actionToolsHub->setShortcut(QKeySequence(Qt::CTRL | Qt::META | Qt::Key_T));
 #else
@@ -1536,7 +1539,7 @@ MainWindow::MainWindow(SparkNotePadApplication *app)  // NOSONAR(cpp:S3776, cpp:
 
     // Developer Tools submenu
     auto *const menuDevTools = menuTools->addMenu(tr("&Developer Tools"));
-    menuDevTools->setIcon(QIcon(QStringLiteral(":/icons/wrench.svg")));
+    menuDevTools->setIcon(QIcon(QStringLiteral(":/icons/settings.svg")));
 
     auto *actionDevToolsHub = new QAction(tr("Developer Tools &Hub..."), this);
 #ifdef Q_OS_MACOS
@@ -1693,7 +1696,7 @@ MainWindow::MainWindow(SparkNotePadApplication *app)  // NOSONAR(cpp:S3776, cpp:
     menuPreview->addAction(actionCopyPreviewHtml);
 
     auto *actionExportPreviewHtml = new QAction(tr("&Export as HTML Document..."), this);
-    actionExportPreviewHtml->setIcon(QIcon(QStringLiteral(":/icons/save.svg")));
+    actionExportPreviewHtml->setIcon(QIcon(QStringLiteral(":/icons/export.svg")));
     connect(actionExportPreviewHtml, &QAction::triggered, markdownSafePreviewDock,
             &MarkdownSafePreviewDock::exportHtml);
     menuPreview->addAction(actionExportPreviewHtml);
@@ -1704,6 +1707,7 @@ MainWindow::MainWindow(SparkNotePadApplication *app)  // NOSONAR(cpp:S3776, cpp:
 
     menuTools->addSeparator();
     actionCustomizeToolbar = menuTools->addAction(tr("Customize Toolbar Buttons..."));
+    actionCustomizeToolbar->setObjectName(QStringLiteral("actionCustomizeToolbar"));
     actionCustomizeToolbar->setIcon(QIcon(QStringLiteral(":/icons/settings.svg")));
     connect(actionCustomizeToolbar, &QAction::triggered, this, [this] {
         CustomizeToolbarDialog dlg(this, this);
@@ -2436,6 +2440,7 @@ MainWindow::MainWindow(SparkNotePadApplication *app)  // NOSONAR(cpp:S3776, cpp:
 
     // Quick Open: inserted directly after actionOpen in the File menu
     auto *actionQuickOpen = new QAction(tr("&Quick Open..."), this);
+    actionQuickOpen->setObjectName(QStringLiteral("actionQuickOpen"));
     actionQuickOpen->setShortcuts({QKeySequence(Qt::CTRL | Qt::Key_P), QKeySequence(Qt::CTRL | Qt::ALT | Qt::Key_O)});
     actionQuickOpen->setStatusTip(tr("Quickly switch open tabs, recent files, or jump to line"));
     connect(actionQuickOpen, &QAction::triggered, this, [this] { showCommandPalette(false); });
@@ -2444,6 +2449,7 @@ MainWindow::MainWindow(SparkNotePadApplication *app)  // NOSONAR(cpp:S3776, cpp:
 
     // Command Palette (Cmd+Shift+P / Ctrl+Shift+P, Kate: Ctrl+Alt+I)
     auto *actionCommandPalette = new QAction(tr("&Command Palette..."), this);
+    actionCommandPalette->setObjectName(QStringLiteral("actionCommandPalette"));
     actionCommandPalette->setShortcuts(
         {QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_P), QKeySequence(Qt::CTRL | Qt::ALT | Qt::Key_I)});
     actionCommandPalette->setStatusTip(tr("Search and execute any editor command"));
@@ -2639,6 +2645,7 @@ MainWindow::MainWindow(SparkNotePadApplication *app)  // NOSONAR(cpp:S3776, cpp:
         for (const Macro *m : macroManager.availableMacros()) {
             ui->menuMacro->addAction(m->getName(), [this, m] { m->replay(currentEditor()); });
         }
+        ensureMenuIconsVisible(ui->menuMacro);
     });
 
     ui->actionAboutQt->setIcon(QPixmap(QLatin1String(":/qt-project.org/qmessagebox/images/qtlogo-64.png")));
@@ -2711,6 +2718,7 @@ MainWindow::MainWindow(SparkNotePadApplication *app)  // NOSONAR(cpp:S3776, cpp:
 
             connect(action, &QAction::triggered, this, [this, editor] { switchToEditor(editor); });
         }
+        ensureMenuIconsVisible(editorsMenu);
     });
 
     connect(ui->actionShowInExplorer, &QAction::triggered, this, &MainWindow::onRevealInFileManagerTriggered);
@@ -2831,10 +2839,8 @@ MainWindow::MainWindow(SparkNotePadApplication *app)  // NOSONAR(cpp:S3776, cpp:
     QTimer::singleShot(250, this, &MainWindow::checkCrashRecoverySnapshots);
 
     ensureMenuIconsVisible(this);
-    for (auto *menu : ui->menuBar->findChildren<QMenu *>()) {
-        ensureMenuIconsVisible(menu);
-        connect(menu, &QMenu::aboutToShow, this, [this, menu] { ensureMenuIconsVisible(menu); });
-    }
+    connect(ToolbarIconManager::instance(), &ToolbarIconManager::packChanged, this,
+            [this](const QString &) { ensureMenuIconsVisible(this); });
 }
 
 MainWindow::~MainWindow() {
@@ -4857,20 +4863,44 @@ void MainWindow::ensureMenuIconsVisible(QWidget *root) {
     for (auto *action : target->findChildren<QAction *>()) {
         action->setIconVisibleInMenu(true);
     }
-    for (const QMenu *menu : target->findChildren<QMenu *>()) {
-        if (auto *act = menu->menuAction()) {
-            act->setIconVisibleInMenu(true);
+
+    const auto hookAndAlignMenu = [this](QMenu *menu) {
+        if (!menu) {
+            return;
         }
-        for (auto *action : menu->actions()) {
-            action->setIconVisibleInMenu(true);
+        ToolbarIconManager::instance()->applyToMenu(menu);
+        QList<QMenu *> queue;
+        QSet<QMenu *> visited;
+        queue.append(menu);
+        visited.insert(menu);
+        while (!queue.isEmpty()) {
+            QMenu *cur = queue.takeFirst();
+            if (!cur->property("sparkAlignHooked").toBool()) {
+                cur->setProperty("sparkAlignHooked", true);
+                connect(cur, &QMenu::aboutToShow, this, [this, cur] { ensureMenuIconsVisible(cur); });
+            }
+            for (const QAction *act : cur->actions()) {
+                if (act && act->menu() && !visited.contains(act->menu())) {
+                    visited.insert(act->menu());
+                    queue.append(act->menu());
+                }
+            }
         }
+    };
+
+    if (auto *menu = qobject_cast<QMenu *>(target)) {
+        hookAndAlignMenu(menu);
+        return;
     }
-    if (const auto *menu = qobject_cast<const QMenu *>(target)) {
-        if (auto *act = menu->menuAction(); act) {
-            act->setIconVisibleInMenu(true);
-        }
-        for (auto *action : menu->actions()) {
-            action->setIconVisibleInMenu(true);
+
+    for (auto *menu : target->findChildren<QMenu *>()) {
+        hookAndAlignMenu(menu);
+    }
+    if (target == this && ui->menuBar) {
+        for (const QAction *topAct : ui->menuBar->actions()) {
+            if (topAct && topAct->menu()) {
+                hookAndAlignMenu(topAct->menu());
+            }
         }
     }
 }
@@ -5698,6 +5728,7 @@ void MainWindow::populateWindowMenuDocuments() {
         m_windowDocActions.append(act);
         idx++;
     }
+    ensureMenuIconsVisible(menuWindow);
 }
 
 void MainWindow::setupThemeMenu() {

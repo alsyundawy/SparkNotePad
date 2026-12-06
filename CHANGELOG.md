@@ -16,8 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Single-Source Authoritative Versioning (`G5`)**:
   - Added root `VERSION` (`1.5.5`), generated `sparknotepad/version.h`, parameterized `deploy/macos/info.plist.in` (eliminating unexpanded `${QMAKE_FULL_VERSION}` / `${MACOSX_DEPLOYMENT_TARGET}` placeholders), and read-only Lua metadata table `sparknotepad.{VERSION,SCINTILLA_VERSION,LEXILLA_VERSION,LUA_VERSION,GIT_COMMIT,BUILD_NUMBER}`.
   - Added `tools/verify_versions.py` positive and negative anti-drift gate.
-- **Runtime Introspection & Verification Tooling (`G0`–`G12`)**:
+- **Runtime Introspection, UI Alignment & Verification Tooling (`G0`–`G12`)**:
   - Added `cmake/pins.cmake`, `thirdparty/PATCHES.md`, `tools/verify_pins.py`, `tools/check_macos_arch.py`, `tools/lexer_probe`, `tools/profile_probe`, `tools/compare_lexer_catalogs.py`, `tools/gen_profiles.py`, `tools/gate_profiles.py`, `tools/gen_style_names.py`, `tools/bench_155.py`, `tools/gen_sbom.py`, and `tools/check_i18n.py`.
+  - Added uniform menu icon normalization (`16x16` `@1x`/`@2x` Retina canvas) and transparent `16x16` alignment spacer column balancing in `ToolbarIconManager::applyToMenu` so all top-level menubar dropdowns, dynamic submenus, and context menus align in vertical columns without jagged label offsets.
   - Added non-GUI libFuzzer target `tests/fuzz/fuzz_lexers.cpp` (`73,964` runs / `0` crashes in local bounded smoke).
   - Added `src/features/LexerStyleHelper.{h,cpp}`, `src/StyleNames.h` (`2,211` `SCE_*` symbols), and `migrations/style-id-map-1.5.5.json` (`0` numeric ID regressions vs `v1.5.0`).
   - Added `TestStyleMigration`, `TestSubstylesKeywords`, `TestInvariantsV155`, and `TestLexerMatrix` to `SparkNotePadTests`.
@@ -44,6 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fixed undefined-behavior `strncpy-param-overlap` in upstream `thirdparty/lexilla/lexers/LexDMIS.cxx` (`LexerDMIS::Lex()`) detected under AddressSanitizer (`G8`).
 - Fixed line-splice `-Wcomment` warning in `tests/test_extended_search_parser.h` and unused capture under `UNIT_TESTING` in `src/docks/DocumentMinimapDock.cpp`.
+- Fixed macOS and Qt menu icon/text column misalignment across all menubar dropdowns (`File`, `Edit`, `Search`, `View`, `Tools`, `Macro`, `Window`, `Help`) and popup context menus: replaced legacy `SparkNotePad.svg` badge on `File -> New Window` with active icon pack `newfile.svg`, repaired broken `:/icons/save.svg` and `:/icons/wrench.svg` menu icon paths, added `QMenu::icon { width: 16px; height: 16px; }` in `ThemeManager.cpp`, wired `aboutToShow` and `ToolTipTranslucentFilter` menu alignment hooks across `MainWindow`, `RecentFilesListMenuBuilder`, and `SparkNotePadApplication`, and added unit tests in `TestToolbarIconManager`.
 - Fixed stale `Q_OS_MACOS` UI fallbacks, `LuaPanicFunction` callback mutability, integer narrowing across Scintilla/Qt boundaries, XXE-safe Expat parsing in `tools/check_i18n.py`, and shellcheck/ruff/yamllint script diagnostics.
 
 ---

@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### 🐛 Fixed
 
 - Patched `strncpy-param-overlap` undefined behavior in upstream `thirdparty/lexilla/lexers/LexDMIS.cxx` (`G8` ASan).
+- Aligned icons and labels into uniform vertical columns across all native macOS menubar menus, dynamic submenus, and QWidget context menus via `16x16` (`@1x`/`@2x`) normalized icons and transparent alignment spacers in `ToolbarIconManager`, `MainWindow`, `RecentFilesListMenuBuilder`, `SparkNotePadApplication`, and `ThemeManager`; replaced legacy `SparkNotePad.svg` badge on `File -> New Window` with pack-aware `newfile.svg`, repaired broken `:/icons/save.svg` and `:/icons/wrench.svg` paths, and added unit coverage in `TestToolbarIconManager`.
 
 ---
 

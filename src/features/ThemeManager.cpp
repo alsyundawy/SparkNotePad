@@ -1181,6 +1181,10 @@ QMenu {
     border-radius: 6px;
     padding: 4px;
 }
+QMenu::icon {
+    width: 16px;
+    height: 16px;
+}
 QMenu::item {
     padding: 6px 24px 6px 12px;
     border-radius: 4px;

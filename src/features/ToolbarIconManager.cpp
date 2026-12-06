@@ -15,6 +15,7 @@
 #undef isnan
 #endif
 
+#include <algorithm>
 #include <array>
 #include <QtGlobal>
 #include "ToolbarIconManager.h"
@@ -28,9 +29,13 @@
 #include <QFileInfo>
 #include <QHash>
 #include <QImage>
+#include <QMenu>
+#include <QMenuBar>
+#include <QPainter>
+#include <QPixmap>
+#include <QSet>
 #include <QStandardPaths>
 #include <QToolBar>
-#include <QMenu>
 #include <QWidget>
 
 ToolbarIconManager *ToolbarIconManager::instance() {
@@ -1018,8 +1023,16 @@ QString ToolbarIconManager::canonicalNameForAction(const QString &actionName) {
 
     static const QHash<QString, QString> s_actionMap = {
         {QStringLiteral("new"), QStringLiteral("newfile")},
+        {QStringLiteral("newwindow"), QStringLiteral("newfile")},
         {QStringLiteral("open"), QStringLiteral("openFile")},
         {QStringLiteral("openurl"), QStringLiteral("openFile")},
+        {QStringLiteral("quickopen"), QStringLiteral("find")},
+        {QStringLiteral("commandpalette"), QStringLiteral("find")},
+        {QStringLiteral("comparefiles"), QStringLiteral("list_with_icons")},
+        {QStringLiteral("regexhelper"), QStringLiteral("find")},
+        {QStringLiteral("toolshub"), QStringLiteral("settings")},
+        {QStringLiteral("customizetoolbar"), QStringLiteral("settings")},
+        {QStringLiteral("customizeshortcuts"), QStringLiteral("list_with_icons")},
         {QStringLiteral("save"), QStringLiteral("saved")},
         {QStringLiteral("saveall"), QStringLiteral("saveAll")},
         {QStringLiteral("close"), QStringLiteral("closeFile")},
@@ -1315,9 +1328,120 @@ QIcon buildMultiResIcon(const QString &basePath, const QStringList &candidates, 
     return icon;
 }
 
-QIcon createMenuResolutionIcon(const QIcon &icon) {
-    // Preserve full icon resolution and vector scalability for context menus and menubar
+constexpr int kMenuIconLogicalExtent = 16;
+constexpr const char *kDefaultIconProperty = "sparkDefaultIcon";
+constexpr const char *kSpacerIconProperty = "sparkSpacerIcon";
+
+QIcon transparentMenuSpacerIcon() {
+    // Store pure CPU QImage data statically (no static QPixmap/QIcon) so teardown after ~QApplication stays safe.
+    static const QImage img1x = [] {
+        QImage img(kMenuIconLogicalExtent, kMenuIconLogicalExtent, QImage::Format_ARGB32_Premultiplied);
+        img.fill(Qt::transparent);
+        return img;
+    }();
+    static const QImage img2x = [] {
+        QImage img(kMenuIconLogicalExtent * 2, kMenuIconLogicalExtent * 2, QImage::Format_ARGB32_Premultiplied);
+        img.setDevicePixelRatio(2.0);
+        img.fill(Qt::transparent);
+        return img;
+    }();
+
+    QIcon icon;
+    icon.addPixmap(QPixmap::fromImage(img1x));
+    icon.addPixmap(QPixmap::fromImage(img2x));
     return icon;
+}
+
+bool actionHasAssociatedToolBar(const QAction *action) {
+    if (!action) {
+        return false;
+    }
+    const auto objects = action->associatedObjects();
+    return std::ranges::any_of(objects,
+                               [](const QObject *obj) { return qobject_cast<const QToolBar *>(obj) != nullptr; });
+}
+
+bool isNativeMenubarMenu(const QMenu *menu) {
+    if (!menu || QCoreApplication::testAttribute(Qt::AA_DontUseNativeMenuBar)) {
+        return false;
+    }
+
+    QList<const QMenu *> pending;
+    QSet<const QMenu *> visited;
+    pending.append(menu);
+    visited.insert(menu);
+
+    while (!pending.isEmpty()) {
+        const QMenu *cur = pending.takeFirst();
+        const QWidget *parent = cur->parentWidget();
+        if (qobject_cast<const QMenuBar *>(parent) != nullptr) {
+            return true;
+        }
+        if (const auto *parentMenu = qobject_cast<const QMenu *>(parent);
+            parentMenu != nullptr && !visited.contains(parentMenu)) {
+            visited.insert(parentMenu);
+            pending.append(parentMenu);
+        }
+
+        if (const QAction *menuAct = cur->menuAction()) {
+            for (const QObject *holder : menuAct->associatedObjects()) {
+                if (qobject_cast<const QMenuBar *>(holder) != nullptr) {
+                    return true;
+                }
+                if (const auto *holderMenu = qobject_cast<const QMenu *>(holder);
+                    holderMenu != nullptr && !visited.contains(holderMenu)) {
+                    visited.insert(holderMenu);
+                    pending.append(holderMenu);
+                }
+            }
+        }
+    }
+    return false;
+}
+
+bool canUseSpacerOnAction(const QAction *act, const QMenu *menu, bool &nativeCached, bool &nativeValid) {
+    if (!act->isCheckable()) {
+        return true;
+    }
+#ifdef Q_OS_MACOS
+    if (!nativeValid) {
+        nativeCached = isNativeMenubarMenu(menu);
+        nativeValid = true;
+    }
+    return nativeCached;
+#else
+    Q_UNUSED(menu);
+    Q_UNUSED(nativeCached);
+    Q_UNUSED(nativeValid);
+    return false;
+#endif
+}
+
+QIcon createMenuResolutionIcon(const QIcon &icon) {
+    if (icon.isNull()) {
+        return icon;
+    }
+
+    // Center all menu icons on an exact 16x16 (@1x / @2x Retina) canvas so AppKit NSMenu and QMenu align uniformly.
+    QIcon normalized;
+    for (const QIcon::State state : {QIcon::Off, QIcon::On}) {
+        for (const qreal dpr : {1.0, 2.0}) {
+            const int px = static_cast<int>(kMenuIconLogicalExtent * dpr);
+            QPixmap canvas(px, px);
+            canvas.setDevicePixelRatio(dpr);
+            canvas.fill(Qt::transparent);
+
+            QPainter painter(&canvas);
+            painter.setRenderHint(QPainter::Antialiasing, true);
+            painter.setRenderHint(QPainter::SmoothPixmapTransform, true);
+            icon.paint(&painter, QRect(0, 0, kMenuIconLogicalExtent, kMenuIconLogicalExtent), Qt::AlignCenter,
+                       QIcon::Normal, state);
+            painter.end();
+
+            normalized.addPixmap(canvas, QIcon::Normal, state);
+        }
+    }
+    return normalized.isNull() ? icon : normalized;
 }
 
 void syncActionIcon(QAction *action, const ToolbarIconManager &mgr, bool isMenuContext) {
@@ -1325,22 +1449,69 @@ void syncActionIcon(QAction *action, const ToolbarIconManager &mgr, bool isMenuC
         return;
     }
 
-    if (!action->property("sparkDefaultIcon").isValid()) {
-        action->setProperty("sparkDefaultIcon", action->icon());
+    const bool wasSpacer = action->property(kSpacerIconProperty).toBool();
+    if (!action->property(kDefaultIconProperty).isValid() && !wasSpacer) {
+        action->setProperty(kDefaultIconProperty, action->icon());
     }
 
     const QString objectName = action->objectName();
-    if (objectName.isEmpty()) {
-        action->setIconVisibleInMenu(true);
+    const bool keepMultiRes = !isMenuContext || actionHasAssociatedToolBar(action);
+    const QIcon resolvedIcon = objectName.isEmpty() ? QIcon() : mgr.getActionIcon(objectName);
+
+    if (!resolvedIcon.isNull()) {
+        action->setProperty(kSpacerIconProperty, false);
+        action->setIcon(keepMultiRes ? resolvedIcon : createMenuResolutionIcon(resolvedIcon));
+    } else if (const QIcon defaultIcon = action->property(kDefaultIconProperty).value<QIcon>(); !defaultIcon.isNull()) {
+        action->setProperty(kSpacerIconProperty, false);
+        action->setIcon(keepMultiRes ? defaultIcon : createMenuResolutionIcon(defaultIcon));
+    } else if (wasSpacer) {
+        action->setProperty(kSpacerIconProperty, false);
+        action->setIcon(QIcon());
+    }
+    action->setIconVisibleInMenu(true);
+}
+
+void alignMenuIconColumn(const QMenu *menu) {
+    if (!menu) {
         return;
     }
 
-    if (const QIcon icon = mgr.getActionIcon(objectName); !icon.isNull()) {
-        action->setIcon(isMenuContext ? createMenuResolutionIcon(icon) : icon);
-    } else if (const QIcon defaultIcon = action->property("sparkDefaultIcon").value<QIcon>(); !defaultIcon.isNull()) {
-        action->setIcon(defaultIcon);
+    const QList<QAction *> actions = menu->actions();
+    const bool hasRealIcons = std::ranges::any_of(actions, [](const QAction *act) {
+        return act && !act->isSeparator() && act->isVisible() && !act->icon().isNull() &&
+               !act->property(kSpacerIconProperty).toBool();
+    });
+
+    if (!hasRealIcons) {
+        for (QAction *act : actions) {
+            if (act && act->property(kSpacerIconProperty).toBool()) {
+                act->setProperty(kSpacerIconProperty, false);
+                act->setIcon(QIcon());
+            }
+        }
+        return;
     }
-    action->setIconVisibleInMenu(true);
+
+    // Native Cocoa NSMenu collapses the image slot whenever NSImage is nil (even on checkable items),
+    // whereas Qt QWidget menus draw the checkmark only when no icon is assigned on checkable actions.
+    bool nativeCached = false;
+    bool nativeValid = false;
+    const QIcon spacer = transparentMenuSpacerIcon();
+
+    for (QAction *act : actions) {
+        if (!act || act->isSeparator()) {
+            continue;
+        }
+        act->setIconVisibleInMenu(true);
+        const bool spacerAllowed = canUseSpacerOnAction(act, menu, nativeCached, nativeValid);
+        if (act->icon().isNull() && spacerAllowed) {
+            act->setProperty(kSpacerIconProperty, true);
+            act->setIcon(spacer);
+        } else if (act->property(kSpacerIconProperty).toBool() && !spacerAllowed) {
+            act->setProperty(kSpacerIconProperty, false);
+            act->setIcon(QIcon());
+        }
+    }
 }
 }  // namespace
 
@@ -1459,16 +1630,20 @@ void ToolbarIconManager::applyToMenu(const QMenu *menu) const {
     }
 
     QList<const QMenu *> menuQueue;
+    QSet<const QMenu *> visited;
     menuQueue.append(menu);
+    visited.insert(menu);
 
     while (!menuQueue.isEmpty()) {
         const QMenu *currentMenu = menuQueue.takeFirst();
         for (QAction *action : currentMenu->actions()) {
             syncActionIcon(action, *this, true);
-            if (action && action->menu()) {
+            if (action && action->menu() && !visited.contains(action->menu())) {
+                visited.insert(action->menu());
                 menuQueue.append(action->menu());
             }
         }
+        alignMenuIconColumn(currentMenu);
     }
 }
 

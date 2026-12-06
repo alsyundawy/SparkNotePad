@@ -22,6 +22,7 @@
  */
 
 #include "RecentFilesListMenuBuilder.h"
+#include "features/ToolbarIconManager.h"
 
 #include <QAction>
 #include <QMenu>
@@ -31,14 +32,22 @@ RecentFilesListMenuBuilder::RecentFilesListMenuBuilder(RecentFilesListManager *m
     : QObject(manager), manager(manager) {}
 
 void RecentFilesListMenuBuilder::populateMenu(QMenu *menu) const {
+    if (!menu) {
+        return;
+    }
+
     int i = 0;
+    QIcon fileIcon = ToolbarIconManager::instance()->getActionIcon(QStringLiteral("actionOpen"));
+    if (fileIcon.isNull()) {
+        fileIcon = QIcon(QStringLiteral(":/icons/openFile.svg"));
+    }
 
     QList<QAction *> recentFileListActions;
     for (const QString &file : manager->fileList()) {
         ++i;
         auto *action =
             new QAction(QString("%1%2: %3").arg(i < 10 ? "&" : "").arg(i).arg(QDir::toNativeSeparators(file)), menu);
-        action->setIcon(QIcon(QStringLiteral(":/icons/openFile.svg")));
+        action->setIcon(fileIcon);
         action->setIconVisibleInMenu(true);
 
         action->setData(file);
@@ -48,6 +57,7 @@ void RecentFilesListMenuBuilder::populateMenu(QMenu *menu) const {
     }
 
     menu->addActions(recentFileListActions);
+    ToolbarIconManager::instance()->applyToMenu(menu);
 }
 
 void RecentFilesListMenuBuilder::recentFileActionTriggered() {

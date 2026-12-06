@@ -17,8 +17,11 @@
 #undef isnan
 #endif
 
+#include <QCoreApplication>
 #include <QObject>
 #include <QTest>
+#include <QMenu>
+#include <QMenuBar>
 #include <QToolBar>
 #include <QAction>
 #include <QString>
@@ -299,5 +302,115 @@ private slots:
         manager->applyToWindow(&window);
         QVERIFY(!actCut->icon().isNull());
         QVERIFY(!actCopy->icon().isNull());
+    }
+
+    // NOLINTNEXTLINE(readability-convert-member-functions-to-static)
+    void testNewWindowActionUsesPackIconNotLegacyBadge() const {
+        auto *manager = ToolbarIconManager::instance();
+        QVERIFY(manager->canonicalNameForAction(QStringLiteral("actionNewWindow")) == QStringLiteral("newfile"));
+        const QIcon newWinIcon = manager->getActionIcon(QStringLiteral("actionNewWindow"), QStringLiteral("fluentUi"));
+        const QIcon newIcon = manager->getActionIcon(QStringLiteral("actionNew"), QStringLiteral("fluentUi"));
+        QVERIFY(!newWinIcon.isNull());
+        QCOMPARE(newWinIcon.pixmap(QSize(16, 16)).toImage(), newIcon.pixmap(QSize(16, 16)).toImage());
+    }
+
+    // NOLINTNEXTLINE(readability-convert-member-functions-to-static)
+    void testApplyToMenuAlignsMixedColumnsAndPreservesPureTextMenus() const {
+        auto *manager = ToolbarIconManager::instance();
+        manager->setPack(QStringLiteral("modernRibbon"));
+
+        // 1. Mixed menu (icon action + iconless action + checkable + submenu):
+        //    Every visible action should have uniform 16x16 (@1x and @2x) icons on macOS menubar,
+        //    and non-checkable plain items + submenus should receive transparent spacers on all platforms.
+        QMenuBar bar;
+        QMenu *mixedMenu = bar.addMenu(QStringLiteral("Mixed"));
+
+        auto *actNew = new QAction(QStringLiteral("New"), mixedMenu);
+        actNew->setObjectName(QStringLiteral("actionNew"));
+        mixedMenu->addAction(actNew);
+
+        auto *actPlain = new QAction(QStringLiteral("Plain Item"), mixedMenu);
+        mixedMenu->addAction(actPlain);
+
+        auto *actCheckable = new QAction(QStringLiteral("Checkable Item"), mixedMenu);
+        actCheckable->setCheckable(true);
+        actCheckable->setChecked(true);
+        mixedMenu->addAction(actCheckable);
+
+        auto *subMenu = mixedMenu->addMenu(QStringLiteral("Submenu"));
+        auto *subActA = new QAction(QStringLiteral("Alpha"), subMenu);
+        auto *subActB = new QAction(QStringLiteral("Beta"), subMenu);
+        subMenu->addAction(subActA);
+        subMenu->addAction(subActB);
+
+        mixedMenu->addSeparator();
+
+        // Pure oversized custom icon (e.g. 64x64) should be normalized to exact 16x16 logical extent
+        QPixmap bigPm(64, 64);
+        bigPm.fill(Qt::darkCyan);
+        auto *actBig = new QAction(QIcon(bigPm), QStringLiteral("Big Custom"), mixedMenu);
+        mixedMenu->addAction(actBig);
+
+        manager->applyToMenu(mixedMenu);
+
+        QVERIFY(!actNew->icon().isNull());
+        QVERIFY(!actNew->property("sparkSpacerIcon").toBool());
+        QVERIFY(actNew->isIconVisibleInMenu());
+
+        QVERIFY(!actPlain->icon().isNull());
+        QVERIFY(actPlain->property("sparkSpacerIcon").toBool());
+        QVERIFY(actPlain->isIconVisibleInMenu());
+
+        QVERIFY(!subMenu->menuAction()->icon().isNull());
+        QVERIFY(subMenu->menuAction()->property("sparkSpacerIcon").toBool());
+        QVERIFY(subMenu->menuAction()->isIconVisibleInMenu());
+
+#ifdef Q_OS_MACOS
+        if (!QCoreApplication::testAttribute(Qt::AA_DontUseNativeMenuBar)) {
+            QVERIFY(!actCheckable->icon().isNull());
+            QVERIFY(actCheckable->property("sparkSpacerIcon").toBool());
+        }
+#endif
+
+        // Big custom icon normalized cleanly to 16x16 (@1x and @2x) while original saved intact
+        QVERIFY(!actBig->icon().isNull());
+        QVERIFY(!actBig->property("sparkSpacerIcon").toBool());
+        QVERIFY(actBig->icon().availableSizes().contains(QSize(16, 16)));
+        const QPixmap p1x = actBig->icon().pixmap(QSize(16, 16), 1.0);
+        const QPixmap p2x = actBig->icon().pixmap(QSize(16, 16), 2.0);
+        QCOMPARE(p1x.size(), QSize(16, 16));
+        QCOMPARE(p2x.size(), QSize(32, 32));
+
+        // Switching packs must preserve Big Custom's real icon (not clobber sparkDefaultIcon with spacer)
+        manager->setPack(QString::fromLatin1("fluentUi"));
+        manager->applyToMenu(mixedMenu);
+        QVERIFY(!actBig->icon().isNull());
+        QVERIFY(!actBig->property("sparkSpacerIcon").toBool());
+        QVERIFY(actPlain->property("sparkSpacerIcon").toBool());
+
+        // 2. Pure-text submenu inside mixed menu must NOT receive spurious spacers
+        QVERIFY(subActA->icon().isNull());
+        QVERIFY(!subActA->property("sparkSpacerIcon").toBool());
+        QVERIFY(subActB->icon().isNull());
+        QVERIFY(!subActB->property("sparkSpacerIcon").toBool());
+
+        // 3. Standalone pure-text menu must NOT receive spacers
+        QMenu pureTextMenu;
+        auto *pt1 = pureTextMenu.addAction(QStringLiteral("Only Text 1"));
+        auto *pt2 = pureTextMenu.addAction(QStringLiteral("Only Text 2"));
+        manager->applyToMenu(&pureTextMenu);
+        QVERIFY(pt1->icon().isNull());
+        QVERIFY(pt2->icon().isNull());
+        QVERIFY(!pt1->property("sparkSpacerIcon").toBool());
+        QVERIFY(!pt2->property("sparkSpacerIcon").toBool());
+
+        // 4. Stale spacers are cleared cleanly if icon-bearing action becomes hidden
+        actNew->setVisible(false);
+        actBig->setVisible(false);
+        manager->applyToMenu(mixedMenu);
+        QVERIFY(actPlain->icon().isNull());
+        QVERIFY(!actPlain->property("sparkSpacerIcon").toBool());
+        QVERIFY(subMenu->menuAction()->icon().isNull());
+        QVERIFY(!subMenu->menuAction()->property("sparkSpacerIcon").toBool());
     }
 };

@@ -47,6 +47,8 @@
 #include <QDirIterator>
 #include <QSessionManager>
 #include <QMenu>
+#include "features/ToolbarIconManager.h"
+
 #include <QEvent>
 #include <QLabel>
 
@@ -77,8 +79,12 @@ public:
             if (auto *act = menu->menuAction()) {
                 act->setIconVisibleInMenu(true);
             }
-            for (auto *act : menu->actions()) {
-                act->setIconVisibleInMenu(true);
+            if (ev->type() == QEvent::Show) {
+                ToolbarIconManager::instance()->applyToMenu(menu);
+            } else {
+                for (auto *act : menu->actions()) {
+                    act->setIconVisibleInMenu(true);
+                }
             }
         }
 
