@@ -23,6 +23,7 @@
 
 #include "LuaState.h"
 #include "lua.hpp"
+#include "sparknotepad/version.h"
 
 #include <QFile>
 
@@ -34,7 +35,7 @@ std::string dumpLuaState(lua_State *L) {
     const int top = lua_gettop(L);
     ostr << "top=" << top << ":\n";
     for (int i = 1; i <= top; ++i) {
-        int t = lua_type(L, i);
+        int const t = lua_type(L, i);
         switch (t) {
             case LUA_TSTRING:
                 ostr << "  " << i << ": '" << lua_tostring(L, i) << "'\n";
@@ -53,10 +54,11 @@ std::string dumpLuaState(lua_State *L) {
     return ostr.str();
 }
 
-static int require_resource(lua_State *L) {
+namespace {
+int require_resource(lua_State *L) {
     const char *modName = luaL_checkstring(L, 1);
 
-    QString module_file = QString(":/languages/%1.lua").arg(modName);
+    QString const module_file = QString(":/languages/%1.lua").arg(modName);
     QFile f(module_file);
 
     lua_pop(L, 1);
@@ -74,6 +76,7 @@ static int require_resource(lua_State *L) {
 
     return 1;
 }
+}  // namespace
 
 LuaState::LuaState() {
     qInfo(Q_FUNC_INFO);
@@ -110,6 +113,35 @@ LuaState::LuaState() {
 
     // Enforce strict sandbox baseline immediately upon initialization
     restrictDangerousApis();
+
+    // Expose read-only SparkNotePad runtime & engine version table to Lua profiles/macros.
+    lua_newtable(L);  // backing table
+    lua_pushliteral(L, APP_VERSION);
+    lua_setfield(L, -2, "VERSION");
+    lua_pushliteral(L, SNP_SCINTILLA_VERSION);
+    lua_setfield(L, -2, "SCINTILLA_VERSION");
+    lua_pushliteral(L, SNP_LEXILLA_VERSION);
+    lua_setfield(L, -2, "LEXILLA_VERSION");
+    lua_pushliteral(L, SNP_LUA_VERSION);
+    lua_setfield(L, -2, "LUA_VERSION");
+    lua_pushliteral(L, SNP_GIT_COMMIT);
+    lua_setfield(L, -2, "GIT_COMMIT");
+    lua_pushliteral(L, SNP_BUILD_NUMBER);
+    lua_setfield(L, -2, "BUILD_NUMBER");
+
+    lua_newtable(L);  // proxy table visible as global `sparknotepad`
+    lua_newtable(L);  // metatable
+    lua_pushvalue(L, -3);
+    lua_setfield(L, -2, "__index");
+    lua_pushcfunction(L, [](lua_State *state) -> int {
+        return luaL_error(state, "attempt to modify read-only sparknotepad metadata");
+    });
+    lua_setfield(L, -2, "__newindex");
+    lua_pushboolean(L, 0);
+    lua_setfield(L, -2, "__metatable");
+    lua_setmetatable(L, -2);
+    lua_setglobal(L, "sparknotepad");
+    lua_pop(L, 1);  // pop backing table
 }
 
 LuaState::~LuaState() {
@@ -123,21 +155,21 @@ LuaState::~LuaState() {
 // setVariable() is the ONLY safe way to pass user-controlled data (filenames, file extensions,
 // paths, clipboard, document contents) into the Lua environment. It pushes the value as an
 // inert opaque Lua string via the C stack — it is NEVER interpolated into code.
-void LuaState::setVariable(const char *name, const QString &value) {
+void LuaState::setVariable(const char *name, const QString &value) const {
     setVariable(name, value.toUtf8().constData());
 }
 
-void LuaState::setVariable(const char *name, const char *value) {
+void LuaState::setVariable(const char *name, const char *value) const {
     lua_pushstring(L, value);
     lua_setglobal(L, name);
 }
 
-void LuaState::setVariable(const char *name, bool value) {
+void LuaState::setVariable(const char *name, bool value) const {
     lua_pushboolean(L, value ? 1 : 0);
     lua_setglobal(L, name);
 }
 
-void LuaState::internal_execute(const char *statement, bool clear) {
+void LuaState::internal_execute(const char *statement, bool clear) const {
     // There may be other things on the stack so save the top of it
     const int stacktop = lua_gettop(L);
 
@@ -158,8 +190,9 @@ void LuaState::internal_execute(const char *statement, bool clear) {
         qWarning("%s", lua_tostring(L, -1));
     }
 
-    if (clear)
+    if (clear) {
         lua_settop(L, stacktop);
+    }
 }
 
 void LuaState::executeFile(const QString &fileName) {
@@ -174,7 +207,7 @@ void LuaState::executeFile(const QString &fileName) {
     ff.close();
 }
 
-void LuaState::clearStack() {
+void LuaState::clearStack() const {
     lua_settop(L, 0);
 }
 
@@ -214,7 +247,7 @@ void LuaState::restrictDangerousApis() {
     internal_execute(sandboxScript, true);
 }
 
-void LuaState::raiseError(const char *errorMessage) {
+void LuaState::raiseError(const char *errorMessage) const {
     luaL_where(L, 1);
     if (errorMessage) {
         lua_pushstring(L, errorMessage);

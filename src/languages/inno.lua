@@ -91,4 +91,31 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_INNO_COMMENT"] = 1,
+	["SCE_INNO_COMMENT_PASCAL"] = 7,
+	["SCE_INNO_DEFAULT"] = 0,
+	["SCE_INNO_IDENTIFIER"] = 12,
+	["SCE_INNO_INLINE_EXPANSION"] = 6,
+	["SCE_INNO_KEYWORD"] = 2,
+	["SCE_INNO_KEYWORD_PASCAL"] = 8,
+	["SCE_INNO_KEYWORD_USER"] = 9,
+	["SCE_INNO_PARAMETER"] = 3,
+	["SCE_INNO_PREPROC"] = 5,
+	["SCE_INNO_SECTION"] = 4,
+	["SCE_INNO_STRING_DOUBLE"] = 10,
+	["SCE_INNO_STRING_SINGLE"] = 11,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexInno.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

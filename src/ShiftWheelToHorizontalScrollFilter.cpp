@@ -27,13 +27,15 @@
 #include <QEvent>
 #include <QWheelEvent>
 
-static bool isHorizontalWheelEvent(QWheelEvent *event) {
+namespace {
+bool isHorizontalWheelEvent(QWheelEvent const *event) {
 #if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
     return event->angleDelta().y() == 0;
 #else
     return event->orientation() == Qt::Horizontal;
 #endif
 }
+}  // namespace
 
 ShiftWheelToHorizontalScrollFilter::ShiftWheelToHorizontalScrollFilter(QObject *parent) : QObject(parent) {}
 
@@ -42,7 +44,7 @@ bool ShiftWheelToHorizontalScrollFilter::eventFilter(QObject *obj, QEvent *event
         return QObject::eventFilter(obj, event);
     }
 
-    auto *wheelEvent = static_cast<QWheelEvent *>(event);
+    const auto *wheelEvent = static_cast<QWheelEvent *>(event);
 
     if (!(wheelEvent->modifiers() & Qt::ShiftModifier) || (wheelEvent->modifiers() & Qt::ControlModifier) ||
         isHorizontalWheelEvent(wheelEvent)) {

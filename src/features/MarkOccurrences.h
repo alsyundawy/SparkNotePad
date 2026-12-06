@@ -39,7 +39,7 @@ public:
     void clearMarks(ScintillaNext *editor);
 
     // Returns indicator index for the given editor.
-    int indicatorForEditor(ScintillaNext *editor) const;
+    static int indicatorForEditor(ScintillaNext *editor);
 
     // Last search information
     int lastMatchCount() const { return m_lastMatchCount; }

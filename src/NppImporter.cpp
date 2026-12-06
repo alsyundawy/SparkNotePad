@@ -31,7 +31,8 @@
 #define FONTSTYLE_ITALIC 2
 #define FONTSTYLE_UNDERLINE 4
 
-static inline int color(int c) {
+namespace {
+inline int color(int c) {
     return (c & 0xFF0000) >> 16 | (c & 0x00FF00) | (c & 0x0000FF) << 16;
 }
 
@@ -43,23 +44,31 @@ const int LANG_INDEX_TYPE3 = 4;
 const int LANG_INDEX_TYPE4 = 5;
 const int LANG_INDEX_TYPE5 = 6;
 
-static int keywordClassToIndex(const QStringView keywordClass) {
-    if (keywordClass == QStringLiteral("instre1"))
+int keywordClassToIndex(const QStringView keywordClass) {
+    if (keywordClass == QStringLiteral("instre1")) {
         return LANG_INDEX_INSTR;
-    if (keywordClass == QStringLiteral("instre2"))
+    }
+    if (keywordClass == QStringLiteral("instre2")) {
         return LANG_INDEX_INSTR2;
-    if (keywordClass == QStringLiteral("type1"))
+    }
+    if (keywordClass == QStringLiteral("type1")) {
         return LANG_INDEX_TYPE;
-    if (keywordClass == QStringLiteral("type2"))
+    }
+    if (keywordClass == QStringLiteral("type2")) {
         return LANG_INDEX_TYPE2;
-    if (keywordClass == QStringLiteral("type3"))
+    }
+    if (keywordClass == QStringLiteral("type3")) {
         return LANG_INDEX_TYPE3;
-    if (keywordClass == QStringLiteral("type4"))
+    }
+    if (keywordClass == QStringLiteral("type4")) {
         return LANG_INDEX_TYPE4;
-    if (keywordClass == QStringLiteral("type5"))
+    }
+    if (keywordClass == QStringLiteral("type5")) {
         return LANG_INDEX_TYPE5;
+    }
     return -1;  // Unknown keyword class index; callers treat -1 as unmapped
 }
+}  // namespace
 struct LanguageName {
     QString shortName;
     QString longName;
@@ -178,7 +187,7 @@ NppImporter::NppImporter(const QString &configPath, ScintillaEdit *_editor) : ed
         return;
     }
 
-    QDir dir(configPath);
+    QDir const dir(configPath);
 
     readLangsModel(dir.filePath("langs.xml"));
     readStylersModel(dir.filePath("stylers.xml"));
@@ -218,7 +227,7 @@ void NppImporter::readLangsModel(const QString &filePath) {
                 // qInfo(qUtf8Printable(xml.name().toString()));
 
                 while (xml.readNextStartElement()) {
-                    auto attrs = xml.attributes();
+                    auto const attrs = xml.attributes();
                     if (!langNamesToLexer.contains(attrs.value("name").toString())) {
                         xml.skipCurrentElement();
                         continue;
@@ -232,8 +241,8 @@ void NppImporter::readLangsModel(const QString &filePath) {
                     language.lexer_id = langNamesToLexer[language.name].lexer_id;
                     // TODO: read more
                     while (xml.readNextStartElement()) {
-                        auto childAttrs = xml.attributes();
-                        auto t = xml.readElementText();
+                        auto const childAttrs = xml.attributes();
+                        auto const t = xml.readElementText();
                         language.keywords[keywordClassToIndex(childAttrs.value("name"))] = t;
                     }
                     languages.insert(language.name, language);
@@ -294,7 +303,7 @@ void NppImporter::readLexerStyles(QXmlStreamReader &xml) {
     qInfo("%s", qUtf8Printable(xml.name().toString()));
 
     while (xml.readNextStartElement()) {
-        auto attrs = xml.attributes();
+        auto const attrs = xml.attributes();
         if (!langNamesToLexer.contains(attrs.value("name").toString())) {
             xml.skipCurrentElement();
             continue;
@@ -303,7 +312,7 @@ void NppImporter::readLexerStyles(QXmlStreamReader &xml) {
         LexerType *lexer = &languages[attrs.value("name").toString()].lexer;
         lexer->description = attrs.value("desc").toString();
         while (xml.readNextStartElement()) {
-            auto styleAttrs = xml.attributes();
+            auto const styleAttrs = xml.attributes();
             LexerStyle style;
             style.id = styleAttrs.value("styleID").toInt();
             style.fgColor = color(styleAttrs.value("fgColor").toInt(nullptr, 16));
@@ -328,11 +337,11 @@ void NppImporter::readGlobalStyles(QXmlStreamReader &xml) {
         // qInfo(qUtf8Printable(xml.tokenString()));
         // qInfo(qUtf8Printable(xml.attributes().value("name").toString()));
 
-        auto attrs = xml.attributes();
-        int styleID = attrs.value("styleID").toInt();
+        auto const attrs = xml.attributes();
+        int const styleID = attrs.value("styleID").toInt();
         if (styleID >= 32 && styleID <= 39) {
-            int fgColor = attrs.value("fgColor").toInt(nullptr, 16);
-            int bgColor = attrs.value("bgColor").toInt(nullptr, 16);
+            int const fgColor = attrs.value("fgColor").toInt(nullptr, 16);
+            int const bgColor = attrs.value("bgColor").toInt(nullptr, 16);
 
             editor->styleSetFore(styleID, color(fgColor));
             editor->styleSetBack(styleID, color(bgColor));
@@ -341,11 +350,11 @@ void NppImporter::readGlobalStyles(QXmlStreamReader &xml) {
                 editor->styleSetFont(styleID, attrs.value("fontName").toLocal8Bit().constData());
             }
             if (attrs.hasAttribute("fontSize") && attrs.value("fontSize").length() > 0) {
-                int fontSize = attrs.value("fontSize").toInt();
+                int const fontSize = attrs.value("fontSize").toInt();
                 editor->styleSetSize(styleID, fontSize);
             }
             if (attrs.hasAttribute("fontStyle") && attrs.value("fontStyle").length() > 0) {
-                int fontStyle = attrs.value("fontStyle").toInt();
+                int const fontStyle = attrs.value("fontStyle").toInt();
                 editor->styleSetBold(styleID, fontStyle & FONTSTYLE_BOLD);
                 editor->styleSetItalic(styleID, fontStyle & FONTSTYLE_ITALIC);
                 editor->styleSetUnderline(styleID, fontStyle & FONTSTYLE_UNDERLINE);
@@ -383,7 +392,7 @@ void NppImporter::readGlobalStyles(QXmlStreamReader &xml) {
 
 void NppImporter::readGUIConfigs(QXmlStreamReader &xml) {
     while (xml.readNextStartElement()) {
-        auto attrs = xml.attributes();
+        auto const attrs = xml.attributes();
         if (attrs.value("name") == QStringLiteral("ScintillaPrimaryView")) {
             if (attrs.value("indentGuideLine") == QStringLiteral("show")) {
                 editor->setIndentationGuides(SC_IV_LOOKBOTH);

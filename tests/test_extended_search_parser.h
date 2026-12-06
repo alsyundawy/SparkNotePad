@@ -45,8 +45,8 @@ private slots:
         QCOMPARE(ExtendedSearchParser::parse(QStringLiteral(R"(\\n)")), QStringLiteral(R"(\n)"));
         // \\x41 should become \x41 (NOT 'A')
         QCOMPARE(ExtendedSearchParser::parse(QStringLiteral(R"(\\x41)")), QStringLiteral(R"(\x41)"));
-        // \\\\ should become \\
-        QCOMPARE(ExtendedSearchParser::parse(QStringLiteral(R"(\\\\)"))), QStringLiteral(R"(\\)"));
+        // "\\\\" should become "\\" (double escaped backslash -> single backslash)
+        QCOMPARE(ExtendedSearchParser::parse(QStringLiteral(R"(\\\\)")), QStringLiteral(R"(\\)"));
     }
 
     void testMixedString() const {

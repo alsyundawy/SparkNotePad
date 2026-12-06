@@ -72,4 +72,29 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_ASN1_ATTRIBUTE"] = 7,
+	["SCE_ASN1_COMMENT"] = 1,
+	["SCE_ASN1_DEFAULT"] = 0,
+	["SCE_ASN1_DESCRIPTOR"] = 8,
+	["SCE_ASN1_IDENTIFIER"] = 2,
+	["SCE_ASN1_KEYWORD"] = 6,
+	["SCE_ASN1_OID"] = 4,
+	["SCE_ASN1_OPERATOR"] = 10,
+	["SCE_ASN1_SCALAR"] = 5,
+	["SCE_ASN1_STRING"] = 3,
+	["SCE_ASN1_TYPE"] = 9,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexAsn1.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

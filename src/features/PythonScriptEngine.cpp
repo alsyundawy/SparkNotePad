@@ -32,7 +32,7 @@ QString PythonScriptEngine::getPythonInterpreterPath() {
 
         for (const QString &prefix : standardPrefixes) {
             QString fullPath = QDir(prefix).filePath(candidate);
-#if defined(Q_OS_WIN)
+#ifdef Q_OS_WIN
             if (!fullPath.endsWith(".exe", Qt::CaseInsensitive)) {
                 fullPath += ".exe";
             }
@@ -47,7 +47,7 @@ QString PythonScriptEngine::getPythonInterpreterPath() {
 }
 
 QString PythonScriptEngine::getPythonVersion() {
-    QString interpreter = getPythonInterpreterPath();
+    QString const interpreter = getPythonInterpreterPath();
     QProcess process;
     process.start(interpreter, QStringList() << "--version");
     if (process.waitForFinished(3000)) {
@@ -61,16 +61,13 @@ QString PythonScriptEngine::getPythonVersion() {
 }
 
 bool PythonScriptEngine::isPython313OrNewer() {
-    QString ver = getPythonVersion();
-    if (ver.contains("3.13") || ver.contains("3.14") || ver.contains("3.15")) {
-        return true;
-    }
-    return false;
+    const QString ver = getPythonVersion();
+    return ver.contains("3.13") || ver.contains("3.14") || ver.contains("3.15");
 }
 
 PythonExecutionResult PythonScriptEngine::executeCode(const QString &pythonCode, const QStringList &arguments) {
     PythonExecutionResult result;
-    QString interpreter = getPythonInterpreterPath();
+    QString const interpreter = getPythonInterpreterPath();
 
     QProcess process;
     QStringList args;
@@ -120,7 +117,7 @@ PythonExecutionResult PythonScriptEngine::executeFile(const QString &scriptFileP
         return result;
     }
 
-    QString interpreter = getPythonInterpreterPath();
+    QString const interpreter = getPythonInterpreterPath();
     QProcess process;
     QStringList args;
     args << "-u" << scriptFilePath;
@@ -161,11 +158,12 @@ bool PythonScriptEngine::executeInEditor(ScintillaNext *editor, bool replaceSele
     }
 
     QString codeToRun;
-    bool hasSelection = (editor->selectionStart() != editor->selectionEnd());
+    bool const hasSelection = (editor->selectionStart() != editor->selectionEnd());
     if (hasSelection) {
-        codeToRun = QString::fromUtf8(editor->get_text_range(editor->selectionStart(), editor->selectionEnd()));
+        codeToRun = QString::fromUtf8(editor->get_text_range(static_cast<int>(editor->selectionStart()),
+                                                             static_cast<int>(editor->selectionEnd())));
     } else {
-        codeToRun = QString::fromUtf8(editor->get_text_range(0, editor->length()));
+        codeToRun = QString::fromUtf8(editor->get_text_range(0, static_cast<int>(editor->length())));
     }
 
     if (codeToRun.trimmed().isEmpty()) {
@@ -175,7 +173,7 @@ bool PythonScriptEngine::executeInEditor(ScintillaNext *editor, bool replaceSele
         return false;
     }
 
-    PythonExecutionResult execRes = executeCode(codeToRun);
+    PythonExecutionResult const execRes = executeCode(codeToRun);
     if (!execRes.success && execRes.combinedOutput.isEmpty()) {
         if (outMessage) {
             *outMessage = QStringLiteral("Execution error: exit code ") + QString::number(execRes.exitCode);
@@ -183,15 +181,15 @@ bool PythonScriptEngine::executeInEditor(ScintillaNext *editor, bool replaceSele
         return false;
     }
 
-    QString output = execRes.combinedOutput;
-    QByteArray utf8 = output.toUtf8();
+    QString const output = execRes.combinedOutput;
+    QByteArray const utf8 = output.toUtf8();
 
     if (replaceSelection && hasSelection) {
         editor->replaceSel(utf8.constData());
     } else {
         // Append output to the end of the document
-        sptr_t docEnd = editor->length();
-        QByteArray newlinePrefix = "\n";
+        sptr_t const docEnd = editor->length();
+        QByteArray const newlinePrefix = "\n";
         editor->insertText(docEnd, newlinePrefix + utf8.constData());
         editor->gotoPos(docEnd + utf8.length() + 1);
     }

@@ -34,7 +34,7 @@ void Macro::addMacroStep(Message message, uptr_t wParam, sptr_t lParam) {
 
     // Combine ReplaceSel messages into a single string
     if (message == Message::ReplaceSel && !steps.empty() && steps.constLast().message == Message::ReplaceSel) {
-        steps.last().str.append(reinterpret_cast<const char *>(lParam));  // NOSONAR
+        steps.last().str.append(reinterpret_cast<const char *>(lParam));  // NOSONAR NOLINT(performance-no-int-to-ptr)
     }
     // Combine DeleteBack (backspace) with ReplaceSel
     else if (message == Message::DeleteBack && !steps.empty() && steps.constLast().message == Message::ReplaceSel) {
@@ -81,8 +81,8 @@ void Macro::replayTillEndOfFile(ScintillaNext *editor) const {
     editor->beginUndoAction();
 
     do {
-        sptr_t length = editor->length();
-        sptr_t curPos = editor->currentPos();
+        sptr_t const length = editor->length();
+        sptr_t const curPos = editor->currentPos();
 
         replay(editor);
 
@@ -91,10 +91,10 @@ void Macro::replayTillEndOfFile(ScintillaNext *editor) const {
             continue;
         }
         // The doc can grow...
-        else if (editor->length() > length) {
+        if (editor->length() > length) {
             // are we going to catch up?
-            sptr_t deltaLength = editor->length() - length;
-            sptr_t deltaPos = editor->currentPos() - curPos;
+            sptr_t const deltaLength = editor->length() - length;
+            sptr_t const deltaPos = editor->currentPos() - curPos;
             if (deltaPos > deltaLength) {
                 // Cursor position is moving forward more than document is growing
                 continue;

@@ -11,7 +11,10 @@
  */
 
 #include "PerformanceProfiler.h"
+#include "ILexer.h"  // IWYU pragma: keep
+#include "Lexilla.h"
 #include "ScintillaNext.h"
+#include "sparknotepad/version.h"
 
 #include <QSysInfo>
 #include <QThread>
@@ -20,7 +23,7 @@
 #include <QTextStream>
 #include <QFileInfo>
 
-#if defined(__APPLE__)
+#ifdef __APPLE__
 #include <mach/mach.h>
 #include <sys/sysctl.h>
 #elif defined(__linux__)
@@ -37,7 +40,7 @@ PerformanceProfiler::SystemInfo PerformanceProfiler::getSystemInfo() {
     info.isArm64 = true;
 #endif
 
-#if defined(__APPLE__)
+#ifdef __APPLE__
     char brand[256] = {0};
     size_t sz = sizeof(brand);
     if (sysctlbyname("machdep.cpu.brand_string", brand, &sz, nullptr, 0) == 0) {
@@ -77,7 +80,7 @@ PerformanceProfiler::SystemInfo PerformanceProfiler::getSystemInfo() {
 PerformanceProfiler::MemoryMetrics PerformanceProfiler::getMemoryMetrics() {
     MemoryMetrics m;
 
-#if defined(__APPLE__)
+#ifdef __APPLE__
     struct mach_task_basic_info info;
     mach_msg_type_number_t count = MACH_TASK_BASIC_INFO_COUNT;
     if (task_info(mach_task_self(), MACH_TASK_BASIC_INFO, reinterpret_cast<task_info_t>(&info), &count) ==
@@ -106,8 +109,9 @@ PerformanceProfiler::MemoryMetrics PerformanceProfiler::getMemoryMetrics() {
 
 PerformanceProfiler::DocumentMetrics PerformanceProfiler::getDocumentMetrics(ScintillaNext *editor) {
     DocumentMetrics doc;
-    if (!editor)
+    if (!editor) {
         return doc;
+    }
 
     doc.fileName = editor->getFileName();
     doc.lineCount = static_cast<int>(editor->lineCount());
@@ -124,8 +128,9 @@ PerformanceProfiler::DocumentMetrics PerformanceProfiler::getDocumentMetrics(Sci
 }
 
 void PerformanceProfiler::setHighPerformanceMode(ScintillaNext *editor, bool enable) {
-    if (!editor)
+    if (!editor) {
         return;
+    }
 
     if (enable) {
         // 1. Disable word wrapping (wrap calculation is O(N) on long documents)
@@ -140,8 +145,9 @@ void PerformanceProfiler::setHighPerformanceMode(ScintillaNext *editor, bool ena
 }
 
 bool PerformanceProfiler::isHighPerformanceMode(ScintillaNext *editor) {
-    if (!editor)
+    if (!editor) {
         return false;
+    }
     return editor->QObject::property("HighPerformanceMode").toBool();
 }
 
@@ -199,10 +205,13 @@ QString PerformanceProfiler::generateDiagnosticReport(ScintillaNext *currentEdit
     r += QStringLiteral("[System Architecture]\n");
     r += QStringLiteral("OS:            %1\n").arg(sys.osName);
     r += QStringLiteral("CPU Model:     %1\n").arg(sys.cpuModel);
-    r += QStringLiteral("Architecture:  %1%2\n")
-             .arg(sys.cpuArchitecture)
-             .arg(sys.isAppleSilicon ? QStringLiteral(" (Apple Silicon Native)")
-                                     : (sys.isArm64 ? QStringLiteral(" (ARM64 Native)") : QString()));
+    QString archSuffix;
+    if (sys.isAppleSilicon) {
+        archSuffix = QStringLiteral(" (Apple Silicon Native)");
+    } else if (sys.isArm64) {
+        archSuffix = QStringLiteral(" (ARM64 Native)");
+    }
+    r += QStringLiteral("Architecture:  %1%2\n").arg(sys.cpuArchitecture, archSuffix);
     r += QStringLiteral("Logical Cores: %1\n\n").arg(sys.logicalCores);
 
     r += QStringLiteral("[Memory Footprint]\n");
@@ -222,8 +231,11 @@ QString PerformanceProfiler::generateDiagnosticReport(ScintillaNext *currentEdit
     }
 
     r += QStringLiteral("[Engine Invariant]\n");
-    r += QStringLiteral("Scintilla:     ScintillaNext + thirdparty/scintilla\n");
-    r += QStringLiteral("Lexilla:       thirdparty/lexilla (91 registered languages)\n");
+    r += QStringLiteral("Scintilla:     %1 (ScintillaNext + thirdparty/scintilla)\n")
+             .arg(QLatin1String(SNP_SCINTILLA_VERSION));
+    r += QStringLiteral("Lexilla:       %1 (thirdparty/lexilla, %2 registered languages)\n")
+             .arg(QLatin1String(SNP_LEXILLA_VERSION))
+             .arg(GetLexerCount());
 
     return r;
 }

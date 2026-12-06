@@ -75,4 +75,34 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_R_BACKTICKS"] = 12,
+	["SCE_R_BASEKWORD"] = 3,
+	["SCE_R_COMMENT"] = 1,
+	["SCE_R_DEFAULT"] = 0,
+	["SCE_R_ESCAPESEQUENCE"] = 15,
+	["SCE_R_IDENTIFIER"] = 9,
+	["SCE_R_INFIX"] = 10,
+	["SCE_R_INFIXEOL"] = 11,
+	["SCE_R_KWORD"] = 2,
+	["SCE_R_NUMBER"] = 5,
+	["SCE_R_OPERATOR"] = 8,
+	["SCE_R_OTHERKWORD"] = 4,
+	["SCE_R_RAWSTRING"] = 13,
+	["SCE_R_RAWSTRING2"] = 14,
+	["SCE_R_STRING"] = 6,
+	["SCE_R_STRING2"] = 7,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexR.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

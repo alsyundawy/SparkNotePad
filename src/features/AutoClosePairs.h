@@ -29,7 +29,6 @@ public:
     bool autoCloseQuotes() const { return m_autoCloseQuotes; }
     void setAutoCloseQuotes(bool enabled) { m_autoCloseQuotes = enabled; }
 
-protected:
     bool eventFilter(QObject *obj, QEvent *event) override;
 
 public slots:

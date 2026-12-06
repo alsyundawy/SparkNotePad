@@ -50,7 +50,7 @@ protected:
 
 private:
     void setupUi(IconType iconType, const QString &title, const QString &message, const QString &detail);
-    QPixmap createIconBadge(IconType iconType) const;
+    static QPixmap createIconBadge(IconType iconType);
 
     ActionChoice m_chosenAction = ActionChoice::Cancel;
     QList<QPushButton *> m_buttons;

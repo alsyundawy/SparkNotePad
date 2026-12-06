@@ -108,4 +108,36 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_MMIXAL_CHAR"] = 11,
+	["SCE_MMIXAL_COMMENT"] = 1,
+	["SCE_MMIXAL_HEX"] = 14,
+	["SCE_MMIXAL_INCLUDE"] = 17,
+	["SCE_MMIXAL_LABEL"] = 2,
+	["SCE_MMIXAL_LEADWS"] = 0,
+	["SCE_MMIXAL_NUMBER"] = 9,
+	["SCE_MMIXAL_OPCODE"] = 3,
+	["SCE_MMIXAL_OPCODE_POST"] = 7,
+	["SCE_MMIXAL_OPCODE_PRE"] = 4,
+	["SCE_MMIXAL_OPCODE_UNKNOWN"] = 6,
+	["SCE_MMIXAL_OPCODE_VALID"] = 5,
+	["SCE_MMIXAL_OPERANDS"] = 8,
+	["SCE_MMIXAL_OPERATOR"] = 15,
+	["SCE_MMIXAL_REF"] = 10,
+	["SCE_MMIXAL_REGISTER"] = 13,
+	["SCE_MMIXAL_STRING"] = 12,
+	["SCE_MMIXAL_SYMBOL"] = 16,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexMMIXAL.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

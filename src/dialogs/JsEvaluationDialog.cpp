@@ -38,10 +38,10 @@ JsEvaluationDialog::JsEvaluationDialog(QWidget *parent, ScintillaNext *activeEdi
             &JsEvaluationDialog::onPresetSelected);
     connect(ui->btnClose, &QPushButton::clicked, this, &QDialog::accept);
 
-    auto *evalShortcut1 = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_Return), this);
+    auto const *evalShortcut1 = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_Return), this);
     connect(evalShortcut1, &QShortcut::activated, this, &JsEvaluationDialog::evaluateCode);
 
-    auto *evalShortcut2 = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_Enter), this);
+    auto const *evalShortcut2 = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_Enter), this);
     connect(evalShortcut2, &QShortcut::activated, this, &JsEvaluationDialog::evaluateCode);
 
     if (!initialCode.trimmed().isEmpty()) {
@@ -87,9 +87,10 @@ void JsEvaluationDialog::setupPresets() {
 }
 
 void JsEvaluationDialog::onPresetSelected(int index) {
-    if (index <= 0)
+    if (index <= 0) {
         return;
-    QString snippet = ui->comboPresets->itemData(index).toString();
+    }
+    QString const snippet = ui->comboPresets->itemData(index).toString();
     if (!snippet.isEmpty()) {
         ui->editInput->setPlainText(snippet);
         evaluateCode();
@@ -105,7 +106,7 @@ void JsEvaluationDialog::evaluateCode() {
         return;
     }
 
-    auto result = JsEvaluator::evaluate(script);
+    auto const result = JsEvaluator::evaluate(script);
     if (result.success) {
         ui->editOutput->setPlainText(result.resultString);
         ui->lblStatus->setText(
@@ -148,14 +149,14 @@ void JsEvaluationDialog::insertResult() {
         return;
     }
 
-    const int startPos = m_editor->selectionStart();
-    const int endPos = m_editor->selectionEnd();
+    const sptr_t startPos = m_editor->selectionStart();
+    const sptr_t endPos = m_editor->selectionEnd();
 
     m_editor->beginUndoAction();
     m_editor->setTargetRange(startPos, endPos);
     const QByteArray utf8 = text.toUtf8();
     m_editor->replaceTarget(utf8.length(), utf8.constData());
-    const int newPos = startPos + utf8.length();
+    const sptr_t newPos = startPos + utf8.length();
     m_editor->setSelection(newPos, newPos);
     m_editor->endUndoAction();
 

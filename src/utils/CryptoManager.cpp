@@ -22,18 +22,36 @@
 #include <vector>
 #include <cstring>
 #include <algorithm>
+#include <utility>
 
 // Portable secure memory zeroing: prevents compiler optimization from eliding the memset
 // (equivalent to explicit_bzero on Linux, SecureZeroMemory on Windows).
 // Uses volatile pointer indirection which compilers must not eliminate.
-static void secureZeroMemory(void *ptr, size_t len) noexcept {
+namespace {
+void secureZeroMemory(void *ptr, size_t len) noexcept {
     volatile uint8_t *p = static_cast<volatile uint8_t *>(ptr);
     for (size_t i = 0; i < len; ++i) {
         p[i] = 0;
     }
 }
 
-#if defined(Q_OS_MACOS)
+struct KeyScopeGuard {
+    uint8_t *k1;
+    size_t s1;
+    uint8_t *k2;
+    size_t s2;
+    ~KeyScopeGuard() {
+        if (k1 && s1 > 0) {
+            secureZeroMemory(k1, s1);
+        }
+        if (k2 && s2 > 0) {
+            secureZeroMemory(k2, s2);
+        }
+    }
+};
+}  // namespace
+
+#ifdef Q_OS_MACOS
 #include <CommonCrypto/CommonCryptor.h>
 #include <CommonCrypto/CommonKeyDerivation.h>
 #include <CommonCrypto/CommonHMAC.h>
@@ -42,7 +60,7 @@ static void secureZeroMemory(void *ptr, size_t len) noexcept {
 // --- Portable Standard AES-256 implementation (FIPS-197) ---
 // Note: On macOS, CommonCrypto (CCCrypt) is used exclusively for hardware-accelerated
 // crypto, so PortableAes is only compiled on non-macOS platforms to eliminate unused code.
-#if !defined(Q_OS_MACOS)
+#ifndef Q_OS_MACOS
 namespace PortableAes {
 
 static const uint8_t sbox[256] = {
@@ -295,9 +313,9 @@ bool CryptoManager::deriveKeys(const QString &passphrase, const uint8_t *salt, s
     const QByteArray passBytes = passphrase.toUtf8();
     uint8_t derived[64];
 
-#if defined(Q_OS_MACOS)
-    int res = CCKeyDerivationPBKDF(kCCPBKDF2, passBytes.constData(), passBytes.size(), salt, saltLen,
-                                   kCCPRFHmacAlgSHA256, iterations, derived, sizeof(derived));
+#ifdef Q_OS_MACOS
+    int const res = CCKeyDerivationPBKDF(kCCPBKDF2, passBytes.constData(), passBytes.size(), salt, saltLen,
+                                         kCCPRFHmacAlgSHA256, iterations, derived, sizeof(derived));
     if (res != kCCSuccess) {
         return false;
     }
@@ -345,18 +363,18 @@ bool CryptoManager::deriveKeys(const QString &passphrase, const uint8_t *salt, s
 
 QByteArray CryptoManager::aes256CbcEncrypt(const QByteArray &plaintext, const uint8_t *key, const uint8_t *iv) {
     // Apply PKCS#7 padding
-    int padLen = 16 - (plaintext.size() % 16);
+    int const padLen = 16 - static_cast<int>(plaintext.size() % 16);
     QByteArray padded = plaintext;
     padded.append(padLen, static_cast<char>(padLen));
 
-#if defined(Q_OS_MACOS)
+#ifdef Q_OS_MACOS
     QByteArray ciphertext;
     ciphertext.resize(padded.size());
     size_t bytesMoved = 0;
-    CCCryptorStatus status = CCCrypt(kCCEncrypt, kCCAlgorithmAES,
-                                     0,  // No hardware padding, we padded manually via PKCS#7
-                                     key, kCCKeySizeAES256, iv, padded.constData(), padded.size(), ciphertext.data(),
-                                     ciphertext.size(), &bytesMoved);
+    CCCryptorStatus const status = CCCrypt(kCCEncrypt, kCCAlgorithmAES,
+                                           0,  // No hardware padding, we padded manually via PKCS#7
+                                           key, kCCKeySizeAES256, iv, padded.constData(), padded.size(),
+                                           ciphertext.data(), ciphertext.size(), &bytesMoved);
     if (status == kCCSuccess) {
         ciphertext.resize(static_cast<int>(bytesMoved));
         return ciphertext;
@@ -395,8 +413,9 @@ QByteArray CryptoManager::aes256CbcEncrypt(const QByteArray &plaintext, const ui
 
 QByteArray CryptoManager::aes256CbcDecrypt(const QByteArray &ciphertext, const uint8_t *key, const uint8_t *iv,
                                            bool *ok) {
-    if (ok)
+    if (ok) {
         *ok = false;
+    }
     if (ciphertext.isEmpty() || ciphertext.size() % 16 != 0) {
         return QByteArray();
     }
@@ -404,12 +423,12 @@ QByteArray CryptoManager::aes256CbcDecrypt(const QByteArray &ciphertext, const u
     QByteArray decrypted;
     decrypted.resize(ciphertext.size());
 
-#if defined(Q_OS_MACOS)
+#ifdef Q_OS_MACOS
     size_t bytesMoved = 0;
-    CCCryptorStatus status = CCCrypt(kCCDecrypt, kCCAlgorithmAES,
-                                     0,  // No hardware unpadding, unpad manually to avoid padding oracle leakage
-                                     key, kCCKeySizeAES256, iv, ciphertext.constData(), ciphertext.size(),
-                                     decrypted.data(), decrypted.size(), &bytesMoved);
+    CCCryptorStatus const status = CCCrypt(kCCDecrypt, kCCAlgorithmAES,
+                                           0,  // No hardware unpadding, unpad manually to avoid padding oracle leakage
+                                           key, kCCKeySizeAES256, iv, ciphertext.constData(), ciphertext.size(),
+                                           decrypted.data(), decrypted.size(), &bytesMoved);
     if (status != kCCSuccess) {
         return QByteArray();
     }
@@ -443,8 +462,8 @@ QByteArray CryptoManager::aes256CbcDecrypt(const QByteArray &ciphertext, const u
     }
 
     const uint8_t *dataPtr = reinterpret_cast<const uint8_t *>(decrypted.constData());
-    const int totalLen = decrypted.size();
-    uint8_t padVal = dataPtr[totalLen - 1];
+    const qsizetype totalLen = decrypted.size();
+    uint8_t const padVal = dataPtr[totalLen - 1];
 
     if (padVal == 0 || padVal > 16 || padVal > totalLen) {
         return QByteArray();
@@ -460,8 +479,9 @@ QByteArray CryptoManager::aes256CbcDecrypt(const QByteArray &ciphertext, const u
     }
 
     decrypted.chop(padVal);
-    if (ok)
+    if (ok) {
         *ok = true;
+    }
     return decrypted;
 }
 
@@ -475,10 +495,10 @@ CryptoManager::CryptoResult CryptoManager::encrypt(const QByteArray &plaintext, 
     // 1. Generate 16 bytes Salt and 16 bytes IV
     uint8_t salt[SALT_LEN];
     uint8_t iv[IV_LEN];
-    QRandomGenerator::system()->fillRange(reinterpret_cast<quint32 *>(salt),
-                                          SALT_LEN / sizeof(quint32));  // flawfinder: ignore
-    QRandomGenerator::system()->fillRange(reinterpret_cast<quint32 *>(iv),
-                                          IV_LEN / sizeof(quint32));  // flawfinder: ignore
+    QRandomGenerator::system()->fillRange(reinterpret_cast<quint32 *>(salt),  // flawfinder: ignore
+                                          SALT_LEN / sizeof(quint32));
+    QRandomGenerator::system()->fillRange(reinterpret_cast<quint32 *>(iv),  // flawfinder: ignore
+                                          IV_LEN / sizeof(quint32));
 
     // 2. Derive 32 bytes AES Key + 32 bytes HMAC Key
     uint8_t aesKey[32];
@@ -489,18 +509,7 @@ CryptoManager::CryptoResult CryptoManager::encrypt(const QByteArray &plaintext, 
     }
 
     // CWE-316: RAII scope guard guarantees keys are zeroed on ANY return path
-    struct KeyScopeGuard {
-        uint8_t *k1;
-        size_t s1;
-        uint8_t *k2;
-        size_t s2;
-        ~KeyScopeGuard() {
-            if (k1 && s1 > 0)
-                secureZeroMemory(k1, s1);
-            if (k2 && s2 > 0)
-                secureZeroMemory(k2, s2);
-        }
-    } keyGuard{aesKey, sizeof(aesKey), hmacKey, sizeof(hmacKey)};
+    const KeyScopeGuard keyGuard{aesKey, sizeof(aesKey), hmacKey, sizeof(hmacKey)};
 
     // 3. Encrypt AES-256-CBC
     const QByteArray cipher = aes256CbcEncrypt(plaintext, aesKey, iv);
@@ -533,7 +542,7 @@ CryptoManager::CryptoResult CryptoManager::encrypt(const QByteArray &plaintext, 
     container.append(cipher);
 
     res.success = true;
-    res.data = container;
+    res.data = std::move(container);
 
     // CWE-316: Securely zero all key material before return to prevent stack residue
     secureZeroMemory(aesKey, sizeof(aesKey));
@@ -559,7 +568,7 @@ CryptoManager::CryptoResult CryptoManager::decrypt(const QByteArray &ciphertext,
 
     // Parse iterations
     quint32 iterRaw = *reinterpret_cast<const quint32 *>(ptr);
-    quint32 iterations = qFromBigEndian<quint32>(iterRaw);
+    quint32 const iterations = qFromBigEndian<quint32>(iterRaw);
     ptr += sizeof(quint32);
 
     if (iterations < 1000 || iterations > 5000000) {
@@ -579,7 +588,7 @@ CryptoManager::CryptoResult CryptoManager::decrypt(const QByteArray &ciphertext,
     const uint8_t *storedMac = reinterpret_cast<const uint8_t *>(ptr);
 
     // Remaining is ciphertext
-    int cipherOffset = static_cast<int>(HEADER_META_LEN);
+    int const cipherOffset = static_cast<int>(HEADER_META_LEN);
     const QByteArray actualCipher = ciphertext.mid(cipherOffset);
 
     // 1. Derive Keys
@@ -591,18 +600,7 @@ CryptoManager::CryptoResult CryptoManager::decrypt(const QByteArray &ciphertext,
     }
 
     // CWE-316: RAII scope guard guarantees keys are zeroed on ANY return path (tamper, padding error, etc.)
-    struct KeyScopeGuard {
-        uint8_t *k1;
-        size_t s1;
-        uint8_t *k2;
-        size_t s2;
-        ~KeyScopeGuard() {
-            if (k1 && s1 > 0)
-                secureZeroMemory(k1, s1);
-            if (k2 && s2 > 0)
-                secureZeroMemory(k2, s2);
-        }
-    } keyGuard{aesKey, sizeof(aesKey), hmacKey, sizeof(hmacKey)};
+    const KeyScopeGuard keyGuard{aesKey, sizeof(aesKey), hmacKey, sizeof(hmacKey)};
 
     // 2. Reconstruct authenticated payload and verify HMAC
     QByteArray authenticatedPayload;
@@ -638,7 +636,7 @@ CryptoManager::CryptoResult CryptoManager::decrypt(const QByteArray &ciphertext,
 
 CryptoManager::StrengthResult CryptoManager::evaluatePasswordStrength(const QString &passphrase) {
     StrengthResult res;
-    const int len = passphrase.length();
+    const qsizetype len = passphrase.length();
     if (len == 0) {
         res.strength = PasswordStrength::VeryWeak;
         res.score = 0;
@@ -649,26 +647,28 @@ CryptoManager::StrengthResult CryptoManager::evaluatePasswordStrength(const QStr
     int score = 0;
 
     // Length score (up to 35 pts)
-    if (len >= 16)
+    if (len >= 16) {
         score += 35;
-    else if (len >= 12)
+    } else if (len >= 12) {
         score += 25;
-    else if (len >= 8)
+    } else if (len >= 8) {
         score += 15;
-    else
+    } else {
         score += 5;
+    }
 
     // Character varieties
     bool hasLower = false, hasUpper = false, hasDigit = false, hasSymbol = false;
     for (const QChar &ch : passphrase) {
-        if (ch.isLower())
+        if (ch.isLower()) {
             hasLower = true;
-        else if (ch.isUpper())
+        } else if (ch.isUpper()) {
             hasUpper = true;
-        else if (ch.isDigit())
+        } else if (ch.isDigit()) {
             hasDigit = true;
-        else
+        } else {
             hasSymbol = true;
+        }
     }
 
     int varietyCount = 0;
@@ -690,10 +690,11 @@ CryptoManager::StrengthResult CryptoManager::evaluatePasswordStrength(const QStr
     }
 
     // Variety combo bonus
-    if (varietyCount >= 4)
+    if (varietyCount >= 4) {
         score += 10;
-    else if (varietyCount >= 3)
+    } else if (varietyCount >= 3) {
         score += 5;
+    }
 
     // Penalties for common patterns
     const QString lower = passphrase.toLower();

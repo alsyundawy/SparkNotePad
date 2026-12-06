@@ -26,8 +26,9 @@
 const IFaceConstant *IFaceTableMixer::FindConstant(const char *name) const {
     for (const IFaceTableInterface *iface : ifaces) {
         const IFaceConstant *ret = iface->FindConstant(name);
-        if (ret != nullptr)
+        if (ret != nullptr) {
             return ret;
+        }
     }
     return nullptr;
 }
@@ -35,8 +36,9 @@ const IFaceConstant *IFaceTableMixer::FindConstant(const char *name) const {
 const IFaceFunction *IFaceTableMixer::FindFunction(const char *name) const {
     for (const IFaceTableInterface *iface : ifaces) {
         const IFaceFunction *ret = iface->FindFunction(name);
-        if (ret != nullptr)
+        if (ret != nullptr) {
             return ret;
+        }
     }
     return nullptr;
 }
@@ -44,8 +46,9 @@ const IFaceFunction *IFaceTableMixer::FindFunction(const char *name) const {
 const IFaceFunction *IFaceTableMixer::FindFunctionByConstantName(const char *name) const {
     for (const IFaceTableInterface *iface : ifaces) {
         const IFaceFunction *ret = iface->FindFunctionByConstantName(name);
-        if (ret != nullptr)
+        if (ret != nullptr) {
             return ret;
+        }
     }
     return nullptr;
 }
@@ -53,8 +56,9 @@ const IFaceFunction *IFaceTableMixer::FindFunctionByConstantName(const char *nam
 const IFaceFunction *IFaceTableMixer::FindFunctionByValue(int value) const {
     for (const IFaceTableInterface *iface : ifaces) {
         const IFaceFunction *ret = iface->FindFunctionByValue(value);
-        if (ret != nullptr)
+        if (ret != nullptr) {
             return ret;
+        }
     }
     return nullptr;
 }
@@ -62,17 +66,19 @@ const IFaceFunction *IFaceTableMixer::FindFunctionByValue(int value) const {
 const IFaceProperty *IFaceTableMixer::FindProperty(const char *name) const {
     for (const IFaceTableInterface *iface : ifaces) {
         const IFaceProperty *ret = iface->FindProperty(name);
-        if (ret != nullptr)
+        if (ret != nullptr) {
             return ret;
+        }
     }
     return nullptr;
 }
 
 int IFaceTableMixer::GetConstantName(int value, char *nameOut, unsigned nameBufferLen, const char *hint) const {
     for (const IFaceTableInterface *iface : ifaces) {
-        int ret = iface->GetConstantName(value, nameOut, nameBufferLen, hint);
-        if (ret != 0)
+        int const ret = iface->GetConstantName(value, nameOut, nameBufferLen, hint);
+        if (ret != 0) {
             return ret;
+        }
     }
     return 0;
 }
@@ -80,8 +86,9 @@ int IFaceTableMixer::GetConstantName(int value, char *nameOut, unsigned nameBuff
 const IFaceFunction *IFaceTableMixer::GetFunctionByMessage(int message) const {
     for (const IFaceTableInterface *iface : ifaces) {
         const IFaceFunction *ret = iface->GetFunctionByMessage(message);
-        if (ret != nullptr)
+        if (ret != nullptr) {
             return ret;
+        }
     }
     return nullptr;
 }
@@ -89,8 +96,9 @@ const IFaceFunction *IFaceTableMixer::GetFunctionByMessage(int message) const {
 IFaceFunction IFaceTableMixer::GetPropertyFuncByMessage(int message) const {
     for (const IFaceTableInterface *iface : ifaces) {
         IFaceFunction ret = iface->GetPropertyFuncByMessage(message);
-        if (ret.value != -1)
+        if (ret.value != -1) {
             return ret;
+        }
     }
     return {"invalid", -1, iface_void, {iface_void, iface_void}};
 }

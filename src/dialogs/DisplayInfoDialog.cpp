@@ -132,8 +132,9 @@ void DisplayInfoDialog::refreshDisplays() {
 
     for (int r = 0; r < displayCount; ++r) {
         const auto &d = displays.at(r);
-        if (d.isRetina)
+        if (d.isRetina) {
             retinaCount++;
+        }
         if (d.hasWindow) {
             activeName = d.name;
             activeDpr = d.devicePixelRatio;
@@ -147,45 +148,48 @@ void DisplayInfoDialog::refreshDisplays() {
         m_tableWidget->setItem(r, 0, new QTableWidgetItem(displayName));
 
         // Resolution
-        QString resStr = QString("%1x%2 (avail: %3x%4)")
-                             .arg(d.geometry.width())
-                             .arg(d.geometry.height())
-                             .arg(d.availableGeometry.width())
-                             .arg(d.availableGeometry.height());
+        QString const resStr = QString("%1x%2 (avail: %3x%4)")
+                                   .arg(d.geometry.width())
+                                   .arg(d.geometry.height())
+                                   .arg(d.availableGeometry.width())
+                                   .arg(d.availableGeometry.height());
         m_tableWidget->setItem(r, 1, new QTableWidgetItem(resStr));
 
         // DPR / Retina
-        QString dprStr = QString("%1x %2")
-                             .arg(d.devicePixelRatio, 0, 'f', 1)
-                             .arg(d.isRetina ? tr("[Retina / HiDPI]") : tr("[Standard]"));
+        QString const dprStr = QString("%1x %2")
+                                   .arg(d.devicePixelRatio, 0, 'f', 1)
+                                   .arg(d.isRetina ? tr("[Retina / HiDPI]") : tr("[Standard]"));
         m_tableWidget->setItem(r, 2, new QTableWidgetItem(dprStr));
 
         // Refresh Rate
-        QString rateStr = QString("%1 Hz").arg(qRound(d.refreshRate));
+        QString const rateStr = QString("%1 Hz").arg(qRound(d.refreshRate));
         m_tableWidget->setItem(r, 3, new QTableWidgetItem(rateStr));
 
         // DPI
-        QString dpiStr = QString("%1 / %2").arg(qRound(d.logicalDpi)).arg(qRound(d.physicalDpi));
+        QString const dpiStr = QString("%1 / %2").arg(qRound(d.logicalDpi)).arg(qRound(d.physicalDpi));
         m_tableWidget->setItem(r, 4, new QTableWidgetItem(dpiStr));
 
         // Role / Status
         QStringList roles;
-        if (d.isPrimary)
+        if (d.isPrimary) {
             roles << tr("Primary");
-        if (d.hasWindow)
+        }
+        if (d.hasWindow) {
             roles << tr("Active Window");
-        if (roles.isEmpty())
+        }
+        if (roles.isEmpty()) {
             roles << tr("Secondary");
+        }
         m_tableWidget->setItem(r, 5, new QTableWidgetItem(roles.join(", ")));
     }
 
-    QString summary = tr("<b>Connected Displays:</b> %1 total (%2 Retina/HiDPI)<br/>"
-                         "<b>Active Window Display:</b> %3 (Scale: %4x DPR)<br/>"
-                         "<b>Fractional Scale Policy:</b> PassThrough (Subpixel Sharpness Enabled)")
-                          .arg(displays.size())
-                          .arg(retinaCount)
-                          .arg(activeName)
-                          .arg(activeDpr, 0, 'f', 1);
+    QString const summary = tr("<b>Connected Displays:</b> %1 total (%2 Retina/HiDPI)<br/>"
+                               "<b>Active Window Display:</b> %3 (Scale: %4x DPR)<br/>"
+                               "<b>Fractional Scale Policy:</b> PassThrough (Subpixel Sharpness Enabled)")
+                                .arg(displays.size())
+                                .arg(retinaCount)
+                                .arg(activeName)
+                                .arg(activeDpr, 0, 'f', 1);
     m_summaryLabel->setText(summary);
 }
 

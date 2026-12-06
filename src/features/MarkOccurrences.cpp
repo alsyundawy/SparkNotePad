@@ -14,17 +14,20 @@
 #include "ScintillaNext.h"
 #include <QByteArray>
 
-static const char *kIndicatorName = "notesci_mark_all";
+namespace {
+constexpr const char *kIndicatorName = "notesci_mark_all";
 
-static int QColorToScintillaColour(const QColor &c) {
+int QColorToScintillaColour(const QColor &c) {
     return c.red() | (c.green() << 8) | (c.blue() << 16);
 }
+}  // namespace
 
 MarkOccurrences::MarkOccurrences(QObject *parent) : QObject(parent) {}
 
 void MarkOccurrences::setupIndicator(ScintillaNext *editor, int indicator) {
-    if (!editor || indicator < 0)
+    if (!editor || indicator < 0) {
         return;
+    }
 
     editor->indicSetFore(indicator, QColorToScintillaColour(m_indicatorColor));
     editor->indicSetStyle(indicator, INDIC_ROUNDBOX);
@@ -33,23 +36,25 @@ void MarkOccurrences::setupIndicator(ScintillaNext *editor, int indicator) {
     editor->indicSetUnder(indicator, true);
 }
 
-int MarkOccurrences::indicatorForEditor(ScintillaNext *editor) const {
-    if (!editor)
+int MarkOccurrences::indicatorForEditor(ScintillaNext *editor) {
+    if (!editor) {
         return -1;
+    }
     return editor->allocateIndicator(QString::fromLatin1(kIndicatorName));
 }
 
 int MarkOccurrences::markAll(ScintillaNext *editor, bool matchCase, bool wholeWord, bool useRegex) {
-    if (!editor)
+    if (!editor) {
         return 0;
+    }
 
-    int selectionStart = editor->selectionStart();
-    int selectionEnd = editor->selectionEnd();
+    sptr_t selectionStart = editor->selectionStart();
+    sptr_t selectionEnd = editor->selectionEnd();
     bool isWord = wholeWord;
 
     // If there is no selection, get the word at current position
     if (selectionStart == selectionEnd) {
-        const int curPos = editor->currentPos();
+        const sptr_t curPos = editor->currentPos();
         selectionStart = editor->wordStartPosition(curPos, true);
         selectionEnd = editor->wordEndPosition(curPos, true);
         isWord = true;
@@ -65,7 +70,7 @@ int MarkOccurrences::markAll(ScintillaNext *editor, bool matchCase, bool wholeWo
         return 0;
     }
 
-    const QByteArray selText = editor->get_text_range(selectionStart, selectionEnd);
+    const QByteArray selText = editor->get_text_range(static_cast<int>(selectionStart), static_cast<int>(selectionEnd));
     return markText(editor, QString::fromUtf8(selText), matchCase, isWord, useRegex);
 }
 
@@ -85,12 +90,15 @@ int MarkOccurrences::markText(ScintillaNext *editor, const QString &text, bool m
     editor->indicatorClearRange(0, editor->length());
 
     int flags = 0;
-    if (matchCase)
+    if (matchCase) {
         flags |= SCFIND_MATCHCASE;
-    if (wholeWord)
+    }
+    if (wholeWord) {
         flags |= SCFIND_WHOLEWORD;
-    if (useRegex)
+    }
+    if (useRegex) {
         flags |= SCFIND_REGEXP;
+    }
 
     editor->setSearchFlags(flags);
 
@@ -113,8 +121,9 @@ int MarkOccurrences::markText(ScintillaNext *editor, const QString &text, bool m
 }
 
 void MarkOccurrences::clearMarks(ScintillaNext *editor) {
-    if (!editor)
+    if (!editor) {
         return;
+    }
 
     const int indicator = indicatorForEditor(editor);
     if (indicator >= 0) {

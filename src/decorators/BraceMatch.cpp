@@ -76,7 +76,7 @@ void BraceMatch::doHighlighting() {
     if (pos > 0) {
         const auto prevByte = static_cast<unsigned char>(editor->charAt(pos - 1));
         if ((prevByte & 0xC0) != 0x80) {
-            int match = editor->braceMatch(pos - 1, 0);
+            const sptr_t match = editor->braceMatch(pos - 1, 0);
             if (match != INVALID_POSITION) {
                 editor->braceHighlight(pos - 1, match);
                 editor->setHighlightGuide(
@@ -90,7 +90,7 @@ void BraceMatch::doHighlighting() {
     if (pos < docLen) {
         const auto curByte = static_cast<unsigned char>(editor->charAt(pos));
         if ((curByte & 0xC0) != 0x80) {
-            int match = editor->braceMatch(pos, 0);
+            const sptr_t match = editor->braceMatch(pos, 0);
             if (match != INVALID_POSITION) {
                 editor->braceHighlight(pos, match);
                 editor->setHighlightGuide(editor->column(editor->lineIndentPosition(editor->lineFromPosition(pos))));
@@ -101,7 +101,7 @@ void BraceMatch::doHighlighting() {
 
     // Check for bad (unmatched) brace
     if (pos > 0) {
-        char c = static_cast<char>(editor->charAt(pos - 1));
+        char const c = static_cast<char>(editor->charAt(pos - 1));
         if (braces.contains(c)) {
             editor->braceBadLight(pos - 1);
             return;
@@ -109,7 +109,7 @@ void BraceMatch::doHighlighting() {
     }
 
     if (pos < docLen) {
-        char c = static_cast<char>(editor->charAt(pos));
+        char const c = static_cast<char>(editor->charAt(pos));
         if (braces.contains(c)) {
             editor->braceBadLight(pos);
             return;
@@ -125,9 +125,8 @@ void BraceMatch::clearHighlighting() {
 }
 
 void BraceMatch::notify(const NotificationData *pscn) {
-    if (pscn->nmhdr.code == Notification::UpdateUI) {
-        if (FlagSet(pscn->updated, Update::Text) || FlagSet(pscn->updated, Update::Selection)) {
-            doHighlighting();
-        }
+    if ((pscn->nmhdr.code == Notification::UpdateUI) &&
+        (FlagSet(pscn->updated, Update::Text) || FlagSet(pscn->updated, Update::Selection))) {
+        doHighlighting();
     }
 }

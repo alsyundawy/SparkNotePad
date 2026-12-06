@@ -19,7 +19,7 @@
 using namespace Scintilla;
 
 #ifdef SCI_OWNREGEX
-RegexSearchBase *Scintilla::Internal::CreateRegexSearch(CharClassify *charClassTable) {
+RegexSearchBase *Scintilla::Internal::CreateRegexSearch(CharClassify const *charClassTable) {
     Q_UNUSED(charClassTable);
 
     qInfo(Q_FUNC_INFO);
@@ -37,8 +37,9 @@ Sci::Position QRegexSearch::FindText(Document *doc, Sci::Position minPos, Sci::P
     Q_UNUSED(word);
     Q_UNUSED(wordStart);
 
-    if (minPos == maxPos)
+    if (minPos == maxPos) {
         return -1;
+    }
 
     const bool forward = (minPos < maxPos);
     Sci::Position startPos = forward ? minPos : maxPos;
@@ -47,20 +48,24 @@ Sci::Position QRegexSearch::FindText(Document *doc, Sci::Position minPos, Sci::P
     startPos = doc->MovePositionOutsideChar(startPos, 1, false);
     endPos = doc->MovePositionOutsideChar(endPos, -1, false);
 
-    if (startPos >= endPos)
+    if (startPos >= endPos) {
         return -1;
+    }
 
     auto options = QRegularExpression::MultilineOption | QRegularExpression::UseUnicodePropertiesOption;
 
-    if (!FlagSet(flags, FindOption::MatchCase))
+    if (!FlagSet(flags, FindOption::MatchCase)) {
         options |= QRegularExpression::CaseInsensitiveOption;
+    }
 
-    if (FlagSet(flags, FindOption::Cxx11RegEx))
+    if (FlagSet(flags, FindOption::Cxx11RegEx)) {
         options |= QRegularExpression::DotMatchesEverythingOption;
+    }
 
-    QRegularExpression re(QString::fromUtf8(s), options);
-    if (!re.isValid())
+    QRegularExpression const re(QString::fromUtf8(s), options);
+    if (!re.isValid()) {
         return -1;
+    }
 
     const Sci::Position rangeLength = endPos - startPos;
     const QString utf8 = QString::fromUtf8(doc->RangePointer(startPos, rangeLength), rangeLength);
@@ -68,31 +73,32 @@ Sci::Position QRegexSearch::FindText(Document *doc, Sci::Position minPos, Sci::P
     if (forward) {
         QRegularExpressionMatch m =
             re.match(utf8, 0, QRegularExpression::NormalMatch, QRegularExpression::NoMatchOption);
-        if (!m.hasMatch())
+        if (!m.hasMatch()) {
             return -1;
+        }
 
         match = std::move(m);
         const Sci::Position positionStart = doc->GetRelativePositionUTF16(startPos, match.capturedStart(0));
         const Sci::Position positionEnd = doc->GetRelativePositionUTF16(positionStart, match.capturedLength(0));
         *length = positionEnd - positionStart;
         return positionStart;
-    } else {
-        // Backwards search: iterate all matches in range and select the last one
-        auto it = re.globalMatch(utf8);
-        QRegularExpressionMatch lastMatch;
-        while (it.hasNext()) {
-            lastMatch = it.next();
-        }
-
-        if (!lastMatch.hasMatch())
-            return -1;
-
-        match = std::move(lastMatch);
-        const Sci::Position positionStart = doc->GetRelativePositionUTF16(startPos, match.capturedStart(0));
-        const Sci::Position positionEnd = doc->GetRelativePositionUTF16(positionStart, match.capturedLength(0));
-        *length = positionEnd - positionStart;
-        return positionStart;
     }
+    // Backwards search: iterate all matches in range and select the last one
+    auto it = re.globalMatch(utf8);
+    QRegularExpressionMatch lastMatch;
+    while (it.hasNext()) {
+        lastMatch = it.next();
+    }
+
+    if (!lastMatch.hasMatch()) {
+        return -1;
+    }
+
+    match = std::move(lastMatch);
+    const Sci::Position positionStart = doc->GetRelativePositionUTF16(startPos, match.capturedStart(0));
+    const Sci::Position positionEnd = doc->GetRelativePositionUTF16(positionStart, match.capturedLength(0));
+    *length = positionEnd - positionStart;
+    return positionStart;
 }
 
 const char *QRegexSearch::SubstituteByPosition(Document *doc, const char *text, Sci::Position *length) {
@@ -118,28 +124,34 @@ const char *QRegexSearch::SubstituteByPosition(Document *doc, const char *text, 
                 result += match.captured(groupNum);
                 i += 2;
                 continue;
-            } else if (nextCh == '&') {
+            }
+            if (nextCh == '&') {
                 result += match.captured(0);
                 i += 2;
                 continue;
-            } else if (ch == '\\') {
+            }
+            if (ch == '\\') {
                 if (nextCh == 'n') {
                     result += QLatin1Char('\n');
                     i += 2;
                     continue;
-                } else if (nextCh == 'r') {
+                }
+                if (nextCh == 'r') {
                     result += QLatin1Char('\r');
                     i += 2;
                     continue;
-                } else if (nextCh == 't') {
+                }
+                if (nextCh == 't') {
                     result += QLatin1Char('\t');
                     i += 2;
                     continue;
-                } else if (nextCh == '\\') {
+                }
+                if (nextCh == '\\') {
                     result += QLatin1Char('\\');
                     i += 2;
                     continue;
-                } else if (nextCh == '$') {
+                }
+                if (nextCh == '$') {
                     result += QLatin1Char('$');
                     i += 2;
                     continue;
@@ -154,9 +166,7 @@ const char *QRegexSearch::SubstituteByPosition(Document *doc, const char *text, 
         i++;
     }
 
-    if (substituted) {
-        delete substituted;
-    }
+    delete substituted;
 
     substituted = new QByteArray(result.toUtf8());
     *length = substituted->length();

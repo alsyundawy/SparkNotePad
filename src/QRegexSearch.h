@@ -27,11 +27,6 @@
 
 #include <QRegularExpressionMatch>
 
-#include <vector>
-#include <map>
-#include <memory>
-#include <stdexcept>
-
 // TODO: Fix this mess. Scintilla makes you include everything...in the correct order...
 // this was copied from Editor.cxx just to get it to compile
 

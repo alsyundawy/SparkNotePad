@@ -52,4 +52,26 @@ L.styles = {
 		fontStyle = 2,
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = true
+L.noKeywordsReason = "Makefile uses targets and variables without mandatory fixed keyword set in this profile."
+L.styleMap = {
+	["SCE_MAKE_COMMENT"] = 1,
+	["SCE_MAKE_DEFAULT"] = 0,
+	["SCE_MAKE_IDENTIFIER"] = 3,
+	["SCE_MAKE_IDEOL"] = 9,
+	["SCE_MAKE_OPERATOR"] = 4,
+	["SCE_MAKE_PREPROCESSOR"] = 2,
+	["SCE_MAKE_TARGET"] = 5,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexMake.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

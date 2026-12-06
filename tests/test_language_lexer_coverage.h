@@ -9,44 +9,28 @@
 #include <QDir>
 #include <QFile>
 #include <QObject>
+#include <QSet>
 #include <QTest>
+#include "ILexer.h"
+#include "Lexilla.h"
 #include "LuaState.h"
 
 class TestLanguageLexerCoverage : public QObject {
     Q_OBJECT
 
 private slots:
-    void testLexerFilesCountAtLeast100() const {
+    void testLexerFilesCountAtLeast125() const {
         const QDir dir(QStringLiteral(":/languages"));
-        // Check in resources or source tree
         QStringList entries;
         if (dir.exists()) {
             entries = dir.entryList({QStringLiteral("*.lua")}, QDir::Files);
         }
-        if (entries.isEmpty()) {
-            QDir sourceDir(QStringLiteral("../src/languages"));
-            if (!sourceDir.exists()) {
-                sourceDir = QDir(QStringLiteral("src/languages"));
-            }
-            if (!sourceDir.exists()) {
-                sourceDir = QDir(QStringLiteral("../../src/languages"));
-            }
-            entries = sourceDir.entryList({QStringLiteral("*.lua")}, QDir::Files);
-        }
-
-        QVERIFY2(entries.size() >= 100,
-                 qPrintable(QStringLiteral("Found %1 languages, expected >= 100").arg(entries.size())));
+        QVERIFY2(entries.size() >= 125,
+                 qPrintable(QStringLiteral("Found %1 languages in QRC, expected >= 125").arg(entries.size())));
     }
 
     void testModernLanguagesPresent() const {
-        QDir sourceDir(QStringLiteral("src/languages"));
-        if (!sourceDir.exists()) {
-            sourceDir = QDir(QStringLiteral("../src/languages"));
-        }
-        if (!sourceDir.exists()) {
-            sourceDir = QDir(QStringLiteral("../../src/languages"));
-        }
-
+        const QDir qrcDir(QStringLiteral(":/languages"));
         const QStringList required = {
             QStringLiteral("zig.lua"),      QStringLiteral("rust.lua"),       QStringLiteral("go.lua"),
             QStringLiteral("swift.lua"),    QStringLiteral("typescript.lua"), QStringLiteral("crystal.lua"),
@@ -54,31 +38,46 @@ private slots:
             QStringLiteral("markdown.lua"), QStringLiteral("toml.lua"),       QStringLiteral("yaml.lua")};
 
         for (const auto &req : required) {
-            QVERIFY2(sourceDir.exists(req),
-                     qPrintable(QStringLiteral("Missing required language definition: %1").arg(req)));
+            QVERIFY2(qrcDir.exists(req),
+                     qPrintable(QStringLiteral("Missing required language definition in QRC: %1").arg(req)));
         }
     }
 
-    void testLuaStateLoadsLanguages() const {
+    void testLuaStateLoadsLanguagesAndValidatesCreateLexer() const {
         LuaState state;
         state.executeFile(QStringLiteral(":/scripts/init.lua"));
 
-        // Verify LuaState initialized and 'languages' table is populated
         lua_State *const L = state.L;
         QVERIFY(L != nullptr);
 
         lua_getglobal(L, "languages");
         QVERIFY(lua_istable(L, -1));
 
-        int count = 0;
+        int totalCount = 0;
+        QSet<QString> distinctLexers;
         lua_pushnil(L);
         while (lua_next(L, -2) != 0) {
-            count++;
-            lua_pop(L, 1);  // pop value, keep key for next iteration
+            totalCount++;
+            if (lua_istable(L, -1)) {
+                lua_getfield(L, -1, "lexer");
+                if (lua_isstring(L, -1)) {
+                    const QString lexerName = QString::fromUtf8(lua_tostring(L, -1));
+                    auto *lx = CreateLexer(lexerName.toLatin1().constData());
+                    QVERIFY2(lx != nullptr, qPrintable(QStringLiteral("CreateLexer failed for '%1'").arg(lexerName)));
+                    lx->Release();
+                    distinctLexers.insert(lexerName);
+                }
+                lua_pop(L, 1);
+            }
+            lua_pop(L, 1);
         }
-        lua_pop(L, 1);  // pop languages table
+        lua_pop(L, 1);
 
-        QVERIFY2(count >= 100,
-                 qPrintable(QStringLiteral("Loaded %1 languages in Lua table, expected >= 100").arg(count)));
+        QVERIFY2(totalCount >= 125,
+                 qPrintable(QStringLiteral("Loaded %1 languages in Lua table, expected >= 125").arg(totalCount)));
+        QVERIFY2(
+            distinctLexers.size() >= 125,
+            qPrintable(
+                QStringLiteral("Distinct non-null Lexilla lexers=%1, expected >= 125").arg(distinctLexers.size())));
     }
 };

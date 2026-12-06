@@ -109,11 +109,12 @@ void FocusedViewDialog::onBookmarksToggled(bool checked) {
 }
 
 void FocusedViewDialog::prepareForEditor(ScintillaNext *editor) {
-    if (!editor)
+    if (!editor) {
         return;
+    }
 
     if (m_focusedView->isFocused(editor)) {
-        auto opts = m_focusedView->currentOptions(editor);
+        auto const opts = m_focusedView->currentOptions(editor);
         m_queryEdit->setText(opts.query);
         m_caseSensitive->setChecked(opts.matchCase);
         m_wholeWord->setChecked(opts.wholeWord);
@@ -124,17 +125,19 @@ void FocusedViewDialog::prepareForEditor(ScintillaNext *editor) {
         m_statusLabel->setText(tr("Focused View is currently active"));
     } else {
         // Prepopulate with selection or word at cursor if present
-        int selStart = editor->selectionStart();
-        int selEnd = editor->selectionEnd();
+        const sptr_t selStart = editor->selectionStart();
+        const sptr_t selEnd = editor->selectionEnd();
         QString candidate;
         if (selStart != selEnd && (selEnd - selStart) <= 1024) {
-            candidate = QString::fromUtf8(editor->get_text_range(selStart, selEnd)).trimmed();
+            candidate = QString::fromUtf8(editor->get_text_range(static_cast<int>(selStart), static_cast<int>(selEnd)))
+                            .trimmed();
         } else {
-            int curPos = editor->currentPos();
-            int wStart = editor->wordStartPosition(curPos, true);
-            int wEnd = editor->wordEndPosition(curPos, true);
-            if (wStart != wEnd) {
-                candidate = QString::fromUtf8(editor->get_text_range(wStart, wEnd)).trimmed();
+            const sptr_t curPos = editor->currentPos();
+            const sptr_t wStart = editor->wordStartPosition(curPos, true);
+            const sptr_t wEnd = editor->wordEndPosition(curPos, true);
+            if (wStart != wEnd && (wEnd - wStart) <= 1024) {
+                candidate = QString::fromUtf8(editor->get_text_range(static_cast<int>(wStart), static_cast<int>(wEnd)))
+                                .trimmed();
             }
         }
         if (!candidate.isEmpty()) {
@@ -147,8 +150,9 @@ void FocusedViewDialog::prepareForEditor(ScintillaNext *editor) {
 }
 
 void FocusedViewDialog::onApplyClicked() {
-    if (!m_mainWindow || !m_focusedView)
+    if (!m_mainWindow || !m_focusedView) {
         return;
+    }
     ScintillaNext *editor = m_mainWindow->currentEditor();
     if (!editor) {
         m_statusLabel->setText(tr("No active editor"));
@@ -164,7 +168,7 @@ void FocusedViewDialog::onApplyClicked() {
     opts.bookmarksOnly = m_bookmarksOnly->isChecked();
     opts.contextLines = m_contextLines->value();
 
-    auto res = m_focusedView->applyFilter(editor, opts);
+    auto const res = m_focusedView->applyFilter(editor, opts);
     m_statusLabel->setText(res.message);
     if (m_mainWindow->statusBar()) {
         m_mainWindow->statusBar()->showMessage(res.message, 4000);
@@ -172,15 +176,16 @@ void FocusedViewDialog::onApplyClicked() {
 }
 
 void FocusedViewDialog::onClearClicked() {
-    if (!m_mainWindow || !m_focusedView)
+    if (!m_mainWindow || !m_focusedView) {
         return;
+    }
     ScintillaNext *editor = m_mainWindow->currentEditor();
     if (!editor) {
         m_statusLabel->setText(tr("No active editor"));
         return;
     }
 
-    auto res = m_focusedView->clearFilter(editor);
+    auto const res = m_focusedView->clearFilter(editor);
     m_statusLabel->setText(res.message);
     if (m_mainWindow->statusBar()) {
         m_mainWindow->statusBar()->showMessage(res.message, 4000);

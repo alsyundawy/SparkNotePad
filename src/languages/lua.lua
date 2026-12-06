@@ -103,4 +103,39 @@ L.styles = {
 		fontStyle = 1,
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_LUA_CHARACTER"] = 7,
+	["SCE_LUA_COMMENT"] = 1,
+	["SCE_LUA_COMMENTDOC"] = 3,
+	["SCE_LUA_COMMENTLINE"] = 2,
+	["SCE_LUA_DEFAULT"] = 0,
+	["SCE_LUA_IDENTIFIER"] = 11,
+	["SCE_LUA_LABEL"] = 20,
+	["SCE_LUA_LITERALSTRING"] = 8,
+	["SCE_LUA_NUMBER"] = 4,
+	["SCE_LUA_OPERATOR"] = 10,
+	["SCE_LUA_PREPROCESSOR"] = 9,
+	["SCE_LUA_STRING"] = 6,
+	["SCE_LUA_STRINGEOL"] = 12,
+	["SCE_LUA_WORD"] = 5,
+	["SCE_LUA_WORD2"] = 13,
+	["SCE_LUA_WORD3"] = 14,
+	["SCE_LUA_WORD4"] = 15,
+	["SCE_LUA_WORD5"] = 16,
+	["SCE_LUA_WORD6"] = 17,
+	["SCE_LUA_WORD7"] = 18,
+	["SCE_LUA_WORD8"] = 19,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexLua.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

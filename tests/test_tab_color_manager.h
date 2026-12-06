@@ -22,8 +22,8 @@ private slots:
     }
 
     void testDefaultPaletteCount() const {
-        TabColorManager manager;
-        const auto palette = manager.paletteColors();
+        TabColorManager const manager;
+        const auto palette = TabColorManager::paletteColors();
         QCOMPARE(palette.size(), 8);
         for (const auto &c : palette) {
             QVERIFY(c.isValid());

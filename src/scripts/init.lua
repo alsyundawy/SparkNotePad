@@ -48,21 +48,34 @@ function DialogFilters()
     return table.concat(filters, ";;")
 end
 
+local KEYWORDSET_MAX = 8
+
 function SetStyle(L)
+    if not L then return end
+
     if L.styles then
         for _, style in pairs(L.styles) do
-            if style.fontStyle then
-                editor.StyleBold[style.id] = (style.fontStyle & 1 == 1)
-                editor.StyleItalic[style.id] = (style.fontStyle & 2 == 2)
-                editor.StyleUnderline[style.id] = (style.fontStyle & 4 == 4)
-                editor.StyleEOLFilled[style.id] = (style.fontStyle & 8 == 8)
+            local sid = style.id
+            if style.symbol and L.styleMap and L.styleMap[style.symbol] ~= nil then
+                sid = L.styleMap[style.symbol]
+            end
+            if sid ~= nil and sid >= 0 and style.fontStyle then
+                editor.StyleBold[sid] = (style.fontStyle & 1 == 1)
+                editor.StyleItalic[sid] = (style.fontStyle & 2 == 2)
+                editor.StyleUnderline[sid] = (style.fontStyle & 4 == 4)
+                editor.StyleEOLFilled[sid] = (style.fontStyle & 8 == 8)
             end
         end
     end
 
     if L.keywords then
         for id, kw in pairs(L.keywords) do
-            editor.KeyWords[id] = kw
+            if type(id) ~= "number" or id < 0 or id > KEYWORDSET_MAX then
+                print(string.format("[SparkNotePad] Warning: ignoring out-of-range keyword set index '%s' (valid 0..%d)",
+                    tostring(id), KEYWORDSET_MAX))
+            else
+                editor.KeyWords[id] = kw
+            end
         end
     end
 
@@ -267,3 +280,55 @@ languages["Crystal"] = require("crystal")
 languages["Cangjie"] = require("cangjie")
 languages["LLVM IR"] = require("llvm")
 languages["JSON5"] = require("json5")
+languages["DMAP (MSC Nastran)"] = require("dmap")
+languages["DMIS"] = require("dmis")
+languages["PL/M"] = require("plm")
+languages["Standard ML"] = require("sml")
+languages["TACL"] = require("tacl")
+languages["TAL (Transaction Application Language)"] = require("tal")
+languages["Motorola 68k Assembly"] = require("a68k")
+languages["OpenEdge ABL (Progress)"] = require("abl")
+languages["ANSYS APDL"] = require("apdl")
+languages["AS / GNU Assembler"] = require("angelscript_asm")
+languages["Asymptote"] = require("asymptote")
+languages["Avenue (ArcView)"] = require("ave")
+languages["Bullant"] = require("bullant")
+languages["Common Intermediate Language (CIL)"] = require("cil")
+languages["Clarion"] = require("clarion")
+languages["Clarion (Case-Insensitive)"] = require("clarionnocase")
+languages["C/C++ (Case-Insensitive)"] = require("cppnocase")
+languages["DataFlex"] = require("dataflex")
+languages["ECL (Enterprise Control Language)"] = require("ecl")
+languages["EDIFACT"] = require("edifact")
+languages["Eiffel (Keywords Mode)"] = require("eiffelkw")
+languages["Compiler Error List"] = require("errorlist")
+languages["ANSI Escape Sequences"] = require("escseq")
+languages["IEC 61131-3 Structured Text"] = require("fcst")
+languages["FlagShip / Clipper"] = require("flagship")
+languages["GAP"] = require("gap")
+languages["Hollywood"] = require("hollywood")
+languages["Indentation Folding Text"] = require("indent")
+languages["KVIrc Script"] = require("kvirc")
+languages["Literate Haskell"] = require("literatehaskell")
+languages["LOT (Load Output Table)"] = require("lot")
+languages["Lout Document Formatter"] = require("lout")
+languages["Magik"] = require("magiksf")
+languages["Maxima"] = require("maxima")
+languages["MetaPost"] = require("metapost")
+languages["Microsoft SQL Server (T-SQL)"] = require("mssql")
+languages["MySQL SQL"] = require("mysql")
+languages["Nim (Lexilla Native)"] = require("nim")
+languages["GNU Octave"] = require("octave")
+languages["Opal"] = require("opal")
+languages["PHP Script (Pure)"] = require("phpscript")
+languages["PowerBASIC"] = require("powerbasic")
+languages["PowerPro Script"] = require("powerpro")
+languages["SAS"] = require("sas")
+languages["Scriptol"] = require("scriptol")
+languages["SINEX (Solution Independent Exchange)"] = require("sinex")
+languages["Sorcus"] = require("sorcins")
+languages["Specman e"] = require("specman")
+languages["TADS 3"] = require("tads3")
+languages["Take Command Batch (BTM)"] = require("tcmd")
+languages["VBScript"] = require("vbscript")
+languages["ANSI X12 EDI"] = require("x12")

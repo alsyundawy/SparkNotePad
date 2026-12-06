@@ -10,6 +10,7 @@
 
 #include "ThemeManager.h"
 #include "ApplicationSettings.h"
+#include "LexerStyleHelper.h"
 #include "dialogs/MainWindow.h"
 #include "ScintillaNext.h"
 #include "SciLexer.h"
@@ -1522,4 +1523,13 @@ QToolBar::separator, #mainToolBar::separator, QToolBar#mainToolBar::separator {
                                .arg(tbHover, iconSuffix, unfocusedTabTop);
     m_styleSheetCache.insert(cacheKey, result);
     return result;
+}
+
+std::optional<int> ThemeManager::resolveStyleSymbol(const QString &symbol) {
+    return sparknotepad::lexer::resolveSymbolicStyleId(symbol);
+}
+
+int ThemeManager::migrateLegacyStyleId(const QString &symbol, int legacyNumericId,
+                                       const QHash<int, QString> &legacyIdToSymbol, QString *diagnosticOut) {
+    return sparknotepad::lexer::translateLegacyStyleId(symbol, legacyNumericId, legacyIdToSymbol, diagnosticOut);
 }

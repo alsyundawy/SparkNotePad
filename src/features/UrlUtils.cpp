@@ -23,10 +23,12 @@ const char *UrlUtils::urlRegexPattern() {
 }
 
 bool UrlUtils::exceedsUrlThreshold(const ScintillaNext *editor, int thresholdMB) {
-    if (!editor)
+    if (!editor) {
         return true;
-    if (thresholdMB <= 0)
+    }
+    if (thresholdMB <= 0) {
         return true;  // 0 disables URL highlighting
+    }
 
     const qint64 thresholdBytes = static_cast<qint64>(thresholdMB) * 1024 * 1024;
     return editor->length() > thresholdBytes;

@@ -8,21 +8,21 @@ class TestCodeCompressPretty : public QObject {
 
 private slots:
     void testJsonMinifyPrettify() {
-        QString messy = "{   \"key\":   \"value\" ,  \"number\": 42 }";
-        auto mini = CodeCompressPretty::compressJson(messy);
+        QString const messy = "{   \"key\":   \"value\" ,  \"number\": 42 }";
+        auto const mini = CodeCompressPretty::compressJson(messy);
         QVERIFY(mini.success);
         QVERIFY(!mini.formatted.contains("  "));
         QVERIFY(mini.formatted.contains("\"key\":\"value\""));
 
-        auto pretty = CodeCompressPretty::prettifyJson(mini.formatted);
+        auto const pretty = CodeCompressPretty::prettifyJson(mini.formatted);
         QVERIFY(pretty.success);
         QVERIFY(pretty.formatted.contains("\n"));
         QVERIFY(pretty.formatted.contains("    \"key\""));
     }
 
     void testCssMinify() {
-        QString css = "/* comment */ body { color: red; margin: 0px; }";
-        auto mini = CodeCompressPretty::compressCss(css);
+        QString const css = "/* comment */ body { color: red; margin: 0px; }";
+        auto const mini = CodeCompressPretty::compressCss(css);
         QVERIFY(mini.success);
         QVERIFY(!mini.formatted.contains("comment"));
         QVERIFY(mini.formatted.contains("body{color:red;margin:0px;}"));

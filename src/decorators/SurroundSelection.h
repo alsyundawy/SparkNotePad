@@ -36,14 +36,13 @@ class SurroundSelection : public EditorDecorator {
 public:
     explicit SurroundSelection(ScintillaNext *editor);
 
-protected:
     bool eventFilter(QObject *obj, QEvent *event) override;
 
 public slots:
     void notify(const Scintilla::NotificationData *pscn) override;
 
 private:
-    void surroundSelections(const char ch1, const char ch2);
+    void surroundSelections(char ch1, char ch2);
 };
 
 #endif  // SURROUNDSELECTION_H

@@ -100,4 +100,32 @@ L.styles = {
 		bgColor = rgb(0xE0C0E0),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_CSOUND_ARATE_VAR"] = 11,
+	["SCE_CSOUND_COMMENT"] = 1,
+	["SCE_CSOUND_DEFAULT"] = 0,
+	["SCE_CSOUND_GLOBAL_VAR"] = 14,
+	["SCE_CSOUND_HEADERSTMT"] = 7,
+	["SCE_CSOUND_IDENTIFIER"] = 5,
+	["SCE_CSOUND_IRATE_VAR"] = 13,
+	["SCE_CSOUND_KRATE_VAR"] = 12,
+	["SCE_CSOUND_NUMBER"] = 2,
+	["SCE_CSOUND_OPCODE"] = 6,
+	["SCE_CSOUND_OPERATOR"] = 3,
+	["SCE_CSOUND_PARAM"] = 10,
+	["SCE_CSOUND_STRINGEOL"] = 15,
+	["SCE_CSOUND_USERKEYWORD"] = 8,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexCsound.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

@@ -152,4 +152,44 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_RUST_BYTECHARACTER"] = 23,
+	["SCE_RUST_BYTESTRING"] = 21,
+	["SCE_RUST_BYTESTRINGR"] = 22,
+	["SCE_RUST_CHARACTER"] = 15,
+	["SCE_RUST_COMMENTBLOCK"] = 1,
+	["SCE_RUST_COMMENTBLOCKDOC"] = 3,
+	["SCE_RUST_COMMENTLINE"] = 2,
+	["SCE_RUST_COMMENTLINEDOC"] = 4,
+	["SCE_RUST_CSTRING"] = 24,
+	["SCE_RUST_CSTRINGR"] = 25,
+	["SCE_RUST_DEFAULT"] = 0,
+	["SCE_RUST_IDENTIFIER"] = 17,
+	["SCE_RUST_LEXERROR"] = 20,
+	["SCE_RUST_LIFETIME"] = 18,
+	["SCE_RUST_MACRO"] = 19,
+	["SCE_RUST_NUMBER"] = 5,
+	["SCE_RUST_OPERATOR"] = 16,
+	["SCE_RUST_STRING"] = 13,
+	["SCE_RUST_STRINGR"] = 14,
+	["SCE_RUST_WORD"] = 6,
+	["SCE_RUST_WORD2"] = 7,
+	["SCE_RUST_WORD3"] = 8,
+	["SCE_RUST_WORD4"] = 9,
+	["SCE_RUST_WORD5"] = 10,
+	["SCE_RUST_WORD6"] = 11,
+	["SCE_RUST_WORD7"] = 12,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexRust.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

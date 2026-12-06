@@ -166,10 +166,8 @@ int QuickSwitcherDialog::fuzzyScore(const QString &pattern, const QString &text)
             } else {
                 const QChar prevChar = text[tIdx - 1];
                 if (prevChar == QLatin1Char('/') || prevChar == QLatin1Char('\\') || prevChar == QLatin1Char('_') ||
-                    prevChar == QLatin1Char('-') || prevChar == QLatin1Char('.')) {
-                    score += 20;
-                } else if (prevChar.isLower() && text[tIdx].isUpper()) {
-                    // camelCase boundary
+                    prevChar == QLatin1Char('-') || prevChar == QLatin1Char('.') ||
+                    (prevChar.isLower() && text[tIdx].isUpper())) {
                     score += 20;
                 }
             }
@@ -307,7 +305,7 @@ void QuickSwitcherDialog::showEvent(QShowEvent *event) {
     QDialog::showEvent(event);
     if (parentWidget()) {
         const QRect parentGeo = parentWidget()->geometry();
-        const int x = parentGeo.x() + (parentGeo.width() - width()) / 2;
+        const int x = parentGeo.x() + ((parentGeo.width() - width()) / 2);
         const int y = parentGeo.y() + (parentGeo.height() / 6);
         move(x, y);
     }

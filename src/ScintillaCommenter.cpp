@@ -27,22 +27,23 @@
 ScintillaCommenter::ScintillaCommenter(ScintillaNext *editor) : editor(editor), st(editor), ua(editor) {}
 
 void ScintillaCommenter::toggleSelection() {
-    editor->forEachLineInSelection(editor->mainSelection(), [&](sptr_t line) { toggleLine(line); });
+    editor->forEachLineInSelection(static_cast<int>(editor->mainSelection()), [&](sptr_t line) { toggleLine(line); });
 }
 
 void ScintillaCommenter::commentSelection() {
-    editor->forEachLineInSelection(editor->mainSelection(), [&](sptr_t line) { commentLine(line); });
+    editor->forEachLineInSelection(static_cast<int>(editor->mainSelection()), [&](sptr_t line) { commentLine(line); });
 }
 
 void ScintillaCommenter::uncommentSelection() {
-    editor->forEachLineInSelection(editor->mainSelection(), [&](sptr_t line) { uncommentLine(line); });
+    editor->forEachLineInSelection(static_cast<int>(editor->mainSelection()),
+                                   [&](sptr_t line) { uncommentLine(line); });
 }
 
 void ScintillaCommenter::toggleLine(sptr_t line) {
     const sptr_t indentPos = editor->lineIndentPosition(line);
     const sptr_t commentLen = static_cast<sptr_t>(editor->languageSingleLineComment.length());
     const sptr_t lineEnd = qMin(indentPos + commentLen, editor->lineEndPosition(line));
-    const QByteArray commentText = editor->get_text_range(indentPos, lineEnd);
+    const QByteArray commentText = editor->get_text_range(static_cast<int>(indentPos), static_cast<int>(lineEnd));
 
     if (commentText == editor->languageSingleLineComment) {
         editor->deleteRange(indentPos, commentLen);
@@ -77,7 +78,7 @@ void ScintillaCommenter::uncommentLine(sptr_t line) {
     const sptr_t indentPos = editor->lineIndentPosition(line);
     const sptr_t commentLen = static_cast<sptr_t>(editor->languageSingleLineComment.length());
     const sptr_t lineEnd = qMin(indentPos + commentLen, editor->lineEndPosition(line));
-    const QByteArray commentText = editor->get_text_range(indentPos, lineEnd);
+    const QByteArray commentText = editor->get_text_range(static_cast<int>(indentPos), static_cast<int>(lineEnd));
 
     if (commentText == editor->languageSingleLineComment) {
         editor->deleteRange(indentPos, commentLen);

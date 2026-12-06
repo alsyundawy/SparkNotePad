@@ -77,28 +77,27 @@ void MacroEditorDialog::rowChanged(const QModelIndex &current, const QModelIndex
         ui->editMacroName->setReadOnly(true);
         ui->editMacroName->clear();
         ui->keyMacroShortcut->clear();
-        if (auto oldModel = ui->tblMacroSteps->model()) {
+        if (auto *oldModel = ui->tblMacroSteps->model()) {
             oldModel->deleteLater();
         }
         return;
-    } else {
-        ui->editMacroName->setReadOnly(false);
-
-        Macro *macro = model->macro(current);
-
-        ui->editMacroName->setText(macro->getName());
-
-        // Replace the existing model
-        if (auto oldModel = ui->tblMacroSteps->model()) {
-            oldModel->deleteLater();
-        }
-        ui->tblMacroSteps->setModel(new MacroStepTableModel(macro, this));
-
-        // Resize some stuff now that we have a new model
-        ui->tblMacroSteps->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Stretch);
-        ui->tblMacroSteps->resizeRowsToContents();
-        ui->tblMacroSteps->resizeColumnToContents(0);
     }
+    ui->editMacroName->setReadOnly(false);
+
+    Macro *macro = model->macro(current);
+
+    ui->editMacroName->setText(macro->getName());
+
+    // Replace the existing model
+    if (auto *oldModel = ui->tblMacroSteps->model()) {
+        oldModel->deleteLater();
+    }
+    ui->tblMacroSteps->setModel(new MacroStepTableModel(macro, this));
+
+    // Resize some stuff now that we have a new model
+    ui->tblMacroSteps->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Stretch);
+    ui->tblMacroSteps->resizeRowsToContents();
+    ui->tblMacroSteps->resizeColumnToContents(0);
 }
 
 void MacroEditorDialog::macroNameChanged(const QString &text) {
@@ -106,11 +105,10 @@ void MacroEditorDialog::macroNameChanged(const QString &text) {
     if (text.trimmed().isEmpty()) {
         ui->editMacroName->setStyleSheet("QLineEdit{border: 2px solid red}");
         return;
-    } else {
-        ui->editMacroName->setStyleSheet("");
     }
+    ui->editMacroName->setStyleSheet("");
 
-    QModelIndex currentIndex = ui->listMacros->selectionModel()->currentIndex();
+    QModelIndex const currentIndex = ui->listMacros->selectionModel()->currentIndex();
 
     if (currentIndex.isValid()) {
         Macro *macro = model->macro(currentIndex);
@@ -122,11 +120,11 @@ void MacroEditorDialog::macroNameChanged(const QString &text) {
 }
 
 void MacroEditorDialog::deleteCurrentMacro() {
-    QModelIndex currentIndex = ui->listMacros->selectionModel()->currentIndex();
+    QModelIndex const currentIndex = ui->listMacros->selectionModel()->currentIndex();
 
     if (currentIndex.isValid()) {
         const QString macroName = currentIndex.data(Qt::DisplayRole).toString();
-        QMessageBox::StandardButton reply = QMessageBox::question(
+        QMessageBox::StandardButton const reply = QMessageBox::question(
             this, tr("Delete Macro"), tr("Are you sure you want to delete <b>%1</b>?").arg(macroName));
 
         if (reply == QMessageBox::Yes) {
@@ -136,7 +134,7 @@ void MacroEditorDialog::deleteCurrentMacro() {
 }
 
 void MacroEditorDialog::copyCurrentMacro() {
-    QModelIndex currentIndex = ui->listMacros->selectionModel()->currentIndex();
+    QModelIndex const currentIndex = ui->listMacros->selectionModel()->currentIndex();
 
     if (currentIndex.isValid()) {
         Macro *originalMacro = model->macro(currentIndex);

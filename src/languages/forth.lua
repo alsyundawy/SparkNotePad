@@ -85,4 +85,30 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_FORTH_COMMENT"] = 1,
+	["SCE_FORTH_COMMENT_ML"] = 2,
+	["SCE_FORTH_CONTROL"] = 4,
+	["SCE_FORTH_DEFAULT"] = 0,
+	["SCE_FORTH_DEFWORD"] = 6,
+	["SCE_FORTH_IDENTIFIER"] = 3,
+	["SCE_FORTH_KEYWORD"] = 5,
+	["SCE_FORTH_LOCALE"] = 11,
+	["SCE_FORTH_NUMBER"] = 9,
+	["SCE_FORTH_PREWORD1"] = 7,
+	["SCE_FORTH_PREWORD2"] = 8,
+	["SCE_FORTH_STRING"] = 10,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexForth.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

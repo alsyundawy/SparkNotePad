@@ -27,9 +27,11 @@
 #include "MainWindow.h"
 #include "ScintillaNext.h"
 
-static inline QString toBool(int b) {
+namespace {
+inline QString toBool(int b) {
     return b ? QStringLiteral("True") : QStringLiteral("False");
 }
+}  // namespace
 
 EditorInspectorDock::EditorInspectorDock(MainWindow *parent) : QDockWidget(parent), ui(new Ui::EditorInspectorDock) {
     ui->setupUi(this);
@@ -216,7 +218,7 @@ void EditorInspectorDock::updateEditorInfo(ScintillaNext *editor) {
     ui->treeWidget->resizeColumnToContents(0);
 }
 
-void EditorInspectorDock::newItem(QTreeWidgetItem *parent, const QString &label, EditorFunction func) {
+void EditorInspectorDock::newItem(QTreeWidgetItem *parent, const QString &label, const EditorFunction &func) {
     auto *item = new QTreeWidgetItem(parent);
     item->setText(0, label);
     items.append(qMakePair(item, func));

@@ -54,7 +54,7 @@ const int MARK_HIDELINESUNDERLINE = 21;
 
 EditorManager::EditorManager(ApplicationSettings *settings, QObject *parent) : QObject(parent), settings(settings) {
     connect(this, &EditorManager::editorCreated, this, [this](ScintillaNext *ed) {
-        connect(ed, &ScintillaNext::closed, this, [this, ed]() { emit editorClosed(ed); });
+        connect(ed, &ScintillaNext::closed, this, [this, ed] { emit editorClosed(ed); });
     });
 
     setupDisplaySettingsConnections();
@@ -169,8 +169,9 @@ void EditorManager::setupFeatureDecoratorConnections() {
         for (const auto &editor : getEditors()) {
             if (auto *decorator = editor->findChild<AutoCompletion *>(QString(), Qt::FindDirectChildrenOnly)) {
                 decorator->setEnabled(b);
-                if (!b && editor->autoCActive())
+                if (!b && editor->autoCActive()) {
                     editor->autoCCancel();
+                }
             }
         }
     });
@@ -242,7 +243,8 @@ void EditorManager::manageEditor(ScintillaNext *editor) {
 //
 // On macOS Qt reports Command as Qt::ControlModifier (i.e. SCMOD_CTRL) and Option as
 // Qt::AltModifier (SCMOD_ALT).
-static void setupMacOsKeys(ScintillaNext *editor) {
+namespace {
+void setupMacOsKeys(ScintillaNext *editor) {
     constexpr int Cmd = SCMOD_CTRL;
     constexpr int Opt = SCMOD_ALT;
     constexpr int Shift = SCMOD_SHIFT;
@@ -290,6 +292,7 @@ static void setupMacOsKeys(ScintillaNext *editor) {
         editor->assignCmdKey(binding.key + (binding.modifiers << 16), binding.message);
     }
 }
+}  // namespace
 #endif
 
 void EditorManager::setupEditor(ScintillaNext *editor) const {
@@ -413,10 +416,11 @@ void EditorManager::setupEditor(ScintillaNext *editor) const {
         if (!settings->defaultEOLMode().isEmpty()) {
             const int eol = ScintillaNext::stringToEolMode(settings->defaultEOLMode().toLower());
 
-            if (eol != -1)
+            if (eol != -1) {
                 editor->setEOLMode(eol);
-            else
+            } else {
                 qWarning("Unexpected DefaultEOLMode: %s", qUtf8Printable(settings->defaultEOLMode()));
+            }
         }
         // else it will just stay whatever EOL mode it was when it was created
     } else {
@@ -477,9 +481,10 @@ void EditorManager::purgeOldEditorPointers() {
     QMutableListIterator it(editors);
 
     while (it.hasNext()) {
-        QPointer<ScintillaNext> pointer = it.next();
-        if (pointer.isNull())
+        QPointer<ScintillaNext> const pointer = it.next();
+        if (pointer.isNull()) {
             it.remove();
+        }
     }
 }
 
@@ -488,13 +493,13 @@ QList<QPointer<ScintillaNext>> EditorManager::getEditors() {
     return editors;
 }
 
-int EditorManager::detectEOLMode(const ScintillaNext *editor) const {
+int EditorManager::detectEOLMode(const ScintillaNext *editor) {
     qInfo(Q_FUNC_INFO);
 
     const int MIN_LINE_THRESHOLD = 3;
     const int MAX_BYTES_TO_CHECK = 10 * 1024;
 
-    int index = 0;
+    int const index = 0;
     int lf = 0;
     int cr = 0;
     int crlf = 0;
@@ -502,14 +507,15 @@ int EditorManager::detectEOLMode(const ScintillaNext *editor) const {
     auto chNext = static_cast<int>(editor->charAt(index));
 
     for (int i = 0; i < qMin(MAX_BYTES_TO_CHECK, static_cast<int>(editor->length())); ++i) {
-        int ch = chNext;
+        int const ch = chNext;
         chNext = static_cast<int>(editor->charAt(i + 1));
 
         if (ch == '\r') {
-            if (chNext == '\n')
+            if (chNext == '\n') {
                 crlf++;
-            else
+            } else {
                 cr++;
+            }
         } else if (ch == '\n' && chPrev != '\r') {
             lf++;
         }

@@ -84,7 +84,7 @@ void URLFinder::findURLs() {
         if (const QString lineText = QString::fromUtf8(rawLineBytes); !lineText.isEmpty()) {
             auto it = urlRegex.globalMatch(lineText);
             while (it.hasNext()) {
-                auto m = it.next();
+                auto const m = it.next();
                 const auto matchStartChar = static_cast<int>(m.capturedStart());
                 const auto matchLengthChar = static_cast<int>(m.capturedLength());
                 if (matchLengthChar <= 0) {
@@ -154,7 +154,7 @@ void URLFinder::notify(const Scintilla::NotificationData *pscn) {
             const auto indicatorStart = static_cast<int>(editor->indicatorStart(indicator, pscn->position));
             const auto indicatorEnd = static_cast<int>(editor->indicatorEnd(indicator, pscn->position));
 
-            QUrl url(editor->get_text_range(indicatorStart, indicatorEnd));
+            QUrl const url(editor->get_text_range(indicatorStart, indicatorEnd));
 
             if (url.isValid()) {
                 qInfo("URL hotspot click: \"%s\"", editor->get_text_range(indicatorStart, indicatorEnd).constData());
@@ -172,13 +172,14 @@ bool URLFinder::isURL(int position) const {
 }
 
 void URLFinder::openURLAt(int position) const {
-    if (!isURL(position))
+    if (!isURL(position)) {
         return;
+    }
 
     const auto indicatorStart = static_cast<int>(editor->indicatorStart(indicator, position));
     const auto indicatorEnd = static_cast<int>(editor->indicatorEnd(indicator, position));
 
-    QUrl url(editor->get_text_range(indicatorStart, indicatorEnd));
+    QUrl const url(editor->get_text_range(indicatorStart, indicatorEnd));
 
     if (url.isValid()) {
         qInfo("Open URL: \"%s\"", editor->get_text_range(indicatorStart, indicatorEnd).constData());
@@ -192,7 +193,7 @@ void URLFinder::copyURLToClipboard(int position) const {
     const auto indicatorStart = static_cast<int>(editor->indicatorStart(indicator, position));
     const auto indicatorEnd = static_cast<int>(editor->indicatorEnd(indicator, position));
 
-    QUrl url(editor->get_text_range(indicatorStart, indicatorEnd));
+    QUrl const url(editor->get_text_range(indicatorStart, indicatorEnd));
 
     if (url.isValid()) {
         qInfo("Copy URL to clipboard: \"%s\"", editor->get_text_range(indicatorStart, indicatorEnd).constData());

@@ -35,8 +35,8 @@ void SearchResultHighlighterDelegate::paint(QPainter *painter, const QStyleOptio
     }
 
     const QString text = index.data(Qt::DisplayRole).toString();
-    int start = index.data(SearchResultData::LinePosStart).toInt();
-    int end = index.data(SearchResultData::LinePosEnd).toInt();
+    int const start = index.data(SearchResultData::LinePosStart).toInt();
+    int const end = index.data(SearchResultData::LinePosEnd).toInt();
 
     QStyleOptionViewItem opt(option);
     initStyleOption(&opt, index);
@@ -51,9 +51,9 @@ void SearchResultHighlighterDelegate::paint(QPainter *painter, const QStyleOptio
         painter->fillRect(opt.rect, opt.backgroundBrush);
     }
 
-    QRect textRect = opt.rect.adjusted(4, 0, -4, 0);  // small padding
-    QFontMetrics fm(opt.font);
-    int y = textRect.top() + (textRect.height() + fm.ascent() - fm.descent()) / 2;
+    QRect const textRect = opt.rect.adjusted(4, 0, -4, 0);  // small padding
+    QFontMetrics const fm(opt.font);
+    int const y = textRect.top() + ((textRect.height() + fm.ascent() - fm.descent()) / 2);
     int x = textRect.left();
 
     // Split the text
@@ -72,8 +72,8 @@ void SearchResultHighlighterDelegate::paint(QPainter *painter, const QStyleOptio
     boldFont.setBold(true);
     painter->setFont(boldFont);
 
-    int matchWidth = fm.horizontalAdvance(match);
-    QRect highlightRect(x, textRect.top(), matchWidth, textRect.height());
+    int const matchWidth = fm.horizontalAdvance(match);
+    QRect const highlightRect(x, textRect.top(), matchWidth, textRect.height());
     painter->fillRect(highlightRect, QColor(Qt::yellow));
 
     painter->setPen(Qt::red);

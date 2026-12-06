@@ -33,8 +33,8 @@ SelectionTracker::~SelectionTracker() {
 }
 
 void SelectionTracker::saveSelection() {
-    caret = editor->selectionNCaret(editor->mainSelection());
-    anchor = editor->selectionNAnchor(editor->mainSelection());
+    caret = static_cast<int>(editor->selectionNCaret(editor->mainSelection()));
+    anchor = static_cast<int>(editor->selectionNAnchor(editor->mainSelection()));
 }
 
 void SelectionTracker::restoreSelection() {
@@ -53,9 +53,9 @@ void SelectionTracker::trackInsertion(int pos, int length) {
 void SelectionTracker::trackDeletion(int pos, int length) {
     // Adjust the caret and anchor. Use the min in case they are within the range being deleted
     if (caret > pos) {
-        caret -= qMin(static_cast<int>(caret - pos), length);
+        caret -= qMin(caret - pos, length);
     }
     if (anchor > pos) {
-        anchor -= qMin(static_cast<int>(anchor - pos), length);
+        anchor -= qMin(anchor - pos, length);
     }
 }

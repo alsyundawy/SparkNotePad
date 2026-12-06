@@ -36,7 +36,7 @@ int RangeAllocator::requestResource(const QString &name) {
     }
 
     for (int i = 0; i < resource.size(); ++i) {
-        if (resource[i] == false) {
+        if (!resource[i]) {
             resource[i] = true;
             allocation[name] = i;
             return i;

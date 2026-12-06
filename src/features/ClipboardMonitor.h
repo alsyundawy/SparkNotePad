@@ -73,7 +73,7 @@ private:
     explicit ClipboardMonitor(QObject *parent = nullptr);
     ~ClipboardMonitor() override = default;
 
-    void appendClipToEditor(ScintillaNext *editor, const CapturedClip &clip);
+    void appendClipToEditor(ScintillaNext *editor, const CapturedClip &clip) const;
 
     bool m_isMonitoring = false;
     bool m_appendToDocument = true;

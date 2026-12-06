@@ -130,5 +130,57 @@
         <file>languages/cangjie.lua</file>
         <file>languages/llvm.lua</file>
         <file>languages/json5.lua</file>
+        <file>languages/a68k.lua</file>
+        <file>languages/abl.lua</file>
+        <file>languages/angelscript_asm.lua</file>
+        <file>languages/apdl.lua</file>
+        <file>languages/asymptote.lua</file>
+        <file>languages/ave.lua</file>
+        <file>languages/bullant.lua</file>
+        <file>languages/cil.lua</file>
+        <file>languages/clarion.lua</file>
+        <file>languages/clarionnocase.lua</file>
+        <file>languages/cppnocase.lua</file>
+        <file>languages/dataflex.lua</file>
+        <file>languages/dmap.lua</file>
+        <file>languages/dmis.lua</file>
+        <file>languages/ecl.lua</file>
+        <file>languages/edifact.lua</file>
+        <file>languages/eiffelkw.lua</file>
+        <file>languages/errorlist.lua</file>
+        <file>languages/escseq.lua</file>
+        <file>languages/fcst.lua</file>
+        <file>languages/flagship.lua</file>
+        <file>languages/gap.lua</file>
+        <file>languages/hollywood.lua</file>
+        <file>languages/indent.lua</file>
+        <file>languages/kvirc.lua</file>
+        <file>languages/literatehaskell.lua</file>
+        <file>languages/lot.lua</file>
+        <file>languages/lout.lua</file>
+        <file>languages/magiksf.lua</file>
+        <file>languages/maxima.lua</file>
+        <file>languages/metapost.lua</file>
+        <file>languages/mssql.lua</file>
+        <file>languages/mysql.lua</file>
+        <file>languages/nim.lua</file>
+        <file>languages/octave.lua</file>
+        <file>languages/opal.lua</file>
+        <file>languages/phpscript.lua</file>
+        <file>languages/plm.lua</file>
+        <file>languages/powerbasic.lua</file>
+        <file>languages/powerpro.lua</file>
+        <file>languages/sas.lua</file>
+        <file>languages/scriptol.lua</file>
+        <file>languages/sinex.lua</file>
+        <file>languages/sml.lua</file>
+        <file>languages/sorcins.lua</file>
+        <file>languages/specman.lua</file>
+        <file>languages/tacl.lua</file>
+        <file>languages/tads3.lua</file>
+        <file>languages/tal.lua</file>
+        <file>languages/tcmd.lua</file>
+        <file>languages/vbscript.lua</file>
+        <file>languages/x12.lua</file>
 </qresource>
 </RCC>

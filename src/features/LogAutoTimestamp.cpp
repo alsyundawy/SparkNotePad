@@ -27,7 +27,7 @@ bool LogAutoTimestamp::hasLogHeader(ScintillaNext *editor) {
 }
 
 QString LogAutoTimestamp::currentLogTimestampString() {
-    QSettings settings;
+    QSettings const settings;
     const QString customFmt = settings.value(QStringLiteral("Settings/LogTimestampFormat")).toString();
 
     const QDateTime now = QDateTime::currentDateTime();
@@ -40,10 +40,12 @@ QString LogAutoTimestamp::currentLogTimestampString() {
 }
 
 bool LogAutoTimestamp::checkAndApplyLogTimestamp(ScintillaNext *editor, bool force) {
-    if (!editor)
+    if (!editor) {
         return false;
-    if (editor->readOnly())
+    }
+    if (editor->readOnly()) {
         return false;
+    }
 
     if (!force && editor->QObject::property("LogTimestampApplied").toBool()) {
         return false;
@@ -82,8 +84,9 @@ bool LogAutoTimestamp::checkAndApplyLogTimestamp(ScintillaNext *editor, bool for
 }
 
 bool LogAutoTimestamp::appendLogTimestamp(ScintillaNext *editor) {
-    if (!editor || editor->readOnly())
+    if (!editor || editor->readOnly()) {
         return false;
+    }
 
     const int docLen = static_cast<int>(editor->length());
     const QString eol = (editor->eOLMode() == SC_EOL_CRLF) ? QStringLiteral("\r\n") : QStringLiteral("\n");
@@ -111,10 +114,12 @@ bool LogAutoTimestamp::appendLogTimestamp(ScintillaNext *editor) {
 }
 
 bool LogAutoTimestamp::insertLogHeader(ScintillaNext *editor) {
-    if (!editor || editor->readOnly())
+    if (!editor || editor->readOnly()) {
         return false;
-    if (hasLogHeader(editor))
+    }
+    if (hasLogHeader(editor)) {
         return false;
+    }
 
     const QString eol = (editor->eOLMode() == SC_EOL_CRLF) ? QStringLiteral("\r\n") : QStringLiteral("\n");
     const QString header = QStringLiteral(".LOG") + eol;
@@ -127,7 +132,7 @@ bool LogAutoTimestamp::insertLogHeader(ScintillaNext *editor) {
 }
 
 bool LogAutoTimestamp::isAutoLogEnabled() {
-    QSettings settings;
+    QSettings const settings;
     return settings.value(QStringLiteral("Settings/AutoLogTimestamp"), true).toBool();
 }
 

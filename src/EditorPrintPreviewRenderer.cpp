@@ -28,10 +28,10 @@
 #include <QDebug>
 #include <QPainter>
 
-EditorPrintPreviewRenderer::EditorPrintPreviewRenderer(ScintillaNext *editor) : QObject(), editor(editor) {}
+EditorPrintPreviewRenderer::EditorPrintPreviewRenderer(ScintillaNext *editor) : editor(editor) {}
 
 void EditorPrintPreviewRenderer::render(QPrinter *printer) {
-    QRectF printableArea(QPointF(0, 0), printer->pageRect(QPrinter::DevicePixel).size());
+    QRectF const printableArea(QPointF(0, 0), printer->pageRect(QPrinter::DevicePixel).size());
 
     qInfo() << "Print from page" << printer->fromPage() << "to" << printer->toPage();
     qInfo() << "Paper:" << printer->paperRect(QPrinter::DevicePixel);
@@ -44,13 +44,13 @@ void EditorPrintPreviewRenderer::render(QPrinter *printer) {
     // The printer starts with a valid page initially
     bool needsNewPage = false;
 
-    int startPos = 0;
+    sptr_t startPos = 0;
     int pageNum = 1;
 
-    QPainter painter(printer);
+    QPainter const painter(printer);
 
     do {
-        bool needsToDraw = (fromPage == 0 && toPage == 0) || (fromPage <= pageNum && pageNum <= toPage);
+        bool const needsToDraw = (fromPage == 0 && toPage == 0) || (fromPage <= pageNum && pageNum <= toPage);
 
         if (needsToDraw) {
             if (needsNewPage) {

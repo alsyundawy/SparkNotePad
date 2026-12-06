@@ -153,4 +153,44 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = true
+L.noKeywordsReason = "txt2tags markup is delimiter-driven (0 wordListSets)."
+L.styleMap = {
+	["SCE_TXT2TAGS_BLOCKQUOTE"] = 15,
+	["SCE_TXT2TAGS_CODE"] = 19,
+	["SCE_TXT2TAGS_CODE2"] = 20,
+	["SCE_TXT2TAGS_CODEBK"] = 21,
+	["SCE_TXT2TAGS_COMMENT"] = 22,
+	["SCE_TXT2TAGS_DEFAULT"] = 0,
+	["SCE_TXT2TAGS_EM1"] = 4,
+	["SCE_TXT2TAGS_EM2"] = 5,
+	["SCE_TXT2TAGS_HEADER1"] = 6,
+	["SCE_TXT2TAGS_HEADER2"] = 7,
+	["SCE_TXT2TAGS_HEADER3"] = 8,
+	["SCE_TXT2TAGS_HEADER4"] = 9,
+	["SCE_TXT2TAGS_HEADER5"] = 10,
+	["SCE_TXT2TAGS_HEADER6"] = 11,
+	["SCE_TXT2TAGS_HRULE"] = 17,
+	["SCE_TXT2TAGS_LINE_BEGIN"] = 1,
+	["SCE_TXT2TAGS_LINK"] = 18,
+	["SCE_TXT2TAGS_OLIST_ITEM"] = 14,
+	["SCE_TXT2TAGS_OPTION"] = 23,
+	["SCE_TXT2TAGS_POSTPROC"] = 25,
+	["SCE_TXT2TAGS_PRECHAR"] = 12,
+	["SCE_TXT2TAGS_PREPROC"] = 24,
+	["SCE_TXT2TAGS_STRIKEOUT"] = 16,
+	["SCE_TXT2TAGS_STRONG1"] = 2,
+	["SCE_TXT2TAGS_ULIST_ITEM"] = 13,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexTxt2tags.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

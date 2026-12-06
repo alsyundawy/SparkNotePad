@@ -27,7 +27,8 @@
 #include <QWheelEvent>
 #include <QApplication>
 
-static bool isWheelEventHorizontal(QWheelEvent *event) {
+namespace {
+bool isWheelEventHorizontal(QWheelEvent const *event) {
 #if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
     return event->angleDelta().y() == 0;
 #else
@@ -35,19 +36,20 @@ static bool isWheelEventHorizontal(QWheelEvent *event) {
 #endif
 }
 
-static int wheelEventYDelta(QWheelEvent *event) {
+int wheelEventYDelta(QWheelEvent const *event) {
 #if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
     return event->angleDelta().y();
 #else
     return event->delta();
 #endif
 }
+}  // namespace
 
 ZoomEventWatcher::ZoomEventWatcher(QObject *parent) : QObject{parent} {}
 
 bool ZoomEventWatcher::eventFilter(QObject *obj, QEvent *event) {
     if (event->type() == QEvent::Wheel) {
-        QWheelEvent *wheelEvent = static_cast<QWheelEvent *>(event);
+        const QWheelEvent *const wheelEvent = static_cast<QWheelEvent *>(event);
 
         if (!isWheelEventHorizontal(wheelEvent)) {
             if (QApplication::keyboardModifiers() & Qt::ControlModifier) {

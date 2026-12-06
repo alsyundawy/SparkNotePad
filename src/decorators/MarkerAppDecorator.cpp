@@ -25,14 +25,16 @@
 #include "EditorManager.h"
 #include "ScintillaNext.h"
 
-static const QList<QColor> &markerColors() {
+namespace {
+const QList<QColor> &markerColors() {
     static const QList colors = {QColor(0x00, 0xFF, 0xFF), QColor(0xFF, 0x80, 0x00), QColor(0xFF, 0xFF, 0x00)};
     return colors;
 }
 
-static int QColorToScintillaColour(const QColor &c) {
+int QColorToScintillaColour(const QColor &c) {
     return c.red() | (c.green() << 8) | (c.blue() << 16);
 }
+}  // namespace
 
 MarkerAppDecorator::MarkerAppDecorator(SparkNotePadApplication *app) : ApplicationDecorator(app) {
     // Any time an editor is created go ahead and allocate/set the required indicators
@@ -49,10 +51,12 @@ MarkerAppDecorator::MarkerAppDecorator(SparkNotePadApplication *app) : Applicati
     });
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 QColor MarkerAppDecorator::markerColor(int i) const {
     return markerColors().value(i);
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void MarkerAppDecorator::mark(ScintillaNext *editor, int i) const {
     auto selectionStart = static_cast<int>(editor->selectionStart());
     auto selectionEnd = static_cast<int>(editor->selectionEnd());
@@ -89,6 +93,7 @@ void MarkerAppDecorator::mark(ScintillaNext *editor, int i) const {
     });
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void MarkerAppDecorator::clear(ScintillaNext *editor, int i) const {
     const int indicator = editor->allocateIndicator(QString("marker_%1").arg(i));
     editor->setIndicatorCurrent(indicator);

@@ -24,15 +24,17 @@ QString MimeTools::base64EncodeWithPadding(const QString &input) {
 }
 
 QString MimeTools::base64EncodeUnixEol(const QString &input, int lineLength) {
-    const QString b64 = base64Encode(input);
-    if (lineLength <= 0 || b64.length() <= lineLength)
+    QString b64 = base64Encode(input);
+    if (lineLength <= 0 || b64.length() <= lineLength) {
         return b64;
+    }
 
     QString result;
     result.reserve(b64.length() + (b64.length() / lineLength) + 1);
     for (qsizetype i = 0; i < b64.length(); i += lineLength) {
-        if (i > 0)
+        if (i > 0) {
             result.append(QLatin1Char('\n'));
+        }
         result.append(b64.mid(i, lineLength));
     }
     return result;
@@ -49,12 +51,14 @@ QString MimeTools::base64Decode(const QString &input) {
 QString MimeTools::base64DecodeStrict(const QString &input, bool *ok) {
     if (const auto result =
             QByteArray::fromBase64Encoding(input.toUtf8().trimmed(), QByteArray::AbortOnBase64DecodingErrors)) {
-        if (ok)
+        if (ok) {
             *ok = true;
+        }
         return QString::fromUtf8(*result);
     }
-    if (ok)
+    if (ok) {
         *ok = false;
+    }
     return QObject::tr("[Error: Invalid Base64 Data or Padding]");
 }
 

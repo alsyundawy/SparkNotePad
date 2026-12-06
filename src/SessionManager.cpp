@@ -33,12 +33,13 @@
 #include <QStandardPaths>
 #include <QUuid>
 
-static QString RandomSessionFileName() {
+namespace {
+QString RandomSessionFileName() {
     return QUuid::createUuid().toString(QUuid::WithoutBraces);
 }
 
 // QList<int> cannot be automatically serialized to/from QSettings (i.e. QVariant) so turn it to a QVariantList
-static QVariantList QListToQVariantList(const QList<int> &intList) {
+QVariantList QListToQVariantList(const QList<int> &intList) {
     QVariantList vl;
     vl.reserve(intList.size());
     std::ranges::transform(intList, std::back_inserter(vl), [](int i) { return QVariant(i); });
@@ -46,13 +47,14 @@ static QVariantList QListToQVariantList(const QList<int> &intList) {
 }
 
 // Do the opposite of the function above
-static QList<int> QVariantListToQList(const QVariantList &variantList) {
+QList<int> QVariantListToQList(const QVariantList &variantList) {
     QList<int> intList;
     intList.reserve(variantList.size());
     std::ranges::transform(variantList, std::back_inserter(intList),
                            [](const QVariant &variant) { return variant.toInt(); });
     return intList;
 }
+}  // namespace
 
 SessionManager::SessionManager(SparkNotePadApplication *app, SessionFileTypes types) : app(app) {
     setSessionFileTypes(types);
@@ -82,16 +84,13 @@ SessionManager::SessionFileType SessionManager::determineType(const ScintillaNex
     if (editor->isFile()) {
         if (editor->isSavedToDisk()) {
             return SessionManager::SavedFile;
-        } else {
-            return SessionManager::UnsavedFile;
         }
-    } else {
-        if (!editor->isSavedToDisk()) {
-            return SessionManager::TempFile;
-        } else {
-            return SessionManager::None;
-        }
+        return SessionManager::UnsavedFile;
     }
+    if (!editor->isSavedToDisk()) {
+        return SessionManager::TempFile;
+    }
+    return SessionManager::None;
 }
 
 void SessionManager::clear() {
@@ -135,7 +134,7 @@ void SessionManager::saveSession(const MainWindow *window) const {
 
     int index = 0;
     for (const ScintillaNext *editor : window->editors()) {
-        SessionFileType editorType = determineType(editor);
+        SessionFileType const editorType = determineType(editor);
 
         if (fileTypes.testFlag(editorType)) {
             settings.setArrayIndex(index);

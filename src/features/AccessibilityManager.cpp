@@ -29,8 +29,9 @@ AccessibilityManager::AccessibilityManager(QObject *parent) : QObject(parent) {}
 
 void AccessibilityManager::setupAccessibility(MainWindow *window) {
     m_window = window;
-    if (!window)
+    if (!window) {
         return;
+    }
 
     window->setAccessibleName(tr("SparkNotePad Main Window"));
     window->setAccessibleDescription(tr("Primary editing workspace with tabbed documents, toolbars, and status bar."));
@@ -55,9 +56,11 @@ void AccessibilityManager::setupAccessibility(MainWindow *window) {
     }
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void AccessibilityManager::announce(QWidget *context, const QString &message) const {
-    if (message.isEmpty())
+    if (message.isEmpty()) {
         return;
+    }
 
     // Native macOS VoiceOver announcement
     MacServicesHandler::postVoiceOverAnnouncement(message);
@@ -75,8 +78,9 @@ void AccessibilityManager::announce(QWidget *context, const QString &message) co
 }
 
 void AccessibilityManager::announceDocumentState(ScintillaNext *editor, int index, int total) const {
-    if (!editor)
+    if (!editor) {
         return;
+    }
 
     const QString dirty = editor->isSavedToDisk() ? QString() : tr(" (unsaved)");
     const QString msg = tr("Document %1 of %2: %3%4").arg(index + 1).arg(total).arg(editor->getName()).arg(dirty);

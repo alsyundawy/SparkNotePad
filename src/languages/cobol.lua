@@ -1,6 +1,6 @@
 local L = {}
 
-L.lexer = "cobol"
+L.lexer = "COBOL"
 
 L.singleLineComment = "* "
 
@@ -102,4 +102,31 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_COBOL_CHARACTER"] = 7,
+	["SCE_COBOL_COMMENT"] = 1,
+	["SCE_COBOL_COMMENTDOC"] = 3,
+	["SCE_COBOL_COMMENTLINE"] = 2,
+	["SCE_COBOL_DEFAULT"] = 0,
+	["SCE_COBOL_IDENTIFIER"] = 11,
+	["SCE_COBOL_NUMBER"] = 4,
+	["SCE_COBOL_OPERATOR"] = 10,
+	["SCE_COBOL_PREPROCESSOR"] = 9,
+	["SCE_COBOL_STRING"] = 6,
+	["SCE_COBOL_WORD"] = 5,
+	["SCE_COBOL_WORD2"] = 16,
+	["SCE_COBOL_WORD3"] = 8,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexCOBOL.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

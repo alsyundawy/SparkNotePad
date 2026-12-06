@@ -119,15 +119,11 @@ MkcertDialog::MkcertDialog(QWidget *parent) : QDialog(parent) {
 
 void MkcertDialog::applyTheme() {
     const ThemePalette *palette = ThemeManager::instance()->currentPalette();
-    bool dark = ThemeManager::instance()->isDarkActive();
-    QString bgColor =
-        palette ? QString::fromLatin1(palette->win) : (dark ? QStringLiteral("#1e1e1e") : QStringLiteral("#f6f8fa"));
-    QString fgColor =
-        palette ? QString::fromLatin1(palette->txtPri) : (dark ? QStringLiteral("#e0e0e0") : QStringLiteral("#24292f"));
-    QString cardBg =
-        palette ? QString::fromLatin1(palette->card) : (dark ? QStringLiteral("#252526") : QStringLiteral("#ffffff"));
-    QString borderColor =
-        palette ? QString::fromLatin1(palette->border) : (dark ? QStringLiteral("#33373e") : QStringLiteral("#d0d7de"));
+    bool const dark = ThemeManager::instance()->isDarkActive();
+    QString const bgColor = ThemeManager::resolveColor(palette, &ThemePalette::win, dark, "#1e1e1e", "#f6f8fa");
+    QString const fgColor = ThemeManager::resolveColor(palette, &ThemePalette::txtPri, dark, "#e0e0e0", "#24292f");
+    QString const cardBg = ThemeManager::resolveColor(palette, &ThemePalette::card, dark, "#252526", "#ffffff");
+    QString const borderColor = ThemeManager::resolveColor(palette, &ThemePalette::border, dark, "#33373e", "#d0d7de");
 
     setStyleSheet(QString("QDialog { background-color: %1; color: %2; }"
                           "QLineEdit { background-color: %3; color: %2; border: 1px solid %4; border-radius: 6px; "
@@ -189,7 +185,7 @@ void MkcertDialog::checkToolsStatus() {
 }
 
 void MkcertDialog::onBrowseDirClicked() {
-    QString dir = QFileDialog::getExistingDirectory(this, tr("Select Output Directory"), m_dirEdit->text());
+    QString const dir = QFileDialog::getExistingDirectory(this, tr("Select Output Directory"), m_dirEdit->text());
     if (!dir.isEmpty()) {
         m_dirEdit->setText(dir);
     }
@@ -204,8 +200,8 @@ void MkcertDialog::onInstallCaClicked() {
     QProcess proc;
     proc.start(m_mkcertPath, QStringList() << "-install");
     if (proc.waitForFinished(10000)) {
-        QString out = QString::fromUtf8(proc.readAllStandardOutput());
-        QString err = QString::fromUtf8(proc.readAllStandardError());
+        QString const out = QString::fromUtf8(proc.readAllStandardOutput());
+        QString const err = QString::fromUtf8(proc.readAllStandardError());
         m_outputView->append(out);
         if (!err.isEmpty()) {
             m_outputView->append(err);
@@ -224,14 +220,14 @@ void MkcertDialog::onInstallCaClicked() {
 }
 
 void MkcertDialog::onGenerateClicked() {
-    QString domainsStr = m_domainsEdit->text().trimmed();
+    QString const domainsStr = m_domainsEdit->text().trimmed();
     if (domainsStr.isEmpty()) {
         ModernMessageBox::warning(this, tr("Missing Domains"),
                                   tr("Please specify at least one domain name or IP address (e.g. localhost)."));
         return;
     }
 
-    QString targetDir = m_dirEdit->text().trimmed();
+    QString const targetDir = m_dirEdit->text().trimmed();
     if (targetDir.isEmpty() || !QDir(targetDir).exists()) {
         ModernMessageBox::warning(this, tr("Invalid Directory"), tr("Please select a valid output directory."));
         return;
@@ -245,8 +241,8 @@ void MkcertDialog::onGenerateClicked() {
         primaryDomain = QStringLiteral("cert");
     }
 
-    QString certFile = QDir(targetDir).filePath(primaryDomain + ".pem");
-    QString keyFile = QDir(targetDir).filePath(primaryDomain + "-key.pem");
+    QString const certFile = QDir(targetDir).filePath(primaryDomain + ".pem");
+    QString const keyFile = QDir(targetDir).filePath(primaryDomain + "-key.pem");
 
     m_outputView->clear();
 
@@ -260,8 +256,8 @@ void MkcertDialog::onGenerateClicked() {
 
         proc.start(m_mkcertPath, args);
         if (proc.waitForFinished(15000)) {
-            QString out = QString::fromUtf8(proc.readAllStandardOutput());
-            QString err = QString::fromUtf8(proc.readAllStandardError());
+            QString const out = QString::fromUtf8(proc.readAllStandardOutput());
+            QString const err = QString::fromUtf8(proc.readAllStandardError());
             m_outputView->append(out);
             if (!err.isEmpty()) {
                 m_outputView->append(err);
@@ -290,8 +286,8 @@ void MkcertDialog::onGenerateClicked() {
 
         proc.start(m_opensslPath, args);
         if (proc.waitForFinished(15000)) {
-            QString out = QString::fromUtf8(proc.readAllStandardOutput());
-            QString err = QString::fromUtf8(proc.readAllStandardError());
+            QString const out = QString::fromUtf8(proc.readAllStandardOutput());
+            QString const err = QString::fromUtf8(proc.readAllStandardError());
             m_outputView->append(out);
             if (!err.isEmpty()) {
                 m_outputView->append(err);

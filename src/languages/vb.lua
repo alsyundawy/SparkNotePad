@@ -57,4 +57,31 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_B_COMMENT"] = 1,
+	["SCE_B_DATE"] = 8,
+	["SCE_B_DEFAULT"] = 0,
+	["SCE_B_IDENTIFIER"] = 7,
+	["SCE_B_KEYWORD"] = 3,
+	["SCE_B_KEYWORD2"] = 10,
+	["SCE_B_KEYWORD3"] = 11,
+	["SCE_B_KEYWORD4"] = 12,
+	["SCE_B_NUMBER"] = 2,
+	["SCE_B_OPERATOR"] = 6,
+	["SCE_B_PREPROCESSOR"] = 5,
+	["SCE_B_STRING"] = 4,
+	["SCE_B_STRINGEOL"] = 9,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexVB.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

@@ -18,7 +18,7 @@ class TestEditorConfigParser : public QObject {
 
 private slots:
     void testBasicResolutionAndRootStopping() const {
-        QTemporaryDir dir;
+        QTemporaryDir const dir;
         QVERIFY(dir.isValid());
 
         const QString rootConfigPath = dir.filePath(QStringLiteral(".editorconfig"));
@@ -48,7 +48,7 @@ private slots:
     }
 
     void testBraceExpansionAndInheritance() const {
-        QTemporaryDir dir;
+        QTemporaryDir const dir;
         QVERIFY(dir.isValid());
 
         const QString rootConfigPath = dir.filePath(QStringLiteral(".editorconfig"));
@@ -74,7 +74,7 @@ private slots:
     }
 
     void testChildDirectoryOverride() const {
-        QTemporaryDir dir;
+        QTemporaryDir const dir;
         QVERIFY(dir.isValid());
 
         // Root config

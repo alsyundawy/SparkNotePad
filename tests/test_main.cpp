@@ -31,6 +31,10 @@
 #include "test_clipboard_history_dock.h"       // Clipboard History Dock & Character Info Dock suite
 #include "test_quick_switcher.h"               // Quick Switcher fuzzy matcher suite
 #include "test_v147_features.h"                // v1.4.7 features & 2025-2026 CVE security matrix
+#include "test_style_migration.h"              // G4 symbolic style IDs, drift & theme invariants
+#include "test_substyles_keywords.h"           // F4 keyword bounds & opt-in substyle lifecycle
+#include "test_invariants_v155.h"              // G7 Class A invariants (roundtrip, EOL, Lua, toolbar, 100MB)
+#include "test_lexer_matrix.h"                 // G7 139 Lexilla lexers + upstream corpus matrix
 #include <QApplication>
 
 int runAllTests(int argc, char *argv[]) {
@@ -131,11 +135,27 @@ int runAllTests(int argc, char *argv[]) {
         TestV147Features t;  // Unit & regression tests for v1.4.7 features and 2026 CVEs
         status |= QTest::qExec(&t, argc, argv);
     }
+    {
+        TestStyleMigration t;  // Symbolic style IDs, legacy fallback, and 75-theme checks
+        status |= QTest::qExec(&t, argc, argv);
+    }
+    {
+        TestSubstylesKeywords t;  // KEYWORDSET_MAX bounds and opt-in substyle lifecycle
+        status |= QTest::qExec(&t, argc, argv);
+    }
+    {
+        TestInvariantsV155 t;  // G7 Class A invariants & large buffer safety
+        status |= QTest::qExec(&t, argc, argv);
+    }
+    {
+        TestLexerMatrix t;  // G7 139 Lexilla lexers, upstream examples, 181 Lua profiles
+        status |= QTest::qExec(&t, argc, argv);
+    }
     return status;
 }
 
 int main(int argc, char *argv[]) {
-    QApplication app(argc, argv);
+    QApplication const app(argc, argv);
     Q_INIT_RESOURCE(resources);
     Q_INIT_RESOURCE(toolbar_icons);
     Q_INIT_RESOURCE(scripts);

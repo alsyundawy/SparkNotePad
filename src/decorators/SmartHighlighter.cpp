@@ -95,7 +95,7 @@ void SmartHighlighter::highlightCurrentView() {
         return;
     }
 
-    const QByteArray selText = editor->get_text_range(selectionStart, selectionEnd);
+    const QByteArray selText = editor->get_text_range(static_cast<int>(selectionStart), static_cast<int>(selectionEnd));
     if (selText.trimmed().isEmpty()) {
         if (m_hasHighlights) {
             editor->setIndicatorCurrent(indicator);
@@ -113,7 +113,7 @@ void SmartHighlighter::highlightCurrentView() {
     // For large files (> 1MB or > 5000 lines), constrain search to viewport +/- 150 lines
     Sci_PositionCR searchStart = 0;
     Sci_PositionCR searchEnd = docLen;
-    if (docLen > 1024 * 1024 || editor->lineCount() > 5000) {
+    if (docLen > 1024LL * 1024LL || editor->lineCount() > 5000) {
         const int firstLine = qMax(0, static_cast<int>(editor->firstVisibleLine()) - 150);
         const int lastLine = qMin(static_cast<int>(editor->lineCount()),
                                   static_cast<int>(editor->firstVisibleLine() + editor->linesOnScreen() + 150));

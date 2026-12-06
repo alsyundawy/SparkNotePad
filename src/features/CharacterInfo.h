@@ -52,7 +52,7 @@ public:
     static Details getDetailsAt(ScintillaNext *editor, int pos = -1);
 
     // Extracts character details for any arbitrary 32-bit Unicode code point.
-    static Details getDetailsForCodePoint(uint32_t codePoint);
+    static Details getDetailsForCodePoint(uint32_t cp);
 
     // Formatted summary text suitable for tooltips or CallTips.
     static QString formatSummary(const Details &d);

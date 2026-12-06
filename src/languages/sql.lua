@@ -74,4 +74,41 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_SQL_CHARACTER"] = 7,
+	["SCE_SQL_COMMENT"] = 1,
+	["SCE_SQL_COMMENTDOC"] = 3,
+	["SCE_SQL_COMMENTDOCKEYWORD"] = 17,
+	["SCE_SQL_COMMENTDOCKEYWORDERROR"] = 18,
+	["SCE_SQL_COMMENTLINE"] = 2,
+	["SCE_SQL_COMMENTLINEDOC"] = 15,
+	["SCE_SQL_DEFAULT"] = 0,
+	["SCE_SQL_IDENTIFIER"] = 11,
+	["SCE_SQL_NUMBER"] = 4,
+	["SCE_SQL_OPERATOR"] = 10,
+	["SCE_SQL_QOPERATOR"] = 24,
+	["SCE_SQL_QUOTEDIDENTIFIER"] = 23,
+	["SCE_SQL_SQLPLUS"] = 8,
+	["SCE_SQL_SQLPLUS_COMMENT"] = 13,
+	["SCE_SQL_SQLPLUS_PROMPT"] = 9,
+	["SCE_SQL_STRING"] = 6,
+	["SCE_SQL_USER1"] = 19,
+	["SCE_SQL_USER2"] = 20,
+	["SCE_SQL_USER3"] = 21,
+	["SCE_SQL_USER4"] = 22,
+	["SCE_SQL_WORD"] = 5,
+	["SCE_SQL_WORD2"] = 16,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexSQL.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

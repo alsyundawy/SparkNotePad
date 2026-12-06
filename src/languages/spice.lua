@@ -64,4 +64,26 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_SPICE_COMMENTLINE"] = 8,
+	["SCE_SPICE_DEFAULT"] = 0,
+	["SCE_SPICE_DELIMITER"] = 6,
+	["SCE_SPICE_IDENTIFIER"] = 1,
+	["SCE_SPICE_KEYWORD"] = 2,
+	["SCE_SPICE_KEYWORD2"] = 3,
+	["SCE_SPICE_KEYWORD3"] = 4,
+	["SCE_SPICE_NUMBER"] = 5,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexSpice.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

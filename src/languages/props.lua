@@ -46,4 +46,25 @@ L.styles = {
 		fontStyle = 2,
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = true
+L.noKeywordsReason = "Properties format uses key=value pairs (0 wordListSets)."
+L.styleMap = {
+	["SCE_PROPS_ASSIGNMENT"] = 3,
+	["SCE_PROPS_COMMENT"] = 1,
+	["SCE_PROPS_DEFAULT"] = 0,
+	["SCE_PROPS_DEFVAL"] = 4,
+	["SCE_PROPS_KEY"] = 5,
+	["SCE_PROPS_SECTION"] = 2,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexProps.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

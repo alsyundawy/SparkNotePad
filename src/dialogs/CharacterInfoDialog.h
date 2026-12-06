@@ -28,10 +28,10 @@ public:
     ~CharacterInfoDialog() override;
 
 private slots:
-    void copyCharacter();
-    void copyCodePoint();
-    void copyUtf8();
-    void copyHtmlEntity();
+    void copyCharacter() const;
+    void copyCodePoint() const;
+    void copyUtf8() const;
+    void copyHtmlEntity() const;
 
 private:
     Ui::CharacterInfoDialog *ui;

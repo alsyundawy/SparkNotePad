@@ -17,8 +17,9 @@
 #include <QStringList>
 
 QVector<FunctionSymbol> FunctionParser::parse(ScintillaNext *editor) {
-    if (!editor || editor->textLength() <= 0)
+    if (!editor || editor->textLength() <= 0) {
         return {};
+    }
 
     const int len = static_cast<int>(editor->textLength());
     QByteArray bytes(len + 1, '\0');
@@ -29,31 +30,32 @@ QVector<FunctionSymbol> FunctionParser::parse(ScintillaNext *editor) {
     QString lang = editor->languageName;
     if (lang.isEmpty() && editor->isFile()) {
         const QString ext = editor->getFileInfo().suffix().toLower();
-        if (ext == QStringLiteral("py"))
+        if (ext == QStringLiteral("py")) {
             lang = QStringLiteral("Python");
-        else if (ext == QStringLiteral("cpp") || ext == QStringLiteral("cxx") || ext == QStringLiteral("cc") ||
-                 ext == QStringLiteral("c") || ext == QStringLiteral("h") || ext == QStringLiteral("hpp"))
+        } else if (ext == QStringLiteral("cpp") || ext == QStringLiteral("cxx") || ext == QStringLiteral("cc") ||
+                   ext == QStringLiteral("c") || ext == QStringLiteral("h") || ext == QStringLiteral("hpp")) {
             lang = QStringLiteral("C++");
-        else if (ext == QStringLiteral("js") || ext == QStringLiteral("mjs") || ext == QStringLiteral("cjs"))
+        } else if (ext == QStringLiteral("js") || ext == QStringLiteral("mjs") || ext == QStringLiteral("cjs")) {
             lang = QStringLiteral("JavaScript");
-        else if (ext == QStringLiteral("ts") || ext == QStringLiteral("tsx") || ext == QStringLiteral("jsx"))
+        } else if (ext == QStringLiteral("ts") || ext == QStringLiteral("tsx") || ext == QStringLiteral("jsx")) {
             lang = QStringLiteral("TypeScript");
-        else if (ext == QStringLiteral("md") || ext == QStringLiteral("markdown"))
+        } else if (ext == QStringLiteral("md") || ext == QStringLiteral("markdown")) {
             lang = QStringLiteral("Markdown");
-        else if (ext == QStringLiteral("php"))
+        } else if (ext == QStringLiteral("php")) {
             lang = QStringLiteral("PHP");
-        else if (ext == QStringLiteral("rs"))
+        } else if (ext == QStringLiteral("rs")) {
             lang = QStringLiteral("Rust");
-        else if (ext == QStringLiteral("go"))
+        } else if (ext == QStringLiteral("go")) {
             lang = QStringLiteral("Go");
-        else if (ext == QStringLiteral("lua"))
+        } else if (ext == QStringLiteral("lua")) {
             lang = QStringLiteral("Lua");
-        else if (ext == QStringLiteral("sh") || ext == QStringLiteral("bash") || ext == QStringLiteral("zsh"))
+        } else if (ext == QStringLiteral("sh") || ext == QStringLiteral("bash") || ext == QStringLiteral("zsh")) {
             lang = QStringLiteral("Bash");
-        else if (ext == QStringLiteral("java"))
+        } else if (ext == QStringLiteral("java")) {
             lang = QStringLiteral("Java");
-        else if (ext == QStringLiteral("cs"))
+        } else if (ext == QStringLiteral("cs")) {
             lang = QStringLiteral("C#");
+        }
     }
 
     return parseText(text, lang);
@@ -61,8 +63,9 @@ QVector<FunctionSymbol> FunctionParser::parse(ScintillaNext *editor) {
 
 QVector<FunctionSymbol> FunctionParser::parseText(const QString &text, const QString &languageName) {
     QVector<FunctionSymbol> symbols;
-    if (text.isEmpty())
+    if (text.isEmpty()) {
         return symbols;
+    }
 
     const QString lang = languageName.toLower();
     const QStringList lines = text.split(QLatin1Char('\n'));
@@ -129,12 +132,13 @@ QVector<FunctionSymbol> FunctionParser::parseText(const QString &text, const QSt
         // Advance byteOffset for next line
         byteOffset += static_cast<int>(lineStr.toUtf8().size()) + 1;
 
-        if (lineStr.trimmed().isEmpty())
+        if (lineStr.trimmed().isEmpty()) {
             continue;
+        }
 
         // 1. Markdown
         if (lang.contains(QStringLiteral("markdown")) || lang == QStringLiteral("md")) {
-            auto match = mdRe.match(lineStr);
+            auto const match = mdRe.match(lineStr);
             if (match.hasMatch()) {
                 FunctionSymbol sym;
                 sym.signature = match.captured(1);
@@ -149,7 +153,7 @@ QVector<FunctionSymbol> FunctionParser::parseText(const QString &text, const QSt
 
         // 2. Python
         if (lang.contains(QStringLiteral("python"))) {
-            auto classMatch = pyClassRe.match(lineStr);
+            auto const classMatch = pyClassRe.match(lineStr);
             if (classMatch.hasMatch()) {
                 currentClassIndent = static_cast<int>(classMatch.captured(1).length());
                 currentClass = classMatch.captured(2);
@@ -162,9 +166,9 @@ QVector<FunctionSymbol> FunctionParser::parseText(const QString &text, const QSt
                 continue;
             }
 
-            auto defMatch = pyDefRe.match(lineStr);
+            auto const defMatch = pyDefRe.match(lineStr);
             if (defMatch.hasMatch()) {
-                int indent = static_cast<int>(defMatch.captured(1).length());
+                int const indent = static_cast<int>(defMatch.captured(1).length());
                 if (indent <= currentClassIndent) {
                     currentClass.clear();
                     currentClassIndent = -1;
@@ -188,7 +192,7 @@ QVector<FunctionSymbol> FunctionParser::parseText(const QString &text, const QSt
 
         // 3. Rust
         if (lang.contains(QStringLiteral("rust"))) {
-            auto implMatch = rsImplRe.match(lineStr);
+            auto const implMatch = rsImplRe.match(lineStr);
             if (implMatch.hasMatch()) {
                 currentClass = implMatch.captured(1);
                 FunctionSymbol sym;
@@ -199,7 +203,7 @@ QVector<FunctionSymbol> FunctionParser::parseText(const QString &text, const QSt
                 symbols.push_back(sym);
                 continue;
             }
-            auto structMatch = rsStructRe.match(lineStr);
+            auto const structMatch = rsStructRe.match(lineStr);
             if (structMatch.hasMatch()) {
                 FunctionSymbol sym;
                 sym.name = structMatch.captured(1);
@@ -209,7 +213,7 @@ QVector<FunctionSymbol> FunctionParser::parseText(const QString &text, const QSt
                 symbols.push_back(sym);
                 continue;
             }
-            auto fnMatch = rsFnRe.match(lineStr);
+            auto const fnMatch = rsFnRe.match(lineStr);
             if (fnMatch.hasMatch()) {
                 FunctionSymbol sym;
                 sym.name = fnMatch.captured(1);
@@ -226,7 +230,7 @@ QVector<FunctionSymbol> FunctionParser::parseText(const QString &text, const QSt
 
         // 4. Go
         if (lang.contains(QStringLiteral("go"))) {
-            auto typeMatch = goTypeRe.match(lineStr);
+            auto const typeMatch = goTypeRe.match(lineStr);
             if (typeMatch.hasMatch()) {
                 FunctionSymbol sym;
                 sym.name = typeMatch.captured(1);
@@ -236,7 +240,7 @@ QVector<FunctionSymbol> FunctionParser::parseText(const QString &text, const QSt
                 symbols.push_back(sym);
                 continue;
             }
-            auto methodMatch = goMethodRe.match(lineStr);
+            auto const methodMatch = goMethodRe.match(lineStr);
             if (methodMatch.hasMatch()) {
                 FunctionSymbol sym;
                 sym.parentScope = methodMatch.captured(1);
@@ -248,7 +252,7 @@ QVector<FunctionSymbol> FunctionParser::parseText(const QString &text, const QSt
                 symbols.push_back(sym);
                 continue;
             }
-            auto funcMatch = goFuncRe.match(lineStr);
+            auto const funcMatch = goFuncRe.match(lineStr);
             if (funcMatch.hasMatch()) {
                 FunctionSymbol sym;
                 sym.name = funcMatch.captured(1);
@@ -265,7 +269,7 @@ QVector<FunctionSymbol> FunctionParser::parseText(const QString &text, const QSt
         // 5. JavaScript / TypeScript
         if (lang.contains(QStringLiteral("javascript")) || lang.contains(QStringLiteral("typescript")) ||
             lang == QStringLiteral("js") || lang == QStringLiteral("ts")) {
-            auto classMatch = jsClassRe.match(lineStr);
+            auto const classMatch = jsClassRe.match(lineStr);
             if (classMatch.hasMatch()) {
                 currentClass = classMatch.captured(1);
                 FunctionSymbol sym;
@@ -276,7 +280,7 @@ QVector<FunctionSymbol> FunctionParser::parseText(const QString &text, const QSt
                 symbols.push_back(sym);
                 continue;
             }
-            auto funcMatch = jsFuncRe.match(lineStr);
+            auto const funcMatch = jsFuncRe.match(lineStr);
             if (funcMatch.hasMatch() && !funcMatch.captured(1).isEmpty()) {
                 FunctionSymbol sym;
                 sym.name = funcMatch.captured(1);
@@ -287,7 +291,7 @@ QVector<FunctionSymbol> FunctionParser::parseText(const QString &text, const QSt
                 symbols.push_back(sym);
                 continue;
             }
-            auto arrowMatch = jsArrowRe.match(lineStr);
+            auto const arrowMatch = jsArrowRe.match(lineStr);
             if (arrowMatch.hasMatch()) {
                 FunctionSymbol sym;
                 sym.name = arrowMatch.captured(1);
@@ -298,7 +302,7 @@ QVector<FunctionSymbol> FunctionParser::parseText(const QString &text, const QSt
                 symbols.push_back(sym);
                 continue;
             }
-            auto methodMatch = jsMethodRe.match(lineStr);
+            auto const methodMatch = jsMethodRe.match(lineStr);
             if (methodMatch.hasMatch()) {
                 const QString mName = methodMatch.captured(1);
                 if (mName != QStringLiteral("if") && mName != QStringLiteral("for") &&
@@ -319,7 +323,7 @@ QVector<FunctionSymbol> FunctionParser::parseText(const QString &text, const QSt
 
         // 6. PHP
         if (lang.contains(QStringLiteral("php"))) {
-            auto classMatch = phpClassRe.match(lineStr);
+            auto const classMatch = phpClassRe.match(lineStr);
             if (classMatch.hasMatch()) {
                 currentClass = classMatch.captured(1);
                 FunctionSymbol sym;
@@ -330,7 +334,7 @@ QVector<FunctionSymbol> FunctionParser::parseText(const QString &text, const QSt
                 symbols.push_back(sym);
                 continue;
             }
-            auto funcMatch = phpFuncRe.match(lineStr);
+            auto const funcMatch = phpFuncRe.match(lineStr);
             if (funcMatch.hasMatch()) {
                 FunctionSymbol sym;
                 sym.name = funcMatch.captured(1);
@@ -347,7 +351,7 @@ QVector<FunctionSymbol> FunctionParser::parseText(const QString &text, const QSt
 
         // 7. Lua
         if (lang.contains(QStringLiteral("lua"))) {
-            auto luaMatch = luaFuncRe.match(lineStr);
+            auto const luaMatch = luaFuncRe.match(lineStr);
             if (luaMatch.hasMatch()) {
                 FunctionSymbol sym;
                 sym.name = luaMatch.captured(1);
@@ -366,7 +370,7 @@ QVector<FunctionSymbol> FunctionParser::parseText(const QString &text, const QSt
         // 8. Shell / Bash
         if (lang.contains(QStringLiteral("bash")) || lang.contains(QStringLiteral("shell")) ||
             lang == QStringLiteral("sh")) {
-            auto sh1 = shFunc1Re.match(lineStr);
+            auto const sh1 = shFunc1Re.match(lineStr);
             if (sh1.hasMatch()) {
                 FunctionSymbol sym;
                 sym.name = sh1.captured(1);
@@ -376,7 +380,7 @@ QVector<FunctionSymbol> FunctionParser::parseText(const QString &text, const QSt
                 symbols.push_back(sym);
                 continue;
             }
-            auto sh2 = shFunc2Re.match(lineStr);
+            auto const sh2 = shFunc2Re.match(lineStr);
             if (sh2.hasMatch()) {
                 FunctionSymbol sym;
                 sym.name = sh2.captured(1);
@@ -393,7 +397,7 @@ QVector<FunctionSymbol> FunctionParser::parseText(const QString &text, const QSt
         if (lang.contains(QStringLiteral("c++")) || lang.contains(QStringLiteral("cpp")) ||
             lang == QStringLiteral("c") || lang.contains(QStringLiteral("java")) ||
             lang.contains(QStringLiteral("c#"))) {
-            auto classMatch = cppClassRe.match(lineStr);
+            auto const classMatch = cppClassRe.match(lineStr);
             if (classMatch.hasMatch()) {
                 currentClass = classMatch.captured(1);
                 FunctionSymbol sym;
@@ -404,7 +408,7 @@ QVector<FunctionSymbol> FunctionParser::parseText(const QString &text, const QSt
                 symbols.push_back(sym);
                 continue;
             }
-            auto funcMatch = cppFuncRe.match(lineStr);
+            auto const funcMatch = cppFuncRe.match(lineStr);
             if (funcMatch.hasMatch()) {
                 const QString fnName = funcMatch.captured(1);
                 if (fnName != QStringLiteral("if") && fnName != QStringLiteral("while") &&
@@ -431,7 +435,7 @@ QVector<FunctionSymbol> FunctionParser::parseText(const QString &text, const QSt
         }
 
         // 10. Generic Fallback
-        auto genMatch = genericFuncRe.match(lineStr);
+        auto const genMatch = genericFuncRe.match(lineStr);
         if (genMatch.hasMatch()) {
             FunctionSymbol sym;
             sym.name = genMatch.captured(1);

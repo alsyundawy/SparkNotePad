@@ -1,6 +1,6 @@
 local L = {}
 
-L.lexer = "baanc"
+L.lexer = "baan"
 
 L.singleLineComment = "// "
 
@@ -171,4 +171,43 @@ L.styles = {
 		fontStyle = 5,
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_BAAN_COMMENT"] = 1,
+	["SCE_BAAN_COMMENTDOC"] = 2,
+	["SCE_BAAN_DEFAULT"] = 0,
+	["SCE_BAAN_DEFINEDEF"] = 24,
+	["SCE_BAAN_DOMDEF"] = 21,
+	["SCE_BAAN_FUNCDEF"] = 22,
+	["SCE_BAAN_FUNCTION"] = 20,
+	["SCE_BAAN_IDENTIFIER"] = 8,
+	["SCE_BAAN_NUMBER"] = 3,
+	["SCE_BAAN_OBJECTDEF"] = 23,
+	["SCE_BAAN_OPERATOR"] = 7,
+	["SCE_BAAN_PREPROCESSOR"] = 6,
+	["SCE_BAAN_STRING"] = 5,
+	["SCE_BAAN_STRINGEOL"] = 9,
+	["SCE_BAAN_TABLEDEF"] = 18,
+	["SCE_BAAN_TABLESQL"] = 19,
+	["SCE_BAAN_WORD"] = 4,
+	["SCE_BAAN_WORD2"] = 10,
+	["SCE_BAAN_WORD3"] = 11,
+	["SCE_BAAN_WORD4"] = 12,
+	["SCE_BAAN_WORD5"] = 13,
+	["SCE_BAAN_WORD6"] = 14,
+	["SCE_BAAN_WORD7"] = 15,
+	["SCE_BAAN_WORD8"] = 16,
+	["SCE_BAAN_WORD9"] = 17,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexBaan.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

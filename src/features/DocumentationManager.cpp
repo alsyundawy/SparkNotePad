@@ -28,7 +28,7 @@ bool isIndonesianActive() {
     const QSettings settings;
     QString trSetting = settings.value(QStringLiteral("General/Translation"), QString()).toString();
     if (trSetting.isEmpty()) {
-        trSetting = QLocale::system().name();
+        trSetting = QLocale::system().name();  // flawfinder: ignore
     }
     return trSetting.startsWith(QStringLiteral("id"), Qt::CaseInsensitive);
 }
@@ -95,6 +95,7 @@ QString DocumentationManager::localDocumentationPath(const QString &docFilename)
     return QString();
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 QString DocumentationManager::docnotePlaintextPath() const {
     const QString localizedFile =
         isIndonesianActive() ? QStringLiteral("DOCNOTE_id.txt") : QStringLiteral("DOCNOTE_en.txt");
@@ -114,6 +115,7 @@ QString DocumentationManager::docnotePlaintextPath() const {
     return extractDocResourceIfMissing(QStringLiteral(":/doc/DOCNOTE.txt"), QStringLiteral("DOCNOTE.txt"));
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 QString DocumentationManager::changelogPlaintextPath() const {
     const QString localizedFile =
         isIndonesianActive() ? QStringLiteral("CHANGELOG_id.txt") : QStringLiteral("CHANGELOG_en.txt");
@@ -155,12 +157,14 @@ void DocumentationManager::openUrlOrFile(const QString &filePath, const QString 
     }
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void DocumentationManager::openUserGuide(QWidget *parent) const {
     const QString local = localDocumentationPath("USER_GUIDE.md");
     const QString online = onlineDocumentationUrl("USER_GUIDE.md");
     openUrlOrFile(local, online, parent);
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void DocumentationManager::openDeveloperGuide(QWidget *parent) const {
     const QString local = localDocumentationPath("DEVELOPER_GUIDE.md");
     const QString online = onlineDocumentationUrl("DEVELOPER_GUIDE.md");

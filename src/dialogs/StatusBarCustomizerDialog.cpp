@@ -45,7 +45,7 @@ void StatusBarCustomizerDialog::setupUi() {
         QString description;
     };
 
-    QList<FieldMeta> fields = {
+    QList<FieldMeta> const fields = {
         {EditorInfoStatusBar::FieldLanguage, tr("Document Language / Syntax Scheme"),
          tr("Current language syntax highlighter (e.g. C++, HTML, Markdown)")},
         {EditorInfoStatusBar::FieldDocSize, tr("Document Size (Length / Lines)"),

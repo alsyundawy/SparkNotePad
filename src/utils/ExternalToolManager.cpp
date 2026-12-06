@@ -27,8 +27,9 @@
 #include <QUuid>
 
 QString ExternalToolManager::getSelectedOrCurrentWord(ScintillaNext *editor) {
-    if (!editor)
+    if (!editor) {
         return {};
+    }
 
     const auto selStart = static_cast<int>(editor->selectionNStart(0));
     if (const auto selEnd = static_cast<int>(editor->selectionNEnd(0)); selEnd > selStart) {
@@ -55,8 +56,9 @@ QString ExternalToolManager::getSelectedOrCurrentWord(ScintillaNext *editor) {
 
 QString ExternalToolManager::expandVariables(const QString &cmdTemplate, ScintillaNext *editor) {
     QString result = cmdTemplate;
-    if (result.isEmpty())
+    if (result.isEmpty()) {
         return result;
+    }
 
     QString fullPath;
     QString dirPath;
@@ -68,13 +70,15 @@ QString ExternalToolManager::expandVariables(const QString &cmdTemplate, Scintil
 
     if (editor) {
         if (editor->isFile()) {
-            QFileInfo fi = editor->getFileInfo();
+            QFileInfo const fi = editor->getFileInfo();
             fullPath = fi.canonicalFilePath();
-            if (fullPath.isEmpty())
+            if (fullPath.isEmpty()) {
                 fullPath = fi.absoluteFilePath();
+            }
             dirPath = fi.dir().canonicalPath();
-            if (dirPath.isEmpty())
+            if (dirPath.isEmpty()) {
                 dirPath = fi.dir().absolutePath();
+            }
             fileName = fi.fileName();
             namePart = fi.completeBaseName();
             extPart = fi.suffix();
@@ -105,8 +109,9 @@ bool ExternalToolManager::executeCommand(const QString &commandLine, const QStri
                                          QString *errorOut) {
     const QString trimmed = commandLine.trimmed();
     if (trimmed.isEmpty()) {
-        if (errorOut)
+        if (errorOut) {
             *errorOut = tr("Command line is empty.");
+        }
         return false;
     }
 
@@ -121,10 +126,10 @@ bool ExternalToolManager::executeCommand(const QString &commandLine, const QStri
     }
 
     // Direct background execution
-#if defined(Q_OS_WIN)
+#ifdef Q_OS_WIN
     bool ok = QProcess::startDetached(QStringLiteral("cmd.exe"), {QStringLiteral("/c"), trimmed}, workingDir);
 #else
-    bool ok = QProcess::startDetached(QStringLiteral("/bin/bash"), {QStringLiteral("-c"), trimmed}, workingDir);
+    bool const ok = QProcess::startDetached(QStringLiteral("/bin/bash"), {QStringLiteral("-c"), trimmed}, workingDir);
 #endif
 
     if (!ok && errorOut) {
@@ -154,7 +159,7 @@ void ExternalToolManager::openTerminal(const QString &dirPath, const QString &cm
         workDir = QDir::currentPath();
     }
 
-#if defined(Q_OS_MACOS)
+#ifdef Q_OS_MACOS
     if (cmdToRun.isEmpty()) {
         QProcess::startDetached(QStringLiteral("open"), {QStringLiteral("-a"), QStringLiteral("Terminal"), workDir});
     } else {
@@ -164,7 +169,7 @@ void ExternalToolManager::openTerminal(const QString &dirPath, const QString &cm
         if (!workDir.isEmpty()) {
             escapedCmd = QStringLiteral("cd \"%1\" && %2").arg(workDir, escapedCmd);
         }
-        QString appleScript = QStringLiteral("tell application \"Terminal\" to do script \"%1\"").arg(escapedCmd);
+        QString const appleScript = QStringLiteral("tell application \"Terminal\" to do script \"%1\"").arg(escapedCmd);
         QProcess::startDetached(QStringLiteral("osascript"),
                                 {QStringLiteral("-e"), QStringLiteral("tell application \"Terminal\" to activate"),
                                  QStringLiteral("-e"), appleScript});
@@ -218,10 +223,11 @@ void ExternalToolManager::openTerminal(const QString &dirPath, const QString &cm
 }
 
 void ExternalToolManager::revealInFileManager(const QString &filePath) {
-    if (filePath.isEmpty())
+    if (filePath.isEmpty()) {
         return;
+    }
 
-#if defined(Q_OS_MACOS)
+#ifdef Q_OS_MACOS
     QProcess::startDetached(QStringLiteral("open"), {QStringLiteral("-R"), filePath});
 #elif defined(Q_OS_WIN)
     QProcess::startDetached(QStringLiteral("explorer.exe"),
@@ -234,8 +240,9 @@ void ExternalToolManager::revealInFileManager(const QString &filePath) {
 }
 
 void ExternalToolManager::openInBrowser(const QString &pathOrUrl) {
-    if (pathOrUrl.isEmpty())
+    if (pathOrUrl.isEmpty()) {
         return;
+    }
 
     if (pathOrUrl.startsWith(QStringLiteral("http://"), Qt::CaseInsensitive) ||
         pathOrUrl.startsWith(QStringLiteral("https://"), Qt::CaseInsensitive) ||
@@ -274,7 +281,8 @@ void ExternalToolManager::webSearch(const QString &query, const QString &service
     QDesktopServices::openUrl(QUrl(urlStr));
 }
 
-static QString resolveInterpreterCommand(const QString &ext, const QString &filePath, ScintillaNext *editor) {
+namespace {
+QString resolveInterpreterCommand(const QString &ext, const QString &filePath, ScintillaNext *editor) {
     static const QMap<QString, QString> s_extMap = {{QStringLiteral("py"), QStringLiteral("python3 \"%1\"")},
                                                     {QStringLiteral("js"), QStringLiteral("node \"%1\"")},
                                                     {QStringLiteral("mjs"), QStringLiteral("node \"%1\"")},
@@ -293,16 +301,19 @@ static QString resolveInterpreterCommand(const QString &ext, const QString &file
         return it.value().arg(filePath);
     }
 
-    if (!editor)
+    if (!editor) {
         return {};
+    }
 
-    if (const auto lineLen = static_cast<int>(editor->lineLength(0)); lineLen <= 2)
+    if (const auto lineLen = static_cast<int>(editor->lineLength(0)); lineLen <= 2) {
         return {};
+    }
 
     const QByteArray firstLineBytes = editor->getLine(0);
     const QString firstLine = QString::fromUtf8(firstLineBytes).trimmed();
-    if (!firstLine.startsWith(QStringLiteral("#!")))
+    if (!firstLine.startsWith(QStringLiteral("#!"))) {
         return {};
+    }
 
     const QString shebang = firstLine.mid(2).trimmed();
     static constexpr std::array<std::pair<const char *, const char *>, 8> shebangInterpreters = {{{"python", "python3"},
@@ -320,17 +331,20 @@ static QString resolveInterpreterCommand(const QString &ext, const QString &file
     }
     return {};
 }
+}  // namespace
 
 bool ExternalToolManager::runCurrentFileWithInterpreter(ScintillaNext *editor, QString *errorOut) {
     if (!editor) {
-        if (errorOut)
+        if (errorOut) {
             *errorOut = tr("No active editor.");
+        }
         return false;
     }
 
     if (!editor->isFile()) {
-        if (errorOut)
+        if (errorOut) {
             *errorOut = tr("Current file must be saved to disk before running.");
+        }
         return false;
     }
 
@@ -361,7 +375,7 @@ bool ExternalToolManager::runCurrentFileWithInterpreter(ScintillaNext *editor, Q
 QList<ExternalTool> ExternalToolManager::loadCustomTools() {
     QList<ExternalTool> tools;
     QSettings settings(QStringLiteral("SparkNotePad"), QStringLiteral("SparkNotePad"));
-    int size = settings.beginReadArray(QStringLiteral("ExternalTools"));
+    int const size = settings.beginReadArray(QStringLiteral("ExternalTools"));
 
     if (size == 0) {
         settings.endArray();
@@ -455,13 +469,14 @@ void ExternalToolManager::deleteCustomTool(const QString &id) {
 }
 
 QStringList ExternalToolManager::loadCommandHistory() {
-    QSettings settings(QStringLiteral("SparkNotePad"), QStringLiteral("SparkNotePad"));
+    QSettings const settings(QStringLiteral("SparkNotePad"), QStringLiteral("SparkNotePad"));
     return settings.value(QStringLiteral("RunDialog/History")).toStringList();
 }
 
 void ExternalToolManager::addCommandToHistory(const QString &cmd) {
-    if (cmd.trimmed().isEmpty())
+    if (cmd.trimmed().isEmpty()) {
         return;
+    }
 
     QStringList history = loadCommandHistory();
     history.removeAll(cmd);

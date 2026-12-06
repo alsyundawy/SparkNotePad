@@ -18,7 +18,8 @@
 #include <QStringConverter>
 #include <QMap>
 
-static const char *getAsciiName(uint32_t cp) {
+namespace {
+const char *getAsciiName(uint32_t cp) {
     static const char *const asciiNames[128] = {"NULL",
                                                 "START OF HEADING",
                                                 "START OF TEXT",
@@ -148,12 +149,13 @@ static const char *getAsciiName(uint32_t cp) {
                                                 "TILDE",
                                                 "DELETE"};
 
-    if (cp < 128)
+    if (cp < 128) {
         return asciiNames[cp];
+    }
     return nullptr;
 }
 
-static const char *getLatin1SupplementName(uint32_t cp) {
+const char *getLatin1SupplementName(uint32_t cp) {
     static const char *const latin1Names[128] = {"PADDING CHARACTER",
                                                  "HIGH OCTET PRESET",
                                                  "BREAK PERMITTED HERE",
@@ -283,301 +285,444 @@ static const char *getLatin1SupplementName(uint32_t cp) {
                                                  "LATIN SMALL LETTER THORN",
                                                  "LATIN SMALL LETTER Y WITH DIAERESIS"};
 
-    if (cp >= 0x80 && cp <= 0xFF)
+    if (cp >= 0x80 && cp <= 0xFF) {
         return latin1Names[cp - 0x80];
+    }
     return nullptr;
 }
 
-static QString getUnicodeBlock(uint32_t cp) {
-    if (cp <= 0x007F)
+QString getUnicodeBlock(uint32_t cp) {
+    if (cp <= 0x007F) {
         return QStringLiteral("Basic Latin");
-    if (cp <= 0x00FF)
+    }
+    if (cp <= 0x00FF) {
         return QStringLiteral("Latin-1 Supplement");
-    if (cp <= 0x017F)
+    }
+    if (cp <= 0x017F) {
         return QStringLiteral("Latin Extended-A");
-    if (cp <= 0x024F)
+    }
+    if (cp <= 0x024F) {
         return QStringLiteral("Latin Extended-B");
-    if (cp <= 0x02AF)
+    }
+    if (cp <= 0x02AF) {
         return QStringLiteral("IPA Extensions");
-    if (cp <= 0x02FF)
+    }
+    if (cp <= 0x02FF) {
         return QStringLiteral("Spacing Modifier Letters");
-    if (cp <= 0x036F)
+    }
+    if (cp <= 0x036F) {
         return QStringLiteral("Combining Diacritical Marks");
-    if (cp <= 0x03FF)
+    }
+    if (cp <= 0x03FF) {
         return QStringLiteral("Greek and Coptic");
-    if (cp <= 0x04FF)
+    }
+    if (cp <= 0x04FF) {
         return QStringLiteral("Cyrillic");
-    if (cp <= 0x052F)
+    }
+    if (cp <= 0x052F) {
         return QStringLiteral("Cyrillic Supplement");
-    if (cp <= 0x058F)
+    }
+    if (cp <= 0x058F) {
         return QStringLiteral("Armenian");
-    if (cp <= 0x05FF)
+    }
+    if (cp <= 0x05FF) {
         return QStringLiteral("Hebrew");
-    if (cp <= 0x06FF)
+    }
+    if (cp <= 0x06FF) {
         return QStringLiteral("Arabic");
-    if (cp <= 0x074F)
+    }
+    if (cp <= 0x074F) {
         return QStringLiteral("Syriac");
-    if (cp <= 0x077F)
+    }
+    if (cp <= 0x077F) {
         return QStringLiteral("Arabic Supplement");
-    if (cp <= 0x07BF)
+    }
+    if (cp <= 0x07BF) {
         return QStringLiteral("Thaana");
-    if (cp <= 0x07FF)
+    }
+    if (cp <= 0x07FF) {
         return QStringLiteral("NKo");
-    if (cp <= 0x08FF)
+    }
+    if (cp <= 0x08FF) {
         return QStringLiteral("Arabic Extended-A");
-    if (cp <= 0x097F)
+    }
+    if (cp <= 0x097F) {
         return QStringLiteral("Devanagari");
-    if (cp <= 0x09FF)
+    }
+    if (cp <= 0x09FF) {
         return QStringLiteral("Bengali");
-    if (cp <= 0x0A7F)
+    }
+    if (cp <= 0x0A7F) {
         return QStringLiteral("Gurmukhi");
-    if (cp <= 0x0AFF)
+    }
+    if (cp <= 0x0AFF) {
         return QStringLiteral("Gujarati");
-    if (cp <= 0x0B7F)
+    }
+    if (cp <= 0x0B7F) {
         return QStringLiteral("Oriya");
-    if (cp <= 0x0BFF)
+    }
+    if (cp <= 0x0BFF) {
         return QStringLiteral("Tamil");
-    if (cp <= 0x0C7F)
+    }
+    if (cp <= 0x0C7F) {
         return QStringLiteral("Telugu");
-    if (cp <= 0x0CFF)
+    }
+    if (cp <= 0x0CFF) {
         return QStringLiteral("Kannada");
-    if (cp <= 0x0D7F)
+    }
+    if (cp <= 0x0D7F) {
         return QStringLiteral("Malayalam");
-    if (cp <= 0x0E7F)
+    }
+    if (cp <= 0x0E7F) {
         return QStringLiteral("Thai");
-    if (cp <= 0x0EFF)
+    }
+    if (cp <= 0x0EFF) {
         return QStringLiteral("Lao");
-    if (cp <= 0x0FFF)
+    }
+    if (cp <= 0x0FFF) {
         return QStringLiteral("Tibetan");
-    if (cp <= 0x109F)
+    }
+    if (cp <= 0x109F) {
         return QStringLiteral("Myanmar");
-    if (cp <= 0x10FF)
+    }
+    if (cp <= 0x10FF) {
         return QStringLiteral("Georgian");
-    if (cp <= 0x11FF)
+    }
+    if (cp <= 0x11FF) {
         return QStringLiteral("Hangul Jamo");
-    if (cp <= 0x137F)
+    }
+    if (cp <= 0x137F) {
         return QStringLiteral("Ethiopic");
-    if (cp <= 0x139F)
+    }
+    if (cp <= 0x139F) {
         return QStringLiteral("Ethiopic Supplement");
-    if (cp <= 0x13FF)
+    }
+    if (cp <= 0x13FF) {
         return QStringLiteral("Cherokee");
-    if (cp <= 0x167F)
+    }
+    if (cp <= 0x167F) {
         return QStringLiteral("Unified Canadian Aboriginal Syllabics");
-    if (cp <= 0x169F)
+    }
+    if (cp <= 0x169F) {
         return QStringLiteral("Ogham");
-    if (cp <= 0x16FF)
+    }
+    if (cp <= 0x16FF) {
         return QStringLiteral("Runic");
-    if (cp <= 0x177F)
+    }
+    if (cp <= 0x177F) {
         return QStringLiteral("Tagalog / Hanunoo / Buhid / Tagbanwa");
-    if (cp <= 0x17FF)
+    }
+    if (cp <= 0x17FF) {
         return QStringLiteral("Khmer");
-    if (cp <= 0x18AF)
+    }
+    if (cp <= 0x18AF) {
         return QStringLiteral("Mongolian");
-    if (cp <= 0x1AFF)
+    }
+    if (cp <= 0x1AFF) {
         return QStringLiteral("Sundanese / Balinese");
-    if (cp <= 0x1B7F)
+    }
+    if (cp <= 0x1B7F) {
         return QStringLiteral("Balinese");
-    if (cp <= 0x1C4F)
+    }
+    if (cp <= 0x1C4F) {
         return QStringLiteral("Lepcha / Ol Chiki");
-    if (cp <= 0x1C7F)
+    }
+    if (cp <= 0x1C7F) {
         return QStringLiteral("Vedic Extensions");
-    if (cp <= 0x1CFF)
+    }
+    if (cp <= 0x1CFF) {
         return QStringLiteral("Phonetic Extensions");
-    if (cp <= 0x1D7F)
+    }
+    if (cp <= 0x1D7F) {
         return QStringLiteral("Phonetic Extensions Supplement");
-    if (cp <= 0x1DBF)
+    }
+    if (cp <= 0x1DBF) {
         return QStringLiteral("Combining Diacritical Marks Supplement");
-    if (cp <= 0x1DFF)
+    }
+    if (cp <= 0x1DFF) {
         return QStringLiteral("Latin Extended Additional");
-    if (cp <= 0x1EFF)
+    }
+    if (cp <= 0x1EFF) {
         return QStringLiteral("Greek Extended");
-    if (cp <= 0x206F)
+    }
+    if (cp <= 0x206F) {
         return QStringLiteral("General Punctuation");
-    if (cp <= 0x209F)
+    }
+    if (cp <= 0x209F) {
         return QStringLiteral("Superscripts and Subscripts");
-    if (cp <= 0x20CF)
+    }
+    if (cp <= 0x20CF) {
         return QStringLiteral("Currency Symbols");
-    if (cp <= 0x20FF)
+    }
+    if (cp <= 0x20FF) {
         return QStringLiteral("Combining Diacritical Marks for Symbols");
-    if (cp <= 0x214F)
+    }
+    if (cp <= 0x214F) {
         return QStringLiteral("Letterlike Symbols");
-    if (cp <= 0x218F)
+    }
+    if (cp <= 0x218F) {
         return QStringLiteral("Number Forms");
-    if (cp <= 0x21FF)
+    }
+    if (cp <= 0x21FF) {
         return QStringLiteral("Arrows");
-    if (cp <= 0x22FF)
+    }
+    if (cp <= 0x22FF) {
         return QStringLiteral("Mathematical Operators");
-    if (cp <= 0x23FF)
+    }
+    if (cp <= 0x23FF) {
         return QStringLiteral("Miscellaneous Technical");
-    if (cp <= 0x243F)
+    }
+    if (cp <= 0x243F) {
         return QStringLiteral("Control Pictures");
-    if (cp <= 0x245F)
+    }
+    if (cp <= 0x245F) {
         return QStringLiteral("Optical Character Recognition");
-    if (cp <= 0x24FF)
+    }
+    if (cp <= 0x24FF) {
         return QStringLiteral("Enclosed Alphanumerics");
-    if (cp <= 0x257F)
+    }
+    if (cp <= 0x257F) {
         return QStringLiteral("Box Drawing");
-    if (cp <= 0x259F)
+    }
+    if (cp <= 0x259F) {
         return QStringLiteral("Block Elements");
-    if (cp <= 0x25FF)
+    }
+    if (cp <= 0x25FF) {
         return QStringLiteral("Geometric Shapes");
-    if (cp <= 0x26FF)
+    }
+    if (cp <= 0x26FF) {
         return QStringLiteral("Miscellaneous Symbols");
-    if (cp <= 0x27BF)
+    }
+    if (cp <= 0x27BF) {
         return QStringLiteral("Dingbats");
-    if (cp <= 0x27EF)
+    }
+    if (cp <= 0x27EF) {
         return QStringLiteral("Miscellaneous Mathematical Symbols-A");
-    if (cp <= 0x27FF)
+    }
+    if (cp <= 0x27FF) {
         return QStringLiteral("Supplemental Arrows-A");
-    if (cp <= 0x28FF)
+    }
+    if (cp <= 0x28FF) {
         return QStringLiteral("Braille Patterns");
-    if (cp <= 0x2BFF)
+    }
+    if (cp <= 0x2BFF) {
         return QStringLiteral("Miscellaneous Symbols and Arrows");
-    if (cp <= 0x2E7F)
+    }
+    if (cp <= 0x2E7F) {
         return QStringLiteral("Supplemental Punctuation");
-    if (cp <= 0x2EFF)
+    }
+    if (cp <= 0x2EFF) {
         return QStringLiteral("CJK Radicals Supplement");
-    if (cp <= 0x2FDF)
+    }
+    if (cp <= 0x2FDF) {
         return QStringLiteral("Kangxi Radicals");
-    if (cp <= 0x303F)
+    }
+    if (cp <= 0x303F) {
         return QStringLiteral("CJK Symbols and Punctuation");
-    if (cp <= 0x309F)
+    }
+    if (cp <= 0x309F) {
         return QStringLiteral("Hiragana");
-    if (cp <= 0x30FF)
+    }
+    if (cp <= 0x30FF) {
         return QStringLiteral("Katakana");
-    if (cp <= 0x312F)
+    }
+    if (cp <= 0x312F) {
         return QStringLiteral("Bopomofo");
-    if (cp <= 0x318F)
+    }
+    if (cp <= 0x318F) {
         return QStringLiteral("Hangul Compatibility Jamo");
-    if (cp <= 0x319F)
+    }
+    if (cp <= 0x319F) {
         return QStringLiteral("Kanbun");
-    if (cp <= 0x31BF)
+    }
+    if (cp <= 0x31BF) {
         return QStringLiteral("Bopomofo Extended");
-    if (cp <= 0x31EF)
+    }
+    if (cp <= 0x31EF) {
         return QStringLiteral("CJK Strokes");
-    if (cp <= 0x31FF)
+    }
+    if (cp <= 0x31FF) {
         return QStringLiteral("Katakana Phonetic Extensions");
-    if (cp <= 0x32FF)
+    }
+    if (cp <= 0x32FF) {
         return QStringLiteral("Enclosed CJK Letters and Months");
-    if (cp <= 0x33FF)
+    }
+    if (cp <= 0x33FF) {
         return QStringLiteral("CJK Compatibility");
-    if (cp <= 0x4DBF)
+    }
+    if (cp <= 0x4DBF) {
         return QStringLiteral("CJK Unified Ideographs Extension A");
-    if (cp <= 0x4DFF)
+    }
+    if (cp <= 0x4DFF) {
         return QStringLiteral("Yijing Hexagram Symbols");
-    if (cp <= 0x9FFF)
+    }
+    if (cp <= 0x9FFF) {
         return QStringLiteral("CJK Unified Ideographs");
-    if (cp <= 0xA48F)
+    }
+    if (cp <= 0xA48F) {
         return QStringLiteral("Yi Syllables");
-    if (cp <= 0xA4CF)
+    }
+    if (cp <= 0xA4CF) {
         return QStringLiteral("Yi Radicals");
-    if (cp <= 0xAC00)
+    }
+    if (cp <= 0xAC00) {
         return QStringLiteral("Vai / Cherokee / Syloti Nagri");
-    if (cp <= 0xD7AF)
+    }
+    if (cp <= 0xD7AF) {
         return QStringLiteral("Hangul Syllables");
-    if (cp <= 0xD7FF)
+    }
+    if (cp <= 0xD7FF) {
         return QStringLiteral("Hangul Jamo Extended-B");
-    if (cp <= 0xDFFF)
+    }
+    if (cp <= 0xDFFF) {
         return QStringLiteral("High/Low Surrogates");
-    if (cp <= 0xF8FF)
+    }
+    if (cp <= 0xF8FF) {
         return QStringLiteral("Private Use Area");
-    if (cp <= 0xFAFF)
+    }
+    if (cp <= 0xFAFF) {
         return QStringLiteral("CJK Compatibility Ideographs");
-    if (cp <= 0xFB4F)
+    }
+    if (cp <= 0xFB4F) {
         return QStringLiteral("Alphabetic Presentation Forms");
-    if (cp <= 0xFDFF)
+    }
+    if (cp <= 0xFDFF) {
         return QStringLiteral("Arabic Presentation Forms-A");
-    if (cp <= 0xFE0F)
+    }
+    if (cp <= 0xFE0F) {
         return QStringLiteral("Variation Selectors");
-    if (cp <= 0xFE1F)
+    }
+    if (cp <= 0xFE1F) {
         return QStringLiteral("Vertical Forms");
-    if (cp <= 0xFE2F)
+    }
+    if (cp <= 0xFE2F) {
         return QStringLiteral("Combining Half Marks");
-    if (cp <= 0xFE4F)
+    }
+    if (cp <= 0xFE4F) {
         return QStringLiteral("CJK Compatibility Forms");
-    if (cp <= 0xFE6F)
+    }
+    if (cp <= 0xFE6F) {
         return QStringLiteral("Small Form Variants");
-    if (cp <= 0xFEFF)
+    }
+    if (cp <= 0xFEFF) {
         return QStringLiteral("Arabic Presentation Forms-B / Specials");
-    if (cp <= 0xFFEF)
+    }
+    if (cp <= 0xFFEF) {
         return QStringLiteral("Halfwidth and Fullwidth Forms");
-    if (cp <= 0xFFFF)
+    }
+    if (cp <= 0xFFFF) {
         return QStringLiteral("Specials");
-    if (cp <= 0x1013F)
+    }
+    if (cp <= 0x1013F) {
         return QStringLiteral("Aegean Numbers / Linear B");
-    if (cp <= 0x1037F)
+    }
+    if (cp <= 0x1037F) {
         return QStringLiteral("Old Persian / Ugaritic");
-    if (cp <= 0x104AF)
+    }
+    if (cp <= 0x104AF) {
         return QStringLiteral("Deseret / Shavian");
-    if (cp <= 0x1083F)
+    }
+    if (cp <= 0x1083F) {
         return QStringLiteral("Imperial Aramaic / Palmyrene");
-    if (cp <= 0x1091F)
+    }
+    if (cp <= 0x1091F) {
         return QStringLiteral("Phoenician / Lydian");
-    if (cp <= 0x1107F)
+    }
+    if (cp <= 0x1107F) {
         return QStringLiteral("Brahmi");
-    if (cp <= 0x123FF)
+    }
+    if (cp <= 0x123FF) {
         return QStringLiteral("Cuneiform");
-    if (cp <= 0x1342F)
+    }
+    if (cp <= 0x1342F) {
         return QStringLiteral("Egyptian Hieroglyphs");
-    if (cp <= 0x16A3F)
+    }
+    if (cp <= 0x16A3F) {
         return QStringLiteral("Tangut");
-    if (cp <= 0x1D1FF)
+    }
+    if (cp <= 0x1D1FF) {
         return QStringLiteral("Musical Symbols");
-    if (cp <= 0x1D7FF)
+    }
+    if (cp <= 0x1D7FF) {
         return QStringLiteral("Mathematical Alphanumeric Symbols");
-    if (cp <= 0x1F02F)
+    }
+    if (cp <= 0x1F02F) {
         return QStringLiteral("Mahjong Tiles");
-    if (cp <= 0x1F09F)
+    }
+    if (cp <= 0x1F09F) {
         return QStringLiteral("Domino Tiles");
-    if (cp <= 0x1F0FF)
+    }
+    if (cp <= 0x1F0FF) {
         return QStringLiteral("Playing Cards");
-    if (cp <= 0x1F2FF)
+    }
+    if (cp <= 0x1F2FF) {
         return QStringLiteral("Enclosed Ideographic Supplement");
-    if (cp <= 0x1F5FF)
+    }
+    if (cp <= 0x1F5FF) {
         return QStringLiteral("Miscellaneous Symbols and Pictographs");
-    if (cp <= 0x1F64F)
+    }
+    if (cp <= 0x1F64F) {
         return QStringLiteral("Emoticons");
-    if (cp <= 0x1F67F)
+    }
+    if (cp <= 0x1F67F) {
         return QStringLiteral("Ornamental Dingbats");
-    if (cp <= 0x1F6FF)
+    }
+    if (cp <= 0x1F6FF) {
         return QStringLiteral("Transport and Map Symbols");
-    if (cp <= 0x1F77F)
+    }
+    if (cp <= 0x1F77F) {
         return QStringLiteral("Alchemical Symbols");
-    if (cp <= 0x1F7FF)
+    }
+    if (cp <= 0x1F7FF) {
         return QStringLiteral("Geometric Shapes Extended");
-    if (cp <= 0x1F8FF)
+    }
+    if (cp <= 0x1F8FF) {
         return QStringLiteral("Supplemental Arrows-C");
-    if (cp <= 0x1F9FF)
+    }
+    if (cp <= 0x1F9FF) {
         return QStringLiteral("Supplemental Symbols and Pictographs");
-    if (cp <= 0x1FA6F)
+    }
+    if (cp <= 0x1FA6F) {
         return QStringLiteral("Chess Symbols");
-    if (cp <= 0x1FAFF)
+    }
+    if (cp <= 0x1FAFF) {
         return QStringLiteral("Symbols and Pictographs Extended-A");
-    if (cp <= 0x2A6DF)
+    }
+    if (cp <= 0x2A6DF) {
         return QStringLiteral("CJK Unified Ideographs Extension B");
-    if (cp <= 0x2B73F)
+    }
+    if (cp <= 0x2B73F) {
         return QStringLiteral("CJK Unified Ideographs Extension C");
-    if (cp <= 0x2B81F)
+    }
+    if (cp <= 0x2B81F) {
         return QStringLiteral("CJK Unified Ideographs Extension D");
-    if (cp <= 0x2CEAF)
+    }
+    if (cp <= 0x2CEAF) {
         return QStringLiteral("CJK Unified Ideographs Extension E");
-    if (cp <= 0x2EBEF)
+    }
+    if (cp <= 0x2EBEF) {
         return QStringLiteral("CJK Unified Ideographs Extension F");
-    if (cp <= 0x2F7FF)
+    }
+    if (cp <= 0x2F7FF) {
         return QStringLiteral("CJK Compatibility Ideographs Supplement");
-    if (cp <= 0x323AF)
+    }
+    if (cp <= 0x323AF) {
         return QStringLiteral("CJK Unified Ideographs Extension G/H/I");
-    if (cp >= 0xE0000 && cp <= 0xE007F)
+    }
+    if (cp >= 0xE0000 && cp <= 0xE007F) {
         return QStringLiteral("Tags");
-    if (cp >= 0xE0100 && cp <= 0xE01EF)
+    }
+    if (cp >= 0xE0100 && cp <= 0xE01EF) {
         return QStringLiteral("Variation Selectors Supplement");
-    if (cp >= 0xF0000 && cp <= 0x10FFFF)
+    }
+    if (cp >= 0xF0000 && cp <= 0x10FFFF) {
         return QStringLiteral("Supplementary Private Use Area");
+    }
 
     return QStringLiteral("Unassigned");
 }
 
-static const char *getHtmlNamedEntity(uint32_t cp) {
+const char *getHtmlNamedEntity(uint32_t cp) {
     switch (cp) {
         case 34:
             return "&quot;";
@@ -774,7 +919,7 @@ static const char *getHtmlNamedEntity(uint32_t cp) {
     }
 }
 
-static void mapCategory(QChar::Category cat, QString &code, QString &desc) {
+void mapCategory(QChar::Category cat, QString &code, QString &desc) {
     switch (cat) {
         case QChar::Letter_Uppercase:
             code = "Lu";
@@ -900,7 +1045,7 @@ static void mapCategory(QChar::Category cat, QString &code, QString &desc) {
     }
 }
 
-static QString mapScript(QChar::Script s) {
+QString mapScript(QChar::Script s) {
     switch (s) {
         case QChar::Script_Common:
             return QStringLiteral("Common");
@@ -983,7 +1128,7 @@ static QString mapScript(QChar::Script s) {
     }
 }
 
-static QString mapDirection(QChar::Direction d) {
+QString mapDirection(QChar::Direction d) {
     switch (d) {
         case QChar::DirL:
             return QStringLiteral("Left to Right (L)");
@@ -1027,6 +1172,7 @@ static QString mapDirection(QChar::Direction d) {
             return QStringLiteral("Left to Right");
     }
 }
+}  // namespace
 
 QString CharacterInfo::formatCodePoint(uint32_t cp) {
     if (cp <= 0xFFFF) {
@@ -1044,32 +1190,33 @@ CharacterInfo::Details CharacterInfo::getDetailsForCodePoint(uint32_t cp) {
     d.glyph = QString::fromUcs4(ucs, 1);
 
     // Visual display for control characters
-    if (cp == 0x00)
+    if (cp == 0x00) {
         d.displayGlyph = QStringLiteral("␀ (NUL)");
-    else if (cp == 0x07)
+    } else if (cp == 0x07) {
         d.displayGlyph = QStringLiteral("␇ (BEL)");
-    else if (cp == 0x08)
+    } else if (cp == 0x08) {
         d.displayGlyph = QStringLiteral("␈ (BS)");
-    else if (cp == 0x09)
+    } else if (cp == 0x09) {
         d.displayGlyph = QStringLiteral("␉ (TAB)");
-    else if (cp == 0x0A)
+    } else if (cp == 0x0A) {
         d.displayGlyph = QStringLiteral("␊ (LF)");
-    else if (cp == 0x0B)
+    } else if (cp == 0x0B) {
         d.displayGlyph = QStringLiteral("␋ (VT)");
-    else if (cp == 0x0C)
+    } else if (cp == 0x0C) {
         d.displayGlyph = QStringLiteral("␌ (FF)");
-    else if (cp == 0x0D)
+    } else if (cp == 0x0D) {
         d.displayGlyph = QStringLiteral("␍ (CR)");
-    else if (cp == 0x1B)
+    } else if (cp == 0x1B) {
         d.displayGlyph = QStringLiteral("␛ (ESC)");
-    else if (cp == 0x20)
+    } else if (cp == 0x20) {
         d.displayGlyph = QStringLiteral("␣ (Space)");
-    else if (cp == 0x7F)
+    } else if (cp == 0x7F) {
         d.displayGlyph = QStringLiteral("␡ (DEL)");
-    else if (cp < 0x20 || (cp >= 0x80 && cp <= 0x9F))
+    } else if (cp < 0x20 || (cp >= 0x80 && cp <= 0x9F)) {
         d.displayGlyph = QStringLiteral("␀ (Control)");
-    else
+    } else {
         d.displayGlyph = d.glyph;
+    }
 
     // Unicode Block
     d.block = getUnicodeBlock(cp);
@@ -1102,7 +1249,7 @@ CharacterInfo::Details CharacterInfo::getDetailsForCodePoint(uint32_t cp) {
     QStringList u8HexList;
     QStringList u8DecList;
     for (int i = 0; i < d.utf8Bytes.size(); ++i) {
-        unsigned char b = static_cast<unsigned char>(d.utf8Bytes.at(i));
+        unsigned char const b = static_cast<unsigned char>(d.utf8Bytes.at(i));
         u8HexList << QStringLiteral("0x%1").arg(b, 2, 16, QChar('0')).toUpper();
         u8DecList << QString::number(b);
     }
@@ -1128,24 +1275,26 @@ CharacterInfo::Details CharacterInfo::getDetailsForCodePoint(uint32_t cp) {
 
     // Web Entities
     const char *namedEnt = getHtmlNamedEntity(cp);
-    if (namedEnt)
+    if (namedEnt) {
         d.htmlNamedEntity = QString::fromLatin1(namedEnt);
+    }
     d.htmlDecEntity = QStringLiteral("&#%1;").arg(cp);
     d.htmlHexEntity = QStringLiteral("&#x%1;").arg(cp, 0, 16).toUpper();
 
     // Escape Sequences
-    if (cp == '\n')
+    if (cp == '\n') {
         d.cEscape = QStringLiteral("\\n");
-    else if (cp == '\r')
+    } else if (cp == '\r') {
         d.cEscape = QStringLiteral("\\r");
-    else if (cp == '\t')
+    } else if (cp == '\t') {
         d.cEscape = QStringLiteral("\\t");
-    else if (cp == '\0')
+    } else if (cp == '\0') {
         d.cEscape = QStringLiteral("\\0");
-    else if (cp <= 0xFFFF)
+    } else if (cp <= 0xFFFF) {
         d.cEscape = QStringLiteral("\\u%1").arg(cp, 4, 16, QChar('0')).toUpper();
-    else
+    } else {
         d.cEscape = QStringLiteral("\\U%1").arg(cp, 8, 16, QChar('0')).toUpper();
+    }
 
     if (cp <= 0xFFFF) {
         d.jsonEscape = QStringLiteral("\\u%1").arg(cp, 4, 16, QChar('0')).toUpper();
@@ -1167,8 +1316,9 @@ CharacterInfo::Details CharacterInfo::getDetailsAt(ScintillaNext *editor, int po
     Q_UNUSED(pos);
     return Details();
 #else
-    if (!editor)
+    if (!editor) {
         return Details();
+    }
 
     if (pos < 0) {
         if (editor->selectionStart() != editor->selectionEnd()) {
@@ -1181,8 +1331,9 @@ CharacterInfo::Details CharacterInfo::getDetailsAt(ScintillaNext *editor, int po
     if (pos >= editor->length()) {
         pos = static_cast<int>(editor->length() - 1);
     }
-    if (pos < 0)
+    if (pos < 0) {
         return Details();
+    }
 
     // Rewind past UTF-8 continuation bytes if cursor is midway through a multi-byte sequence
     while (pos > 0 && (static_cast<unsigned char>(editor->charAt(pos)) & 0xC0) == 0x80) {
@@ -1191,14 +1342,15 @@ CharacterInfo::Details CharacterInfo::getDetailsAt(ScintillaNext *editor, int po
 
     const unsigned char lead = static_cast<unsigned char>(editor->charAt(pos));
     int seqLen = 1;
-    if ((lead & 0x80) == 0)
+    if ((lead & 0x80) == 0) {
         seqLen = 1;
-    else if ((lead & 0xE0) == 0xC0)
+    } else if ((lead & 0xE0) == 0xC0) {
         seqLen = 2;
-    else if ((lead & 0xF0) == 0xE0)
+    } else if ((lead & 0xF0) == 0xE0) {
         seqLen = 3;
-    else if ((lead & 0xF8) == 0xF0)
+    } else if ((lead & 0xF8) == 0xF0) {
         seqLen = 4;
+    }
 
     if (pos + seqLen > editor->length()) {
         seqLen = static_cast<int>(editor->length() - pos);
@@ -1206,20 +1358,23 @@ CharacterInfo::Details CharacterInfo::getDetailsAt(ScintillaNext *editor, int po
 
     const QByteArray rawBytes = editor->get_text_range(pos, pos + seqLen);
     const QString str = QString::fromUtf8(rawBytes);
-    if (str.isEmpty())
+    if (str.isEmpty()) {
         return Details();
+    }
 
     const auto ucs4 = str.toUcs4();
-    if (ucs4.isEmpty())
+    if (ucs4.isEmpty()) {
         return Details();
+    }
 
     return getDetailsForCodePoint(static_cast<uint32_t>(ucs4.first()));
 #endif
 }
 
 QString CharacterInfo::formatSummary(const Details &d) {
-    if (!d.isValid)
+    if (!d.isValid) {
         return QStringLiteral("No character selected");
+    }
 
     return QStringLiteral("%1 %2\nName: %3\nBlock: %4\nCategory: %5 (%6)\nUTF-8: %7\nUTF-16: %8")
         .arg(formatCodePoint(d.codePoint), d.displayGlyph, d.name, d.block, d.categoryCode, d.categoryDescription,

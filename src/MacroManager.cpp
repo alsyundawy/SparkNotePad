@@ -65,7 +65,7 @@ void MacroManager::stopRecording() {
         // If there were no actions recorded, delete it
         delete m;
     } else {
-        if (isCurrentMacroSaved == false) {
+        if (!isCurrentMacroSaved) {
             // The previous current macro wasn't saved and we are getting ready to point to something else, delete it
             delete currentMacro;
         }
@@ -82,7 +82,7 @@ void MacroManager::loadSettings() {
 
     ApplicationSettings settings;
 
-    int size = settings.beginReadArray("Macros");
+    int const size = settings.beginReadArray("Macros");
     for (int i = 0; i < size; ++i) {
         settings.setArrayIndex(i);
 
@@ -103,7 +103,7 @@ void MacroManager::saveSettings() const {
 
     settings.remove("Macros");
 
-    if (macros.size() > 0) {
+    if (!macros.isEmpty()) {
         settings.beginWriteArray("Macros");
         for (int i = 0; i < macros.size(); ++i) {
             settings.setArrayIndex(i);
@@ -129,5 +129,5 @@ void MacroManager::saveCurrentMacro(const QString &macroName) {
 }
 
 bool MacroManager::hasCurrentUnsavedMacro() const {
-    return currentMacro != Q_NULLPTR && isCurrentMacroSaved == false;
+    return currentMacro != Q_NULLPTR && !isCurrentMacroSaved;
 }

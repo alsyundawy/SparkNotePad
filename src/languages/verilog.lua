@@ -85,4 +85,37 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_V_COMMENT"] = 1,
+	["SCE_V_COMMENTLINE"] = 2,
+	["SCE_V_COMMENTLINEBANG"] = 3,
+	["SCE_V_COMMENT_WORD"] = 20,
+	["SCE_V_DEFAULT"] = 0,
+	["SCE_V_IDENTIFIER"] = 11,
+	["SCE_V_INOUT"] = 23,
+	["SCE_V_INPUT"] = 21,
+	["SCE_V_NUMBER"] = 4,
+	["SCE_V_OPERATOR"] = 10,
+	["SCE_V_OUTPUT"] = 22,
+	["SCE_V_PORT_CONNECT"] = 24,
+	["SCE_V_PREPROCESSOR"] = 9,
+	["SCE_V_STRING"] = 6,
+	["SCE_V_STRINGEOL"] = 12,
+	["SCE_V_USER"] = 19,
+	["SCE_V_WORD"] = 5,
+	["SCE_V_WORD2"] = 7,
+	["SCE_V_WORD3"] = 8,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexVerilog.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

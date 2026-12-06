@@ -61,19 +61,20 @@ void EncryptDialog::updateValidation() {
     const QString pass = ui->editPassword->text();
     const QString confirm = ui->editConfirm->text();
 
-    CryptoManager::StrengthResult sr = CryptoManager::evaluatePasswordStrength(pass);
+    CryptoManager::StrengthResult const sr = CryptoManager::evaluatePasswordStrength(pass);
     ui->progressBarStrength->setValue(sr.score);
     ui->labelStrengthText->setText(sr.label);
 
     QString color;
-    if (sr.score < 25)
+    if (sr.score < 25) {
         color = QStringLiteral("#d9534f");
-    else if (sr.score < 50)
+    } else if (sr.score < 50) {
         color = QStringLiteral("#f0ad4e");
-    else if (sr.score < 70)
+    } else if (sr.score < 70) {
         color = QStringLiteral("#5bc0de");
-    else
+    } else {
         color = QStringLiteral("#5cb85c");
+    }
 
     ui->progressBarStrength->setStyleSheet(
         QStringLiteral("QProgressBar::chunk { background-color: %1; border-radius: 3px; }").arg(color));

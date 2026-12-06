@@ -96,7 +96,7 @@ void ClipboardHistoryDialog::refreshHistoryTable() {
     const ClipboardMonitor *mon = ClipboardMonitor::instance();
     const auto &hist = mon->history();
 
-    ui->tableHistory->setRowCount(hist.size());
+    ui->tableHistory->setRowCount(static_cast<int>(hist.size()));
 
     for (int i = 0; i < hist.size(); ++i) {
         const auto &clip = hist.at(i);
@@ -115,12 +115,12 @@ void ClipboardHistoryDialog::refreshHistoryTable() {
     }
 
     if (!hist.isEmpty()) {
-        ui->tableHistory->selectRow(hist.size() - 1);
+        ui->tableHistory->selectRow(static_cast<int>(hist.size()) - 1);
     }
 }
 
 void ClipboardHistoryDialog::onSelectionChanged() {
-    int row = ui->tableHistory->currentRow();
+    int const row = ui->tableHistory->currentRow();
     const ClipboardMonitor *mon = ClipboardMonitor::instance();
     const auto &hist = mon->history();
 
@@ -136,7 +136,7 @@ void ClipboardHistoryDialog::onSelectionChanged() {
 }
 
 void ClipboardHistoryDialog::onInsertClicked() {
-    int row = ui->tableHistory->currentRow();
+    int const row = ui->tableHistory->currentRow();
     const ClipboardMonitor *mon = ClipboardMonitor::instance();
     const auto &hist = mon->history();
 
@@ -150,7 +150,7 @@ void ClipboardHistoryDialog::onInsertClicked() {
 }
 
 void ClipboardHistoryDialog::onCopyClicked() {
-    int row = ui->tableHistory->currentRow();
+    int const row = ui->tableHistory->currentRow();
     const ClipboardMonitor *mon = ClipboardMonitor::instance();
     const auto &hist = mon->history();
 

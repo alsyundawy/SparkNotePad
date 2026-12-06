@@ -134,12 +134,14 @@ void ShortcutCustomizerWidget::setupUi() {
 }
 
 void ShortcutCustomizerWidget::registerAction(QAction *action, const QString &category) {
-    if (!action || action->isSeparator())
+    if (!action || action->isSeparator()) {
         return;
+    }
 
     const QString cleanText = cleanActionText(action->text());
-    if (cleanText.isEmpty())
+    if (cleanText.isEmpty()) {
         return;
+    }
 
     QString objName = action->objectName();
     if (objName.isEmpty()) {
@@ -165,9 +167,11 @@ void ShortcutCustomizerWidget::registerAction(QAction *action, const QString &ca
     }
 }
 
-void ShortcutCustomizerWidget::traverseMenu(const QMenu *menu, const QString &catPrefix) {
-    if (!menu)
+// NOLINTNEXTLINE(misc-no-recursion)
+void ShortcutCustomizerWidget::traverseMenu(const QMenu *menu, const QString &catPrefix, int depth) {
+    if (!menu || depth > 32) {
         return;
+    }
 
     const QString menuTitle = cleanActionText(menu->title());
     const QString fullCat = catPrefix.isEmpty() ? menuTitle : QStringLiteral("%1 > %2").arg(catPrefix, menuTitle);
@@ -175,7 +179,7 @@ void ShortcutCustomizerWidget::traverseMenu(const QMenu *menu, const QString &ca
     for (QAction *action : menu->actions()) {
         if (action && !action->isSeparator()) {
             if (action->menu()) {
-                traverseMenu(action->menu(), fullCat);
+                traverseMenu(action->menu(), fullCat, depth + 1);
             } else {
                 registerAction(action, fullCat);
             }
@@ -192,8 +196,9 @@ void ShortcutCustomizerWidget::collectActions() {
             m_mainWindow = qobject_cast<QMainWindow *>(*it);
         }
     }
-    if (!m_mainWindow)
+    if (!m_mainWindow) {
         return;
+    }
 
     m_entries.clear();
 
@@ -244,8 +249,9 @@ void ShortcutCustomizerWidget::populateTree() {
 
 void ShortcutCustomizerWidget::applyThemeStyles() {
     const auto *tm = ThemeManager::instance();
-    if (!tm)
+    if (!tm) {
         return;
+    }
 
     const bool isDark = tm->isDarkActive();
     const ThemePalette *pal = tm->currentPalette();
@@ -285,9 +291,9 @@ void ShortcutCustomizerWidget::onFilterTextChanged(const QString &text) const {
 
         for (int j = 0; j < catItem->childCount(); ++j) {
             QTreeWidgetItem *child = catItem->child(j);
-            bool match = query.isEmpty() || child->text(0).contains(query, Qt::CaseInsensitive) ||
-                         child->text(1).contains(query, Qt::CaseInsensitive) ||
-                         catItem->text(0).contains(query, Qt::CaseInsensitive);
+            bool const match = query.isEmpty() || child->text(0).contains(query, Qt::CaseInsensitive) ||
+                               child->text(1).contains(query, Qt::CaseInsensitive) ||
+                               catItem->text(0).contains(query, Qt::CaseInsensitive);
 
             child->setHidden(!match);
             if (match) {
@@ -368,13 +374,15 @@ void ShortcutCustomizerWidget::updateConflictWarning() {
 
 void ShortcutCustomizerWidget::onAssignClicked() {
     QList<QTreeWidgetItem *> selected = m_treeWidget->selectedItems();
-    if (selected.isEmpty())
+    if (selected.isEmpty()) {
         return;
+    }
 
     QTreeWidgetItem *item = selected.first();
     const QString objName = item->data(0, Qt::UserRole).toString();
-    if (!m_entries.contains(objName))
+    if (!m_entries.contains(objName)) {
         return;
+    }
 
     ActionShortcutEntry &entry = m_entries[objName];
     const QKeySequence newSeq = m_seqEdit->keySequence();
@@ -396,13 +404,15 @@ void ShortcutCustomizerWidget::onClearClicked() {
 
 void ShortcutCustomizerWidget::onResetSelectedClicked() {
     QList<QTreeWidgetItem *> selected = m_treeWidget->selectedItems();
-    if (selected.isEmpty())
+    if (selected.isEmpty()) {
         return;
+    }
 
     QTreeWidgetItem *item = selected.first();
     const QString objName = item->data(0, Qt::UserRole).toString();
-    if (!m_entries.contains(objName))
+    if (!m_entries.contains(objName)) {
         return;
+    }
 
     ActionShortcutEntry &entry = m_entries[objName];
     entry.currentShortcut = entry.defaultShortcut;
@@ -436,8 +446,9 @@ void ShortcutCustomizerWidget::onResetAllClicked() {
 void ShortcutCustomizerWidget::saveShortcuts() const {
     const auto *app = qobject_cast<SparkNotePadApplication *>(qApp);
     ApplicationSettings *settings = app ? app->getSettings() : nullptr;
-    if (!settings)
+    if (!settings) {
         return;
+    }
 
     settings->beginGroup(QStringLiteral("Shortcuts"));
 
@@ -492,7 +503,7 @@ ShortcutCustomizerDialog::ShortcutCustomizerDialog(QMainWindow *mainWindow, QWid
 
     auto *btnOk = new QPushButton(tr("OK"), this);
     btnOk->setDefault(true);
-    connect(btnOk, &QPushButton::clicked, this, [this]() {
+    connect(btnOk, &QPushButton::clicked, this, [this] {
         if (m_customizerWidget) {
             m_customizerWidget->saveShortcuts();
         }

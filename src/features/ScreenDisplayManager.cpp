@@ -32,8 +32,9 @@ ScreenDisplayManager::ScreenDisplayManager(QObject *parent) : QObject(parent) {
 
 void ScreenDisplayManager::registerMainWindow(QMainWindow *window) {
     m_mainWindow = window;
-    if (!window)
+    if (!window) {
         return;
+    }
 
     m_lastDpr = window->devicePixelRatio();
 
@@ -64,15 +65,16 @@ void ScreenDisplayManager::handlePrimaryScreenChanged(QScreen *screen) {
 }
 
 void ScreenDisplayManager::onScreenChangedForWindow(QScreen *screen) {
-    if (!screen)
+    if (!screen) {
         return;
+    }
 
-    qreal dpr = screen->devicePixelRatio();
+    qreal const dpr = screen->devicePixelRatio();
     qInfo() << "[ScreenDisplayManager] Window moved to screen:" << screen->name() << "DPR:" << dpr
             << "Refresh:" << screen->refreshRate() << "Hz";
 
     if (!qFuzzyCompare(dpr, m_lastDpr)) {
-        qreal oldDpr = m_lastDpr;
+        qreal const oldDpr = m_lastDpr;
         m_lastDpr = dpr;
         emit devicePixelRatioChanged(oldDpr, dpr);
 
@@ -88,20 +90,23 @@ void ScreenDisplayManager::onScreenChangedForWindow(QScreen *screen) {
     }
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void ScreenDisplayManager::ensureWindowOnScreen(QWidget *window) {
-    if (!window)
+    if (!window) {
         return;
+    }
 
     const auto screens = QGuiApplication::screens();
-    if (screens.isEmpty())
+    if (screens.isEmpty()) {
         return;
+    }
 
-    QRect winGeo = window->geometry();
+    QRect const winGeo = window->geometry();
     bool visibleOnAnyScreen = false;
 
-    for (QScreen *screen : screens) {
-        QRect avail = screen->availableGeometry();
-        QRect intersection = avail.intersected(winGeo);
+    for (QScreen const *screen : screens) {
+        QRect const avail = screen->availableGeometry();
+        QRect const intersection = avail.intersected(winGeo);
         // Window is considered safely visible if at least 150x150 px intersects active display
         if (intersection.width() >= 150 && intersection.height() >= 150) {
             visibleOnAnyScreen = true;
@@ -111,25 +116,28 @@ void ScreenDisplayManager::ensureWindowOnScreen(QWidget *window) {
 
     if (!visibleOnAnyScreen) {
         qWarning() << "[ScreenDisplayManager] Window is off-screen. Repositioning to primary display.";
-        QScreen *primary = QGuiApplication::primaryScreen();
+        QScreen const *primary = QGuiApplication::primaryScreen();
         if (primary) {
-            QRect avail = primary->availableGeometry();
+            QRect const avail = primary->availableGeometry();
             int w = qMin(winGeo.width(), avail.width() - 40);
             int h = qMin(winGeo.height(), avail.height() - 40);
-            if (w < 400)
+            if (w < 400) {
                 w = qMin(800, avail.width() - 40);
-            if (h < 300)
+            }
+            if (h < 300) {
                 h = qMin(600, avail.height() - 40);
-            int x = avail.x() + (avail.width() - w) / 2;
-            int y = avail.y() + (avail.height() - h) / 2;
+            }
+            int const x = avail.x() + ((avail.width() - w) / 2);
+            int const y = avail.y() + ((avail.height() - h) / 2);
             window->setGeometry(x, y, w, h);
         }
     }
 }
 
 void ScreenDisplayManager::moveToNextScreen(QWidget *window) {
-    if (!window)
+    if (!window) {
         return;
+    }
 
     const auto screens = QGuiApplication::screens();
     if (screens.size() <= 1) {
@@ -142,15 +150,15 @@ void ScreenDisplayManager::moveToNextScreen(QWidget *window) {
         currentScreen = QGuiApplication::screenAt(window->geometry().center());
     }
 
-    int idx = screens.indexOf(currentScreen);
-    int nextIdx = (idx + 1) % screens.size();
-    QScreen *targetScreen = screens.at(nextIdx);
+    qsizetype const idx = screens.indexOf(currentScreen);
+    qsizetype const nextIdx = (idx + 1) % screens.size();
+    QScreen const *targetScreen = screens.at(nextIdx);
 
-    QRect targetAvail = targetScreen->availableGeometry();
-    int w = qMin(window->width(), targetAvail.width() - 40);
-    int h = qMin(window->height(), targetAvail.height() - 40);
-    int x = targetAvail.x() + (targetAvail.width() - w) / 2;
-    int y = targetAvail.y() + (targetAvail.height() - h) / 2;
+    QRect const targetAvail = targetScreen->availableGeometry();
+    int const w = qMin(window->width(), targetAvail.width() - 40);
+    int const h = qMin(window->height(), targetAvail.height() - 40);
+    int const x = targetAvail.x() + ((targetAvail.width() - w) / 2);
+    int const y = targetAvail.y() + ((targetAvail.height() - h) / 2);
 
     window->setGeometry(x, y, w, h);
     window->raise();
@@ -158,8 +166,9 @@ void ScreenDisplayManager::moveToNextScreen(QWidget *window) {
 }
 
 void ScreenDisplayManager::moveToPreviousScreen(QWidget *window) {
-    if (!window)
+    if (!window) {
         return;
+    }
 
     const auto screens = QGuiApplication::screens();
     if (screens.size() <= 1) {
@@ -172,72 +181,81 @@ void ScreenDisplayManager::moveToPreviousScreen(QWidget *window) {
         currentScreen = QGuiApplication::screenAt(window->geometry().center());
     }
 
-    int idx = screens.indexOf(currentScreen);
-    int prevIdx = (idx - 1 + screens.size()) % screens.size();
-    QScreen *targetScreen = screens.at(prevIdx);
+    qsizetype const idx = screens.indexOf(currentScreen);
+    qsizetype const prevIdx = (idx - 1 + screens.size()) % screens.size();
+    QScreen const *targetScreen = screens.at(prevIdx);
 
-    QRect targetAvail = targetScreen->availableGeometry();
-    int w = qMin(window->width(), targetAvail.width() - 40);
-    int h = qMin(window->height(), targetAvail.height() - 40);
-    int x = targetAvail.x() + (targetAvail.width() - w) / 2;
-    int y = targetAvail.y() + (targetAvail.height() - h) / 2;
+    QRect const targetAvail = targetScreen->availableGeometry();
+    int const w = qMin(window->width(), targetAvail.width() - 40);
+    int const h = qMin(window->height(), targetAvail.height() - 40);
+    int const x = targetAvail.x() + ((targetAvail.width() - w) / 2);
+    int const y = targetAvail.y() + ((targetAvail.height() - h) / 2);
 
     window->setGeometry(x, y, w, h);
     window->raise();
     window->activateWindow();
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void ScreenDisplayManager::centerOnCurrentScreen(QWidget *window) {
-    if (!window)
+    if (!window) {
         return;
+    }
 
-    QScreen *scr = window->screen();
+    QScreen const *scr = window->screen();
     if (!scr) {
         scr = QGuiApplication::screenAt(window->geometry().center());
     }
     if (!scr) {
         scr = QGuiApplication::primaryScreen();
     }
-    if (!scr)
+    if (!scr) {
         return;
+    }
 
-    QRect avail = scr->availableGeometry();
-    int w = qMin(window->width(), avail.width() - 40);
-    int h = qMin(window->height(), avail.height() - 40);
-    int x = avail.x() + (avail.width() - w) / 2;
-    int y = avail.y() + (avail.height() - h) / 2;
+    QRect const avail = scr->availableGeometry();
+    int const w = qMin(window->width(), avail.width() - 40);
+    int const h = qMin(window->height(), avail.height() - 40);
+    int const x = avail.x() + ((avail.width() - w) / 2);
+    int const y = avail.y() + ((avail.height() - h) / 2);
 
     window->setGeometry(x, y, w, h);
     window->raise();
     window->activateWindow();
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void ScreenDisplayManager::moveToPrimaryScreen(QWidget *window) {
-    if (!window)
+    if (!window) {
         return;
+    }
 
-    QScreen *primary = QGuiApplication::primaryScreen();
-    if (!primary)
+    QScreen const *primary = QGuiApplication::primaryScreen();
+    if (!primary) {
         return;
+    }
 
-    QRect avail = primary->availableGeometry();
-    int w = qMin(window->width(), avail.width() - 40);
-    int h = qMin(window->height(), avail.height() - 40);
-    int x = avail.x() + (avail.width() - w) / 2;
-    int y = avail.y() + (avail.height() - h) / 2;
+    QRect const avail = primary->availableGeometry();
+    int const w = qMin(window->width(), avail.width() - 40);
+    int const h = qMin(window->height(), avail.height() - 40);
+    int const x = avail.x() + ((avail.width() - w) / 2);
+    int const y = avail.y() + ((avail.height() - h) / 2);
 
     window->setGeometry(x, y, w, h);
     window->raise();
     window->activateWindow();
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 qreal ScreenDisplayManager::currentDevicePixelRatio(const QWidget *window) const {
-    if (window)
+    if (window) {
         return window->devicePixelRatio();
-    QScreen *primary = QGuiApplication::primaryScreen();
+    }
+    QScreen const *primary = QGuiApplication::primaryScreen();
     return primary ? primary->devicePixelRatio() : 1.0;
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 QList<DisplayInfo> ScreenDisplayManager::getConnectedDisplaysInfo(const QWidget *window) const {
     QList<DisplayInfo> list;
     const auto screens = QGuiApplication::screens();

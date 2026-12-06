@@ -31,24 +31,28 @@
 #endif
 
 QDateTime FileTimeUtils::getFileModificationTime(const QString &filePath) {
-    if (filePath.isEmpty())
+    if (filePath.isEmpty()) {
         return QDateTime();
+    }
 
     QFileInfo fi(filePath);
-    if (!fi.exists())
+    if (!fi.exists()) {
         return QDateTime();
+    }
 
     fi.refresh();
     return fi.lastModified();
 }
 
 QDateTime FileTimeUtils::getFileAccessTime(const QString &filePath) {
-    if (filePath.isEmpty())
+    if (filePath.isEmpty()) {
         return QDateTime();
+    }
 
     QFileInfo fi(filePath);
-    if (!fi.exists())
+    if (!fi.exists()) {
         return QDateTime();
+    }
 
     fi.refresh();
     return fi.lastRead();
@@ -56,21 +60,24 @@ QDateTime FileTimeUtils::getFileAccessTime(const QString &filePath) {
 
 bool FileTimeUtils::setFileTimes(const QString &filePath, const QDateTime &modificationTime,
                                  const QDateTime &accessTime) {
-    if (filePath.isEmpty() || !modificationTime.isValid())
+    if (filePath.isEmpty() || !modificationTime.isValid()) {
         return false;
+    }
 
-    QFileInfo fi(filePath);
-    if (!fi.exists())
+    QFileInfo const fi(filePath);
+    if (!fi.exists()) {
         return false;
+    }
 
 #if defined(Q_OS_UNIX) || defined(Q_OS_MACOS)
-    QByteArray localPath = QFile::encodeName(filePath);
+    QByteArray const localPath = QFile::encodeName(filePath);
     std::array<struct timespec, 2> ts{};
 
     // ts[0] = access time
     QDateTime atime = accessTime.isValid() ? accessTime : fi.lastRead();
-    if (!atime.isValid())
+    if (!atime.isValid()) {
         atime = modificationTime;
+    }
 
     ts[0].tv_sec = atime.toSecsSinceEpoch();
     ts[0].tv_nsec = static_cast<long>((atime.toMSecsSinceEpoch() % 1000) * 1000000L);
@@ -96,7 +103,7 @@ bool FileTimeUtils::setFileTimes(const QString &filePath, const QDateTime &modif
 
     // Cross-platform fallback via Qt file timestamp API
     if (QFile file(filePath); file.open(QFile::ReadWrite | QFile::ExistingOnly)) {
-        bool ok = file.setFileTime(modificationTime, QFileDevice::FileModificationTime);
+        bool const ok = file.setFileTime(modificationTime, QFileDevice::FileModificationTime);
         if (accessTime.isValid()) {
             file.setFileTime(accessTime, QFileDevice::FileAccessTime);
         }
@@ -131,7 +138,7 @@ FileTimeUtils::FileTimeResult FileTimeUtils::touchFile(const QString &filePath) 
     const QDateTime now = QDateTime::currentDateTime();
 
 #if defined(Q_OS_UNIX) || defined(Q_OS_MACOS)
-    QByteArray localPath = QFile::encodeName(filePath);
+    QByteArray const localPath = QFile::encodeName(filePath);
     // Passing NULL to utimensat sets both times to current system time
     if (utimensat(AT_FDCWD, localPath.constData(), nullptr, 0) == 0) {
         fi.refresh();
@@ -154,7 +161,7 @@ FileTimeUtils::FileTimeResult FileTimeUtils::touchFile(const QString &filePath) 
 
     // Fallback via Qt file timestamp API
     if (QFile file(filePath); file.open(QFile::ReadWrite | QFile::ExistingOnly)) {
-        bool okMod = file.setFileTime(now, QFileDevice::FileModificationTime);
+        bool const okMod = file.setFileTime(now, QFileDevice::FileModificationTime);
         file.setFileTime(now, QFileDevice::FileAccessTime);
         file.close();
         if (okMod) {

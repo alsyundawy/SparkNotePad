@@ -45,7 +45,7 @@ constexpr std::array<std::string_view, 11> kLuaInjectionPayloads = {
     // Newline injection
     "rs\nos.execute('id')",
     // Unicode disguise (RIGHT-TO-LEFT OVERRIDE)
-    "txt\xE2\x80\xAE"
+    "txt\xE2\x80\xAE"  // NOLINT(misc-misleading-bidirectional) - intentional security test corpus
     "exe",
     // Shell injection in extension (should be treated as literal)
     "$(touch /tmp/spark_pwned)",

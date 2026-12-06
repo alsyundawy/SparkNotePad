@@ -34,8 +34,9 @@ TransparencyDialog::~TransparencyDialog() {
 }
 
 void TransparencyDialog::loadCurrentValues() {
-    if (!m_manager)
+    if (!m_manager) {
         return;
+    }
 
     ui->checkEnable->setChecked(m_manager->isEnabled());
     ui->sliderOpacity->setValue(m_manager->opacity());
@@ -63,14 +64,15 @@ void TransparencyDialog::onSpinValueChanged(int value) {
 }
 
 void TransparencyDialog::onApply() {
-    if (!m_manager)
+    if (!m_manager) {
         return;
+    }
 
     m_manager->setEnabled(ui->checkEnable->isChecked());
     m_manager->setOpacity(ui->sliderOpacity->value());
 
-    auto mode = ui->radioInactive->isChecked() ? TransparentWindowManager::TransparencyMode::OnlyWhenInactive
-                                               : TransparentWindowManager::TransparencyMode::Always;
+    auto const mode = ui->radioInactive->isChecked() ? TransparentWindowManager::TransparencyMode::OnlyWhenInactive
+                                                     : TransparentWindowManager::TransparencyMode::Always;
     m_manager->setMode(mode);
 
     m_manager->setAlwaysOnTop(ui->checkAlwaysOnTop->isChecked());

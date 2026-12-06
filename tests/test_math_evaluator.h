@@ -8,15 +8,15 @@ class TestMathEvaluator : public QObject {
 
 private slots:
     void testEvaluation() {
-        auto r1 = MathEvaluator::evaluateString("1 + 2 * 3");
+        auto const r1 = MathEvaluator::evaluateString("1 + 2 * 3");
         QVERIFY(r1.success);
         QCOMPARE(r1.value, 7.0);
 
-        auto r2 = MathEvaluator::evaluateString("(10 - 2) / 4");
+        auto const r2 = MathEvaluator::evaluateString("(10 - 2) / 4");
         QVERIFY(r2.success);
         QCOMPARE(r2.value, 2.0);
 
-        auto r3 = MathEvaluator::evaluateString("sqrt(144)");
+        auto const r3 = MathEvaluator::evaluateString("sqrt(144)");
         QVERIFY(r3.success);
         QCOMPARE(r3.value, 12.0);
     }

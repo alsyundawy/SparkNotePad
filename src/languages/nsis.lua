@@ -120,4 +120,37 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_NSIS_COMMENT"] = 1,
+	["SCE_NSIS_COMMENTBOX"] = 18,
+	["SCE_NSIS_DEFAULT"] = 0,
+	["SCE_NSIS_FUNCTION"] = 5,
+	["SCE_NSIS_FUNCTIONDEF"] = 17,
+	["SCE_NSIS_IFDEFINEDEF"] = 11,
+	["SCE_NSIS_LABEL"] = 7,
+	["SCE_NSIS_MACRODEF"] = 12,
+	["SCE_NSIS_NUMBER"] = 14,
+	["SCE_NSIS_PAGEEX"] = 16,
+	["SCE_NSIS_SECTIONDEF"] = 9,
+	["SCE_NSIS_SECTIONGROUP"] = 15,
+	["SCE_NSIS_STRINGDQ"] = 2,
+	["SCE_NSIS_STRINGLQ"] = 3,
+	["SCE_NSIS_STRINGRQ"] = 4,
+	["SCE_NSIS_STRINGVAR"] = 13,
+	["SCE_NSIS_SUBSECTIONDEF"] = 10,
+	["SCE_NSIS_USERDEFINED"] = 8,
+	["SCE_NSIS_VARIABLE"] = 6,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexNsis.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

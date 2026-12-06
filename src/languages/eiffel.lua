@@ -13,4 +13,26 @@ L.keywords = {
 	[1] = "BOOLEAN CHARACTER INTEGER REAL STRING ARRAY LIST HASH_TABLE POINTER",
 }
 
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_EIFFEL_CHARACTER"] = 5,
+	["SCE_EIFFEL_COMMENTLINE"] = 1,
+	["SCE_EIFFEL_DEFAULT"] = 0,
+	["SCE_EIFFEL_IDENTIFIER"] = 7,
+	["SCE_EIFFEL_NUMBER"] = 2,
+	["SCE_EIFFEL_OPERATOR"] = 6,
+	["SCE_EIFFEL_STRING"] = 4,
+	["SCE_EIFFEL_STRINGEOL"] = 8,
+	["SCE_EIFFEL_WORD"] = 3,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexEiffel.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

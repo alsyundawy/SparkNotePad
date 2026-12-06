@@ -56,9 +56,9 @@ bool AutoClosePairs::handleKeyPress(QKeyEvent *keyEvent) {
     if (text.isEmpty()) {
         // Handle Backspace between empty pairs
         if (keyEvent->key() == Qt::Key_Backspace && curPos > 0 && curPos < docLen) {
-            bool isPair = (charBefore == '(' && charAtPos == ')') || (charBefore == '[' && charAtPos == ']') ||
-                          (charBefore == '{' && charAtPos == '}') || (charBefore == '"' && charAtPos == '"') ||
-                          (charBefore == '\'' && charAtPos == '\'') || (charBefore == '`' && charAtPos == '`');
+            bool const isPair = (charBefore == '(' && charAtPos == ')') || (charBefore == '[' && charAtPos == ']') ||
+                                (charBefore == '{' && charAtPos == '}') || (charBefore == '"' && charAtPos == '"') ||
+                                (charBefore == '\'' && charAtPos == '\'') || (charBefore == '`' && charAtPos == '`');
             if (isPair) {
                 editor->deleteRange(curPos - 1, 2);
                 return true;
@@ -75,20 +75,20 @@ bool AutoClosePairs::handleKeyPress(QKeyEvent *keyEvent) {
             editor->insertText(curPos, "()");
             editor->gotoPos(curPos + 1);
             return true;
-        } else if (ch == '[') {
+        }
+        if (ch == '[') {
             editor->insertText(curPos, "[]");
             editor->gotoPos(curPos + 1);
             return true;
-        } else if (ch == '{') {
+        }
+        if (ch == '{') {
             editor->insertText(curPos, "{}");
             editor->gotoPos(curPos + 1);
             return true;
-        } else if (ch == ')' || ch == ']' || ch == '}') {
-            // Overtype / skip closing bracket if it already matches the next character
-            if (charAtPos == ch.toLatin1()) {
-                editor->gotoPos(curPos + 1);
-                return true;
-            }
+        }
+        if ((ch == ')' || ch == ']' || ch == '}') && (charAtPos == ch.toLatin1())) {
+            editor->gotoPos(curPos + 1);
+            return true;
         }
     }
 
@@ -102,7 +102,8 @@ bool AutoClosePairs::handleKeyPress(QKeyEvent *keyEvent) {
             editor->insertText(curPos, "\"\"");
             editor->gotoPos(curPos + 1);
             return true;
-        } else if (ch == '\'') {
+        }
+        if (ch == '\'') {
             if (charAtPos == '\'') {
                 editor->gotoPos(curPos + 1);
                 return true;

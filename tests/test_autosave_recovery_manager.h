@@ -19,7 +19,7 @@ class TestAutosaveRecoveryManager : public QObject {
 
 private slots:
     void testSnapshotWritingAndPermissions() const {
-        QTemporaryDir tempDir;
+        QTemporaryDir const tempDir;
         QVERIFY(tempDir.isValid());
 
         AutosaveRecoveryManager manager;
@@ -33,11 +33,11 @@ private slots:
         QVERIFY(QFile::exists(snapshotFile));
 
         // Check permissions (must be readable and writable by owner)
-        QFile file(snapshotFile);
+        QFile const file(snapshotFile);
         const auto perms = file.permissions();
         QVERIFY(perms & QFileDevice::ReadOwner);
         QVERIFY(perms & QFileDevice::WriteOwner);
-#if !defined(Q_OS_WIN)
+#ifndef Q_OS_WIN
         // Verify group and other permissions are NOT set (0600)
         QVERIFY(!(perms & QFileDevice::ReadGroup));
         QVERIFY(!(perms & QFileDevice::WriteGroup));
@@ -60,7 +60,7 @@ private slots:
     }
 
     void testUntitledDraftRecovery() const {
-        QTemporaryDir tempDir;
+        QTemporaryDir const tempDir;
         QVERIFY(tempDir.isValid());
 
         AutosaveRecoveryManager manager;

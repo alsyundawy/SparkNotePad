@@ -27,6 +27,7 @@
 #include "FileTimeUtils.h"
 #include "Finder.h"
 #include "ScintillaCommenter.h"
+#include "features/LexerStyleHelper.h"
 
 #include "ByteArrayUtils.h"
 
@@ -37,7 +38,7 @@
 #include <QSaveFile>
 #include <QTextCodec>
 
-#if defined(Q_OS_UNIX)
+#ifdef Q_OS_UNIX
 #include <sys/stat.h>
 #include <unistd.h>
 #endif
@@ -56,7 +57,7 @@ QFileDevice::FileError writeToDisk(const QByteArray &data, const QString &path, 
 
     const QByteArray encodedData = EncodingDetector::encodeFromUtf8(data, encoding, bom);
 
-#if defined(Q_OS_UNIX)
+#ifdef Q_OS_UNIX
     struct stat origStat{};
     const bool origExists = (::stat(QFile::encodeName(path).constData(), &origStat) == 0);
 #endif
@@ -68,7 +69,7 @@ QFileDevice::FileError writeToDisk(const QByteArray &data, const QString &path, 
         return tempFile.error();
     }
 
-#if defined(Q_OS_UNIX)
+#ifdef Q_OS_UNIX
     // Enforce 0600 owner-only permissions on temporary file
     fchmod(tempFile.handle(), S_IRUSR | S_IWUSR);
 #endif
@@ -83,15 +84,15 @@ QFileDevice::FileError writeToDisk(const QByteArray &data, const QString &path, 
     }
 
     tempFile.flush();
-#if defined(Q_OS_UNIX)
+#ifdef Q_OS_UNIX
     ::fsync(tempFile.handle());
+    if (origExists) {
+        ::fchmod(tempFile.handle(), origStat.st_mode & 07777);
+    }
 #endif
     tempFile.close();
 
-#if defined(Q_OS_UNIX)
-    if (origExists) {
-        ::chmod(QFile::encodeName(tempPath).constData(), origStat.st_mode & 07777);
-    }
+#ifdef Q_OS_UNIX
     if (::rename(QFile::encodeName(tempPath).constData(), QFile::encodeName(path).constData()) != 0) {
         QFile::remove(path);
         if (!QFile::rename(tempPath, path)) {
@@ -135,7 +136,17 @@ ScintillaNext::ScintillaNext(QString initialName, QWidget *parent)
                                     INDICATOR_HISTORY_REVERTED_TO_MODIFIED_DELETION);
 }
 
-ScintillaNext::~ScintillaNext() = default;
+ScintillaNext::~ScintillaNext() {
+    sparknotepad::lexer::releaseSubstylesSafely(this);
+}
+
+bool ScintillaNext::setKeywordSetChecked(int index, const QString &keywords, QString *diagnostic) {
+    return sparknotepad::lexer::applyKeywordSetSafely(this, index, keywords, diagnostic);
+}
+
+void ScintillaNext::resetSubstylesSafely() {
+    sparknotepad::lexer::releaseSubstylesSafely(this);
+}
 
 ScintillaNext *ScintillaNext::fromFile(const QString &filePath, bool tryToCreate) {
     QFile file(filePath);

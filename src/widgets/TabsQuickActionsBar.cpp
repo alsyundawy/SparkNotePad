@@ -43,7 +43,7 @@ TabsQuickActionsBar::TabsQuickActionsBar(const Buttons &visibileButtons, QWidget
     showTabsMenuAction = addAction(QIcon(IconListPath), "");
     showTabsMenuAction->setToolTip(tr("Show opened files list"));
 
-    const auto tabsMenu = new QMenu(this);
+    auto *const tabsMenu = new QMenu(this);
     showTabsMenuAction->setMenu(tabsMenu);
 
     closeCurrentTabAction = addAction(QIcon(IconCrossPath), "");
@@ -56,20 +56,22 @@ TabsQuickActionsBar::TabsQuickActionsBar(const Buttons &visibileButtons, QWidget
         "QToolButton::menu-indicator { image: none; }");
 
     // Trick, cause addWidget will lose some style things
-    const auto toolButton = qobject_cast<QToolButton *>(widgetForAction(showTabsMenuAction));
-    if (toolButton)
+    auto *const toolButton = qobject_cast<QToolButton *>(widgetForAction(showTabsMenuAction));
+    if (toolButton) {
         toolButton->setPopupMode(QToolButton::InstantPopup);
+    }
 
     connect(createNewTabAction, &QAction::triggered, this, &TabsQuickActionsBar::createNewTabClicked);
-    connect(tabsMenu, &QMenu::aboutToShow, this, [this, tabsMenu]() { emit tabsMenuAboutToShow(tabsMenu); });
+    connect(tabsMenu, &QMenu::aboutToShow, this, [this, tabsMenu] { emit tabsMenuAboutToShow(tabsMenu); });
     connect(closeCurrentTabAction, &QAction::triggered, this, &TabsQuickActionsBar::closeCurrentTabClicked);
 
     setVisibileButtons(visibileButtons);
 }
 
 void TabsQuickActionsBar::setVisibileButtons(const Buttons &buttons) {
-    if (visibileButtons == buttons)
+    if (visibileButtons == buttons) {
         return;
+    }
 
     visibileButtons = buttons;
 
@@ -77,8 +79,9 @@ void TabsQuickActionsBar::setVisibileButtons(const Buttons &buttons) {
                                               {showTabsMenuAction, ShowTabsMenu},
                                               {closeCurrentTabAction, CloseCurrentTab}};
 
-    for (const auto &pair : mapping)
+    for (const auto &pair : mapping) {
         pair.first->setVisible(buttons.testFlag(pair.second));
+    }
 
     emit visibileButtonsChanged(buttons);
 }

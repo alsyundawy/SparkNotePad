@@ -23,26 +23,25 @@
 
 #include "LineNumbers.h"
 
+#include <array>
+
 using namespace Scintilla;
 
-static inline int countDigits(quint32 x) {
-    // Ugly but efficient
-    return (
-        x < 10
-            ? 1
-            : (x < 100
-                   ? 2
-                   : (x < 1000
-                          ? 3
-                          : (x < 10000
-                                 ? 4
-                                 : (x < 100000
-                                        ? 5
-                                        : (x < 1000000
-                                               ? 6
-                                               : (x < 10000000 ? 7
-                                                               : (x < 100000000 ? 8 : (x < 1000000000 ? 9 : 10)))))))));
+namespace {
+constexpr int countDigits(quint32 x) noexcept {
+    constexpr std::array<quint32, 9> thresholds{
+        10U, 100U, 1000U, 10000U, 100000U, 1000000U, 10000000U, 100000000U, 1000000000U,
+    };
+    int digits = 1;
+    for (const quint32 threshold : thresholds) {
+        if (x < threshold) {
+            return digits;
+        }
+        ++digits;
+    }
+    return digits;
 }
+}  // namespace
 
 LineNumbers::LineNumbers(ScintillaNext *editor) : EditorDecorator(editor) {
     editor->setMarginWidthN(0, 0);
@@ -60,7 +59,7 @@ void LineNumbers::adjustMarginWidth() {
     const sptr_t lineCount = editor->lineCount();
     const sptr_t charWidth = editor->textWidth(STYLE_LINENUMBER, "8");
     const int digits = qMax(countDigits(static_cast<quint32>(lineCount)), 3);
-    const int pixelWidth = static_cast<int>(8 + digits * charWidth);
+    const int pixelWidth = static_cast<int>(8 + (digits * charWidth));
     editor->setMarginWidthN(0, pixelWidth);
 }
 

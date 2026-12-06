@@ -46,8 +46,8 @@ void ColorPickerDelegate::setEditorData(QWidget *editor, const QModelIndex &inde
 }
 
 void ColorPickerDelegate::setModelData(QWidget *editor, QAbstractItemModel *model, const QModelIndex &index) const {
-    QColorDialog *colorDialog = static_cast<QColorDialog *>(editor);
-    QColor color = colorDialog->selectedColor();
+    QColorDialog const *colorDialog = static_cast<QColorDialog *>(editor);
+    QColor const color = colorDialog->selectedColor();
 
     if (color.isValid()) {
         model->setData(index, color, Qt::EditRole);

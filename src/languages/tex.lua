@@ -46,4 +46,25 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = true
+L.noKeywordsReason = "TeX commands are parsed by prefix without fixed keyword set in this profile."
+L.styleMap = {
+	["SCE_TEX_COMMAND"] = 4,
+	["SCE_TEX_DEFAULT"] = 0,
+	["SCE_TEX_GROUP"] = 2,
+	["SCE_TEX_SPECIAL"] = 1,
+	["SCE_TEX_SYMBOL"] = 3,
+	["SCE_TEX_TEXT"] = 5,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexTeX.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

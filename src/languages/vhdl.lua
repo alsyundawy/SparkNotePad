@@ -100,4 +100,34 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_VHDL_ATTRIBUTE"] = 10,
+	["SCE_VHDL_BLOCK_COMMENT"] = 15,
+	["SCE_VHDL_COMMENT"] = 1,
+	["SCE_VHDL_COMMENTLINEBANG"] = 2,
+	["SCE_VHDL_DEFAULT"] = 0,
+	["SCE_VHDL_IDENTIFIER"] = 6,
+	["SCE_VHDL_KEYWORD"] = 8,
+	["SCE_VHDL_NUMBER"] = 3,
+	["SCE_VHDL_OPERATOR"] = 5,
+	["SCE_VHDL_STDFUNCTION"] = 11,
+	["SCE_VHDL_STDOPERATOR"] = 9,
+	["SCE_VHDL_STDPACKAGE"] = 12,
+	["SCE_VHDL_STDTYPE"] = 13,
+	["SCE_VHDL_STRING"] = 4,
+	["SCE_VHDL_STRINGEOL"] = 7,
+	["SCE_VHDL_USERWORD"] = 14,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexVHDL.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

@@ -27,11 +27,15 @@
 
 #include <QScrollBar>
 
-static QPlainTextEdit *output = Q_NULLPTR;
+namespace {
+QPlainTextEdit *output = nullptr;
 
-static void debugLogDockMessageHandler(const QString &msg) {
-    output->appendPlainText(msg);
+void debugLogDockMessageHandler(const QString &msg) {
+    if (output != nullptr) {
+        output->appendPlainText(msg);
+    }
 }
+}  // namespace
 
 DebugLogDock::DebugLogDock(QWidget *parent) : QDockWidget(parent), ui(new Ui::DebugLogDock) {
     ui->setupUi(this);

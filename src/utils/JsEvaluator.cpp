@@ -18,17 +18,18 @@
 #include <QStandardPaths>
 #include <QFile>
 
-#if defined(__APPLE__)
+#ifdef __APPLE__
 #include <JavaScriptCore/JavaScript.h>
 
 namespace {
 
 QString jsStringToQString(JSStringRef jsStr) {
-    if (!jsStr)
+    if (!jsStr) {
         return QString();
-    size_t maxBytes = JSStringGetMaximumUTF8CStringSize(jsStr);
+    }
+    size_t const maxBytes = JSStringGetMaximumUTF8CStringSize(jsStr);
     QByteArray bytes(static_cast<int>(maxBytes), '\0');
-    size_t actualBytes = JSStringGetUTF8CString(jsStr, bytes.data(), maxBytes);
+    size_t const actualBytes = JSStringGetUTF8CString(jsStr, bytes.data(), maxBytes);
     if (actualBytes > 0) {
         bytes.truncate(static_cast<int>(actualBytes - 1));
     }
@@ -36,12 +37,15 @@ QString jsStringToQString(JSStringRef jsStr) {
 }
 
 QString formatJsValue(JSContextRef ctx, JSValueRef val) {
-    if (JSValueIsNull(ctx, val))
+    if (JSValueIsNull(ctx, val)) {
         return QStringLiteral("null");
-    if (JSValueIsUndefined(ctx, val))
+    }
+    if (JSValueIsUndefined(ctx, val)) {
         return QStringLiteral("undefined");
-    if (JSValueIsBoolean(ctx, val))
+    }
+    if (JSValueIsBoolean(ctx, val)) {
         return JSValueToBoolean(ctx, val) ? QStringLiteral("true") : QStringLiteral("false");
+    }
 
     // If object or array, try formatting via JSON.stringify(val, null, 2)
     if (JSValueIsObject(ctx, val)) {
@@ -87,7 +91,7 @@ JsEvaluator::Result JsEvaluator::evaluate(const QString &script) {
     QElapsedTimer timer;
     timer.start();
 
-#if defined(__APPLE__)
+#ifdef __APPLE__
     JSGlobalContextRef ctx = JSGlobalContextCreate(nullptr);
 
     JSStringRef scriptRef = JSStringCreateWithUTF8CString(trimmed.toUtf8().constData());

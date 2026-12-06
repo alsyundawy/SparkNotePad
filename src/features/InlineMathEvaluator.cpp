@@ -34,7 +34,7 @@ public:
         if (m_pos >= m_s.length()) {
             throw std::runtime_error("Empty expression");
         }
-        double val = parseExpression();
+        double const val = parseExpression();
         skipWhitespace();
         if (m_pos < m_s.length()) {
             throw std::runtime_error(std::string("Unexpected character: '") + m_s[m_pos] + "'");
@@ -43,8 +43,20 @@ public:
     }
 
 private:
+    static constexpr int kMaxParseDepth = 64;
+
+    struct DepthGuard {
+        int &depth;
+        explicit DepthGuard(int &d) : depth(d) {
+            if (++depth > kMaxParseDepth) {
+                throw std::runtime_error("Expression nesting limit exceeded");
+            }
+        }
+        ~DepthGuard() { --depth; }
+    };
+
     void skipWhitespace() {
-        while (m_pos < m_s.length() && (std::isspace(static_cast<unsigned char>(m_s[m_pos])))) {
+        while (m_pos < m_s.length() && std::isspace(static_cast<unsigned char>(m_s[m_pos]))) {
             m_pos++;
         }
     }
@@ -59,10 +71,11 @@ private:
         return (m_pos < m_s.length()) ? m_s[m_pos++] : 0;
     }
 
-    double parseExpression() {
+    double parseExpression() {  // NOLINT(misc-no-recursion)
+        DepthGuard const guard(m_depth);
         double val = parseTerm();
         while (true) {
-            char op = peek();
+            char const op = peek();
             if (op == '+') {
                 get();
                 val += parseTerm();
@@ -76,23 +89,24 @@ private:
         return val;
     }
 
-    double parseTerm() {
+    double parseTerm() {  // NOLINT(misc-no-recursion)
+        DepthGuard const guard(m_depth);
         double val = parseFactor();
         while (true) {
-            char op = peek();
+            char const op = peek();
             if (op == '*') {
                 get();
                 val *= parseFactor();
             } else if (op == '/') {
                 get();
-                double denom = parseFactor();
+                double const denom = parseFactor();
                 if (std::abs(denom) < 1e-15) {
                     throw std::runtime_error("Division by zero");
                 }
                 val /= denom;
             } else if (op == '%') {
                 get();
-                double denom = parseFactor();
+                double const denom = parseFactor();
                 if (std::abs(denom) < 1e-15) {
                     throw std::runtime_error("Modulo by zero");
                 }
@@ -104,18 +118,20 @@ private:
         return val;
     }
 
-    double parseFactor() {
+    double parseFactor() {  // NOLINT(misc-no-recursion)
+        DepthGuard const guard(m_depth);
         double base = parsePrimary();
         if (peek() == '^') {
             get();
-            double exp = parseFactor();  // right-associative
+            double const exp = parseFactor();  // right-associative
             base = std::pow(base, exp);
         }
         return base;
     }
 
-    double parsePrimary() {
-        char c = peek();
+    double parsePrimary() {  // NOLINT(misc-no-recursion)
+        DepthGuard const guard(m_depth);
+        char const c = peek();
         if (c == '+') {
             get();
             return parsePrimary();
@@ -126,7 +142,7 @@ private:
         }
         if (c == '(') {
             get();
-            double val = parseExpression();
+            double const val = parseExpression();
             if (peek() != ')') {
                 throw std::runtime_error("Missing closing parenthesis");
             }
@@ -135,7 +151,7 @@ private:
         }
 
         if (std::isdigit(static_cast<unsigned char>(c)) || c == '.') {
-            size_t start = m_pos;
+            size_t const start = m_pos;
             while (m_pos < m_s.length() &&
                    (std::isdigit(static_cast<unsigned char>(m_s[m_pos])) || m_s[m_pos] == '.')) {
                 m_pos++;
@@ -149,12 +165,12 @@ private:
                     m_pos++;
                 }
             }
-            std::string numStr = m_s.substr(start, m_pos - start);
+            std::string const numStr = m_s.substr(start, m_pos - start);
             return std::stod(numStr);
         }
 
         if (std::isalpha(static_cast<unsigned char>(c))) {
-            size_t start = m_pos;
+            size_t const start = m_pos;
             while (m_pos < m_s.length() &&
                    (std::isalnum(static_cast<unsigned char>(m_s[m_pos])) || m_s[m_pos] == '_')) {
                 m_pos++;
@@ -163,14 +179,16 @@ private:
             std::transform(ident.begin(), ident.end(), ident.begin(),
                            [](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
 
-            if (ident == "pi")
+            if (ident == "pi") {
                 return M_PI;
-            if (ident == "e")
+            }
+            if (ident == "e") {
                 return M_E;
+            }
 
             if (peek() == '(') {
                 get();
-                double arg1 = parseExpression();
+                double const arg1 = parseExpression();
                 double arg2 = 0.0;
                 bool hasArg2 = false;
                 if (peek() == ',') {
@@ -183,59 +201,79 @@ private:
                 }
                 get();
 
-                if (ident == "sin")
+                if (ident == "sin") {
                     return std::sin(arg1);
-                if (ident == "cos")
+                }
+                if (ident == "cos") {
                     return std::cos(arg1);
-                if (ident == "tan")
+                }
+                if (ident == "tan") {
                     return std::tan(arg1);
-                if (ident == "asin")
+                }
+                if (ident == "asin") {
                     return std::asin(arg1);
-                if (ident == "acos")
+                }
+                if (ident == "acos") {
                     return std::acos(arg1);
-                if (ident == "atan")
+                }
+                if (ident == "atan") {
                     return std::atan(arg1);
-                if (ident == "sinh")
+                }
+                if (ident == "sinh") {
                     return std::sinh(arg1);
-                if (ident == "cosh")
+                }
+                if (ident == "cosh") {
                     return std::cosh(arg1);
-                if (ident == "tanh")
+                }
+                if (ident == "tanh") {
                     return std::tanh(arg1);
+                }
                 if (ident == "sqrt") {
-                    if (arg1 < 0.0)
+                    if (arg1 < 0.0) {
                         throw std::runtime_error("Domain error in sqrt (negative argument)");
+                    }
                     return std::sqrt(arg1);
                 }
-                if (ident == "cbrt")
+                if (ident == "cbrt") {
                     return std::cbrt(arg1);
-                if (ident == "exp")
+                }
+                if (ident == "exp") {
                     return std::exp(arg1);
+                }
                 if (ident == "log" || ident == "ln") {
-                    if (arg1 <= 0.0)
+                    if (arg1 <= 0.0) {
                         throw std::runtime_error("Domain error in log (argument <= 0)");
+                    }
                     return std::log(arg1);
                 }
                 if (ident == "log10") {
-                    if (arg1 <= 0.0)
+                    if (arg1 <= 0.0) {
                         throw std::runtime_error("Domain error in log10 (argument <= 0)");
+                    }
                     return std::log10(arg1);
                 }
                 if (ident == "log2") {
-                    if (arg1 <= 0.0)
+                    if (arg1 <= 0.0) {
                         throw std::runtime_error("Domain error in log2 (argument <= 0)");
+                    }
                     return std::log2(arg1);
                 }
-                if (ident == "abs" || ident == "fabs")
+                if (ident == "abs" || ident == "fabs") {
                     return std::abs(arg1);
-                if (ident == "floor")
+                }
+                if (ident == "floor") {
                     return std::floor(arg1);
-                if (ident == "ceil")
+                }
+                if (ident == "ceil") {
                     return std::ceil(arg1);
-                if (ident == "round")
+                }
+                if (ident == "round") {
                     return std::round(arg1);
+                }
                 if (ident == "pow") {
-                    if (!hasArg2)
+                    if (!hasArg2) {
                         throw std::runtime_error("pow() requires two arguments: pow(base, exp)");
+                    }
                     return std::pow(arg1, arg2);
                 }
 
@@ -250,13 +288,14 @@ private:
 
     std::string m_s;
     size_t m_pos;
+    int m_depth{0};
 };
 
 }  // namespace
 
 MathResult InlineMathEvaluator::evaluate(const QString &expression) {
     MathResult res;
-    QString clean = expression.trimmed();
+    QString const clean = expression.trimmed();
     if (clean.isEmpty()) {
         res.errorMessage = QStringLiteral("Expression is empty");
         return res;
@@ -283,26 +322,27 @@ MathResult InlineMathEvaluator::evaluate(const QString &expression) {
 
 bool InlineMathEvaluator::evaluateInEditor(ScintillaNext *editor, bool appendResult, QString *outMessage) {
     if (!editor) {
-        if (outMessage)
+        if (outMessage) {
             *outMessage = QStringLiteral("No active editor");
+        }
         return false;
     }
 
-    sptr_t selStart = editor->selectionStart();
-    sptr_t selEnd = editor->selectionEnd();
+    sptr_t const selStart = editor->selectionStart();
+    sptr_t const selEnd = editor->selectionEnd();
 
     QString expr;
-    bool hasSelection = (selStart != selEnd);
+    bool const hasSelection = (selStart != selEnd);
 
     if (hasSelection) {
-        expr = QString::fromUtf8(editor->get_text_range(selStart, selEnd));
+        expr = QString::fromUtf8(editor->get_text_range(static_cast<int>(selStart), static_cast<int>(selEnd)));
     } else {
         // Read current line
-        sptr_t curPos = editor->currentPos();
-        sptr_t line = editor->lineFromPosition(curPos);
-        sptr_t lineStart = editor->positionFromLine(line);
-        sptr_t lineEnd = editor->lineEndPosition(line);
-        expr = QString::fromUtf8(editor->get_text_range(lineStart, lineEnd));
+        sptr_t const curPos = editor->currentPos();
+        sptr_t const line = editor->lineFromPosition(curPos);
+        sptr_t const lineStart = editor->positionFromLine(line);
+        sptr_t const lineEnd = editor->lineEndPosition(line);
+        expr = QString::fromUtf8(editor->get_text_range(static_cast<int>(lineStart), static_cast<int>(lineEnd)));
     }
 
     // Strip trailing equals if user wrote "2 + 2 ="
@@ -312,28 +352,29 @@ bool InlineMathEvaluator::evaluateInEditor(ScintillaNext *editor, bool appendRes
         cleanExpr = cleanExpr.trimmed();
     }
 
-    MathResult res = evaluate(cleanExpr);
+    MathResult const res = evaluate(cleanExpr);
     if (!res.success) {
-        if (outMessage)
+        if (outMessage) {
             *outMessage = QStringLiteral("Math Error: ") + res.errorMessage;
+        }
         return false;
     }
 
     if (hasSelection) {
         if (appendResult) {
-            QString replacement = expr + QStringLiteral(" = ") + res.formattedValue;
-            QByteArray utf8 = replacement.toUtf8();
+            QString const replacement = expr + QStringLiteral(" = ") + res.formattedValue;
+            QByteArray const utf8 = replacement.toUtf8();
             editor->replaceSel(utf8.constData());
         } else {
-            QByteArray utf8 = res.formattedValue.toUtf8();
+            QByteArray const utf8 = res.formattedValue.toUtf8();
             editor->replaceSel(utf8.constData());
         }
     } else {
-        sptr_t curPos = editor->currentPos();
-        sptr_t line = editor->lineFromPosition(curPos);
-        sptr_t lineEnd = editor->lineEndPosition(line);
-        QString appendStr = QStringLiteral(" = ") + res.formattedValue;
-        QByteArray utf8 = appendStr.toUtf8();
+        sptr_t const curPos = editor->currentPos();
+        sptr_t const line = editor->lineFromPosition(curPos);
+        sptr_t const lineEnd = editor->lineEndPosition(line);
+        QString const appendStr = QStringLiteral(" = ") + res.formattedValue;
+        QByteArray const utf8 = appendStr.toUtf8();
         editor->insertText(lineEnd, utf8.constData());
         editor->gotoPos(lineEnd + utf8.length());
     }

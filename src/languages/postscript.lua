@@ -1,6 +1,6 @@
 local L = {}
 
-L.lexer = "postscript"
+L.lexer = "ps"
 
 L.singleLineComment = "% "
 
@@ -104,4 +104,35 @@ L.styles = {
 		fontStyle = 1,
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_C_DEFAULT"] = 0,
+	["SCE_PS_BADSTRINGCHAR"] = 15,
+	["SCE_PS_BASE85STRING"] = 14,
+	["SCE_PS_COMMENT"] = 1,
+	["SCE_PS_DEFAULT"] = 0,
+	["SCE_PS_DSC_COMMENT"] = 2,
+	["SCE_PS_DSC_VALUE"] = 3,
+	["SCE_PS_HEXSTRING"] = 13,
+	["SCE_PS_IMMEVAL"] = 8,
+	["SCE_PS_KEYWORD"] = 6,
+	["SCE_PS_LITERAL"] = 7,
+	["SCE_PS_NAME"] = 5,
+	["SCE_PS_NUMBER"] = 4,
+	["SCE_PS_PAREN_ARRAY"] = 9,
+	["SCE_PS_PAREN_DICT"] = 10,
+	["SCE_PS_PAREN_PROC"] = 11,
+	["SCE_PS_TEXT"] = 12,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexPS.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

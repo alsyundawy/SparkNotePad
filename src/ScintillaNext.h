@@ -171,6 +171,9 @@ public:
 
     void setFoldMarkers(const QString &type);
 
+    bool setKeywordSetChecked(int index, const QString &keywords, QString *diagnostic = nullptr);
+    void resetSubstylesSafely();
+
     QString languageName;
     QByteArray languageSingleLineComment;
 

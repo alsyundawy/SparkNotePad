@@ -23,10 +23,7 @@
 
 #include <QtGlobal>
 #include "MainWindow.h"
-
-#ifndef APP_VERSION
-#define APP_VERSION "1.3.9"
-#endif
+#include "sparknotepad/version.h"
 #include "CommandPaletteDialog.h"
 #include "GotoDialog.h"
 #include "TransferBundleDialog.h"

@@ -98,4 +98,29 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_C_COMMENTLINEDOC"] = 15,
+	["SCE_P_CHARACTER"] = 4,
+	["SCE_P_COMMENTLINE"] = 1,
+	["SCE_P_DEFAULT"] = 0,
+	["SCE_P_IDENTIFIER"] = 11,
+	["SCE_P_NUMBER"] = 2,
+	["SCE_P_OPERATOR"] = 10,
+	["SCE_P_STRING"] = 3,
+	["SCE_P_TRIPLE"] = 6,
+	["SCE_P_TRIPLEDOUBLE"] = 7,
+	["SCE_P_WORD"] = 5,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexNimrod.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

@@ -63,4 +63,28 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_YAML_COMMENT"] = 1,
+	["SCE_YAML_DEFAULT"] = 0,
+	["SCE_YAML_DOCUMENT"] = 6,
+	["SCE_YAML_ERROR"] = 8,
+	["SCE_YAML_IDENTIFIER"] = 2,
+	["SCE_YAML_KEYWORD"] = 3,
+	["SCE_YAML_NUMBER"] = 4,
+	["SCE_YAML_OPERATOR"] = 9,
+	["SCE_YAML_REFERENCE"] = 5,
+	["SCE_YAML_TEXT"] = 7,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexYAML.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

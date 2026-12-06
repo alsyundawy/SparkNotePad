@@ -36,7 +36,8 @@ QString DefaultDirectoryManager::getDefaultDirectory() const {
     if (const auto e = settings->defaultDirectoryBehavior(); e == FollowCurrentDocument) {
         const ScintillaNext *editor = window->currentEditor();
         return editor->isFile() ? editor->getPath() : settings->defaultDirectory();
-    } else if (e == RememberLastUsed || e == HardCoded) {
+    }
+    if (const auto e = settings->defaultDirectoryBehavior(); e == RememberLastUsed || e == HardCoded) {
         return settings->defaultDirectory();
     }
 

@@ -128,4 +128,46 @@ L.styles = {
 		bgColor = rgb(0xFFEEEE),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_DART_COMMENTBLOCK"] = 3,
+	["SCE_DART_COMMENTBLOCKDOC"] = 4,
+	["SCE_DART_COMMENTLINE"] = 1,
+	["SCE_DART_COMMENTLINEDOC"] = 2,
+	["SCE_DART_DEFAULT"] = 0,
+	["SCE_DART_ESCAPECHAR"] = 13,
+	["SCE_DART_IDENTIFIER"] = 14,
+	["SCE_DART_IDENTIFIER_STRING"] = 15,
+	["SCE_DART_KEY"] = 21,
+	["SCE_DART_KW_PRIMARY"] = 23,
+	["SCE_DART_KW_SECONDARY"] = 24,
+	["SCE_DART_KW_TERTIARY"] = 25,
+	["SCE_DART_KW_TYPE"] = 26,
+	["SCE_DART_METADATA"] = 22,
+	["SCE_DART_NUMBER"] = 20,
+	["SCE_DART_OPERATOR"] = 16,
+	["SCE_DART_OPERATOR_STRING"] = 17,
+	["SCE_DART_RAWSTRING_DQ"] = 10,
+	["SCE_DART_RAWSTRING_SQ"] = 9,
+	["SCE_DART_STRINGEOL"] = 27,
+	["SCE_DART_STRING_DQ"] = 6,
+	["SCE_DART_STRING_SQ"] = 5,
+	["SCE_DART_SYMBOL_IDENTIFIER"] = 18,
+	["SCE_DART_SYMBOL_OPERATOR"] = 19,
+	["SCE_DART_TRIPLE_RAWSTRING_DQ"] = 12,
+	["SCE_DART_TRIPLE_RAWSTRING_SQ"] = 11,
+	["SCE_DART_TRIPLE_STRING_DQ"] = 8,
+	["SCE_DART_TRIPLE_STRING_SQ"] = 7,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexDart.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

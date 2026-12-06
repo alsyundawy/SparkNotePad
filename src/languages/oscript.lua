@@ -116,4 +116,37 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_OSCRIPT_BLOCK_COMMENT"] = 2,
+	["SCE_OSCRIPT_CONSTANT"] = 8,
+	["SCE_OSCRIPT_DEFAULT"] = 0,
+	["SCE_OSCRIPT_DOC_COMMENT"] = 3,
+	["SCE_OSCRIPT_DOUBLEQUOTE_STRING"] = 7,
+	["SCE_OSCRIPT_FUNCTION"] = 15,
+	["SCE_OSCRIPT_GLOBAL"] = 10,
+	["SCE_OSCRIPT_IDENTIFIER"] = 9,
+	["SCE_OSCRIPT_KEYWORD"] = 11,
+	["SCE_OSCRIPT_LABEL"] = 13,
+	["SCE_OSCRIPT_LINE_COMMENT"] = 1,
+	["SCE_OSCRIPT_METHOD"] = 18,
+	["SCE_OSCRIPT_NUMBER"] = 5,
+	["SCE_OSCRIPT_OBJECT"] = 16,
+	["SCE_OSCRIPT_OPERATOR"] = 12,
+	["SCE_OSCRIPT_PREPROCESSOR"] = 4,
+	["SCE_OSCRIPT_PROPERTY"] = 17,
+	["SCE_OSCRIPT_SINGLEQUOTE_STRING"] = 6,
+	["SCE_OSCRIPT_TYPE"] = 14,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexOScript.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

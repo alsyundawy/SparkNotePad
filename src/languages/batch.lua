@@ -60,4 +60,27 @@ L.styles = {
 		fontStyle = 1,
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_BAT_AFTER_LABEL"] = 8,
+	["SCE_BAT_COMMAND"] = 5,
+	["SCE_BAT_COMMENT"] = 1,
+	["SCE_BAT_DEFAULT"] = 0,
+	["SCE_BAT_HIDE"] = 4,
+	["SCE_BAT_IDENTIFIER"] = 6,
+	["SCE_BAT_LABEL"] = 3,
+	["SCE_BAT_OPERATOR"] = 7,
+	["SCE_BAT_WORD"] = 2,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexBatch.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

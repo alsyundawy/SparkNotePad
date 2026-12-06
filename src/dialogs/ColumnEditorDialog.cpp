@@ -41,12 +41,12 @@ ColumnEditorDialog::ColumnEditorDialog(MainWindow *parent)
 
     connect(ui->gbxNumbers, &QGroupBox::toggled, ui->gbxText, [=, this](bool on) { ui->gbxText->setChecked(!on); });
 
-    connect(ui->buttonBox, &QDialogButtonBox::accepted, this, [=, this]() {
+    connect(ui->buttonBox, &QDialogButtonBox::accepted, this, [=, this] {
         if (ui->gbxText->isChecked() && !ui->txtText->text().isEmpty()) {
-            insertTextStartingAtCurrentColumn([=, this]() { return ui->txtText->text(); });
+            insertTextStartingAtCurrentColumn([=, this] { return ui->txtText->text(); });
         } else if (ui->gbxNumbers->isChecked()) {
             int currentValue = ui->sbxStart->value();
-            insertTextStartingAtCurrentColumn([&currentValue, this]() {
+            insertTextStartingAtCurrentColumn([&currentValue, this] {
                 const QString s = QString::number(currentValue);
                 currentValue += ui->sbxStep->value();
                 return s;
@@ -65,24 +65,24 @@ void ColumnEditorDialog::insertTextStartingAtCurrentColumn(const std::function<Q
     ScintillaNext *editor = parent->currentEditor();
 
     if (editor->selectionMode() == SC_SEL_STREAM && editor->selections() == 1 && editor->selectionEmpty()) {
-        const int currentPos = editor->selectionNCaret(0);
+        const sptr_t currentPos = editor->selectionNCaret(0);
 
         // If the cursor is in virtual space, the call to selectionNCaretVirtualSpace will be > 0
-        const int currentColumn = editor->column(currentPos) + editor->selectionNCaretVirtualSpace(0);
+        const int currentColumn = static_cast<int>(editor->column(currentPos) + editor->selectionNCaretVirtualSpace(0));
 
         const UndoAction ua(editor);
-        for (int line = editor->lineFromPosition(currentPos); line < editor->lineCount(); ++line) {
+        for (int line = static_cast<int>(editor->lineFromPosition(currentPos)); line < editor->lineCount(); ++line) {
             insertTextAtColumn(editor, line, currentColumn, f());
         }
     } else /* if (editor->selectionMode() == SC_SEL_RECTANGLE || editor->selections() > 0)*/ {
-        const int totalSelections = editor->selections();
+        const int totalSelections = static_cast<int>(editor->selections());
 
         // TODO: sort selections from top to bottom?
 
         const UndoAction ua(editor);
         for (int selection = 0; selection < totalSelections; ++selection) {
-            const int start = editor->selectionNStart(selection) + editor->selectionNStartVirtualSpace(selection);
-            const int end = editor->selectionNEnd(selection) + editor->selectionNEndVirtualSpace(selection);
+            const sptr_t start = editor->selectionNStart(selection) + editor->selectionNStartVirtualSpace(selection);
+            const sptr_t end = editor->selectionNEnd(selection) + editor->selectionNEndVirtualSpace(selection);
 
             editor->setTargetRange(start, end);
             editor->replaceTarget(-1, f().toUtf8().constData());
@@ -91,8 +91,8 @@ void ColumnEditorDialog::insertTextStartingAtCurrentColumn(const std::function<Q
 }
 
 void ColumnEditorDialog::insertTextAtColumn(ScintillaNext *editor, int line, int column, const QString &str) {
-    const int lineEndPosition = editor->lineEndPosition(line);
-    const int lineEndColumn = editor->column(lineEndPosition);
+    const sptr_t lineEndPosition = editor->lineEndPosition(line);
+    const int lineEndColumn = static_cast<int>(editor->column(lineEndPosition));
 
     // If the line does not end past the needed column, then use the left over as virtual space
     if (lineEndColumn < column) {
@@ -101,7 +101,7 @@ void ColumnEditorDialog::insertTextAtColumn(ScintillaNext *editor, int line, int
         editor->setTargetStartVirtualSpace(column - lineEndColumn);
         editor->setTargetEndVirtualSpace(column - lineEndColumn);
     } else {
-        const int pos = editor->findColumn(line, column);
+        const sptr_t pos = editor->findColumn(line, column);
 
         editor->setTargetRange(pos, pos);
     }

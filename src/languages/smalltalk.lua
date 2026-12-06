@@ -101,4 +101,35 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_ST_ASSIGN"] = 14,
+	["SCE_ST_BINARY"] = 5,
+	["SCE_ST_BOOL"] = 6,
+	["SCE_ST_CHARACTER"] = 15,
+	["SCE_ST_COMMENT"] = 3,
+	["SCE_ST_DEFAULT"] = 0,
+	["SCE_ST_GLOBAL"] = 10,
+	["SCE_ST_KWSEND"] = 13,
+	["SCE_ST_NIL"] = 9,
+	["SCE_ST_NUMBER"] = 2,
+	["SCE_ST_RETURN"] = 11,
+	["SCE_ST_SELF"] = 7,
+	["SCE_ST_SPECIAL"] = 12,
+	["SCE_ST_SPEC_SEL"] = 16,
+	["SCE_ST_STRING"] = 1,
+	["SCE_ST_SUPER"] = 8,
+	["SCE_ST_SYMBOL"] = 4,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexSmalltalk.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

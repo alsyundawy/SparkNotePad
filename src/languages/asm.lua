@@ -95,4 +95,35 @@ L.styles = {
 		fontStyle = 1,
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_ASM_CHARACTER"] = 12,
+	["SCE_ASM_COMMENT"] = 1,
+	["SCE_ASM_COMMENTBLOCK"] = 11,
+	["SCE_ASM_COMMENTDIRECTIVE"] = 15,
+	["SCE_ASM_CPUINSTRUCTION"] = 6,
+	["SCE_ASM_DEFAULT"] = 0,
+	["SCE_ASM_DIRECTIVE"] = 9,
+	["SCE_ASM_DIRECTIVEOPERAND"] = 10,
+	["SCE_ASM_EXTINSTRUCTION"] = 14,
+	["SCE_ASM_IDENTIFIER"] = 5,
+	["SCE_ASM_MATHINSTRUCTION"] = 7,
+	["SCE_ASM_NUMBER"] = 2,
+	["SCE_ASM_OPERATOR"] = 4,
+	["SCE_ASM_REGISTER"] = 8,
+	["SCE_ASM_STRING"] = 3,
+	["SCE_ASM_STRINGBACKQUOTE"] = 16,
+	["SCE_ASM_STRINGEOL"] = 13,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexAsm.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

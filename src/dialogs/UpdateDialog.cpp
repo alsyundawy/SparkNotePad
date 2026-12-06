@@ -44,12 +44,12 @@ DialogColors fetchDialogColors() {
     const bool dark = ThemeManager::instance()->isDarkActive();
 
     DialogColors c;
-    c.winBg = pal ? QString::fromLatin1(pal->win) : (dark ? QStringLiteral("#181a1f") : QStringLiteral("#f6f8fa"));
-    c.cardBg = pal ? QString::fromLatin1(pal->card) : (dark ? QStringLiteral("#21252b") : QStringLiteral("#ffffff"));
-    c.border = pal ? QString::fromLatin1(pal->border) : (dark ? QStringLiteral("#33373e") : QStringLiteral("#d0d7de"));
-    c.txtPri = pal ? QString::fromLatin1(pal->txtPri) : (dark ? QStringLiteral("#e0e0e0") : QStringLiteral("#24292f"));
-    c.txtSec = pal ? QString::fromLatin1(pal->txtSec) : (dark ? QStringLiteral("#9aa0a6") : QStringLiteral("#57606a"));
-    c.accent = pal ? QString::fromLatin1(pal->blue) : (dark ? QStringLiteral("#007aff") : QStringLiteral("#0969da"));
+    c.winBg = ThemeManager::resolveColor(pal, &ThemePalette::win, dark, "#181a1f", "#f6f8fa");
+    c.cardBg = ThemeManager::resolveColor(pal, &ThemePalette::card, dark, "#21252b", "#ffffff");
+    c.border = ThemeManager::resolveColor(pal, &ThemePalette::border, dark, "#33373e", "#d0d7de");
+    c.txtPri = ThemeManager::resolveColor(pal, &ThemePalette::txtPri, dark, "#e0e0e0", "#24292f");
+    c.txtSec = ThemeManager::resolveColor(pal, &ThemePalette::txtSec, dark, "#9aa0a6", "#57606a");
+    c.accent = ThemeManager::resolveColor(pal, &ThemePalette::blue, dark, "#007aff", "#0969da");
     c.green = QStringLiteral("#10b981");
     c.amber = QStringLiteral("#f59e0b");
     return c;
@@ -160,10 +160,10 @@ QPixmap UpdateDialog::createBadgePixmap(DialogType type) {
         painter.setPen(QPen(ringColor, 2.2, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
         // Arrow stem & head
         painter.drawLine(size / 2, 14, size / 2, 32);
-        painter.drawLine(size / 2 - 6, 26, size / 2, 32);
-        painter.drawLine(size / 2 + 6, 26, size / 2, 32);
+        painter.drawLine((size / 2) - 6, 26, size / 2, 32);
+        painter.drawLine((size / 2) + 6, 26, size / 2, 32);
         // Base tray
-        painter.drawLine(size / 2 - 9, 38, size / 2 + 9, 38);
+        painter.drawLine((size / 2) - 9, 38, (size / 2) + 9, 38);
     } else if (type == DialogType::UpToDate) {
         // Crisp checkmark
         const qreal halfSize = static_cast<qreal>(size) / 2.0;
@@ -208,7 +208,7 @@ QString UpdateDialog::formatReleaseNotes(const QString &rawNotes, const QString 
     bool inList = false;
 
     for (const QString &rawLine : lines) {
-        QString line = rawLine.trimmed();
+        QString const line = rawLine.trimmed();
         if (line.isEmpty()) {
             if (inList) {
                 html += QStringLiteral("</ul>");
@@ -222,7 +222,7 @@ QString UpdateDialog::formatReleaseNotes(const QString &rawNotes, const QString 
                 html += QStringLiteral("</ul>");
                 inList = false;
             }
-            QString title = line.mid(4).toHtmlEscaped();
+            QString const title = line.mid(4).toHtmlEscaped();
             html += QString(
                         "<div style='font-size:12px; font-weight:700; color:%1; margin-top:10px; margin-bottom:4px; "
                         "text-transform:uppercase;'>%2</div>")
@@ -232,7 +232,7 @@ QString UpdateDialog::formatReleaseNotes(const QString &rawNotes, const QString 
                 html += QStringLiteral("</ul>");
                 inList = false;
             }
-            QString title = line.mid(3).toHtmlEscaped();
+            QString const title = line.mid(3).toHtmlEscaped();
             html += QString(
                         "<div style='font-size:13px; font-weight:700; color:%1; margin-top:12px; "
                         "margin-bottom:6px;'>%2</div>")
@@ -242,7 +242,7 @@ QString UpdateDialog::formatReleaseNotes(const QString &rawNotes, const QString 
                 html += QStringLiteral("<ul style='margin: 4px 0 6px 18px; padding: 0;'>");
                 inList = true;
             }
-            QString item = line.mid(2).toHtmlEscaped();
+            QString const item = line.mid(2).toHtmlEscaped();
             html += QString("<li style='margin-bottom:3px; color:%1;'>%2</li>").arg(txtPri, item);
         } else {
             if (inList) {
@@ -351,8 +351,8 @@ void UpdateDialog::setupUpdateAvailableUi(const QString &curVer, const ReleaseIn
     cardLayout->addLayout(pillsLayout);
 
     // Release subtitle metadata
-    QString relName = !info.releaseName.isEmpty() ? info.releaseName : info.versionTag;
-    QString pubDate = formatPublishDate(info.publishedAt);
+    QString const relName = !info.releaseName.isEmpty() ? info.releaseName : info.versionTag;
+    QString const pubDate = formatPublishDate(info.publishedAt);
     QLabel *metaLabel = new QLabel(this);
     metaLabel->setStyleSheet(QString("font-size: 12px; color: %1;").arg(colors.txtSec));
     metaLabel->setText(QString("%1 • %2").arg(relName, pubDate));
@@ -551,7 +551,7 @@ void UpdateDialog::setupUpToDateUi(const QString &curVer) {
                    "QLabel { background-color: #ffffff; border: 1px solid #e5e7eb; color: #111827; "
                    "border-radius: 8px; padding: 3px 12px; font-size: 12px; font-weight: 600; }");
 
-    auto addCardRow = [&](const QString &label, const QString &value) {
+    auto const addCardRow = [&](const QString &label, const QString &value) {
         QHBoxLayout *row = new QHBoxLayout();
         row->setSpacing(10);
         row->setContentsMargins(0, 0, 0, 0);
@@ -579,10 +579,14 @@ void UpdateDialog::setupUpToDateUi(const QString &curVer) {
     // Row 2: System Architecture
 #ifdef Q_OS_MACOS
     const QString archCpu = QSysInfo::currentCpuArchitecture();
-    const QString archStr = (archCpu == QLatin1String("arm64") || archCpu == QLatin1String("aarch64"))
-                                ? QStringLiteral("macOS Apple Silicon (arm64)")
-                                : (archCpu == QLatin1String("x86_64") ? QStringLiteral("macOS Intel (x86_64)")
-                                                                      : QStringLiteral("macOS (%1)").arg(archCpu));
+    QString archStr;
+    if (archCpu == QLatin1String("arm64") || archCpu == QLatin1String("aarch64")) {
+        archStr = QStringLiteral("macOS Apple Silicon (arm64)");
+    } else if (archCpu == QLatin1String("x86_64")) {
+        archStr = QStringLiteral("macOS Intel (x86_64)");
+    } else {
+        archStr = QStringLiteral("macOS (%1)").arg(archCpu);
+    }
 #elif defined(Q_OS_LINUX)
     const QString archStr = QStringLiteral("Linux (%1)").arg(QSysInfo::currentCpuArchitecture());
 #elif defined(Q_OS_WIN)
@@ -619,7 +623,7 @@ void UpdateDialog::setupUpToDateUi(const QString &curVer) {
                                                   "QPushButton:hover { background-color: #0052a3; }"
                                                   "QPushButton:pressed { background-color: #003d7a; }")
                                        .arg(colors.accent));
-    connect(btnReleaseNotes, &QPushButton::clicked, this, [curVer]() {
+    connect(btnReleaseNotes, &QPushButton::clicked, this, [curVer] {
         const QString tag = curVer.startsWith(QLatin1Char('v')) ? curVer : QLatin1Char('v') + curVer;
         QDesktopServices::openUrl(
             QUrl(QStringLiteral("https://github.com/alsyundawy/SparkNotePad/releases/tag/") + tag));
@@ -724,7 +728,7 @@ void UpdateDialog::setupCheckFailedUi(const QString &errorMessage, QWidget *retr
 
     if (retryParent) {
         QPushButton *btnRetry = createSecondaryButton(tr("Retry"), colors, this);
-        connect(btnRetry, &QPushButton::clicked, this, [this, retryParent]() {
+        connect(btnRetry, &QPushButton::clicked, this, [this, retryParent] {
             accept();
             ReleaseManager::instance().checkForUpdates(retryParent, false);
         });

@@ -41,11 +41,12 @@
 
 #define INDIC_BRACEHIGHLIGHT INDIC_CONTAINER
 
-static bool inline isBrace(int ch) {
-    return strchr("[]{}()", ch) != NULL;
+namespace {
+inline bool isBrace(int ch) {
+    return strchr("[]{}()", ch) != nullptr;
 }
 
-inline static void raise_error(lua_State *L, const char *errMsg = NULL) {
+inline void raise_error(lua_State *L, const char *errMsg = nullptr) {
     luaL_where(L, 1);
     if (errMsg) {
         lua_pushstring(L, errMsg);
@@ -56,15 +57,16 @@ inline static void raise_error(lua_State *L, const char *errMsg = NULL) {
     lua_error(L);
 }
 
-static int cf_global_print(lua_State *L) {
+int cf_global_print(lua_State *L) {
     LuaConsoleDock *dock = static_cast<LuaConsoleDock *>(lua_touserdata(L, lua_upvalueindex(1)));
-    int nargs = lua_gettop(L);
+    int const nargs = lua_gettop(L);
 
     lua_getglobal(L, "tostring");
 
     for (int i = 1; i <= nargs; ++i) {
-        if (i > 1)
+        if (i > 1) {
             dock->writeToOutput("\t");
+        }
 
         const char *argStr = lua_tostring(L, i);
         if (argStr) {
@@ -86,6 +88,7 @@ static int cf_global_print(lua_State *L) {
     dock->writeToOutput("\r\n");
     return 0;
 }
+}  // namespace
 
 LuaConsoleDock::LuaConsoleDock(LuaState *l, QWidget *parent) : QDockWidget(parent), ui(new Ui::LuaConsoleDock) {
     L = l;
@@ -216,24 +219,24 @@ LuaConsoleDock::LuaConsoleDock(LuaState *l, QWidget *parent) : QDockWidget(paren
 
     input->setExtraAscent(2);
     input->setExtraDescent(2);
-    input->setMaximumHeight(input->textHeight(0));
+    input->setMaximumHeight(static_cast<int>(input->textHeight(0)));
     input->installEventFilter(this);
 
     connect(input, &ScintillaNext::updateUi, [=, this](Scintilla::Update flags) {
         Q_UNUSED(flags);
-        int curPos = input->currentPos();
-        int bracePos = INVALID_POSITION;
+        sptr_t const curPos = input->currentPos();
+        sptr_t bracePos = INVALID_POSITION;
 
         // Check on both sides
-        if (isBrace(input->charAt(curPos - 1))) {
+        if (isBrace(static_cast<int>(input->charAt(curPos - 1)))) {
             bracePos = curPos - 1;
-        } else if (isBrace(input->charAt(curPos))) {
+        } else if (isBrace(static_cast<int>(input->charAt(curPos)))) {
             bracePos = curPos;
         }
 
         // See if we are next to a brace
         if (bracePos != INVALID_POSITION) {
-            int otherPos = input->braceMatch(bracePos, 0);
+            sptr_t const otherPos = input->braceMatch(bracePos, 0);
             if (otherPos != INVALID_POSITION) {
                 input->braceHighlight(bracePos, otherPos);
             } else {
@@ -251,7 +254,7 @@ LuaConsoleDock::~LuaConsoleDock() {
 
 void LuaConsoleDock::writeToOutput(const char *s) {
     output->setReadOnly(false);
-    output->appendText(strlen(s), s);
+    output->appendText(static_cast<sptr_t>(strlen(s)), s);
     output->setReadOnly(true);
     output->documentEnd();
 }
@@ -275,14 +278,15 @@ void LuaConsoleDock::writeErrorToOutput(const char *s) {
 
     output->setReadOnly(false);
     output->documentEnd();
-    output->addStyledText(length * 2, reinterpret_cast<const char *>(cells.constData()));
+    output->addStyledText(sptr_t{2} * length, reinterpret_cast<const char *>(cells.constData()));
     output->setReadOnly(true);
     output->documentEnd();
 }
 
 void LuaConsoleDock::historyNext() {
-    if (history.isEmpty())
+    if (history.isEmpty()) {
         return;
+    }
 
     if (currentHistoryIndex < history.size() - 1) {
         currentHistoryIndex++;
@@ -295,8 +299,9 @@ void LuaConsoleDock::historyNext() {
 }
 
 void LuaConsoleDock::historyPrevious() {
-    if (currentHistoryIndex == 0)
+    if (currentHistoryIndex == 0) {
         return;
+    }
 
     currentHistoryIndex--;
 
@@ -307,29 +312,27 @@ void LuaConsoleDock::historyPrevious() {
 }
 
 void LuaConsoleDock::historyAdd(const QString &line) {
-    if (!line.isEmpty()) {
-        if (history.isEmpty() || history.last() != line) {
-            history.append(line);
-        }
+    if ((!line.isEmpty()) && (history.isEmpty() || history.last() != line)) {
+        history.append(line);
     }
 
-    currentHistoryIndex = history.size();
+    currentHistoryIndex = static_cast<int>(history.size());
 }
 
 void LuaConsoleDock::historyEnd() {
-    currentHistoryIndex = history.size();
+    currentHistoryIndex = static_cast<int>(history.size());
     input->emptyUndoBuffer();  // Empty first in case it was a mistake
     input->setText("");
 }
 
 void LuaConsoleDock::runCurrentCommand() {
-    int prevLastLine = output->lineCount();
+    int const prevLastLine = static_cast<int>(output->lineCount());
     int newLastLine = 0;
 
     Sci_TextRange tr;
     tr.chrg.cpMin = 0;
     tr.chrg.cpMax = input->length();
-    tr.lpstrText = new char[2 * (tr.chrg.cpMax - tr.chrg.cpMin) + 2];  // See documentation
+    tr.lpstrText = new char[(2 * (tr.chrg.cpMax - tr.chrg.cpMin)) + 2];  // See documentation
     input->send(SCI_GETSTYLEDTEXT, 0, (sptr_t)&tr);
 
     output->documentEnd();
@@ -340,14 +343,15 @@ void LuaConsoleDock::runCurrentCommand() {
 
     delete[] tr.lpstrText;
 
-    newLastLine = output->lineCount();
+    newLastLine = static_cast<int>(output->lineCount());
 
     for (int i = prevLastLine; i < newLastLine; ++i) {
         output->marginSetText(i - 1, ">");
         output->marginSetStyle(i - 1, STYLE_LINENUMBER);
     }
 
-    QString text(reinterpret_cast<const char *>(input->characterPointer()));
+    // NOLINTNEXTLINE(performance-no-int-to-ptr)
+    QString const text(reinterpret_cast<const char *>(input->characterPointer()));
     historyAdd(text);
 
     input->clearAll();
@@ -355,29 +359,25 @@ void LuaConsoleDock::runCurrentCommand() {
     input->marginSetText(0, ">");
     input->marginSetStyle(0, STYLE_LINENUMBER);
 
-    LuaExtension::Instance().OnExecute(text.toLatin1().constData());
+    LuaExtension::OnExecute(text.toLatin1().constData());
 }
 
 bool LuaConsoleDock::eventFilter(QObject *obj, QEvent *event) {
     if (event->type() == QEvent::KeyPress) {
-        QKeyEvent *keyEvent = static_cast<QKeyEvent *>(event);
+        QKeyEvent const *keyEvent = static_cast<QKeyEvent *>(event);
         if (keyEvent->key() == Qt::Key_Return && keyEvent->modifiers() == Qt::NoModifier) {
             runCurrentCommand();
             return true;
         }
 
-        if (keyEvent->key() == Qt::Key_Up) {
-            if (input->lineCount() == 1 || input->currentPos() == input->length()) {
-                historyPrevious();
-                return true;
-            }
+        if ((keyEvent->key() == Qt::Key_Up) && (input->lineCount() == 1 || input->currentPos() == input->length())) {
+            historyPrevious();
+            return true;
         }
 
-        if (keyEvent->key() == Qt::Key_Down) {
-            if (input->lineCount() == 1 || input->currentPos() == 0) {
-                historyNext();
-                return true;
-            }
+        if ((keyEvent->key() == Qt::Key_Down) && (input->lineCount() == 1 || input->currentPos() == 0)) {
+            historyNext();
+            return true;
         }
 
         if (keyEvent->key() == Qt::Key_Escape) {

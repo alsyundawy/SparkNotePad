@@ -28,7 +28,7 @@ ModernMessageBox::ModernMessageBox(QWidget *parent, IconType iconType, const QSt
     setupUi(iconType, title, message, detail);
 }
 
-QPixmap ModernMessageBox::createIconBadge(IconType iconType) const {
+QPixmap ModernMessageBox::createIconBadge(IconType iconType) {
     const int size = 52;
     QPixmap pixmap(size, size);
     pixmap.fill(Qt::transparent);
@@ -86,15 +86,11 @@ void ModernMessageBox::setupUi(IconType iconType, const QString &title, const QS
     resize(480, 180);
 
     const ThemePalette *pal = ThemeManager::instance()->currentPalette();
-    bool dark = ThemeManager::instance()->isDarkActive();
-    QString winBg =
-        pal ? QString::fromLatin1(pal->win) : (dark ? QStringLiteral("#1e1e1e") : QStringLiteral("#f6f8fa"));
-    QString txtPri =
-        pal ? QString::fromLatin1(pal->txtPri) : (dark ? QStringLiteral("#e0e0e0") : QStringLiteral("#24292f"));
-    QString txtSec =
-        pal ? QString::fromLatin1(pal->txtSec) : (dark ? QStringLiteral("#9aa0a6") : QStringLiteral("#57606a"));
-    QString border =
-        pal ? QString::fromLatin1(pal->border) : (dark ? QStringLiteral("#33373e") : QStringLiteral("#d0d7de"));
+    bool const dark = ThemeManager::instance()->isDarkActive();
+    QString const winBg = ThemeManager::resolveColor(pal, &ThemePalette::win, dark, "#1e1e1e", "#f6f8fa");
+    QString const txtPri = ThemeManager::resolveColor(pal, &ThemePalette::txtPri, dark, "#e0e0e0", "#24292f");
+    QString const txtSec = ThemeManager::resolveColor(pal, &ThemePalette::txtSec, dark, "#9aa0a6", "#57606a");
+    QString const border = ThemeManager::resolveColor(pal, &ThemePalette::border, dark, "#33373e", "#d0d7de");
     setStyleSheet(QString("QDialog {"
                           "  background-color: %1;"
                           "  border: 1px solid %2;"
@@ -149,8 +145,9 @@ void ModernMessageBox::setupUi(IconType iconType, const QString &title, const QS
 
 void ModernMessageBox::addButton(const QString &text, ActionChoice role, bool isDefault) {
     QHBoxLayout *layout = findChild<QHBoxLayout *>(QStringLiteral("buttonLayout"));
-    if (!layout)
+    if (!layout) {
         return;
+    }
 
     QPushButton *btn = new QPushButton(text, this);
     btn->setCursor(Qt::PointingHandCursor);
@@ -158,15 +155,11 @@ void ModernMessageBox::addButton(const QString &text, ActionChoice role, bool is
     btn->setMinimumHeight(30);
 
     const ThemePalette *pal = ThemeManager::instance()->currentPalette();
-    bool dark = ThemeManager::instance()->isDarkActive();
-    QString cardBg =
-        pal ? QString::fromLatin1(pal->card) : (dark ? QStringLiteral("#25282c") : QStringLiteral("#ffffff"));
-    QString border =
-        pal ? QString::fromLatin1(pal->border) : (dark ? QStringLiteral("#33373e") : QStringLiteral("#d0d7de"));
-    QString txtPri =
-        pal ? QString::fromLatin1(pal->txtPri) : (dark ? QStringLiteral("#e0e0e0") : QStringLiteral("#24292f"));
-    QString accent =
-        pal ? QString::fromLatin1(pal->blue) : (dark ? QStringLiteral("#007aff") : QStringLiteral("#0969da"));
+    bool const dark = ThemeManager::instance()->isDarkActive();
+    QString const cardBg = ThemeManager::resolveColor(pal, &ThemePalette::card, dark, "#25282c", "#ffffff");
+    QString const border = ThemeManager::resolveColor(pal, &ThemePalette::border, dark, "#33373e", "#d0d7de");
+    QString const txtPri = ThemeManager::resolveColor(pal, &ThemePalette::txtPri, dark, "#e0e0e0", "#24292f");
+    QString const accent = ThemeManager::resolveColor(pal, &ThemePalette::blue, dark, "#007aff", "#0969da");
 
     if (role == ActionChoice::SaveOrAccept) {
         // Vibrant primary accent button
@@ -225,7 +218,7 @@ void ModernMessageBox::addButton(const QString &text, ActionChoice role, bool is
         btn->setFocus();
     }
 
-    connect(btn, &QPushButton::clicked, this, [this, role]() {
+    connect(btn, &QPushButton::clicked, this, [this, role] {
         m_chosenAction = role;
         accept();
     });
@@ -250,11 +243,11 @@ ModernMessageBox::ActionChoice ModernMessageBox::promptForSave(QWidget *parent,
         return ActionChoice::Discard;
     }
 
-    QString mainText = (count == 1) ? tr("Save changes to <b>%1</b>?").arg(editors.first()->getName())
-                                    : tr("There are %1 files with unsaved changes.").arg(count);
+    QString const mainText = (count == 1) ? tr("Save changes to <b>%1</b>?").arg(editors.first()->getName())
+                                          : tr("There are %1 files with unsaved changes.").arg(count);
 
-    QString detailText = (count == 1) ? tr("Your changes will be permanently lost if you close without saving.")
-                                      : tr("Do you want to save all documents before closing?");
+    QString const detailText = (count == 1) ? tr("Your changes will be permanently lost if you close without saving.")
+                                            : tr("Do you want to save all documents before closing?");
 
     ModernMessageBox box(parent, IconType::Question, tr("Save File"), mainText, detailText);
     box.addButton(count > 1 ? tr("Discard All") : tr("Discard"), ActionChoice::Discard);

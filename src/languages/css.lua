@@ -84,4 +84,42 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_CSS_ATTRIBUTE"] = 16,
+	["SCE_CSS_CLASS"] = 2,
+	["SCE_CSS_COMMENT"] = 9,
+	["SCE_CSS_DEFAULT"] = 0,
+	["SCE_CSS_DIRECTIVE"] = 12,
+	["SCE_CSS_DOUBLESTRING"] = 13,
+	["SCE_CSS_EXTENDED_IDENTIFIER"] = 19,
+	["SCE_CSS_EXTENDED_PSEUDOCLASS"] = 20,
+	["SCE_CSS_EXTENDED_PSEUDOELEMENT"] = 21,
+	["SCE_CSS_GROUP_RULE"] = 22,
+	["SCE_CSS_ID"] = 10,
+	["SCE_CSS_IDENTIFIER"] = 6,
+	["SCE_CSS_IDENTIFIER2"] = 15,
+	["SCE_CSS_IDENTIFIER3"] = 17,
+	["SCE_CSS_IMPORTANT"] = 11,
+	["SCE_CSS_OPERATOR"] = 5,
+	["SCE_CSS_PSEUDOCLASS"] = 3,
+	["SCE_CSS_PSEUDOELEMENT"] = 18,
+	["SCE_CSS_SINGLESTRING"] = 14,
+	["SCE_CSS_TAG"] = 1,
+	["SCE_CSS_UNKNOWN_IDENTIFIER"] = 7,
+	["SCE_CSS_UNKNOWN_PSEUDOCLASS"] = 4,
+	["SCE_CSS_VALUE"] = 8,
+	["SCE_CSS_VARIABLE"] = 23,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexCSS.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

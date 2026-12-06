@@ -67,8 +67,9 @@ FunctionListDock::~FunctionListDock() {
 }
 
 void FunctionListDock::setEditor(ScintillaNext *editor) {
-    if (m_editor == editor)
+    if (m_editor == editor) {
         return;
+    }
 
     connectToEditor(editor);
 }
@@ -105,8 +106,9 @@ void FunctionListDock::onEditorModified() {
 }
 
 void FunctionListDock::refreshFunctions() {
-    if (!isVisible() || !m_editor)
+    if (!isVisible() || !m_editor) {
         return;
+    }
 
     m_symbols = FunctionParser::parse(m_editor);
     populateTree();
@@ -128,11 +130,12 @@ void FunctionListDock::onGroupScopeToggled(bool checked) {
 }
 
 void FunctionListDock::onItemActivated(QTreeWidgetItem *item, int /*column*/) {
-    if (!item || !m_editor)
+    if (!item || !m_editor) {
         return;
+    }
 
-    int line = item->data(0, Qt::UserRole).toInt();
-    int pos = item->data(0, Qt::UserRole + 1).toInt();
+    int const line = item->data(0, Qt::UserRole).toInt();
+    int const pos = item->data(0, Qt::UserRole + 1).toInt();
 
     if (line > 0) {
         m_editor->gotoLine(line - 1);
@@ -151,12 +154,11 @@ void FunctionListDock::populateTree() {
 
     QVector<FunctionSymbol> filtered;
     for (const auto &sym : m_symbols) {
-        if (!m_filterText.isEmpty()) {
-            if (!sym.name.contains(m_filterText, Qt::CaseInsensitive) &&
-                !sym.parentScope.contains(m_filterText, Qt::CaseInsensitive)) {
-                continue;
-            }
+        if ((!m_filterText.isEmpty()) && (!sym.name.contains(m_filterText, Qt::CaseInsensitive) &&
+                                          !sym.parentScope.contains(m_filterText, Qt::CaseInsensitive))) {
+            continue;
         }
+
         filtered.push_back(sym);
     }
 
@@ -171,8 +173,8 @@ void FunctionListDock::populateTree() {
         });
     }
 
-    QIcon funcIcon = style()->standardIcon(QStyle::SP_FileIcon);
-    QIcon classIcon = style()->standardIcon(QStyle::SP_DirIcon);
+    QIcon const funcIcon = style()->standardIcon(QStyle::SP_FileIcon);
+    QIcon const classIcon = style()->standardIcon(QStyle::SP_DirIcon);
 
     if (m_groupByScope) {
         QMap<QString, QTreeWidgetItem *> scopeItems;
@@ -197,7 +199,7 @@ void FunctionListDock::populateTree() {
                     scopeItems[sym.parentScope] = parentItem;
                 }
                 QTreeWidgetItem *childItem = new QTreeWidgetItem(parentItem);
-                QString displayName =
+                QString const displayName =
                     sym.signature.isEmpty() ? sym.name : QStringLiteral("%1%2").arg(sym.name, sym.signature);
                 childItem->setText(0, displayName);
                 childItem->setText(1, QString::number(sym.line));
@@ -212,7 +214,7 @@ void FunctionListDock::populateTree() {
         // Add standalone / global functions
         for (const auto &sym : standalone) {
             QTreeWidgetItem *item = new QTreeWidgetItem(ui->treeWidget);
-            QString displayName =
+            QString const displayName =
                 sym.signature.isEmpty() ? sym.name : QStringLiteral("%1%2").arg(sym.name, sym.signature);
             item->setText(0, displayName);
             item->setText(1, QString::number(sym.line));
@@ -226,8 +228,8 @@ void FunctionListDock::populateTree() {
         // Flat list
         for (const auto &sym : filtered) {
             QTreeWidgetItem *item = new QTreeWidgetItem(ui->treeWidget);
-            QString prefix = sym.parentScope.isEmpty() ? QString() : QStringLiteral("%1::").arg(sym.parentScope);
-            QString displayName = QStringLiteral("%1%2%3").arg(prefix, sym.name, sym.signature);
+            QString const prefix = sym.parentScope.isEmpty() ? QString() : QStringLiteral("%1::").arg(sym.parentScope);
+            QString const displayName = QStringLiteral("%1%2%3").arg(prefix, sym.name, sym.signature);
             item->setText(0, displayName);
             item->setText(1, QString::number(sym.line));
             item->setIcon(0, (sym.type == FunctionSymbol::Class || sym.type == FunctionSymbol::Struct ||

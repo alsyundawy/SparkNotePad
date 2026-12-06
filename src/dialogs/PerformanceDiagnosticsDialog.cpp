@@ -63,10 +63,11 @@ void PerformanceDiagnosticsDialog::refreshMetrics() {
 
     if (m_editor) {
         const auto doc = PerformanceProfiler::getDocumentMetrics(m_editor);
-        ui->lblDocVal->setText(QStringLiteral("%1 (%2 lines, %3 MB)")
-                                   .arg(doc.fileName)
-                                   .arg(doc.lineCount)
-                                   .arg(QString::number(doc.byteSize / (1024.0 * 1024.0), 'f', 2)));
+        ui->lblDocVal->setText(
+            QStringLiteral("%1 (%2 lines, %3 MB)")
+                .arg(doc.fileName)
+                .arg(doc.lineCount)
+                .arg(QString::number(static_cast<double>(doc.byteSize) / (1024.0 * 1024.0), 'f', 2)));
     } else {
         ui->lblDocVal->setText(tr("None"));
     }

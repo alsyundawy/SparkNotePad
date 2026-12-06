@@ -33,6 +33,7 @@
 #include "TranslationManager.h"
 #include "ApplicationSettings.h"
 #include "features/ThemeManager.h"
+#include "features/LexerStyleHelper.h"
 #include "utils/NetworkSecurityPolicy.h"
 
 #include "LuaState.h"
@@ -62,7 +63,6 @@ class ToolTipTranslucentFilter final : public QObject {
 public:
     using QObject::QObject;
 
-private:
     bool eventFilter(QObject *obj, QEvent *ev) override {
         if (ev->type() != QEvent::Show && ev->type() != QEvent::Polish) {
             return false;
@@ -121,10 +121,12 @@ void parseCommandLine(QCommandLineParser &parser, const QStringList &args) {
     parser.process(args);
 }
 
-static QString toLocalFileName(const QString &file) {
-    QUrl fileUrl(file);
+namespace {
+QString toLocalFileName(const QString &file) {
+    QUrl const fileUrl(file);
     return fileUrl.isValid() && fileUrl.isLocalFile() ? fileUrl.toLocalFile() : file;
 }
+}  // namespace
 
 SparkNotePadApplication::SparkNotePadApplication(int &argc, char **argv) : SingleApplication(argc, argv, true, opts) {
 #ifdef Q_OS_WIN
@@ -147,7 +149,7 @@ bool SparkNotePadApplication::init() {  // NOSONAR(cpp:S3776)
     settings = new ApplicationSettings(this);
 
     if (parser.isSet("reset-settings")) {
-        QFileInfo original(settings->fileName());
+        QFileInfo const original(settings->fileName());
         const QString backup = original.canonicalFilePath() + QStringLiteral(".backup");
 
         qInfo("Resetting application settings");
@@ -227,8 +229,9 @@ bool SparkNotePadApplication::init() {  // NOSONAR(cpp:S3776)
 
     connect(this, &SingleApplication::instanceStarted, window, &MainWindow::bringWindowToForeground);
     connect(this, &QGuiApplication::commitDataRequest, this, [this](QSessionManager &manager) {
-        if (!window)
+        if (!window) {
             return;
+        }
 
         window->bringWindowToForeground();
 
@@ -259,12 +262,12 @@ bool SparkNotePadApplication::init() {  // NOSONAR(cpp:S3776)
 
     openFiles(parser.positionalArguments());
 
-    if (parser.isSet("n") && parser.positionalArguments().length() > 0) {
-        QString firstFile = parser.positionalArguments()[0];
+    if (parser.isSet("n") && !parser.positionalArguments().isEmpty()) {
+        QString const firstFile = parser.positionalArguments()[0];
         ScintillaNext *editor = editorManager->getEditorByFilePath(toLocalFileName(firstFile));
 
         if (editor) {
-            int n = parser.value("n").toInt();
+            int const n = parser.value("n").toInt();
             editor->gotoLine(n - 1);
         }
     }
@@ -338,14 +341,20 @@ void SparkNotePadApplication::setEditorLanguage(ScintillaNext *editor, const QSt
     editor->languageSingleLineComment =
         getLuaState()->executeAndReturn<QString>("return languages[languageName].singleLineComment or \"\"").toUtf8();
 
+    editor->resetSubstylesSafely();
+
     const auto *lexerInstance = CreateLexer(lexer.toLatin1().constData());
+    if (lexerInstance == nullptr && lexer != QStringLiteral("null")) {
+        qWarning("SparkNotePad: CreateLexer(\"%s\") returned nullptr for language '%s'.", qUtf8Printable(lexer),
+                 qUtf8Printable(languageName));
+    }
     editor->setILexer(reinterpret_cast<sptr_t>(lexerInstance));
     editor->clearDocumentStyle();
 
     emit editor->lexerChanged();
 
-    bool skipTabs = editor->QObject::property("nn_skip_usetabs").isValid();
-    bool skipTabWidth = editor->QObject::property("nn_skip_tabwidth").isValid();
+    bool const skipTabs = editor->QObject::property("nn_skip_usetabs").isValid();
+    bool const skipTabWidth = editor->QObject::property("nn_skip_tabwidth").isValid();
 
     getLuaState()->setVariable("skip_tabs", skipTabs);
     getLuaState()->setVariable("skip_tabwidth", skipTabWidth);
@@ -353,6 +362,24 @@ void SparkNotePadApplication::setEditorLanguage(ScintillaNext *editor, const QSt
     getLuaState()->execute("SetLanguage(languageName)");
 
     ThemeManager::instance()->applyThemeToEditor(editor);
+
+    const bool optInSubstyles =
+        getLuaState()->executeAndReturn<bool>("return languages[languageName].substyles == true");
+    if (optInSubstyles) {
+        bool baseOk = false;
+        const QString subBaseStr =
+            getLuaState()->executeAndReturn<QString>("return tostring(languages[languageName].substyleBase or -1)");
+        const int subBase = subBaseStr.toInt(&baseOk);
+        const QStringList subGroups =
+            getLuaState()->executeAndReturn<QStringList>("return languages[languageName].substyleIdentifiers or {}");
+        if (baseOk && subBase >= 0 && !subGroups.isEmpty()) {
+            QString diag;
+            const auto res = sparknotepad::lexer::applyOptInSubstyles(editor, subBase, subGroups, true, &diag);
+            if (!res.active && !diag.isEmpty()) {
+                qWarning("SparkNotePad substyles fallback: %s", qUtf8Printable(diag));
+            }
+        }
+    }
 }
 
 QStringList SparkNotePadApplication::getLanguageKeywords(const QString &languageName) const {
@@ -426,7 +453,7 @@ void SparkNotePadApplication::sendInfoToPrimaryInstance() {
 
     for (const QString &arg : arguments()) {
         if (positionalArguments.contains(arg)) {
-            QFileInfo fileInfo(arg);
+            QFileInfo const fileInfo(arg);
             argsToSend.append(fileInfo.absoluteFilePath());
         } else {
             argsToSend.append(arg);
@@ -459,6 +486,7 @@ void SparkNotePadApplication::receiveInfoFromSecondaryInstance(quint32 instanceI
     openFiles(subParser.positionalArguments());
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 bool SparkNotePadApplication::isRunningAsAdmin() const {
 #ifdef Q_OS_WIN
     static bool initialized = false;
@@ -539,7 +567,7 @@ MainWindow *SparkNotePadApplication::createNewWindow() {
 
     window = new MainWindow(this);
 
-    connect(window.data(), &QObject::destroyed, this, [this]() {
+    connect(window.data(), &QObject::destroyed, this, [this] {
         autoSaveTimer.stop();
         window = nullptr;
     });
@@ -555,6 +583,7 @@ MainWindow *SparkNotePadApplication::createNewWindow() {
     return window.data();
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 QStringList SparkNotePadApplication::debugInfo() const {
     QStringList info;
 

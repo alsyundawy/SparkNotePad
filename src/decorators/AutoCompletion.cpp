@@ -31,7 +31,7 @@ AutoCompletion::AutoCompletion(ScintillaNext *editor) : EditorDecorator(editor) 
     editor->autoCSetAutoHide(true);
     editor->autoCSetDropRestOfWord(true);
 
-    connect(editor, &ScintillaNext::lexerChanged, this, [this]() {
+    connect(editor, &ScintillaNext::lexerChanged, this, [this] {
         const auto *app = qobject_cast<const SparkNotePadApplication *>(qApp);
         if (app != nullptr) {
             keywords = app->getLanguageKeywords(this->editor->languageName);

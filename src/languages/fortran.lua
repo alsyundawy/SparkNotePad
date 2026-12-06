@@ -97,4 +97,33 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_F_COMMENT"] = 1,
+	["SCE_F_CONTINUATION"] = 14,
+	["SCE_F_DEFAULT"] = 0,
+	["SCE_F_IDENTIFIER"] = 7,
+	["SCE_F_LABEL"] = 13,
+	["SCE_F_NUMBER"] = 2,
+	["SCE_F_OPERATOR"] = 6,
+	["SCE_F_OPERATOR2"] = 12,
+	["SCE_F_PREPROCESSOR"] = 11,
+	["SCE_F_STRING1"] = 3,
+	["SCE_F_STRING2"] = 4,
+	["SCE_F_STRINGEOL"] = 5,
+	["SCE_F_WORD"] = 8,
+	["SCE_F_WORD2"] = 9,
+	["SCE_F_WORD3"] = 10,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexFortran.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

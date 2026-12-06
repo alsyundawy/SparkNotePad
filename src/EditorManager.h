@@ -59,7 +59,7 @@ private:
     void setupFeatureDecoratorConnections();
     void setupLineSpacingConnections();
     void purgeOldEditorPointers();
-    int detectEOLMode(const ScintillaNext *editor) const;
+    static int detectEOLMode(const ScintillaNext *editor);
 
     QList<QPointer<ScintillaNext>> editors;
     ApplicationSettings *settings;

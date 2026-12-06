@@ -65,7 +65,7 @@ private:
     QStringList history;
     int currentHistoryIndex = 0;
 
-    void setupStyle(ScintillaNext *editor);
+    static void setupStyle(ScintillaNext *editor);
 };
 
 #endif  // LUACONSOLEDOCK_H

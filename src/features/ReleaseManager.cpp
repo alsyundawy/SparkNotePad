@@ -54,16 +54,16 @@ bool ReleaseManager::isNewerVersion(const QString &latestVersion, const QString 
     }
 
     // Split components before pre-release identifiers (e.g. 1.0.0-beta1)
-    QString lCore = l.section('-', 0, 0);
-    QString cCore = c.section('-', 0, 0);
+    QString const lCore = l.section('-', 0, 0);
+    QString const cCore = c.section('-', 0, 0);
 
     QStringList lParts = lCore.split('.');
     QStringList cParts = cCore.split('.');
 
     const auto maxLen = static_cast<int>(qMax(lParts.size(), cParts.size()));
     for (int i = 0; i < maxLen; ++i) {
-        int lNum = (i < lParts.size()) ? lParts[i].toInt() : 0;
-        int cNum = (i < cParts.size()) ? cParts[i].toInt() : 0;
+        int const lNum = (i < lParts.size()) ? lParts[i].toInt() : 0;
+        int const cNum = (i < cParts.size()) ? cParts[i].toInt() : 0;
         if (lNum > cNum) {
             return true;
         }
@@ -73,7 +73,7 @@ bool ReleaseManager::isNewerVersion(const QString &latestVersion, const QString 
     }
 
     // If core numeric parts are equal, check pre-release tags
-    bool lHasPre = l.contains('-');
+    bool const lHasPre = l.contains('-');
     if (const bool cHasPre = c.contains('-'); !lHasPre && cHasPre) {
         return true;  // Full release is newer than pre-release
     }
@@ -202,7 +202,7 @@ void ReleaseManager::onUpdatesJsonFinished(QNetworkReply *reply) {
 }
 
 void ReleaseManager::queryGitHubApi() {
-    QUrl apiUrl("https://api.github.com/repos/alsyundawy/SparkNotePad/releases/latest");
+    QUrl const apiUrl("https://api.github.com/repos/alsyundawy/SparkNotePad/releases/latest");
     QNetworkRequest request(apiUrl);
     request.setHeader(QNetworkRequest::UserAgentHeader, QString("SparkNotePad-App/%1").arg(currentVersion()));
     request.setRawHeader("Accept", "application/vnd.github.v3+json");
@@ -252,9 +252,9 @@ void ReleaseManager::onReplyFinished(QNetworkReply *reply) {
         settings.setValue(QStringLiteral("ReleaseManager/LatestETag"), QString::fromUtf8(etag));
     }
 
-    QByteArray data = reply->readAll();
+    QByteArray const data = reply->readAll();
     QJsonParseError parseErr;
-    QJsonDocument doc = QJsonDocument::fromJson(data, &parseErr);
+    QJsonDocument const doc = QJsonDocument::fromJson(data, &parseErr);
     if (parseErr.error != QJsonParseError::NoError || !doc.isObject()) {
         qWarning() << "[ReleaseManager] Failed to parse JSON response:" << parseErr.errorString()
                    << ". Falling back to web redirect...";
@@ -262,7 +262,7 @@ void ReleaseManager::onReplyFinished(QNetworkReply *reply) {
         return;
     }
 
-    QJsonObject obj = doc.object();
+    QJsonObject const obj = doc.object();
     ReleaseInfo info;
     info.versionTag = obj.value("tag_name").toString().trimmed().toHtmlEscaped();
     info.releaseName = obj.value("name").toString().toHtmlEscaped();
@@ -271,8 +271,8 @@ void ReleaseManager::onReplyFinished(QNetworkReply *reply) {
     info.publishedAt = obj.value("published_at").toString();
     info.isPrerelease = obj.value("prerelease").toBool();
 
-    QString curVer = currentVersion();
-    bool updateAvail = isNewerVersion(info.versionTag, curVer);
+    QString const curVer = currentVersion();
+    bool const updateAvail = isNewerVersion(info.versionTag, curVer);
 
     emit updateCheckFinished(updateAvail, info);
 
@@ -288,7 +288,7 @@ void ReleaseManager::onReplyFinished(QNetworkReply *reply) {
 }
 
 void ReleaseManager::triggerWebFallback() {
-    QUrl webUrl("https://github.com/alsyundawy/SparkNotePad/releases/latest");
+    QUrl const webUrl("https://github.com/alsyundawy/SparkNotePad/releases/latest");
     QNetworkRequest request(webUrl);
     request.setHeader(QNetworkRequest::UserAgentHeader, QString("SparkNotePad-App/%1").arg(currentVersion()));
     NetworkSecurityPolicy::applySecureTlsConfiguration(request);
@@ -308,7 +308,7 @@ void ReleaseManager::onFallbackReplyFinished(QNetworkReply *reply) {
         targetUrl = reply->url();
     }
 
-    QString fullUrl = targetUrl.toString();
+    QString const fullUrl = targetUrl.toString();
     static const QRegularExpression tagRegex(QStringLiteral("tag/(v?[0-9]+\\.[0-9]+(?:\\.[0-9]+)?)"));
     auto match = tagRegex.match(fullUrl);
 

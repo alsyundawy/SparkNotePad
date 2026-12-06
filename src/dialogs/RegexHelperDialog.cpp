@@ -70,7 +70,7 @@ void RegexHelperDialog::updateRegexTest() {
         options |= QRegularExpression::MultilineOption;
     }
 
-    QRegularExpression re(pattern, options);
+    QRegularExpression const re(pattern, options);
     if (!re.isValid()) {
         ui->labelStatus->setText(
             tr("✗ Pattern Error at offset %1: %2").arg(re.patternErrorOffset()).arg(re.errorString()));
@@ -98,10 +98,10 @@ void RegexHelperDialog::updateRegexTest() {
     }
 
     QString substitutedOutput;
-    int lastPos = 0;
+    qsizetype lastPos = 0;
     auto repIt = re.globalMatch(sample);
     while (repIt.hasNext()) {
-        QRegularExpressionMatch m = repIt.next();
+        QRegularExpressionMatch const m = repIt.next();
         substitutedOutput += sample.mid(lastPos, m.capturedStart(0) - lastPos);
 
         // Substitute replacement tokens
@@ -111,15 +111,17 @@ void RegexHelperDialog::updateRegexTest() {
             if ((ch == QLatin1Char('\\') || ch == QLatin1Char('$')) && i + 1 < repTemplate.length()) {
                 const QChar nextCh = repTemplate.at(i + 1);
                 if (nextCh.isDigit()) {
-                    int groupNum = nextCh.digitValue();
+                    int const groupNum = nextCh.digitValue();
                     replacedPart += m.captured(groupNum);
                     i += 2;
                     continue;
-                } else if (nextCh == QLatin1Char('&')) {
+                }
+                if (nextCh == QLatin1Char('&')) {
                     replacedPart += m.captured(0);
                     i += 2;
                     continue;
-                } else if (ch == QLatin1Char('\\')) {
+                }
+                if (ch == QLatin1Char('\\')) {
                     if (nextCh == QLatin1Char('n')) {
                         replacedPart += QLatin1Char('\n');
                         i += 2;
@@ -204,8 +206,9 @@ void RegexHelperDialog::populateReferenceTree() {
         groupItem->setExpanded(true);
 
         for (const auto &item : g.items) {
-            if (!item.token || item.token[0] == '\0')
+            if (!item.token || item.token[0] == '\0') {
                 continue;
+            }
             QTreeWidgetItem *child = new QTreeWidgetItem(groupItem);
             child->setText(0, QString::fromLatin1(item.token));
             child->setText(1, QString::fromLatin1(item.desc));

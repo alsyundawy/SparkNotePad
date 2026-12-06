@@ -86,4 +86,32 @@ L.styles = {
 		fontStyle = 1,
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = true
+L.noKeywordsReason = "Windows Registry format uses section/key syntax (0 wordListSets)."
+L.styleMap = {
+	["SCE_REG_ADDEDKEY"] = 6,
+	["SCE_REG_COMMENT"] = 1,
+	["SCE_REG_DEFAULT"] = 0,
+	["SCE_REG_DELETEDKEY"] = 7,
+	["SCE_REG_ESCAPED"] = 8,
+	["SCE_REG_HEXDIGIT"] = 4,
+	["SCE_REG_KEYPATH_GUID"] = 9,
+	["SCE_REG_OPERATOR"] = 12,
+	["SCE_REG_PARAMETER"] = 11,
+	["SCE_REG_STRING"] = 3,
+	["SCE_REG_STRING_GUID"] = 10,
+	["SCE_REG_VALUENAME"] = 2,
+	["SCE_REG_VALUETYPE"] = 5,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexRegistry.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

@@ -51,7 +51,7 @@ private slots:
     }
 
     void testExportMarkdownToHtmlFile() const {
-        QTemporaryDir tempDir;
+        QTemporaryDir const tempDir;
         QVERIFY(tempDir.isValid());
 
         const QString outputPath = tempDir.filePath(QStringLiteral("export_test.html"));
@@ -71,7 +71,7 @@ private slots:
     }
 
     void testExportToPdfFile() const {
-        QTemporaryDir tempDir;
+        QTemporaryDir const tempDir;
         QVERIFY(tempDir.isValid());
 
         const QString outputPath = tempDir.filePath(QStringLiteral("export_test.pdf"));

@@ -33,7 +33,7 @@ bool ShiftMiddleClickBlocker::eventFilter(QObject *obj, QEvent *event) {
         return QObject::eventFilter(obj, event);
     }
 
-    auto *mouseEvent = static_cast<QMouseEvent *>(event);
+    auto const *mouseEvent = static_cast<QMouseEvent *>(event);
 
     if (mouseEvent->button() == Qt::MiddleButton && (mouseEvent->modifiers() & Qt::ShiftModifier)) {
         return true;

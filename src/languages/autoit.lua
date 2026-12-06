@@ -1,6 +1,6 @@
 local L = {}
 
-L.lexer = "autoit"
+L.lexer = "au3"
 
 L.singleLineComment = "; "
 
@@ -98,4 +98,34 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_AU3_COMMENT"] = 1,
+	["SCE_AU3_COMMENTBLOCK"] = 2,
+	["SCE_AU3_COMOBJ"] = 14,
+	["SCE_AU3_DEFAULT"] = 0,
+	["SCE_AU3_EXPAND"] = 13,
+	["SCE_AU3_FUNCTION"] = 4,
+	["SCE_AU3_KEYWORD"] = 5,
+	["SCE_AU3_MACRO"] = 6,
+	["SCE_AU3_NUMBER"] = 3,
+	["SCE_AU3_OPERATOR"] = 8,
+	["SCE_AU3_PREPROCESSOR"] = 11,
+	["SCE_AU3_SENT"] = 10,
+	["SCE_AU3_SPECIAL"] = 12,
+	["SCE_AU3_STRING"] = 7,
+	["SCE_AU3_UDF"] = 15,
+	["SCE_AU3_VARIABLE"] = 9,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexAU3.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

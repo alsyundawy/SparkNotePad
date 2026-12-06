@@ -9,6 +9,7 @@
  */
 
 #include "AboutDialog.h"
+#include "sparknotepad/version.h"
 #include "../features/ThemeManager.h"
 #include "../features/ThemePaletteData.h"
 
@@ -269,7 +270,8 @@ void AboutDialog::updateThemeColors() {
                     "<p style='margin: 2px 0 0 0; font-style: italic; font-size: 10px; color: %6;'>%7</p>")
                 .arg(txtPri, APP_VERSION, accentCol, tr("STABLE"),
                      tr("Independent, Ultra-Lightweight & High-Performance Text Editor"), txtSec,
-                     tr("Powered natively by Vendored Scintilla 5.6.x & Lexilla 5.5.x with Modern Qt 6")));
+                     tr("Powered natively by Vendored Scintilla %1 & Lexilla %2 with Modern Qt 6")
+                         .arg(QLatin1String(SNP_SCINTILLA_SERIES), QLatin1String(SNP_LEXILLA_SERIES))));
     }
 
     if (m_badgesLabel) {
@@ -284,10 +286,10 @@ void AboutDialog::updateThemeColors() {
                     "<span style='background: %1; color: %2; border: 1px solid %3; border-radius: "
                     "8px; padding: 2px 7px; font-weight: 500;'>📄 %7</span> "
                     "<span style='background: %1; color: %2; border: 1px solid %3; border-radius: "
-                    "8px; padding: 2px 7px; font-weight: 500;'>⚡ Scintilla 5.6.x</span>"
+                    "8px; padding: 2px 7px; font-weight: 500;'>⚡ Scintilla %8</span>"
                     "</p>")
-                .arg(badgeBg, txtPri, borderCol, tr("75 Themes"), tr("Math Eval"), tr("125 Lexilla Lexers"),
-                     tr("Export PDF")));
+                .arg(badgeBg, txtPri, borderCol, tr("76 Themes"), tr("Math Eval"), tr("139 Lexilla Lexers"),
+                     tr("Export PDF"), QLatin1String(SNP_SCINTILLA_SERIES)));
     }
 
     if (m_noticeBox) {
@@ -316,11 +318,12 @@ void AboutDialog::updateThemeColors() {
                     "<div style='margin-bottom: 5px;'><b style='color: %1;'>%6:</b> "
                     "<b>Harry Dertin Sutisna Alsyundawy</b> (<a style='color: %3; text-decoration: none;' "
                     "href='https://github.com/alsyundawy'>@alsyundawy</a>) — <b>ALSYUNDAWY IT SOLUTION</b></div>"
-                    "<div><b style='color: %1;'>%7:</b> GNU General Public License v3.0 &bull; Scintilla 5.6.9 + "
-                    "Lexilla 5.5.5 &bull; Qt 6</div>"
+                    "<div><b style='color: %1;'>%7:</b> GNU General Public License v3.0 &bull; Scintilla %9 + "
+                    "Lexilla %10 &bull; Qt 6</div>"
                     "</div>")
                 .arg(txtPri, tr("GitHub Repository:"), accentCol, tr("Release Tag:"), tr("Official Release"),
-                     tr("Lead Maintainer:"), tr("License & Engine:"), APP_VERSION));
+                     tr("Lead Maintainer:"), tr("License & Engine:"), APP_VERSION, QLatin1String(SNP_SCINTILLA_VERSION),
+                     QLatin1String(SNP_LEXILLA_VERSION)));
     }
 
     if (m_diagnosticsCard) {
@@ -337,14 +340,16 @@ void AboutDialog::updateThemeColors() {
                 "<b>%13:</b> %14x (Retina / High-DPI)<br/>"
                 "<b>%15:</b> v%16<br/>"
                 "<b>%17:</b> %18<br/>"
-                "<b>%19:</b> Scintilla 5.6.9 &bull; Lexilla 5.5.5 &bull; Lua 5.5.1<br/>"
+                "<b>%19:</b> Scintilla %21 &bull; Lexilla %22 &bull; Lua %23<br/>"
                 "<b>%20:</b> Google DeepMind Antigravity IDE &bull; Gemini 3.8 Flash"
                 "</div>")
                 .arg(txtPri, tr("Operating System:"), QSysInfo::prettyProductName(), QSysInfo::kernelVersion(),
                      tr("Architecture:"), QSysInfo::currentCpuArchitecture(), tr("Build Target:"),
                      QSysInfo::buildCpuArchitecture(), tr("Qt Version:"), qVersion(), tr("Built with"), QT_VERSION_STR,
                      tr("Display Scale Ratio:"), QString::number(dpr, 'f', 1), tr("SparkNotePad Version:"), APP_VERSION,
-                     tr("Kernel Type:"), QSysInfo::kernelType(), tr("Core Engines:"), tr("AI Code Review & Auditor:"));
+                     tr("Kernel Type:"), QSysInfo::kernelType(), tr("Core Engines:"), tr("AI Code Review & Auditor:"))
+                .arg(QLatin1String(SNP_SCINTILLA_VERSION), QLatin1String(SNP_LEXILLA_VERSION),
+                     QLatin1String(SNP_LUA_VERSION));
 
         m_diagnosticsCard->setText(infoText);
     }
@@ -439,19 +444,21 @@ void AboutDialog::updateThemeColors() {
             QString(
                 "<h4 style='color: %1; margin: 12px 0 4px 0; font-size: 12px;'>⚡ %2</h4>"
                 "<ul>"
-                "<li><b>Scintilla 5.6.9:</b> %3 (<a style='color: %1;' "
+                "<li><b>Scintilla %6:</b> %3 (<a style='color: %1;' "
                 "href='https://www.scintilla.org'>scintilla.org</a>)</li>"
-                "<li><b>Lexilla 5.5.5:</b> %4 (<a style='color: %1;' "
+                "<li><b>Lexilla %7:</b> %4 (<a style='color: %1;' "
                 "href='https://www.scintilla.org/Lexilla.html'>scintilla.org/Lexilla.html</a>)</li>"
-                "<li><b>Lua 5.5.1 / 5.4.x:</b> %5 (<a style='color: %1;' href='https://www.lua.org'>lua.org</a>)</li>"
+                "<li><b>Lua %8:</b> %5 (<a style='color: %1;' href='https://www.lua.org'>lua.org</a>)</li>"
                 "</ul>")
                 .arg(accentCol, tr("Core Editing Engines & Lexers"),
                      tr("Created by Neil Hodgson and contributors. Core editing component providing high-performance "
                         "text rendering, multi-caret editing, and fold margins."),
-                     tr("Created by Neil Hodgson and contributors. Syntax highlighting and styling lexers for over 100 "
+                     tr("Created by Neil Hodgson and contributors. Syntax highlighting and styling lexers for over 135 "
                         "programming languages."),
                      tr("Created by Roberto Ierusalimschy, Waldemar Celes, and Luiz Henrique de Figueiredo. Embedded "
-                        "scripting engine."));
+                        "scripting engine."),
+                     QLatin1String(SNP_SCINTILLA_VERSION), QLatin1String(SNP_LEXILLA_VERSION),
+                     QLatin1String(SNP_LUA_VERSION));
 
         creditsHtml +=
             QString(
@@ -771,7 +778,7 @@ void AboutDialog::copySystemInfoToClipboard() {
                                   "CPU: %5 (Build Target: %6)\n"
                                   "Qt: %7 (Built with %8)\n"
                                   "Display Scale: %9x\n"
-                                  "Core Engines: Scintilla 5.6.9, Lexilla 5.5.5, Lua 5.5.1\n"
+                                  "Core Engines: Scintilla %10, Lexilla %11, Lua %12\n"
                                   "AI Code Review & Auditor: Google Gemini 3.8 Flash via Antigravity IDE\n"
                                   "License: GNU General Public License v3.0\n")
                                   .arg(APP_VERSION)
@@ -782,7 +789,10 @@ void AboutDialog::copySystemInfoToClipboard() {
                                   .arg(QSysInfo::buildCpuArchitecture())
                                   .arg(qVersion())
                                   .arg(QT_VERSION_STR)
-                                  .arg(QString::number(dpr, 'f', 1));
+                                  .arg(QString::number(dpr, 'f', 1))
+                                  .arg(QLatin1String(SNP_SCINTILLA_VERSION))
+                                  .arg(QLatin1String(SNP_LEXILLA_VERSION))
+                                  .arg(QLatin1String(SNP_LUA_VERSION));
 
     QClipboard *clipboard = QGuiApplication::clipboard();
     if (clipboard) {

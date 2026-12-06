@@ -141,7 +141,23 @@ bool PosixFileInspector::toggleExecutable(const QString &filePath, QString *erro
 #ifdef Q_OS_UNIX
     struct stat st{};
     const QByteArray encoded = QFile::encodeName(filePath);
-    if (::stat(encoded.constData(), &st) != 0) {
+    const int fd = ::open(encoded.constData(), O_RDONLY | O_NOFOLLOW | O_NONBLOCK);
+    if (fd < 0) {
+        if (errorMessage) {
+            *errorMessage = QStringLiteral("Cannot open file for permission inspection.");
+        }
+        return false;
+    }
+    struct FdGuard {
+        int handle;
+        ~FdGuard() {
+            if (handle >= 0) {
+                ::close(handle);
+            }
+        }
+    } const guard{fd};
+
+    if (::fstat(fd, &st) != 0) {
         if (errorMessage) {
             *errorMessage = QStringLiteral("Cannot stat file.");
         }
@@ -157,9 +173,9 @@ bool PosixFileInspector::toggleExecutable(const QString &filePath, QString *erro
         newMode |= (S_IXUSR | S_IXGRP | S_IXOTH);
     }
 
-    if (::chmod(encoded.constData(), newMode & 07777) != 0) {
+    if (::fchmod(fd, newMode & 07777) != 0) {
         if (errorMessage) {
-            *errorMessage = QStringLiteral("chmod failed.");
+            *errorMessage = QStringLiteral("fchmod failed.");
         }
         return false;
     }
@@ -176,8 +192,17 @@ bool PosixFileInspector::toggleExecutable(const QString &filePath, QString *erro
 bool PosixFileInspector::setOwnerOnly(const QString &filePath, QString *errorMessage) {
 #ifdef Q_OS_UNIX
     const QByteArray encoded = QFile::encodeName(filePath);
+    const int fd = ::open(encoded.constData(), O_RDONLY | O_NOFOLLOW | O_NONBLOCK);
+    if (fd < 0) {
+        if (errorMessage) {
+            *errorMessage = QStringLiteral("Cannot open file for permission hardening.");
+        }
+        return false;
+    }
+    const int rc = ::fchmod(fd, S_IRUSR | S_IWUSR);
+    ::close(fd);
     // Enforce 0600 (owner read/write only)
-    if (::chmod(encoded.constData(), S_IRUSR | S_IWUSR) != 0) {
+    if (rc != 0) {
         if (errorMessage) {
             *errorMessage = QStringLiteral("Failed to set 0600 permission.");
         }

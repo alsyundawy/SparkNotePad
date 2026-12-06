@@ -53,4 +53,27 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = true
+L.noKeywordsReason = "Abaqus input deck uses card/star section syntax without fixed keyword table in this profile."
+L.styleMap = {
+	["SCE_ABAQUS_ARGUMENT"] = 11,
+	["SCE_ABAQUS_COMMENT"] = 1,
+	["SCE_ABAQUS_DEFAULT"] = 0,
+	["SCE_ABAQUS_NUMBER"] = 3,
+	["SCE_ABAQUS_OPERATOR"] = 5,
+	["SCE_ABAQUS_PROCESSOR"] = 7,
+	["SCE_ABAQUS_STARCOMMAND"] = 10,
+	["SCE_ABAQUS_STRING"] = 4,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexAbaqus.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

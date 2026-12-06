@@ -16,8 +16,7 @@
 
 #import <Cocoa/Cocoa.h>
 
-@interface SparkNotePadServicesProvider : NSObject
-{
+@interface SparkNotePadServicesProvider : NSObject {
     MacServicesHandler *m_handler;
 }
 - (instancetype)initWithHandler:(MacServicesHandler *)handler;
@@ -29,7 +28,8 @@
 @implementation SparkNotePadServicesProvider
 
 - (instancetype)initWithHandler:(MacServicesHandler *)handler {
-    if (self = [super init]) {
+    self = [super init];
+    if (self) {
         m_handler = handler;
     }
     return self;
@@ -38,14 +38,14 @@
 - (void)openSelectionService:(NSPasteboard *)pboard userData:(NSString *)userData error:(NSString **)error {
     (void)userData;
     (void)error;
-    if (![pboard canReadItemWithDataConformingToTypes:@[NSPasteboardTypeString]]) {
+    if (![pboard canReadItemWithDataConformingToTypes:@[ NSPasteboardTypeString ]]) {
         return;
     }
     NSString *str = [pboard stringForType:NSPasteboardTypeString];
     if (str && m_handler) {
         QString qstr = QString::fromUtf8([str UTF8String]);
         dispatch_async(dispatch_get_main_queue(), ^{
-            m_handler->handleOpenSelection(qstr);
+          m_handler->handleOpenSelection(qstr);
         });
     }
 }
@@ -53,14 +53,14 @@
 - (void)appendSelectionService:(NSPasteboard *)pboard userData:(NSString *)userData error:(NSString **)error {
     (void)userData;
     (void)error;
-    if (![pboard canReadItemWithDataConformingToTypes:@[NSPasteboardTypeString]]) {
+    if (![pboard canReadItemWithDataConformingToTypes:@[ NSPasteboardTypeString ]]) {
         return;
     }
     NSString *str = [pboard stringForType:NSPasteboardTypeString];
     if (str && m_handler) {
         QString qstr = QString::fromUtf8([str UTF8String]);
         dispatch_async(dispatch_get_main_queue(), ^{
-            m_handler->handleAppendSelection(qstr);
+          m_handler->handleAppendSelection(qstr);
         });
     }
 }
@@ -68,8 +68,8 @@
 - (void)openFileService:(NSPasteboard *)pboard userData:(NSString *)userData error:(NSString **)error {
     (void)userData;
     (void)error;
-    NSArray *classes = @[[NSURL class]];
-    NSDictionary *options = @{NSPasteboardURLReadingFileURLsOnlyKey: @YES};
+    NSArray *classes = @[ [NSURL class] ];
+    NSDictionary *options = @{NSPasteboardURLReadingFileURLsOnlyKey : @YES};
     NSArray *urls = [pboard readObjectsForClasses:classes options:options];
     if (urls && urls.count > 0 && m_handler) {
         QStringList paths;
@@ -77,36 +77,32 @@
             paths << QString::fromUtf8([[url path] UTF8String]);
         }
         dispatch_async(dispatch_get_main_queue(), ^{
-            m_handler->handleOpenFiles(paths);
+          m_handler->handleOpenFiles(paths);
         });
     }
 }
 
 @end
 
-static SparkNotePadServicesProvider *s_servicesProvider = nil;
+namespace {
+SparkNotePadServicesProvider *s_servicesProvider = nil;
+}  // namespace
 
-MacServicesHandler *MacServicesHandler::instance()
-{
+MacServicesHandler *MacServicesHandler::instance() {
     static MacServicesHandler s_instance;
     return &s_instance;
 }
 
-MacServicesHandler::MacServicesHandler(QObject *parent)
-    : QObject(parent)
-{
-}
+MacServicesHandler::MacServicesHandler(QObject *parent) : QObject(parent) {}
 
-MacServicesHandler::~MacServicesHandler()
-{
+MacServicesHandler::~MacServicesHandler() {
     if (s_servicesProvider) {
         [s_servicesProvider release];
         s_servicesProvider = nil;
     }
 }
 
-void MacServicesHandler::initialize(SparkNotePadApplication *app)
-{
+void MacServicesHandler::initialize(SparkNotePadApplication *app) {
     m_app = app;
     @autoreleasepool {
         if (!s_servicesProvider) {
@@ -117,43 +113,34 @@ void MacServicesHandler::initialize(SparkNotePadApplication *app)
     }
 }
 
-void MacServicesHandler::setActiveWindow(MainWindow *window)
-{
+void MacServicesHandler::setActiveWindow(MainWindow *window) {
     m_activeWindow = window;
 }
 
-void MacServicesHandler::showEmojiAndSymbolsPalette()
-{
+void MacServicesHandler::showEmojiAndSymbolsPalette() {
     @autoreleasepool {
         [NSApp orderFrontCharacterPalette:nil];
     }
 }
 
-void MacServicesHandler::postVoiceOverAnnouncement(const QString &text)
-{
+void MacServicesHandler::postVoiceOverAnnouncement(const QString &text) {
     @autoreleasepool {
-        NSString *nsMsg = [NSString stringWithUTF8String:text.toUtf8().constData()];
-        NSDictionary *info = @{
-            NSAccessibilityAnnouncementKey: nsMsg,
-            NSAccessibilityPriorityKey: @(NSAccessibilityPriorityHigh)
+        NSString *const nsMsg = [NSString stringWithUTF8String:text.toUtf8().constData()];
+        NSDictionary *const info = @{
+            NSAccessibilityAnnouncementKey : nsMsg,
+            NSAccessibilityPriorityKey : @(NSAccessibilityPriorityHigh)  // NOLINT(readability-redundant-parentheses)
         };
-        NSAccessibilityPostNotificationWithUserInfo(
-            NSApp,
-            NSAccessibilityAnnouncementRequestedNotification,
-            info
-        );
+        NSAccessibilityPostNotificationWithUserInfo(NSApp, NSAccessibilityAnnouncementRequestedNotification, info);
     }
 }
 
-void MacServicesHandler::activateApplication()
-{
+void MacServicesHandler::activateApplication() {
     @autoreleasepool {
         [NSApp activateIgnoringOtherApps:YES];
     }
 }
 
-void MacServicesHandler::makeWidgetWindowTranslucent(const QWidget *w)
-{
+void MacServicesHandler::makeWidgetWindowTranslucent(const QWidget *w) {
     if (!w) {
         return;
     }
@@ -162,11 +149,12 @@ void MacServicesHandler::makeWidgetWindowTranslucent(const QWidget *w)
         if (!viewId) {
             return;
         }
-        NSView *view = (__bridge NSView *)reinterpret_cast<void *>(viewId);
+        // NOLINTNEXTLINE(bugprone-casting-through-void,performance-no-int-to-ptr)
+        NSView *const view = (__bridge NSView *)reinterpret_cast<void *>(viewId);
         if (!view) {
             return;
         }
-        NSWindow *window = [view window];
+        NSWindow *const window = [view window];
         if (!window) {
             return;
         }
@@ -176,10 +164,9 @@ void MacServicesHandler::makeWidgetWindowTranslucent(const QWidget *w)
     }
 }
 
-void MacServicesHandler::updateDockRecentMenu(const QStringList &recentFiles)
-{
+void MacServicesHandler::updateDockRecentMenu(const QStringList &recentFiles) {
     @autoreleasepool {
-        NSDocumentController *controller = [NSDocumentController sharedDocumentController];
+        NSDocumentController *const controller = [NSDocumentController sharedDocumentController];
         if (!controller) {
             return;
         }
@@ -187,9 +174,9 @@ void MacServicesHandler::updateDockRecentMenu(const QStringList &recentFiles)
             if (path.isEmpty()) {
                 continue;
             }
-            NSString *nsPath = [NSString stringWithUTF8String:path.toUtf8().constData()];
+            NSString *const nsPath = [NSString stringWithUTF8String:path.toUtf8().constData()];
             if (nsPath) {
-                NSURL *url = [NSURL fileURLWithPath:nsPath];
+                NSURL *const url = [NSURL fileURLWithPath:nsPath];
                 if (url) {
                     [controller noteNewRecentDocumentURL:url];
                 }
@@ -198,9 +185,7 @@ void MacServicesHandler::updateDockRecentMenu(const QStringList &recentFiles)
     }
 }
 
-
-void MacServicesHandler::handleOpenSelection(const QString &text)
-{
+void MacServicesHandler::handleOpenSelection(const QString &text) {
     emit openSelectionRequested(text);
     if (m_activeWindow) {
         m_activeWindow->newFile();
@@ -214,8 +199,7 @@ void MacServicesHandler::handleOpenSelection(const QString &text)
     }
 }
 
-void MacServicesHandler::handleAppendSelection(const QString &text)
-{
+void MacServicesHandler::handleAppendSelection(const QString &text) {
     emit appendSelectionRequested(text);
     if (m_activeWindow) {
         ScintillaNext *ed = m_activeWindow->currentEditor();
@@ -223,7 +207,7 @@ void MacServicesHandler::handleAppendSelection(const QString &text)
             handleOpenSelection(text);
             return;
         }
-        QByteArray bytes = text.toUtf8();
+        QByteArray const bytes = text.toUtf8();
         ed->appendText(bytes.length(), bytes.constData());
         ed->grabFocus();
         m_activeWindow->raise();
@@ -231,8 +215,7 @@ void MacServicesHandler::handleAppendSelection(const QString &text)
     }
 }
 
-void MacServicesHandler::handleOpenFiles(const QStringList &filePaths)
-{
+void MacServicesHandler::handleOpenFiles(const QStringList &filePaths) {
     emit openFilesRequested(filePaths);
     if (m_activeWindow) {
         for (const QString &fp : filePaths) {

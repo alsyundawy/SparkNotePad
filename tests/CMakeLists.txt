@@ -27,6 +27,10 @@ set(TEST_HEADERS
     test_clipboard_history_dock.h
     test_quick_switcher.h
     test_v147_features.h
+    test_style_migration.h
+    test_substyles_keywords.h
+    test_invariants_v155.h
+    test_lexer_matrix.h
 )
 
 set(TEST_SOURCES
@@ -43,6 +47,7 @@ set(TEST_SOURCES
     ${CMAKE_SOURCE_DIR}/src/features/CorrespondingFileSwitcher.cpp
     ${CMAKE_SOURCE_DIR}/src/features/EditorConfigParser.cpp
     ${CMAKE_SOURCE_DIR}/src/features/CharacterInfo.cpp
+    ${CMAKE_SOURCE_DIR}/src/features/LexerStyleHelper.cpp
     ${CMAKE_SOURCE_DIR}/src/docks/ClipboardHistoryDock.cpp
     ${CMAKE_SOURCE_DIR}/src/docks/CharacterInfoDock.cpp
     ${CMAKE_SOURCE_DIR}/src/docks/DocumentMinimapDock.cpp
@@ -62,15 +67,20 @@ set(TEST_SOURCES
     ${CMAKE_SOURCE_DIR}/src/SparkTransferManager.cpp
     ${CMAKE_SOURCE_DIR}/src/PosixFileInspector.cpp
     ${CMAKE_SOURCE_DIR}/src/utils/EncodingDetector.cpp
+    ${CMAKE_SOURCE_DIR}/src/QRegexSearch.cpp
     ${CMAKE_SOURCE_DIR}/src/LuaState.cpp
     TestLuaSandbox.cpp
 )
 
 add_executable(SparkNotePadTests ${TEST_SOURCES} ${TEST_HEADERS})
 
-target_compile_definitions(SparkNotePadTests PRIVATE UNIT_TESTING=1)
+target_compile_definitions(SparkNotePadTests PRIVATE
+    UNIT_TESTING=1
+    SNP_SOURCE_DIR="${CMAKE_SOURCE_DIR}"
+)
 
 target_include_directories(SparkNotePadTests PRIVATE
+    ${CMAKE_BINARY_DIR}/generated
     ${CMAKE_SOURCE_DIR}/src
     ${CMAKE_SOURCE_DIR}/src/utils
     ${CMAKE_SOURCE_DIR}/thirdparty/lua/src
@@ -101,5 +111,7 @@ if(APPLE)
     target_link_directories(SparkNotePadTests PRIVATE "${CMAKE_BINARY_DIR}/dummy_frameworks")
     target_link_libraries(SparkNotePadTests PRIVATE "-framework Security" "-framework WebKit")
 endif()
+
+snp_apply_project_warnings(SparkNotePadTests)
 
 add_test(NAME SparkNotePadUnitTests COMMAND SparkNotePadTests)

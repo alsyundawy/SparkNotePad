@@ -98,4 +98,34 @@ L.styles = {
 		bgColor = rgb(0xFFEEEE),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_TOML_COMMENT"] = 1,
+	["SCE_TOML_DATETIME"] = 14,
+	["SCE_TOML_DEFAULT"] = 0,
+	["SCE_TOML_ERROR"] = 7,
+	["SCE_TOML_ESCAPECHAR"] = 13,
+	["SCE_TOML_IDENTIFIER"] = 2,
+	["SCE_TOML_KEY"] = 6,
+	["SCE_TOML_KEYWORD"] = 3,
+	["SCE_TOML_NUMBER"] = 4,
+	["SCE_TOML_OPERATOR"] = 8,
+	["SCE_TOML_STRINGEOL"] = 15,
+	["SCE_TOML_STRING_DQ"] = 10,
+	["SCE_TOML_STRING_SQ"] = 9,
+	["SCE_TOML_TABLE"] = 5,
+	["SCE_TOML_TRIPLE_STRING_DQ"] = 12,
+	["SCE_TOML_TRIPLE_STRING_SQ"] = 11,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexTOML.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

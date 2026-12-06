@@ -25,17 +25,18 @@
 
 #include <QList>
 
+namespace {
 Q_GLOBAL_STATIC(QList<DebugOutputHandler>, handlers);
 Q_GLOBAL_STATIC(QStringList, buffered_debug_output);
 QtMessageHandler original = Q_NULLPTR;
 
-static void buffer_debug_output(QtMsgType type, const QMessageLogContext &context, const QString &msg) {
+void buffer_debug_output(QtMsgType type, const QMessageLogContext &context, const QString &msg) {
     buffered_debug_output->append(qFormatLogMessage(type, context, msg));
 
     original(type, context, msg);
 }
 
-static void debug_manager_handler(QtMsgType type, const QMessageLogContext &context, const QString &msg) {
+void debug_manager_handler(QtMsgType type, const QMessageLogContext &context, const QString &msg) {
     const QString log_message = qFormatLogMessage(type, context, msg);
     for (DebugOutputHandler handler : *handlers) {
         handler(log_message);
@@ -43,6 +44,7 @@ static void debug_manager_handler(QtMsgType type, const QMessageLogContext &cont
 
     original(type, context, msg);
 }
+}  // namespace
 
 void DebugManager::manageDebugOutput() {
     // Just to be safe, restore the original message handler

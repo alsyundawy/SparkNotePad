@@ -75,7 +75,7 @@ quint64 computeXxHash64(const QByteArray &data) {
 
         const auto *limit = p + len - 32;
         do {
-            auto read64 = [](const quint8 *ptr) {
+            auto const read64 = [](const quint8 *ptr) {
                 quint64 val = 0;
                 std::memcpy(&val, ptr, sizeof(val));
                 return val;
@@ -91,13 +91,13 @@ quint64 computeXxHash64(const QByteArray &data) {
             p += 8;
         } while (p <= limit);
 
-        auto rotl = [](quint64 x, int r) { return (x << r) | (x >> (64 - r)); };
+        auto const rotl = [](quint64 x, int r) { return (x << r) | (x >> (64 - r)); };
         h64 = rotl(v1, 1) + rotl(v2, 7) + rotl(v3, 12) + rotl(v4, 18);
 
-        auto mergeRound = [&](quint64 acc, quint64 val) {
+        auto const mergeRound = [&](quint64 acc, quint64 val) {
             val = roundFunc(0, val);
             acc ^= val;
-            return acc * PRIME64_1 + PRIME64_4;
+            return (acc * PRIME64_1) + PRIME64_4;
         };
         h64 = mergeRound(h64, v1);
         h64 = mergeRound(h64, v2);
@@ -114,7 +114,7 @@ quint64 computeXxHash64(const QByteArray &data) {
         std::memcpy(&k1, p, sizeof(k1));
         k1 = roundFunc(0, k1);
         h64 ^= k1;
-        h64 = ((h64 << 27) | (h64 >> (64 - 27))) * PRIME64_1 + PRIME64_4;
+        h64 = (((h64 << 27) | (h64 >> (64 - 27))) * PRIME64_1) + PRIME64_4;
         p += 8;
     }
 
@@ -122,7 +122,7 @@ quint64 computeXxHash64(const QByteArray &data) {
         quint32 k1 = 0;
         std::memcpy(&k1, p, sizeof(k1));
         h64 ^= static_cast<quint64>(k1) * PRIME64_1;
-        h64 = ((h64 << 23) | (h64 >> (64 - 23))) * PRIME64_2 + PRIME64_3;
+        h64 = (((h64 << 23) | (h64 >> (64 - 23))) * PRIME64_2) + PRIME64_3;
         p += 4;
     }
 
@@ -142,25 +142,34 @@ quint64 computeXxHash64(const QByteArray &data) {
 }
 
 std::optional<QCryptographicHash::Algorithm> resolveCryptoAlgorithm(const QString &algStr) {
-    if (algStr == QLatin1String("MD5"))
+    if (algStr == QLatin1String("MD5")) {
         return QCryptographicHash::Md5;
-    if (algStr == QLatin1String("SHA1") || algStr == QLatin1String("SHA-1"))
+    }
+    if (algStr == QLatin1String("SHA1") || algStr == QLatin1String("SHA-1")) {
         return QCryptographicHash::Sha1;
-    if (algStr == QLatin1String("SHA256") || algStr == QLatin1String("SHA-256"))
+    }
+    if (algStr == QLatin1String("SHA256") || algStr == QLatin1String("SHA-256")) {
         return QCryptographicHash::Sha256;
-    if (algStr == QLatin1String("SHA384") || algStr == QLatin1String("SHA-384"))
+    }
+    if (algStr == QLatin1String("SHA384") || algStr == QLatin1String("SHA-384")) {
         return QCryptographicHash::Sha384;
-    if (algStr == QLatin1String("SHA512") || algStr == QLatin1String("SHA-512"))
+    }
+    if (algStr == QLatin1String("SHA512") || algStr == QLatin1String("SHA-512")) {
         return QCryptographicHash::Sha512;
+    }
     if (algStr == QLatin1String("SHA3-1") || algStr == QLatin1String("SHA3_224") ||
-        algStr == QLatin1String("SHA3-224") || algStr == QLatin1String("SHA3-1 (SHA3-224)"))
+        algStr == QLatin1String("SHA3-224") || algStr == QLatin1String("SHA3-1 (SHA3-224)")) {
         return QCryptographicHash::Sha3_224;
-    if (algStr == QLatin1String("SHA3-256") || algStr == QLatin1String("SHA3_256"))
+    }
+    if (algStr == QLatin1String("SHA3-256") || algStr == QLatin1String("SHA3_256")) {
         return QCryptographicHash::Sha3_256;
-    if (algStr == QLatin1String("SHA3-384") || algStr == QLatin1String("SHA3_384"))
+    }
+    if (algStr == QLatin1String("SHA3-384") || algStr == QLatin1String("SHA3_384")) {
         return QCryptographicHash::Sha3_384;
-    if (algStr == QLatin1String("SHA3-512") || algStr == QLatin1String("SHA3_512"))
+    }
+    if (algStr == QLatin1String("SHA3-512") || algStr == QLatin1String("SHA3_512")) {
         return QCryptographicHash::Sha3_512;
+    }
     return std::nullopt;
 }
 
@@ -274,8 +283,9 @@ void GenerateHashDigestDialog::updateDigest() {
 
 void GenerateHashDigestDialog::onCopyClicked() {
     const QString digest = m_textOutput->toPlainText();
-    if (digest.isEmpty())
+    if (digest.isEmpty()) {
         return;
+    }
 
     QApplication::clipboard()->setText(digest);
 
@@ -283,7 +293,7 @@ void GenerateHashDigestDialog::onCopyClicked() {
     m_btnCopy->setText(tr("✓ Copied!"));
     m_btnCopy->setEnabled(false);
 
-    QTimer::singleShot(1500, this, [this, oldText]() {
+    QTimer::singleShot(1500, this, [this, oldText] {
         if (m_btnCopy) {
             m_btnCopy->setText(oldText);
             m_btnCopy->setEnabled(true);

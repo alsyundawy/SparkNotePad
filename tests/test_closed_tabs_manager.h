@@ -44,14 +44,18 @@ private slots:
         QCOMPARE(manager.canReopen(), true);
 
         const auto popped1 = manager.popClosedTab();
-        QVERIFY(popped1.has_value());
+        if (!popped1.has_value()) {
+            QFAIL("Expected popped1 to have a value");
+        }
         QCOMPARE(popped1->filePath, QStringLiteral("/path/to/file2.h"));
         QCOMPARE(popped1->cursorPosition, 450);
         QCOMPARE(popped1->firstVisibleLine, 25);
         QCOMPARE(popped1->tabColor, QColor(Qt::blue));
 
         const auto popped2 = manager.popClosedTab();
-        QVERIFY(popped2.has_value());
+        if (!popped2.has_value()) {
+            QFAIL("Expected popped2 to have a value");
+        }
         QCOMPARE(popped2->filePath, QStringLiteral("/path/to/file1.cpp"));
         QCOMPARE(popped2->cursorPosition, 120);
 
@@ -64,14 +68,16 @@ private slots:
         for (int i = 0; i < 30; ++i) {
             ClosedTabInfo info;
             info.filePath = QStringLiteral("/path/file%1.txt").arg(i);
-            info.cursorPosition = i * 10;
+            info.cursorPosition = qint64{i} * qint64{10};
             manager.pushClosedTab(info);
         }
 
         QCOMPARE(manager.count(), 25);
         // The last pushed was file29, top of stack should be file29
         const auto top = manager.popClosedTab();
-        QVERIFY(top.has_value());
+        if (!top.has_value()) {
+            QFAIL("Expected top closed tab to have a value");
+        }
         QCOMPARE(top->filePath, QStringLiteral("/path/file29.txt"));
 
         // Drain until empty, should have 24 remaining
@@ -79,6 +85,9 @@ private slots:
         QString lastDrainedPath;
         while (manager.canReopen()) {
             const auto item = manager.popClosedTab();
+            if (!item.has_value()) {
+                QFAIL("Expected drained closed tab item to have a value");
+            }
             lastDrainedPath = item->filePath;
             drained++;
         }
@@ -107,7 +116,9 @@ private slots:
         QCOMPARE(manager2.count(), 1);
 
         const auto restored = manager2.popClosedTab();
-        QVERIFY(restored.has_value());
+        if (!restored.has_value()) {
+            QFAIL("Expected restored closed tab to have a value");
+        }
         QCOMPARE(restored->filePath, QStringLiteral("/demo/test.py"));
         QCOMPARE(restored->cursorPosition, 99);
         QCOMPARE(restored->firstVisibleLine, 12);

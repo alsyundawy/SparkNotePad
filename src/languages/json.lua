@@ -103,4 +103,32 @@ L.styles = {
 		fontStyle = 1,
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_JSON_BLOCKCOMMENT"] = 7,
+	["SCE_JSON_COMPACTIRI"] = 10,
+	["SCE_JSON_DEFAULT"] = 0,
+	["SCE_JSON_ERROR"] = 13,
+	["SCE_JSON_ESCAPESEQUENCE"] = 5,
+	["SCE_JSON_KEYWORD"] = 11,
+	["SCE_JSON_LDKEYWORD"] = 12,
+	["SCE_JSON_LINECOMMENT"] = 6,
+	["SCE_JSON_NUMBER"] = 1,
+	["SCE_JSON_OPERATOR"] = 8,
+	["SCE_JSON_PROPERTYNAME"] = 4,
+	["SCE_JSON_STRING"] = 2,
+	["SCE_JSON_STRINGEOL"] = 3,
+	["SCE_JSON_URI"] = 9,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexJSON.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

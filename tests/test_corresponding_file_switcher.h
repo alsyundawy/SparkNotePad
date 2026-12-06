@@ -18,7 +18,7 @@ class TestCorrespondingFileSwitcher : public QObject {
 
 private slots:
     void testSameDirectoryCppHeaderToggle() const {
-        QTemporaryDir dir;
+        QTemporaryDir const dir;
         QVERIFY(dir.isValid());
 
         const QString hPath = dir.filePath(QStringLiteral("Widget.h"));
@@ -44,7 +44,7 @@ private slots:
     }
 
     void testIncludeAndSrcDirectoryMatching() const {
-        QTemporaryDir dir;
+        QTemporaryDir const dir;
         QVERIFY(dir.isValid());
 
         const QString root = dir.path();
@@ -74,7 +74,7 @@ private slots:
     }
 
     void testTypeScriptTestFileMatching() const {
-        QTemporaryDir dir;
+        QTemporaryDir const dir;
         QVERIFY(dir.isValid());
 
         const QString tsPath = dir.filePath(QStringLiteral("service.ts"));

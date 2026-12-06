@@ -42,12 +42,12 @@ public:
     // clipboard content, document text) to Lua. NEVER concatenate user data into
     // execute()/executeAndReturn() string arguments. The template overloads below
     // enforce compile-time literal strings to prevent accidental dynamic string injection.
-    void setVariable(const char *name, const QString &value);
-    void setVariable(const char *name, const char *value);
-    void setVariable(const char *name, bool value);
+    void setVariable(const char *name, const QString &value) const;
+    void setVariable(const char *name, const char *value) const;
+    void setVariable(const char *name, bool value) const;
 
     void executeFile(const QString &fileName);
-    void clearStack();
+    void clearStack() const;
 
     // Security sandbox: strips dangerous OS/IO/debug primitives and dynamic loaders
     // to defend against arbitrary code execution (CVE-2026-42214 / GHSA-m5fq-c9x5-w54g).
@@ -57,7 +57,7 @@ public:
     // Safe standard libraries (math, string, table, utf8) remain intact for syntax definitions.
     void restrictDangerousApis();
 
-    void raiseError(const char *errorMessage = Q_NULLPTR);
+    void raiseError(const char *errorMessage = Q_NULLPTR) const;
 
     lua_State *L = Q_NULLPTR;
 
@@ -74,7 +74,7 @@ public:
     }
 
 private:
-    void internal_execute(const char *statement, bool clear);
+    void internal_execute(const char *statement, bool clear) const;
 
     template <typename T>
     T internal_executeAndReturn(const char *statement);
@@ -85,7 +85,7 @@ inline bool LuaState::internal_executeAndReturn<bool>(const char *statement) {
     internal_execute(statement, false);
     luaL_checktype(L, 1, LUA_TBOOLEAN);
 
-    bool b = lua_toboolean(L, 1);
+    bool const b = lua_toboolean(L, 1);
     lua_pop(L, 1);
 
     return b;

@@ -31,14 +31,14 @@
 #include <QDateTime>
 #include <iostream>
 #include <vector>
+#include <string>
 #include <string_view>
 #include <algorithm>
 
+#include "ILexer.h"  // IWYU pragma: keep
+#include "Lexilla.h"
 #include "SparkNotePadApplication.h"
-
-#ifndef APP_VERSION
-#define APP_VERSION "1.3.9"
-#endif
+#include "sparknotepad/version.h"
 
 int main(int argc, char *argv[]) {
     try {
@@ -52,6 +52,33 @@ int main(int argc, char *argv[]) {
             std::ranges::any_of(argList, [](std::string_view arg) { return arg == "--version" || arg == "-v"; });
         if (isVersionCheck) {
             std::cout << "SparkNotePad " << APP_VERSION << '\n';
+            return 0;
+        }
+
+        const bool isDumpLexers =
+            std::ranges::any_of(argList, [](std::string_view arg) { return arg == "--dump-lexers"; });
+        if (isDumpLexers) {
+            const int count = GetLexerCount();
+            std::vector<std::string> names;
+            names.reserve(count > 0 ? static_cast<std::size_t>(count) : 0U);
+            for (int i = 0; i < count; ++i) {
+                char buf[256] = {};
+                GetLexerName(static_cast<unsigned int>(i), buf, static_cast<int>(sizeof(buf)));
+                if (buf[0] == '\0') {
+                    return 1;
+                }
+                Scintilla::ILexer5 *lx = CreateLexer(buf);
+                if (lx == nullptr) {
+                    std::cerr << "CreateLexer failed for: " << buf << '\n';
+                    return 1;
+                }
+                lx->Release();
+                names.emplace_back(buf);
+            }
+            std::ranges::sort(names);
+            for (const std::string &name : names) {
+                std::cout << name << '\n';
+            }
             return 0;
         }
 

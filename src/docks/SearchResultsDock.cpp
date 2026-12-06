@@ -59,7 +59,7 @@ SearchResultsDock::SearchResultsDock(QWidget *parent) : QDockWidget(parent), ui(
         menu.addAction(tr("Collapse All"), this, &SearchResultsDock::collapseAll);
         menu.addAction(tr("Expand All"), this, &SearchResultsDock::expandAll);
         menu.addSeparator();
-        menu.addAction(tr("Delete Entry"), this, [=, this]() { deleteEntry(item); });
+        menu.addAction(tr("Delete Entry"), this, [=, this] { deleteEntry(item); });
         menu.addSeparator();
         menu.addAction(tr("Delete All"), this, &SearchResultsDock::deleteAll);
 
@@ -68,9 +68,9 @@ SearchResultsDock::SearchResultsDock(QWidget *parent) : QDockWidget(parent), ui(
 
     ui->treeWidget->setItemDelegate(new SearchResultHighlighterDelegate(ui->treeWidget));
 
-    ApplicationSettings *settings = qobject_cast<SparkNotePadApplication *>(qApp)->getSettings();
-    auto updateTreeWidgetFont = [=, this]() {
-        QFont f(settings->fontName(), settings->fontSize());
+    ApplicationSettings const *settings = qobject_cast<SparkNotePadApplication *>(qApp)->getSettings();
+    auto const updateTreeWidgetFont = [=, this] {
+        QFont const f(settings->fontName(), settings->fontSize());
         ui->treeWidget->setFont(f);
         ui->treeWidget->resizeColumnToContents(0);
     };
@@ -106,7 +106,7 @@ void SearchResultsDock::newSearch(const QString &term) {
 
 void SearchResultsDock::newFileEntry(ScintillaNext *editor) {
     // Store a QPointer since there is no guarantee this editor will be around later
-    QPointer<ScintillaNext> editor_pointer = editor;
+    QPointer<ScintillaNext> const editor_pointer = editor;
 
     totalFileHitCount = 0;
     currentFilePath = editor->isFile() ? editor->getFilePath() : editor->getName();
@@ -185,13 +185,13 @@ void SearchResultsDock::itemActivated(QTreeWidgetItem *item, int column) {
     // Result entries have no children
     // Make sure the entry has a parent since search entries can have no children
     if (item->childCount() == 0 && item->parent() != Q_NULLPTR) {
-        QPointer<ScintillaNext> editor = item->parent()->data(0, Qt::UserRole).value<QPointer<ScintillaNext>>();
+        QPointer<ScintillaNext> const editor = item->parent()->data(0, Qt::UserRole).value<QPointer<ScintillaNext>>();
 
         // The editor may no longer exist
         if (editor) {
-            int lineNumber = item->data(1, SearchResultData::LineNumber).toInt();
-            int startPositionFromBeginning = item->data(1, SearchResultData::LinePosStart).toInt();
-            int endPositionFromBeginning = item->data(1, SearchResultData::LinePosEnd).toInt();
+            int const lineNumber = item->data(1, SearchResultData::LineNumber).toInt();
+            int const startPositionFromBeginning = item->data(1, SearchResultData::LinePosStart).toInt();
+            int const endPositionFromBeginning = item->data(1, SearchResultData::LinePosEnd).toInt();
 
             emit searchResultActivated(editor, lineNumber, startPositionFromBeginning, endPositionFromBeginning);
         }
@@ -208,8 +208,9 @@ void SearchResultsDock::updateSearchStatus() {
                                   .arg(totalHitCount)
                                   .arg(currentFileCount));
 
-    if (currentFile)
+    if (currentFile) {
         currentFile->setText(0, QStringLiteral("%1 (%L2 hits)").arg(currentFilePath).arg(totalFileHitCount));
+    }
 }
 
 void SearchResultsDock::copyAllSearchResultsToClipboard() {

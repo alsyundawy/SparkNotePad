@@ -42,13 +42,26 @@ public:
     }
 
 private:
+    static constexpr int kMaxParseDepth = 64;
+
+    struct DepthGuard {
+        int &depth;
+        explicit DepthGuard(int &d) : depth(d) {
+            if (++depth > kMaxParseDepth) {
+                throw QStringLiteral("Expression nesting limit exceeded (max depth 64)");
+            }
+        }
+        ~DepthGuard() { --depth; }
+    };
+
     void skipWhitespace() {
         while (m_pos < m_len && m_text[m_pos].isSpace()) {
             m_pos++;
         }
     }
 
-    double parseExpression() {
+    double parseExpression() {  // NOLINT(misc-no-recursion)
+        DepthGuard const guard(m_depth);
         double val = parseTerm();
         while (true) {
             skipWhitespace();
@@ -65,7 +78,8 @@ private:
         return val;
     }
 
-    double parseTerm() {
+    double parseTerm() {  // NOLINT(misc-no-recursion)
+        DepthGuard const guard(m_depth);
         double val = parsePower();
         while (true) {
             skipWhitespace();
@@ -93,7 +107,8 @@ private:
         return val;
     }
 
-    double parsePower() {
+    double parsePower() {  // NOLINT(misc-no-recursion)
+        DepthGuard const guard(m_depth);
         double val = parseFactor();
         skipWhitespace();
         if (m_pos < m_len && m_text[m_pos] == '^') {
@@ -104,7 +119,8 @@ private:
         return val;
     }
 
-    double parseFactor() {
+    double parseFactor() {  // NOLINT(misc-no-recursion)
+        DepthGuard const guard(m_depth);
         skipWhitespace();
         if (m_pos < m_len && m_text[m_pos] == '+') {
             m_pos++;
@@ -117,7 +133,8 @@ private:
         return parsePrimary();
     }
 
-    double parseParentheses() {
+    double parseParentheses() {  // NOLINT(misc-no-recursion)
+        DepthGuard const guard(m_depth);
         m_pos++;
         const double val = parseExpression();
         skipWhitespace();
@@ -159,7 +176,8 @@ private:
         return num;
     }
 
-    QList<double> parseArgumentList(const QString &fnName) {
+    QList<double> parseArgumentList(const QString &fnName) {  // NOLINT(misc-no-recursion)
+        DepthGuard const guard(m_depth);
         m_pos++;
         QList<double> args;
         skipWhitespace();
@@ -183,7 +201,8 @@ private:
         return args;
     }
 
-    double parseIdentifier() {
+    double parseIdentifier() {  // NOLINT(misc-no-recursion)
+        DepthGuard const guard(m_depth);
         const qsizetype start = m_pos;
         while (m_pos < m_len && (m_text[m_pos].isLetterOrNumber() || m_text[m_pos] == '_')) {
             m_pos++;
@@ -212,7 +231,8 @@ private:
         throw QStringLiteral("Unknown constant: %1").arg(ident);
     }
 
-    double parsePrimary() {
+    double parsePrimary() {  // NOLINT(misc-no-recursion)
+        DepthGuard const guard(m_depth);
         skipWhitespace();
         if (m_pos >= m_len) {
             throw QStringLiteral("Unexpected end of expression");
@@ -325,6 +345,7 @@ private:
     const QString m_text;
     qsizetype m_pos{0};
     const qsizetype m_len{0};
+    int m_depth{0};
 };
 
 }  // namespace

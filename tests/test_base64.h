@@ -26,8 +26,8 @@ private slots:
     }
 
     void testUrlSafe() {
-        QString sample = "Hello? SparkNotePad / World+Test=";
-        QString enc = Base64Utils::encodeUrlSafe(sample);
+        QString const sample = "Hello? SparkNotePad / World+Test=";
+        QString const enc = Base64Utils::encodeUrlSafe(sample);
         QVERIFY(!enc.contains('+'));
         QVERIFY(!enc.contains('/'));
         QCOMPARE(Base64Utils::decodeUrlSafe(enc), sample);

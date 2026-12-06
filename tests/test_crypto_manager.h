@@ -131,10 +131,10 @@ private slots:
     }
 
     void testPasswordStrengthEvaluator() const {
-        auto weak = CryptoManager::evaluatePasswordStrength("12345");
+        auto const weak = CryptoManager::evaluatePasswordStrength("12345");
         QVERIFY(weak.score < 50);
 
-        auto strong = CryptoManager::evaluatePasswordStrength("S#p@rk!N0teP@d_2026_UltraLongSecret");
+        auto const strong = CryptoManager::evaluatePasswordStrength("S#p@rk!N0teP@d_2026_UltraLongSecret");
         QVERIFY(strong.score >= 70);
     }
 };

@@ -118,4 +118,37 @@ L.styles = {
 		bgColor = rgb(0xFFEEEE),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_ZIG_BUILTIN_FUNCTION"] = 12,
+	["SCE_ZIG_CHARACTER"] = 6,
+	["SCE_ZIG_COMMENTLINE"] = 1,
+	["SCE_ZIG_COMMENTLINEDOC"] = 2,
+	["SCE_ZIG_COMMENTLINETOP"] = 3,
+	["SCE_ZIG_DEFAULT"] = 0,
+	["SCE_ZIG_ESCAPECHAR"] = 9,
+	["SCE_ZIG_FUNCTION"] = 11,
+	["SCE_ZIG_IDENTIFIER"] = 10,
+	["SCE_ZIG_IDENTIFIER_STRING"] = 17,
+	["SCE_ZIG_KW_PRIMARY"] = 13,
+	["SCE_ZIG_KW_SECONDARY"] = 14,
+	["SCE_ZIG_KW_TERTIARY"] = 15,
+	["SCE_ZIG_KW_TYPE"] = 16,
+	["SCE_ZIG_MULTISTRING"] = 8,
+	["SCE_ZIG_NUMBER"] = 4,
+	["SCE_ZIG_OPERATOR"] = 5,
+	["SCE_ZIG_STRING"] = 7,
+	["SCE_ZIG_STRINGEOL"] = 18,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexZig.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

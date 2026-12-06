@@ -33,18 +33,19 @@ void TailOptionsDialog::loadSettings() {
     // Poll interval
     const int currentInterval = mon->pollIntervalMs();
     int intervalIndex = 1;  // default 750
-    if (currentInterval <= 250)
+    if (currentInterval <= 250) {
         intervalIndex = 0;
-    else if (currentInterval <= 500)
+    } else if (currentInterval <= 500) {
         intervalIndex = 1;
-    else if (currentInterval <= 750)
+    } else if (currentInterval <= 750) {
         intervalIndex = 2;
-    else if (currentInterval <= 1000)
+    } else if (currentInterval <= 1000) {
         intervalIndex = 3;
-    else if (currentInterval <= 2000)
+    } else if (currentInterval <= 2000) {
         intervalIndex = 4;
-    else
+    } else {
         intervalIndex = 5;
+    }
     ui->comboPollInterval->setCurrentIndex(intervalIndex);
 
     // Read only lock
@@ -59,14 +60,15 @@ void TailOptionsDialog::loadSettings() {
 
     // Max chunk
     const qint64 maxChunk = mon->maxChunkBytes();
-    if (maxChunk <= 1024 * 1024)
+    if (maxChunk <= 1024LL * 1024LL) {
         ui->comboMaxChunk->setCurrentIndex(0);
-    else if (maxChunk <= 5 * 1024 * 1024)
+    } else if (maxChunk <= 5LL * 1024LL * 1024LL) {
         ui->comboMaxChunk->setCurrentIndex(1);
-    else if (maxChunk <= 10 * 1024 * 1024)
+    } else if (maxChunk <= 10LL * 1024LL * 1024LL) {
         ui->comboMaxChunk->setCurrentIndex(2);
-    else
+    } else {
         ui->comboMaxChunk->setCurrentIndex(3);
+    }
 }
 
 void TailOptionsDialog::onApplyClicked() {
@@ -104,22 +106,22 @@ void TailOptionsDialog::onApplyClicked() {
         mon->setAutoScrollToEnd(m_editor, ui->chkAutoScroll->isChecked());
     }
 
-    qint64 maxChunk = 10 * 1024 * 1024;
+    qint64 maxChunk = 10LL * 1024LL * 1024LL;
     switch (ui->comboMaxChunk->currentIndex()) {
         case 0:
-            maxChunk = 1024 * 1024;
+            maxChunk = 1024LL * 1024LL;
             break;
         case 1:
-            maxChunk = 5 * 1024 * 1024;
+            maxChunk = 5LL * 1024LL * 1024LL;
             break;
         case 2:
-            maxChunk = 10 * 1024 * 1024;
+            maxChunk = 10LL * 1024LL * 1024LL;
             break;
         case 3:
-            maxChunk = 25 * 1024 * 1024;
+            maxChunk = 25LL * 1024LL * 1024LL;
             break;
         default:
-            maxChunk = 10 * 1024 * 1024;
+            maxChunk = 10LL * 1024LL * 1024LL;
             break;
     }
     mon->setMaxChunkBytes(maxChunk);

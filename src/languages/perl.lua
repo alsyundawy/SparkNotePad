@@ -125,4 +125,63 @@ L.styles = {
 		fontStyle = 1,
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_PL_ARRAY"] = 13,
+	["SCE_PL_BACKTICKS"] = 20,
+	["SCE_PL_BACKTICKS_VAR"] = 57,
+	["SCE_PL_CHARACTER"] = 7,
+	["SCE_PL_COMMENTLINE"] = 2,
+	["SCE_PL_DATASECTION"] = 21,
+	["SCE_PL_DEFAULT"] = 0,
+	["SCE_PL_ERROR"] = 1,
+	["SCE_PL_FORMAT"] = 42,
+	["SCE_PL_FORMAT_IDENT"] = 41,
+	["SCE_PL_HASH"] = 14,
+	["SCE_PL_HERE_DELIM"] = 22,
+	["SCE_PL_HERE_Q"] = 23,
+	["SCE_PL_HERE_QQ"] = 24,
+	["SCE_PL_HERE_QQ_VAR"] = 61,
+	["SCE_PL_HERE_QX"] = 25,
+	["SCE_PL_HERE_QX_VAR"] = 62,
+	["SCE_PL_IDENTIFIER"] = 11,
+	["SCE_PL_LONGQUOTE"] = 19,
+	["SCE_PL_NUMBER"] = 4,
+	["SCE_PL_OPERATOR"] = 10,
+	["SCE_PL_POD"] = 3,
+	["SCE_PL_POD_VERB"] = 31,
+	["SCE_PL_PREPROCESSOR"] = 9,
+	["SCE_PL_PUNCTUATION"] = 8,
+	["SCE_PL_REGEX"] = 17,
+	["SCE_PL_REGEX_VAR"] = 54,
+	["SCE_PL_REGSUBST"] = 18,
+	["SCE_PL_REGSUBST_VAR"] = 55,
+	["SCE_PL_SCALAR"] = 12,
+	["SCE_PL_STRING"] = 6,
+	["SCE_PL_STRING_Q"] = 26,
+	["SCE_PL_STRING_QQ"] = 27,
+	["SCE_PL_STRING_QQ_VAR"] = 64,
+	["SCE_PL_STRING_QR"] = 29,
+	["SCE_PL_STRING_QR_VAR"] = 66,
+	["SCE_PL_STRING_QW"] = 30,
+	["SCE_PL_STRING_QX"] = 28,
+	["SCE_PL_STRING_QX_VAR"] = 65,
+	["SCE_PL_STRING_VAR"] = 43,
+	["SCE_PL_SUB_PROTOTYPE"] = 40,
+	["SCE_PL_SYMBOLTABLE"] = 15,
+	["SCE_PL_VARIABLE_INDEXER"] = 16,
+	["SCE_PL_WORD"] = 5,
+	["SCE_PL_XLAT"] = 44,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexPerl.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

@@ -42,4 +42,19 @@ L.styles = {
     },
 }
 
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = true
+L.noKeywordsReason = "Plain text uses null lexer (0 wordListSets)."
+L.styleMap = {
+	["SCE_STYLE_DEFAULT"] = 0,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexNull.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

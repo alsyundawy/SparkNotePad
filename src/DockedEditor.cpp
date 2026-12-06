@@ -38,14 +38,16 @@
 #include <QLocale>
 #include <QUuid>
 
-static QString buildEnrichedToolTip(const ScintillaNext *editor) {
-    if (!editor)
+namespace {
+QString buildEnrichedToolTip(const ScintillaNext *editor) {
+    if (!editor) {
         return QString();
+    }
 
     QStringList parts;
     const bool isFile = editor->isFile();
     const bool isSaved = editor->isSavedToDisk();
-    const QString name = editor->getName();
+    const QString &name = editor->getName();
 
     parts << QStringLiteral("<b>%1</b> %2")
                  .arg(name.toHtmlEscaped(),
@@ -54,7 +56,7 @@ static QString buildEnrichedToolTip(const ScintillaNext *editor) {
     if (isFile) {
         const QString path = editor->getFilePath();
         parts << QStringLiteral("<b>Path:</b> %1").arg(path.toHtmlEscaped());
-        QFileInfo fi(path);
+        QFileInfo const fi(path);
         if (fi.exists()) {
             parts << QStringLiteral("<b>Size:</b> %1").arg(QLocale().formattedDataSize(fi.size()));
             parts << QStringLiteral("<b>Modified:</b> %1")
@@ -70,6 +72,7 @@ static QString buildEnrichedToolTip(const ScintillaNext *editor) {
 
     return parts.join(QStringLiteral("<br>"));
 }
+}  // namespace
 
 class DockedEditorComponentsFactory : public ads::CDockComponentsFactory {
 public:
@@ -177,6 +180,7 @@ QVector<ScintillaNext *> DockedEditor::editors() const {
     return editors;
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void DockedEditor::switchToEditor(const ScintillaNext *editor) const {
     if (!editor) {
         return;
@@ -329,12 +333,13 @@ void DockedEditor::addEditor(ScintillaNext *editor) {
     emit editorAdded(editor);
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void DockedEditor::setEditorTabColor(ScintillaNext *editor, const QColor &color) {
     if (!editor) {
         return;
     }
     editor->setQtProperty("tabColor", color);
-    auto *dockWidget = qobject_cast<ads::CDockWidget *>(editor->parentWidget());
+    auto const *dockWidget = qobject_cast<ads::CDockWidget *>(editor->parentWidget());
     if (!dockWidget || !dockWidget->tabWidget()) {
         return;
     }
@@ -346,14 +351,10 @@ void DockedEditor::setEditorTabColor(ScintillaNext *editor, const QColor &color)
 
     const bool isDark = ThemeManager::instance()->isDarkActive();
     const ThemePalette *pal = ThemeManager::instance()->currentPalette();
-    const QString cardBg =
-        pal ? QString::fromLatin1(pal->card) : (isDark ? QStringLiteral("#282c34") : QStringLiteral("#ffffff"));
-    const QString borderCol =
-        pal ? QString::fromLatin1(pal->border) : (isDark ? QStringLiteral("#3e4451") : QStringLiteral("#d0d7de"));
-    const QString textPri =
-        pal ? QString::fromLatin1(pal->txtPri) : (isDark ? QStringLiteral("#e6edf3") : QStringLiteral("#24292f"));
-    const QString textSec =
-        pal ? QString::fromLatin1(pal->txtSec) : (isDark ? QStringLiteral("#8b949e") : QStringLiteral("#57606a"));
+    const QString cardBg = ThemeManager::resolveColor(pal, &ThemePalette::card, isDark, "#282c34", "#ffffff");
+    const QString borderCol = ThemeManager::resolveColor(pal, &ThemePalette::border, isDark, "#3e4451", "#d0d7de");
+    const QString textPri = ThemeManager::resolveColor(pal, &ThemePalette::txtPri, isDark, "#e6edf3", "#24292f");
+    const QString textSec = ThemeManager::resolveColor(pal, &ThemePalette::txtSec, isDark, "#8b949e", "#57606a");
     const QString colorHex = color.name(QColor::HexRgb);
     const int r = color.red();
     const int g = color.green();
@@ -441,6 +442,7 @@ void DockedEditor::setEditorTabColor(ScintillaNext *editor, const QColor &color)
     dockWidget->tabWidget()->setStyleSheet(style);
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 QColor DockedEditor::editorTabColor(const ScintillaNext *editor) const {
     if (!editor) {
         return QColor();
@@ -459,6 +461,7 @@ void DockedEditor::refreshAllEditorTabColors() {
     }
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void DockedEditor::editorRenamed(const ScintillaNext *editor) const {
     Q_ASSERT(editor != Q_NULLPTR);
 

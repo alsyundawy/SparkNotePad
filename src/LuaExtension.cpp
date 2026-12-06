@@ -40,19 +40,20 @@ IFaceTableMixer ifacemixer;
 
 // From lua.c
 #define EOFMARK "<eof>"
-#define marklen (sizeof(EOFMARK) / sizeof(char) - 1)
+constexpr size_t marklen = sizeof(EOFMARK) - 1;
 
-#if !defined(LUA_QL)
+#ifndef LUA_QL
 #define LUA_QL(x) "'" x "'"
 #endif
 
-static bool call_function(lua_State *L, int nargs, bool ignoreFunctionReturnValue);
+namespace {
+bool call_function(lua_State *L, int nargs, bool ignoreFunctionReturnValue);
 
 // Helper function from SciTE
-[[maybe_unused]] static int Substitute(std::string &s, const std::string &sFind, const std::string &sReplace) {
+[[maybe_unused]] int Substitute(std::string &s, const std::string &sFind, const std::string &sReplace) {
     int c = 0;
-    size_t lenFind = sFind.size();
-    size_t lenReplace = sReplace.size();
+    size_t const lenFind = sFind.size();
+    size_t const lenReplace = sReplace.size();
     size_t posFound = s.find(sFind);
     while (posFound != std::string::npos) {
         s.replace(posFound, lenFind, sReplace);
@@ -63,7 +64,7 @@ static bool call_function(lua_State *L, int nargs, bool ignoreFunctionReturnValu
 }
 
 // Helper function from SciTE
-[[maybe_unused]] static bool Exists(const char *fileName) {
+[[maybe_unused]] bool Exists(const char *fileName) {
     bool ret = false;
     if (fileName && fileName[0]) {
         FILE *fp = fopen(fileName, "rb");
@@ -88,10 +89,10 @@ static bool call_function(lua_State *L, int nargs, bool ignoreFunctionReturnValu
 // the normal SciTE convention.  There is some grey area of course,
 // and for these I just make a judgement call
 
-static ScintillaEdit *editor;
-static lua_State *luaState = 0;
-static bool luaDisabled = false;
-static bool tracebackEnabled = true;
+ScintillaEdit *editor;
+lua_State *luaState = nullptr;
+bool luaDisabled = false;
+bool tracebackEnabled = true;
 
 typedef int NppExtensionAPIPane;
 void hostTrace(const char *s) {
@@ -102,9 +103,9 @@ void hostTraceError(const char *s) {
 }
 
 // Forward declarations
-static NppExtensionAPIPane check_pane_object(lua_State *L, int index);
-static void push_pane_object(lua_State *L, NppExtensionAPIPane p);
-static int iface_function_helper(lua_State *L, const IFaceFunction &func);
+NppExtensionAPIPane check_pane_object(lua_State *L, int index);
+void push_pane_object(lua_State *L, NppExtensionAPIPane p);
+int iface_function_helper(lua_State *L, const IFaceFunction &func);
 
 inline void raise_error(lua_State *L, const char *errMsg = nullptr) {
     luaL_where(L, 1);
@@ -117,28 +118,20 @@ inline void raise_error(lua_State *L, const char *errMsg = nullptr) {
     lua_error(L);
 }
 
-inline void raise_ferror(lua_State *L, const char *fmt, ...) {
-    va_list args;
-    va_start(args, fmt);
-    lua_pushvfstring(L, fmt, args);
-    va_end(args);
-    raise_error(L);
-}
-
 inline int absolute_index(lua_State *L, int index) {
     return ((index < 0) && (index != LUA_REGISTRYINDEX)) ? (lua_gettop(L) + index + 1) : index;
 }
 
-[[maybe_unused]] static int cf_npp_send(lua_State *L) {
+[[maybe_unused]] int cf_npp_send(lua_State *L) {
     // This is reinstated as a replacement for the old <pane>:send, which was removed
     // due to safety concerns.  Is now exposed as npp.SendEditor / npp.SendOutput.
     // It is rewritten to be typesafe, checking the arguments against the metadata in
     // IFaceTable in the same way that the object interface does.
 
     IFaceFunction propfunc;
-    int paneIndex = lua_upvalueindex(1);
+    int const paneIndex = lua_upvalueindex(1);
     check_pane_object(L, paneIndex);
-    int message = (int)luaL_checkinteger(L, 1);
+    int const message = (int)luaL_checkinteger(L, 1);
 
     lua_pushvalue(L, paneIndex);
     lua_replace(L, 1);
@@ -148,57 +141,43 @@ inline int absolute_index(lua_State *L, int index) {
 
     if (func == nullptr) {
         propfunc = SciIFaceTable.GetPropertyFuncByMessage(message);
-        if (propfunc.value != -1)
+        if (propfunc.value != -1) {
             func = &propfunc;
+        }
     }
 
     if (func != nullptr) {
         if (IFaceFunctionIsScriptable(*func)) {
             return iface_function_helper(L, *func);
-        } else {
-            raise_error(L, "Cannot call send for this function: not scriptable.");
-            return 0;
         }
-    } else {
-        raise_error(L, "Message number does not match any published Scintilla / Notepad++ function or property");
+        raise_error(L, "Cannot call send for this function: not scriptable.");
         return 0;
     }
+    raise_error(L, "Message number does not match any published Scintilla / Notepad++ function or property");
+    return 0;
 }
 
-[[maybe_unused]] static int cf_npp_constname(lua_State *L) {
+[[maybe_unused]] int cf_npp_constname(lua_State *L) {
     char constName[100] = "";
     const char *hint = nullptr;
-    int message = (int)luaL_checkinteger(L, 1);
+    int const message = (int)luaL_checkinteger(L, 1);
 
     hint = luaL_optstring(L, 2, nullptr);
 
     if (ifacemixer.GetConstantName(message, constName, 100, hint) > 0) {
         lua_pushstring(L, constName);
         return 1;
-    } else {
-        raise_error(L, "Argument does not match any Scintilla / Notepad++ constant");
-        return 0;
     }
+    raise_error(L, "Argument does not match any Scintilla / Notepad++ constant");
+    return 0;
 }
 
-void stackdump(lua_State *l) {
-    int i;
-    int top = lua_gettop(l);
-
-    for (i = 1; i <= top; i++) { /* repeat for each level */
-        int t = lua_type(l, i);
-        hostTrace(lua_typename(l, t));
-        hostTrace("  "); /* put a separator */
-    }
-    hostTrace("\n"); /* end the listing */
-}
-
-static NppExtensionAPIPane check_pane_object(lua_State *L, int index) {
+NppExtensionAPIPane check_pane_object(lua_State *L, int index) {
     const NppExtensionAPIPane *pPane = static_cast<const NppExtensionAPIPane *>(luaL_testudata(L, index, "Nn_MT_Pane"));
 
     if ((!pPane) && lua_istable(L, index)) {
         // so that nested objects have a convenient way to do a back reference
-        int absIndex = absolute_index(L, index);
+        int const absIndex = absolute_index(L, index);
         lua_pushliteral(L, "pane");
         lua_gettable(L, absIndex);
         pPane = static_cast<const NppExtensionAPIPane *>(luaL_testudata(L, -1, "Nn_MT_Pane"));
@@ -217,25 +196,27 @@ static NppExtensionAPIPane check_pane_object(lua_State *L, int index) {
         return *pPane;
     }
 
-    if (index == 1)
+    if (index == 1) {
         lua_pushliteral(L, "Self object is missing in pane method or property access.");
-    else if (index == lua_upvalueindex(1))
+    } else if (index == lua_upvalueindex(1)) {
         lua_pushliteral(L, "Internal error: pane object expected in closure.");
-    else
+    } else {
         lua_pushliteral(L, "Pane object expected.");
+    }
 
     raise_error(L);
     return 0;  // this line never reached
 }
 
-static int cf_global_print(lua_State *L) {
-    int nargs = lua_gettop(L);
+int cf_global_print(lua_State *L) {
+    int const nargs = lua_gettop(L);
 
     lua_getglobal(L, "tostring");
 
     for (int i = 1; i <= nargs; ++i) {
-        if (i > 1)
+        if (i > 1) {
             hostTrace("\t");
+        }
 
         const char *argStr = lua_tostring(L, i);
         if (argStr) {
@@ -258,7 +239,7 @@ static int cf_global_print(lua_State *L) {
     return 0;
 }
 
-[[maybe_unused]] static bool call_function(lua_State *L, int nargs, bool ignoreFunctionReturnValue = false) {
+[[maybe_unused]] bool call_function(lua_State *L, int nargs, bool ignoreFunctionReturnValue = false) {
     bool handled = false;
     if (L) {
         int traceback = 0;
@@ -274,7 +255,7 @@ static int cf_global_print(lua_State *L) {
             }
         }
 
-        int result = lua_pcall(L, nargs, ignoreFunctionReturnValue ? 0 : 1, traceback);
+        int const result = lua_pcall(L, nargs, ignoreFunctionReturnValue ? 0 : 1, traceback);
 
         if (traceback) {
             lua_remove(L, traceback);
@@ -310,8 +291,8 @@ struct ScintillaFailure {
     explicit ScintillaFailure(sptr_t status_) : status(status_) {}
 };
 
-static int iface_function_helper(lua_State *L, const IFaceFunction &func) {
-    NppExtensionAPIPane p = check_pane_object(L, 1);
+int iface_function_helper(lua_State *L, const IFaceFunction &func) {
+    NppExtensionAPIPane const p = check_pane_object(L, 1);
     Q_UNUSED(p)
 
     int arg = 2;
@@ -346,8 +327,9 @@ static int iface_function_helper(lua_State *L, const IFaceFunction &func) {
                 const char *s = lua_tostring(L, arg++);
                 params[i] = reinterpret_cast<sptr_t>(s ? s : "");
             } else if (func.paramType[i] == iface_keymod) {
-                int keycode = static_cast<int>(luaL_checkinteger(L, arg++)) & 0xFFFF;
-                int modifiers = static_cast<int>(luaL_checkinteger(L, arg++)) & (SCMOD_SHIFT | SCMOD_CTRL | SCMOD_ALT);
+                int const keycode = static_cast<int>(luaL_checkinteger(L, arg++)) & 0xFFFF;
+                int const modifiers =
+                    static_cast<int>(luaL_checkinteger(L, arg++)) & (SCMOD_SHIFT | SCMOD_CTRL | SCMOD_ALT);
                 params[i] = keycode | (modifiers << 16);
             } else if (func.paramType[i] == iface_bool) {
                 params[i] = lua_toboolean(L, arg++);
@@ -422,12 +404,12 @@ struct IFacePropertyBinding {
     const IFaceProperty *prop;
 };
 
-static int cf_ifaceprop_metatable_index(lua_State *L) {
+int cf_ifaceprop_metatable_index(lua_State *L) {
     // if there is a getter, __index calls it
     // otherwise, __index raises "property 'name' is write-only".
     const IFacePropertyBinding *ipb =
         static_cast<const IFacePropertyBinding *>(luaL_testudata(L, 1, "Nn_MT_IFacePropertyBinding"));
-    if (!(ipb && IFacePropertyIsScriptable(*(ipb->prop)))) {
+    if (!ipb || !IFacePropertyIsScriptable(*ipb->prop)) {
         raise_error(L, "Internal error: property binding is improperly set up");
         return 0;
     }
@@ -435,7 +417,7 @@ static int cf_ifaceprop_metatable_index(lua_State *L) {
         raise_error(L, "Attempt to read a write-only indexed property");
         return 0;
     }
-    IFaceFunction func = ipb->prop->GetterFunction();
+    IFaceFunction const func = ipb->prop->GetterFunction();
 
     // rewrite the stack to match what the function expects.  put pane at index 1; param is already at index 2.
     push_pane_object(L, ipb->pane);
@@ -444,10 +426,10 @@ static int cf_ifaceprop_metatable_index(lua_State *L) {
     return iface_function_helper(L, func);
 }
 
-static int cf_ifaceprop_metatable_newindex(lua_State *L) {
+int cf_ifaceprop_metatable_newindex(lua_State *L) {
     const IFacePropertyBinding *ipb =
         static_cast<const IFacePropertyBinding *>(luaL_testudata(L, 1, "Nn_MT_IFacePropertyBinding"));
-    if (!(ipb && IFacePropertyIsScriptable(*(ipb->prop)))) {
+    if (!ipb || !IFacePropertyIsScriptable(*ipb->prop)) {
         raise_error(L, "Internal error: property binding is improperly set up");
         return 0;
     }
@@ -455,7 +437,7 @@ static int cf_ifaceprop_metatable_newindex(lua_State *L) {
         raise_error(L, "Attempt to write a read-only indexed property");
         return 0;
     }
-    IFaceFunction func = ipb->prop->SetterFunction();
+    IFaceFunction const func = ipb->prop->SetterFunction();
 
     // rewrite the stack to match what the function expects.
     // pane at index 1; param at index 2, value at index 3
@@ -465,39 +447,37 @@ static int cf_ifaceprop_metatable_newindex(lua_State *L) {
     return iface_function_helper(L, func);
 }
 
-static int cf_pane_iface_function(lua_State *L) {
-    int funcidx = lua_upvalueindex(1);
+int cf_pane_iface_function(lua_State *L) {
+    int const funcidx = lua_upvalueindex(1);
     const auto *func = static_cast<const IFaceFunction *>(lua_touserdata(L, funcidx));
     if (func) {
         return iface_function_helper(L, *func);
-    } else {
-        raise_error(L, "Internal error - bad upvalue in iface function closure");
-        return 0;
     }
+    raise_error(L, "Internal error - bad upvalue in iface function closure");
+    return 0;
 }
 
-static int push_iface_function(lua_State *L, const char *name, const IFaceTableInterface *iface) {
-    auto func = iface->FindFunction(name);
-    if (func != nullptr) {
-        if (IFaceFunctionIsScriptable(*func)) {
-            lua_pushlightuserdata(L, const_cast<void *>(static_cast<const void *>(func)));
-            lua_pushcclosure(L, cf_pane_iface_function, 1);
+int push_iface_function(lua_State *L, const char *name, const IFaceTableInterface *iface) {
+    const auto *func = iface->FindFunction(name);
+    if (func != nullptr && IFaceFunctionIsScriptable(*func)) {
+        lua_pushlightuserdata(L, const_cast<void *>(static_cast<const void *>(func)));
+        lua_pushcclosure(L, cf_pane_iface_function, 1);
 
-            // Since Lua experts say it is inefficient to create closures / cfunctions
-            // in an inner loop, I tried caching the closures in the metatable, and looking
-            // for them there first.  However, it made very little difference and did not
-            // seem worth the added complexity. - WBD
+        // Since Lua experts say it is inefficient to create closures / cfunctions
+        // in an inner loop, I tried caching the closures in the metatable, and looking
+        // for them there first.  However, it made very little difference and did not
+        // seem worth the added complexity. - WBD
 
-            return 1;
-        }
+        return 1;
     }
+
     return -1;  // signal to try next pane index handler
 }
 
-static int push_iface_propval(lua_State *L, const char *name, const IFaceTableInterface *iface) {
+int push_iface_propval(lua_State *L, const char *name, const IFaceTableInterface *iface) {
     // this function doesn't raise errors, but returns 0 if the function is not handled.
 
-    auto prop = iface->FindProperty(name);
+    const auto *prop = iface->FindProperty(name);
     if (prop != nullptr) {
         if (!IFacePropertyIsScriptable(*prop)) {
             raise_error(L, "Error: iface property is not scriptable.");
@@ -512,18 +492,17 @@ static int push_iface_propval(lua_State *L, const char *name, const IFaceTableIn
         } else if (prop->paramType == iface_bool) {
             // The bool getter is untested since there are none in the iface.
             // However, the following is suggested as a reference protocol.
-            NppExtensionAPIPane p = check_pane_object(L, 1);
+            NppExtensionAPIPane const p = check_pane_object(L, 1);
             Q_UNUSED(p)
 
             if (prop->getter) {
                 if (editor->send(prop->getter, 1, 0)) {
                     lua_pushnil(L);
                     return 1;
-                } else {
-                    lua_settop(L, 1);
-                    lua_pushboolean(L, 0);
-                    return iface_function_helper(L, prop->GetterFunction());
                 }
+                lua_settop(L, 1);
+                lua_pushboolean(L, 0);
+                return iface_function_helper(L, prop->GetterFunction());
             }
         } else {
             // Indexed property.  These return an object with the following behavior:
@@ -547,35 +526,37 @@ static int push_iface_propval(lua_State *L, const char *name, const IFaceTableIn
                 }
                 lua_setmetatable(L, -2);
                 return 1;
-            } else {
-                raise_error(L, "Internal error: failed to allocate userdata for indexed property");
-                return -1;
             }
+            raise_error(L, "Internal error: failed to allocate userdata for indexed property");
+            return -1;
         }
     }
 
     return -1;  // signal to try next pane index handler
 }
 
-static int cf_pane_metatable_index(lua_State *L) {
+int cf_pane_metatable_index(lua_State *L) {
     const IFaceTableInterface *iface = static_cast<const IFaceTableInterface *>(lua_touserdata(L, lua_upvalueindex(1)));
     if (lua_isstring(L, 2)) {
         const char *name = lua_tostring(L, 2);
 
         // these return the number of values pushed (possibly 0), or -1 if no match
         int results = push_iface_function(L, name, iface);
-        if (results < 0)
+        if (results < 0) {
             results = push_iface_propval(L, name, iface);
+        }
 
         if (results >= 0) {
             return results;
-        } else if (name[0] != '_') {
+        }
+        if (name[0] != '_') {
             lua_getmetatable(L, 1);
             if (lua_istable(L, -1)) {
                 lua_pushvalue(L, 2);
                 lua_gettable(L, -2);
-                if (!lua_isnil(L, -1))
+                if (!lua_isnil(L, -1)) {
                     return 1;
+                }
             }
         }
     }
@@ -584,34 +565,31 @@ static int cf_pane_metatable_index(lua_State *L) {
     return 0;
 }
 
-static int cf_pane_metatable_newindex(lua_State *L) {
+int cf_pane_metatable_newindex(lua_State *L) {
     const IFaceTableInterface *iface = static_cast<const IFaceTableInterface *>(lua_touserdata(L, lua_upvalueindex(1)));
     if (lua_isstring(L, 2)) {
-        auto prop = iface->FindProperty(lua_tostring(L, 2));
-        if (prop != nullptr) {
-            if (IFacePropertyIsScriptable(*prop)) {
-                if (prop->setter) {
-                    // stack needs to be rearranged to look like an iface function call
-                    lua_remove(L, 2);
-                    if (prop->paramType == iface_void) {
-                        return iface_function_helper(L, prop->SetterFunction());
-                    } else if ((prop->paramType == iface_bool)) {
-                        if (!lua_isnil(L, 3)) {
-                            lua_pushboolean(L, 1);
-                            lua_insert(L, 2);
-                        } else {
-                            // the nil will do as a false value.
-                            // just push an arbitrary numeric value that Scintilla will ignore
-                            lua_pushinteger(L, 0);
-                        }
-                        return iface_function_helper(L, prop->SetterFunction());
-
-                    } else {
-                        raise_error(L, "Error - (pane object) cannot assign directly to indexed property");
-                    }
-                } else {
-                    raise_error(L, "Error - (pane object) cannot assign to a read-only property");
+        const auto *prop = iface->FindProperty(lua_tostring(L, 2));
+        if (prop != nullptr && IFacePropertyIsScriptable(*prop)) {
+            if (prop->setter) {
+                // stack needs to be rearranged to look like an iface function call
+                lua_remove(L, 2);
+                if (prop->paramType == iface_void) {
+                    return iface_function_helper(L, prop->SetterFunction());
                 }
+                if (prop->paramType == iface_bool) {
+                    if (!lua_isnil(L, 3)) {
+                        lua_pushboolean(L, 1);
+                        lua_insert(L, 2);
+                    } else {
+                        // the nil will do as a false value.
+                        // just push an arbitrary numeric value that Scintilla will ignore
+                        lua_pushinteger(L, 0);
+                    }
+                    return iface_function_helper(L, prop->SetterFunction());
+                }
+                raise_error(L, "Error - (pane object) cannot assign directly to indexed property");
+            } else {
+                raise_error(L, "Error - (pane object) cannot assign to a read-only property");
             }
         }
     }
@@ -636,7 +614,7 @@ void push_pane_object(lua_State *L, NppExtensionAPIPane p) {
     lua_setmetatable(L, -2);
 }
 
-static int cf_global_metatable_index(lua_State *L) {
+int cf_global_metatable_index(lua_State *L) {
     if (lua_isstring(L, 2)) {
         const char *name = lua_tostring(L, 2);
         if ((name[0] < 'A') || (name[0] > 'Z') || ((name[1] >= 'a') && (name[1] <= 'z'))) {
@@ -644,24 +622,23 @@ static int cf_global_metatable_index(lua_State *L) {
             return 0;
         }
 
-        auto con = ifacemixer.FindConstant(name);
+        const auto *con = ifacemixer.FindConstant(name);
         if (con != nullptr) {
             lua_pushinteger(L, con->value);
             return 1;
-        } else {
-            auto func = ifacemixer.FindFunctionByConstantName(name);
-            if (func != nullptr) {
-                lua_pushinteger(L, func->value);
+        }
+        const auto *func = ifacemixer.FindFunctionByConstantName(name);
+        if (func != nullptr) {
+            lua_pushinteger(L, func->value);
 
-                // FindFunctionByConstantName is slow, so cache the result into the
-                // global table.  My tests show this gives an order of magnitude
-                // improvement.
-                lua_pushvalue(L, 2);
-                lua_pushvalue(L, -2);
-                lua_rawset(L, 1);
+            // FindFunctionByConstantName is slow, so cache the result into the
+            // global table.  My tests show this gives an order of magnitude
+            // improvement.
+            lua_pushvalue(L, 2);
+            lua_pushvalue(L, -2);
+            lua_rawset(L, 1);
 
-                return 1;
-            }
+            return 1;
         }
     }
 
@@ -669,7 +646,8 @@ static int cf_global_metatable_index(lua_State *L) {
 }
 
 // cppcheck-suppress constParameterCallback
-static int LuaPanicFunction(lua_State *L) {
+// NOLINTNEXTLINE(misc-const-correctness)
+int LuaPanicFunction(lua_State *L) {
     if (L == luaState) {
         lua_close(luaState);
         luaState = nullptr;
@@ -679,7 +657,7 @@ static int LuaPanicFunction(lua_State *L) {
     return 1;
 }
 
-static bool InitGlobalScope() {
+bool InitGlobalScope() {
     tracebackEnabled = true;
 
     if (!luaDisabled) {
@@ -720,6 +698,7 @@ static bool InitGlobalScope() {
 
     return true;
 }
+}  // namespace
 
 LuaExtension::LuaExtension() {}
 LuaExtension::~LuaExtension() {}
@@ -783,10 +762,11 @@ bool LuaExtension::OnExecute(const char *s) {
             // First try to compile the chunk as a return statement
             const char *retline = lua_pushfstring(luaState, "return %s;", s);
             status = luaL_loadbuffer(luaState, retline, strlen(retline), "=Console");
-            if (status == 0)
+            if (status == 0) {
                 lua_remove(luaState, -2);
-            else
+            } else {
                 lua_pop(luaState, 2);
+            }
 
             if (status == LUA_OK) {
                 // It worked, let's call it
@@ -799,7 +779,7 @@ bool LuaExtension::OnExecute(const char *s) {
                 } else if (status == LUA_ERRSYNTAX) {
                     size_t lmsg;
                     const char *msg = lua_tolstring(luaState, -1, &lmsg);
-                    if (lmsg >= marklen && strcmp(msg + lmsg - marklen, EOFMARK) == 0) {
+                    if (lmsg >= marklen && strcmp(msg + (lmsg - marklen), EOFMARK) == 0) {
                         lua_pop(luaState, 1);
                         isFirstLine = false;
                         chunk = s;
@@ -832,8 +812,9 @@ bool LuaExtension::OnExecute(const char *s) {
             if (lua_gettop(luaState) > 0) { /* any result to print? */
                 lua_getglobal(luaState, "print");
                 lua_insert(luaState, 1);
-                if (lua_pcall(luaState, lua_gettop(luaState) - 1, 0, 0) != 0)
+                if (lua_pcall(luaState, lua_gettop(luaState) - 1, 0, 0) != 0) {
                     hostTraceError("error calling 'print'");
+                }
             }
             // else everything finished fine but had no return value
         } else {

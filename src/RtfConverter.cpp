@@ -17,11 +17,12 @@
 #include <QTextStream>
 #include <QVector>
 
-static inline QColor ScintillaColorToQColor(int color) {
+namespace {
+inline QColor ScintillaColorToQColor(int color) {
     return QColor::fromRgb(color & 0xFF, (color >> 8) & 0xFF, (color >> 16) & 0xFF);
 }
 
-static void AddCharToRtf(QTextStream &stream, uint ucs4) {
+void AddCharToRtf(QTextStream &stream, uint ucs4) {
     if (ucs4 == '\\') {
         stream << "\\\\";
     } else if (ucs4 == '{') {
@@ -50,6 +51,7 @@ static void AddCharToRtf(QTextStream &stream, uint ucs4) {
         stream << "\\u" << val_h << "?\\u" << val_l << '?';
     }
 }
+}  // namespace
 
 void RtfConverter::convertRange(QTextStream &stream, int start, int end) {
     if (!editor || start >= end) {
@@ -67,16 +69,17 @@ void RtfConverter::convertRange(QTextStream &stream, int start, int end) {
     bool prevItalic = false;
     bool prevUnderline = false;
 
-    int pos = start;
+    sptr_t pos = start;
     while (pos < end) {
-        const int style = editor->styleAt(pos);
+        const int style = static_cast<int>(editor->styleAt(pos));
 
         if (style != prevStyle) {
-            const QColor foreColor = ScintillaColorToQColor(editor->styleFore(style));
+            const QColor foreColor = ScintillaColorToQColor(static_cast<int>(editor->styleFore(style)));
             if (!styleColors.contains(foreColor)) {
                 styleColors.append(foreColor);
             }
-            const int colorIndex = styleColors.indexOf(foreColor) + 1;  // 1-based index in RTF colortbl
+            const int colorIndex =
+                static_cast<int>(styleColors.indexOf(foreColor)) + 1;  // 1-based index in RTF colortbl
 
             // Font weight (bold)
             const bool bold = editor->styleBold(style);
@@ -105,10 +108,10 @@ void RtfConverter::convertRange(QTextStream &stream, int start, int end) {
             prevStyle = style;
         }
 
-        const int nextPos = editor->positionRelative(pos, 1);
-        const int charLen = (nextPos > pos) ? (nextPos - pos) : 1;
+        const sptr_t nextPos = editor->positionRelative(pos, 1);
+        const sptr_t charLen = (nextPos > pos) ? (nextPos - pos) : 1;
 
-        const QByteArray bytes = editor->get_text_range(pos, pos + charLen);
+        const QByteArray bytes = editor->get_text_range(static_cast<int>(pos), static_cast<int>(pos + charLen));
         const QString utfText = QString::fromUtf8(bytes);
         for (const QChar &qc : utfText) {
             AddCharToRtf(rtf_stream, qc.unicode());
@@ -118,19 +121,22 @@ void RtfConverter::convertRange(QTextStream &stream, int start, int end) {
     }
 
     // Reset styles at the end
-    if (prevBold)
+    if (prevBold) {
         rtf_stream << "\\b0 ";
-    if (prevItalic)
+    }
+    if (prevItalic) {
         rtf_stream << "\\i0 ";
-    if (prevUnderline)
+    }
+    if (prevUnderline) {
         rtf_stream << "\\ulnone ";
+    }
 
     rtf_stream.flush();
 
     // Determine font name
     QString fontName = editor->styleFont(STYLE_DEFAULT);
     if (fontName.isEmpty()) {
-#if defined(Q_OS_MACOS)
+#ifdef Q_OS_MACOS
         fontName = QStringLiteral("Menlo");
 #elif defined(Q_OS_WIN)
         fontName = QStringLiteral("Consolas");
@@ -139,7 +145,7 @@ void RtfConverter::convertRange(QTextStream &stream, int start, int end) {
 #endif
     }
 
-    const int fontSizePt = editor->styleSize(STYLE_DEFAULT);
+    const int fontSizePt = static_cast<int>(editor->styleSize(STYLE_DEFAULT));
     const int fontSizeHalfPt = (fontSizePt > 0 ? fontSizePt : 10) * 2;
 
     // Header & font table

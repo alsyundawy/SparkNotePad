@@ -12,10 +12,10 @@
  */
 
 #include "CaseConverter.h"
-#if !defined(UNIT_TESTING)
+#ifndef UNIT_TESTING
 #include "ScintillaNext.h"
 #endif
-#if !defined(UNIT_TESTING)
+#ifndef UNIT_TESTING
 #include "UndoAction.h"
 #endif
 
@@ -114,7 +114,7 @@ QString CaseConverter::convertText(const QString &text, CaseType caseType) {
     return text;
 }
 
-#if !defined(UNIT_TESTING)
+#ifndef UNIT_TESTING
 CaseConverter::ConvertResult CaseConverter::convertEditor(ScintillaNext *editor, CaseType caseType) {
     ConvertResult res;
     if (!editor) {
@@ -138,10 +138,10 @@ CaseConverter::ConvertResult CaseConverter::convertEditor(ScintillaNext *editor,
     const sptr_t numSelections = editor->selections();
 
     for (sptr_t i = 0; i < numSelections; ++i) {
-        sptr_t start = editor->selectionNStart(i);
-        sptr_t end = editor->selectionNEnd(i);
-        sptr_t caret = editor->selectionNCaret(i);
-        sptr_t anchor = editor->selectionNAnchor(i);
+        sptr_t const start = editor->selectionNStart(i);
+        sptr_t const end = editor->selectionNEnd(i);
+        sptr_t const caret = editor->selectionNCaret(i);
+        sptr_t const anchor = editor->selectionNAnchor(i);
         if (end > start) {
             ranges.push_back({static_cast<int>(i), start, end, caret >= anchor});
         }
@@ -150,9 +150,9 @@ CaseConverter::ConvertResult CaseConverter::convertEditor(ScintillaNext *editor,
     bool wasWordExpanded = false;
     if (ranges.empty()) {
         // No explicit selection; expand to word under caret
-        sptr_t pos = editor->currentPos();
-        sptr_t wStart = editor->wordStartPosition(pos, true);
-        sptr_t wEnd = editor->wordEndPosition(pos, true);
+        sptr_t const pos = editor->currentPos();
+        sptr_t const wStart = editor->wordStartPosition(pos, true);
+        sptr_t const wEnd = editor->wordEndPosition(pos, true);
         if (wEnd > wStart) {
             ranges.push_back({0, wStart, wEnd, true});
             wasWordExpanded = true;
@@ -181,20 +181,20 @@ CaseConverter::ConvertResult CaseConverter::convertEditor(ScintillaNext *editor,
     const UndoAction ua(editor);
 
     for (const auto &r : ranges) {
-        sptr_t len = r.end - r.start;
+        sptr_t const len = r.end - r.start;
         QByteArray originalBytes(len + 1, '\0');
-        editor->getRange(r.start, r.end, originalBytes.data());
+        editor->getRange(static_cast<int>(r.start), static_cast<int>(r.end), originalBytes.data());
         originalBytes.resize(len);
 
-        QString originalStr = QString::fromUtf8(originalBytes);
-        QString convertedStr = convertText(originalStr, caseType);
+        QString const originalStr = QString::fromUtf8(originalBytes);
+        QString const convertedStr = convertText(originalStr, caseType);
 
         if (convertedStr != originalStr) {
-            QByteArray newBytes = convertedStr.toUtf8();
+            QByteArray const newBytes = convertedStr.toUtf8();
             editor->setTargetRange(r.start, r.end);
             editor->replaceTarget(newBytes.length(), newBytes.constData());
 
-            sptr_t newEnd = r.start + static_cast<sptr_t>(newBytes.length());
+            sptr_t const newEnd = r.start + static_cast<sptr_t>(newBytes.length());
             updated.push_back({r.index, r.start, newEnd, r.caretAtEnd});
             res.charactersChanged += static_cast<int>(originalStr.length());
         } else {

@@ -101,4 +101,33 @@ L.styles = {
 		fontStyle = 1,
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_CMAKE_COMMANDS"] = 5,
+	["SCE_CMAKE_COMMENT"] = 1,
+	["SCE_CMAKE_DEFAULT"] = 0,
+	["SCE_CMAKE_FOREACHDEF"] = 10,
+	["SCE_CMAKE_IFDEFINEDEF"] = 11,
+	["SCE_CMAKE_MACRODEF"] = 12,
+	["SCE_CMAKE_NUMBER"] = 14,
+	["SCE_CMAKE_PARAMETERS"] = 6,
+	["SCE_CMAKE_STRINGDQ"] = 2,
+	["SCE_CMAKE_STRINGLQ"] = 3,
+	["SCE_CMAKE_STRINGRQ"] = 4,
+	["SCE_CMAKE_STRINGVAR"] = 13,
+	["SCE_CMAKE_USERDEFINED"] = 8,
+	["SCE_CMAKE_VARIABLE"] = 7,
+	["SCE_CMAKE_WHILEDEF"] = 9,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexCmake.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

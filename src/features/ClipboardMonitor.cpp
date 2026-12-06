@@ -112,18 +112,21 @@ void ClipboardMonitor::clearHistory() {
 }
 
 void ClipboardMonitor::onClipboardDataChanged() {
-    if (!m_isMonitoring)
+    if (!m_isMonitoring) {
         return;
+    }
 
     const QString text = QApplication::clipboard()->text();
-    if (text.isEmpty())
+    if (text.isEmpty()) {
         return;
+    }
 
-    if (text == m_lastCapturedText)
+    if (text == m_lastCapturedText) {
         return;
+    }
     m_lastCapturedText = text;
 
-    bool isInternal = (QApplication::activeWindow() != nullptr);
+    bool const isInternal = (QApplication::activeWindow() != nullptr);
     if (m_ignoreInternalCopy && isInternal) {
         return;
     }
@@ -131,8 +134,8 @@ void ClipboardMonitor::onClipboardDataChanged() {
     CapturedClip clip;
     clip.text = text;
     clip.timestamp = QDateTime::currentDateTime();
-    clip.charCount = text.length();
-    clip.lineCount = text.count(QLatin1Char('\n')) + 1;
+    clip.charCount = static_cast<int>(text.length());
+    clip.lineCount = static_cast<int>(text.count(QLatin1Char('\n'))) + 1;
     clip.internal = isInternal;
 
     m_capturedCount++;
@@ -145,15 +148,16 @@ void ClipboardMonitor::onClipboardDataChanged() {
     emit clipCaptured(clip, m_capturedCount);
 }
 
-void ClipboardMonitor::appendClipToEditor(ScintillaNext *editor, const CapturedClip &clip) {
-    if (!editor)
+void ClipboardMonitor::appendClipToEditor(ScintillaNext *editor, const CapturedClip &clip) const {
+    if (!editor) {
         return;
+    }
 
-    int docLen = editor->length();
+    sptr_t const docLen = editor->length();
     QString toAppend;
 
     if (docLen > 0) {
-        char lastChar = editor->charAt(docLen - 1);
+        char const lastChar = static_cast<char>(editor->charAt(docLen - 1));
         if (lastChar != '\n' && lastChar != '\r') {
             toAppend += QLatin1Char('\n');
         }

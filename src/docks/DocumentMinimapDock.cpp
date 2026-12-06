@@ -71,8 +71,8 @@ void DocumentMinimapDock::setupUi() {
     stacked->setContentsMargins(0, 0, 0, 0);
 
     m_minimapEdit = new ClickableMinimapEdit(
-        [this](double ratio) {
 #ifndef UNIT_TESTING
+        [this](double ratio) {
             if (m_currentEditor) {
                 if (const auto totalLines = static_cast<int>(m_currentEditor->lineCount()); totalLines > 0) {
                     const auto targetLine = static_cast<int>(ratio * static_cast<double>(totalLines));
@@ -80,10 +80,10 @@ void DocumentMinimapDock::setupUi() {
                     m_currentEditor->scrollCaret();
                 }
             }
-#else
-            (void)ratio;
-#endif
         },
+#else
+        [](double ratio) { (void)ratio; },
+#endif
         container);
 
     m_minimapEdit->setReadOnly(true);

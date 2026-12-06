@@ -4,12 +4,17 @@ L.lexer = "gui4cli"
 
 L.singleLineComment = "// "
 
+L.extensions = {
+	"gui",
+	"gc",
+}
+
 L.keywords = {
-	[0] = "None",
-	[1] = "None",
-	[2] = "None",
-	[3] = "None",
-	[4] = "None",
+	[0] = "G4C WINDOW XBUTTON",
+	[1] = "XONCLOSE XONLVDIR XONLOAD",
+	[2] = "ATTR",
+	[3] = "IF ELSE ENDIF GOSUB",
+	[4] = "GUIOPEN GUIQUIT INPUT MSGBOX SETWINTITLE",
 }
 
 L.styles = {
@@ -67,4 +72,28 @@ L.styles = {
 		fontStyle = 1,
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_GC_ATTRIBUTE"] = 5,
+	["SCE_GC_COMMAND"] = 7,
+	["SCE_GC_COMMENTBLOCK"] = 2,
+	["SCE_GC_COMMENTLINE"] = 1,
+	["SCE_GC_CONTROL"] = 6,
+	["SCE_GC_DEFAULT"] = 0,
+	["SCE_GC_EVENT"] = 4,
+	["SCE_GC_GLOBAL"] = 3,
+	["SCE_GC_OPERATOR"] = 9,
+	["SCE_GC_STRING"] = 8,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexGui4Cli.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

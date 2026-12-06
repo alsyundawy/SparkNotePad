@@ -103,4 +103,33 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_AVS_CLIPPROP"] = 13,
+	["SCE_AVS_COMMENTBLOCK"] = 1,
+	["SCE_AVS_COMMENTBLOCKN"] = 2,
+	["SCE_AVS_COMMENTLINE"] = 3,
+	["SCE_AVS_DEFAULT"] = 0,
+	["SCE_AVS_FILTER"] = 10,
+	["SCE_AVS_FUNCTION"] = 12,
+	["SCE_AVS_IDENTIFIER"] = 6,
+	["SCE_AVS_KEYWORD"] = 9,
+	["SCE_AVS_NUMBER"] = 4,
+	["SCE_AVS_OPERATOR"] = 5,
+	["SCE_AVS_PLUGIN"] = 11,
+	["SCE_AVS_STRING"] = 7,
+	["SCE_AVS_TRIPLESTRING"] = 8,
+	["SCE_AVS_USERDFN"] = 14,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexAVS.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

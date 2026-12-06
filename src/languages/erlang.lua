@@ -156,4 +156,44 @@ L.styles = {
 		bgColor = rgb(0xFF0000),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_ERLANG_ATOM"] = 7,
+	["SCE_ERLANG_ATOM_QUOTED"] = 18,
+	["SCE_ERLANG_BIFS"] = 22,
+	["SCE_ERLANG_CHARACTER"] = 9,
+	["SCE_ERLANG_COMMENT"] = 1,
+	["SCE_ERLANG_COMMENT_DOC"] = 16,
+	["SCE_ERLANG_COMMENT_DOC_MACRO"] = 17,
+	["SCE_ERLANG_COMMENT_FUNCTION"] = 14,
+	["SCE_ERLANG_COMMENT_MODULE"] = 15,
+	["SCE_ERLANG_DEFAULT"] = 0,
+	["SCE_ERLANG_FUNCTION_NAME"] = 8,
+	["SCE_ERLANG_KEYWORD"] = 4,
+	["SCE_ERLANG_MACRO"] = 10,
+	["SCE_ERLANG_MACRO_QUOTED"] = 19,
+	["SCE_ERLANG_MODULES"] = 23,
+	["SCE_ERLANG_MODULES_ATT"] = 24,
+	["SCE_ERLANG_NODE_NAME"] = 13,
+	["SCE_ERLANG_NODE_NAME_QUOTED"] = 21,
+	["SCE_ERLANG_NUMBER"] = 3,
+	["SCE_ERLANG_OPERATOR"] = 6,
+	["SCE_ERLANG_PREPROC"] = 12,
+	["SCE_ERLANG_RECORD"] = 11,
+	["SCE_ERLANG_RECORD_QUOTED"] = 20,
+	["SCE_ERLANG_STRING"] = 5,
+	["SCE_ERLANG_UNKNOWN"] = 31,
+	["SCE_ERLANG_VARIABLE"] = 2,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexErlang.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

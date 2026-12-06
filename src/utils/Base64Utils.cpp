@@ -11,18 +11,18 @@
  */
 
 #include "Base64Utils.h"
-#if !defined(UNIT_TESTING)
+#ifndef UNIT_TESTING
 #include "ScintillaNext.h"
 #endif
 
-#if !defined(UNIT_TESTING)
+#ifndef UNIT_TESTING
 Base64Utils::Result Base64Utils::encode(ScintillaNext *editor) {
     if (!editor) {
         return {false, false, QStringLiteral("No active editor")};
     }
 
     if (editor->selectionEmpty()) {
-        const int docLength = editor->length();
+        const int docLength = static_cast<int>(editor->length());
         if (docLength == 0) {
             return {false, true, QStringLiteral("Document is empty")};
         }
@@ -53,13 +53,13 @@ Base64Utils::Result Base64Utils::decode(ScintillaNext *editor) {
     }
 
     if (editor->selectionEmpty()) {
-        const int docLength = editor->length();
+        const int docLength = static_cast<int>(editor->length());
         if (docLength == 0) {
             return {false, true, QStringLiteral("Document is empty")};
         }
 
         const QByteArray raw = editor->get_text_range(0, docLength).trimmed();
-        auto result = QByteArray::fromBase64Encoding(raw, QByteArray::AbortOnBase64DecodingErrors);
+        auto const result = QByteArray::fromBase64Encoding(raw, QByteArray::AbortOnBase64DecodingErrors);
         if (!result) {
             return {false, true, QStringLiteral("Invalid Base64 content or bad padding")};
         }
@@ -72,7 +72,7 @@ Base64Utils::Result Base64Utils::decode(ScintillaNext *editor) {
     }
 
     const QByteArray selText = editor->getSelText().trimmed();
-    auto result = QByteArray::fromBase64Encoding(selText, QByteArray::AbortOnBase64DecodingErrors);
+    auto const result = QByteArray::fromBase64Encoding(selText, QByteArray::AbortOnBase64DecodingErrors);
     if (!result) {
         return {false, false, QStringLiteral("Invalid Base64 selection or bad padding")};
     }
@@ -94,12 +94,14 @@ QString Base64Utils::decode(const QString &base64Text, bool *ok) {
     auto result =
         QByteArray::fromBase64Encoding(base64Text.trimmed().toLatin1(), QByteArray::AbortOnBase64DecodingErrors);
     if (!result) {
-        if (ok)
+        if (ok) {
             *ok = false;
+        }
         return QString();
     }
-    if (ok)
+    if (ok) {
         *ok = true;
+    }
     return QString::fromUtf8(*result);
 }
 
@@ -112,11 +114,13 @@ QString Base64Utils::decodeUrlSafe(const QString &base64Text, bool *ok) {
     auto result = QByteArray::fromBase64Encoding(base64Text.trimmed().toLatin1(),
                                                  QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals);
     if (!result) {
-        if (ok)
+        if (ok) {
             *ok = false;
+        }
         return QString();
     }
-    if (ok)
+    if (ok) {
         *ok = true;
+    }
     return QString::fromUtf8(*result);
 }

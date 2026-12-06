@@ -61,4 +61,27 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_MATLAB_COMMAND"] = 2,
+	["SCE_MATLAB_COMMENT"] = 1,
+	["SCE_MATLAB_DEFAULT"] = 0,
+	["SCE_MATLAB_DOUBLEQUOTESTRING"] = 8,
+	["SCE_MATLAB_IDENTIFIER"] = 7,
+	["SCE_MATLAB_KEYWORD"] = 4,
+	["SCE_MATLAB_NUMBER"] = 3,
+	["SCE_MATLAB_OPERATOR"] = 6,
+	["SCE_MATLAB_STRING"] = 5,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexMatlab.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

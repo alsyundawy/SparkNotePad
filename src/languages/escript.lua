@@ -77,4 +77,30 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_ESCRIPT_BRACE"] = 9,
+	["SCE_ESCRIPT_COMMENT"] = 1,
+	["SCE_ESCRIPT_COMMENTDOC"] = 3,
+	["SCE_ESCRIPT_COMMENTLINE"] = 2,
+	["SCE_ESCRIPT_DEFAULT"] = 0,
+	["SCE_ESCRIPT_IDENTIFIER"] = 8,
+	["SCE_ESCRIPT_NUMBER"] = 4,
+	["SCE_ESCRIPT_OPERATOR"] = 7,
+	["SCE_ESCRIPT_STRING"] = 6,
+	["SCE_ESCRIPT_WORD"] = 5,
+	["SCE_ESCRIPT_WORD2"] = 10,
+	["SCE_ESCRIPT_WORD3"] = 11,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexEScript.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

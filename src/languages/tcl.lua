@@ -102,4 +102,40 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_TCL_BLOCK_COMMENT"] = 21,
+	["SCE_TCL_COMMENT"] = 1,
+	["SCE_TCL_COMMENTLINE"] = 2,
+	["SCE_TCL_COMMENT_BOX"] = 20,
+	["SCE_TCL_DEFAULT"] = 0,
+	["SCE_TCL_EXPAND"] = 11,
+	["SCE_TCL_IDENTIFIER"] = 7,
+	["SCE_TCL_IN_QUOTE"] = 5,
+	["SCE_TCL_MODIFIER"] = 10,
+	["SCE_TCL_NUMBER"] = 3,
+	["SCE_TCL_OPERATOR"] = 6,
+	["SCE_TCL_SUBSTITUTION"] = 8,
+	["SCE_TCL_SUB_BRACE"] = 9,
+	["SCE_TCL_WORD"] = 12,
+	["SCE_TCL_WORD2"] = 13,
+	["SCE_TCL_WORD3"] = 14,
+	["SCE_TCL_WORD4"] = 15,
+	["SCE_TCL_WORD5"] = 16,
+	["SCE_TCL_WORD6"] = 17,
+	["SCE_TCL_WORD7"] = 18,
+	["SCE_TCL_WORD8"] = 19,
+	["SCE_TCL_WORD_IN_QUOTE"] = 4,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexTCL.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

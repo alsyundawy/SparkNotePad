@@ -65,7 +65,7 @@ private:
     void setupUi();
     void collectActions();
     void registerAction(QAction *action, const QString &category);
-    void traverseMenu(const QMenu *menu, const QString &catPrefix);
+    void traverseMenu(const QMenu *menu, const QString &catPrefix, int depth = 0);
     void populateTree();
     static QString cleanActionText(const QString &text);
 

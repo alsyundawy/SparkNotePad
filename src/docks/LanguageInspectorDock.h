@@ -26,6 +26,8 @@
 #define LANGUAGEINSPECTORDOCK_H
 
 #include <QDockWidget>
+#include <QHash>
+#include <QPointer>
 
 #include "ScintillaTypes.h"
 
@@ -53,12 +55,17 @@ private:
 
     QMetaObject::Connection editorConnection;
     QMetaObject::Connection documentConnection;
+    QPointer<ScintillaNext> activeEditor;
+    QHash<int, QString> keywordSetsCache;
 
     void disconnectFromEditor();
     void updateLanguageName(ScintillaNext *editor);
     void updatePropertyInfo(ScintillaNext *editor);
     void updateKeywordInfo(ScintillaNext *editor);
     void updateStyleInfo(ScintillaNext *editor);
+    void editKeywordSetRow(int row);
+    void importKeywordSetsFromJson();
+    void exportKeywordSetsToJson() const;
 };
 
 #endif  // LANGUAGEINSPECTORDOCK_H

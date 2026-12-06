@@ -18,6 +18,7 @@
 #include <QVector>
 #include <QByteArray>
 #include <algorithm>
+#include <utility>
 
 #ifndef SC_ELEMENT_HIDDEN_LINE
 #define SC_ELEMENT_HIDDEN_LINE 81
@@ -26,14 +27,16 @@
 FocusedView::FocusedView(QObject *parent) : QObject(parent) {}
 
 bool FocusedView::isFocused(const ScintillaNext *editor) const {
-    if (!editor)
+    if (!editor) {
         return false;
+    }
     return m_editorOptions.contains(editor);
 }
 
 void FocusedView::ensureHiddenLineStyle(ScintillaNext *editor) {
-    if (!editor)
+    if (!editor) {
         return;
+    }
     // Set subtle horizontal indicator line for hidden blocks: RGBA grey (0x808080 | alpha 0xC0)
     editor->setElementColour(SC_ELEMENT_HIDDEN_LINE, 0x808080 | (0xC0 << 24));
 }
@@ -59,8 +62,8 @@ FocusedView::FilterResult FocusedView::toggleFocusedView(ScintillaNext *editor, 
     }
 
     // Check if there is selection or word at cursor
-    int selectionStart = static_cast<int>(editor->selectionStart());
-    int selectionEnd = static_cast<int>(editor->selectionEnd());
+    int const selectionStart = static_cast<int>(editor->selectionStart());
+    int const selectionEnd = static_cast<int>(editor->selectionEnd());
     QString query;
 
     if (selectionStart != selectionEnd) {
@@ -86,7 +89,7 @@ FocusedView::FilterResult FocusedView::toggleFocusedView(ScintillaNext *editor, 
     }
 
     FilterOptions opts;
-    opts.query = query;
+    opts.query = std::move(query);
     opts.matchCase = false;
     opts.wholeWord = false;
     opts.useRegex = false;
@@ -288,11 +291,12 @@ FocusedView::FilterResult FocusedView::clearFilter(ScintillaNext *editor) {
 }
 
 FocusedView::FilterResult FocusedView::filterBySelectionOrWord(ScintillaNext *editor, bool invert) {
-    if (!editor)
+    if (!editor) {
         return {false, 0, 0, 0, QString(), tr("No active editor")};
+    }
 
-    int selectionStart = static_cast<int>(editor->selectionStart());
-    int selectionEnd = static_cast<int>(editor->selectionEnd());
+    int const selectionStart = static_cast<int>(editor->selectionStart());
+    int const selectionEnd = static_cast<int>(editor->selectionEnd());
     QString query;
 
     if (selectionStart != selectionEnd) {
@@ -314,7 +318,7 @@ FocusedView::FilterResult FocusedView::filterBySelectionOrWord(ScintillaNext *ed
     }
 
     FilterOptions opts;
-    opts.query = query;
+    opts.query = std::move(query);
     opts.matchCase = false;
     opts.wholeWord = false;
     opts.useRegex = false;
@@ -326,8 +330,9 @@ FocusedView::FilterResult FocusedView::filterBySelectionOrWord(ScintillaNext *ed
 }
 
 FocusedView::FilterResult FocusedView::filterByBookmarks(ScintillaNext *editor, bool invert) {
-    if (!editor)
+    if (!editor) {
         return {false, 0, 0, 0, QString(), tr("No active editor")};
+    }
 
     FilterOptions opts;
     opts.query = QString();

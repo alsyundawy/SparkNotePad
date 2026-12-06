@@ -23,6 +23,9 @@
 
 #include <QMetaEnum>
 
+#include <algorithm>
+#include <limits>
+
 #include "ScintillaNext.h"
 #include "MacroStep.h"
 
@@ -141,10 +144,13 @@ QMap<Scintilla::Message, QString> messageData{
 MacroStep::MacroStep(Message message, uptr_t wParam, sptr_t lParam) : message(message), wParam(wParam) {
     if (message == Message::ReplaceSel || message == Message::InsertText) {
         // wParam is 0 for replace, and position for insert
-        this->str = QByteArray(reinterpret_cast<const char *>(lParam));
+        this->str = QByteArray(reinterpret_cast<const char *>(lParam));  // NOLINT(performance-no-int-to-ptr)
     } else if (message == Message::AddText || message == Message::AppendText) {
         // wParam is length of text
-        this->str = QByteArray(reinterpret_cast<const char *>(lParam), wParam);
+        const auto len =
+            static_cast<qsizetype>(std::min<uptr_t>(wParam, static_cast<uptr_t>(std::numeric_limits<int>::max())));
+        // NOLINTNEXTLINE(performance-no-int-to-ptr)
+        this->str = QByteArray(reinterpret_cast<const char *>(lParam), len);
     } else {
         this->lParam = lParam;
     }
@@ -155,9 +161,8 @@ MacroStep::~MacroStep() {}
 QString MacroStep::toString() const {
     if (MacroStep::MessageHasString(message)) {
         return QString("MacroStep(%1, %2, \"%3\")").arg(getName()).arg(wParam).arg(str.constData());
-    } else {
-        return QString("MacroStep(%1, %2, %3)").arg(getName()).arg(wParam).arg(lParam);
     }
+    return QString("MacroStep(%1, %2, %3)").arg(getName()).arg(wParam).arg(lParam);
 }
 
 QString MacroStep::getName() const {
@@ -181,11 +186,10 @@ QString MacroStep::NameOfMessage(Scintilla::Message message) {
     // Try to find the name in the known list
     if (messageData.contains(message)) {
         return messageData[message];
-    } else {
-        // Default to the list of enums
-        QMetaEnum metaEnum = QMetaEnum::fromType<ScintillaNext::Message>();
-        return metaEnum.valueToKey(static_cast<int>(message));
     }
+    // Default to the list of enums
+    QMetaEnum const metaEnum = QMetaEnum::fromType<ScintillaNext::Message>();
+    return metaEnum.valueToKey(static_cast<int>(message));
 }
 
 QList<Message> MacroStep::RecordableMacroMessages() {
@@ -198,10 +202,12 @@ QDataStream &operator<<(QDataStream &stream, const MacroStep &macroStep) {
 
     stream << macroStep.message << static_cast<quint32>(macroStep.wParam);
 
-    if (MacroStep::MessageHasString(macroStep.message))
+    if (MacroStep::MessageHasString(macroStep.message)) {
         return stream << macroStep.str;
-    else
+    }
+    {
         return stream << static_cast<qint32>(macroStep.lParam);
+    }
 }
 
 QDataStream &operator>>(QDataStream &stream, MacroStep &macroStep) {
@@ -210,14 +216,13 @@ QDataStream &operator>>(QDataStream &stream, MacroStep &macroStep) {
 
     quint32 w;
     stream >> macroStep.message >> w;
-    macroStep.wParam = static_cast<quint32>(w);
+    macroStep.wParam = w;
 
     if (MacroStep::MessageHasString(macroStep.message)) {
         return stream >> macroStep.str;
-    } else {
-        qint32 l;
-        stream >> l;
-        macroStep.lParam = static_cast<qint32>(l);
-        return stream;
     }
+    qint32 l;
+    stream >> l;
+    macroStep.lParam = l;
+    return stream;
 }

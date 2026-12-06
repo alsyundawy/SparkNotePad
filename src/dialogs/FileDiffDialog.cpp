@@ -132,9 +132,10 @@ void FileDiffDialog::setupUi() {
 }
 
 void FileDiffDialog::setupMarkers() {
-    auto configureEditor = [](ScintillaNext *ed) {
-        if (!ed)
+    auto const configureEditor = [](ScintillaNext *ed) {
+        if (!ed) {
             return;
+        }
         ed->setMarginWidthN(0, 45);
         ed->setMarginTypeN(0, SC_MARGIN_NUMBER);
         ed->setMarginWidthN(1, 16);
@@ -188,7 +189,7 @@ void FileDiffDialog::populateCombos() {
 
 void FileDiffDialog::setInitialFiles(const QString &pathA, const QString &pathB) {
     if (!pathA.isEmpty()) {
-        int idx = m_comboA->findData(pathA);
+        int const idx = m_comboA->findData(pathA);
         if (idx != -1) {
             m_comboA->setCurrentIndex(idx);
         } else {
@@ -198,7 +199,7 @@ void FileDiffDialog::setInitialFiles(const QString &pathA, const QString &pathB)
         }
     }
     if (!pathB.isEmpty()) {
-        int idx = m_comboB->findData(pathB);
+        int const idx = m_comboB->findData(pathB);
         if (idx != -1) {
             m_comboB->setCurrentIndex(idx);
         } else {
@@ -231,8 +232,8 @@ void FileDiffDialog::onBrowseBClicked() {
 }
 
 void FileDiffDialog::onSwapClicked() {
-    int curA = m_comboA->currentIndex();
-    int curB = m_comboB->currentIndex();
+    int const curA = m_comboA->currentIndex();
+    int const curB = m_comboB->currentIndex();
     m_comboA->setCurrentIndex(curB);
     m_comboB->setCurrentIndex(curA);
     onCompareClicked();
@@ -343,8 +344,9 @@ void FileDiffDialog::onCompareClicked() {
 }
 
 void FileDiffDialog::onNextDiffClicked() {
-    if (m_diffLineIndices.isEmpty())
+    if (m_diffLineIndices.isEmpty()) {
         return;
+    }
     const auto diffCount = static_cast<int>(m_diffLineIndices.size());
     m_currentDiffIndex = (m_currentDiffIndex + 1) % diffCount;
     const int targetLine = m_diffLineIndices[m_currentDiffIndex];
@@ -355,8 +357,9 @@ void FileDiffDialog::onNextDiffClicked() {
 }
 
 void FileDiffDialog::onPrevDiffClicked() {
-    if (m_diffLineIndices.isEmpty())
+    if (m_diffLineIndices.isEmpty()) {
         return;
+    }
     const auto diffCount = static_cast<int>(m_diffLineIndices.size());
     m_currentDiffIndex = (m_currentDiffIndex - 1 + diffCount) % diffCount;
     const int targetLine = m_diffLineIndices[m_currentDiffIndex];
@@ -367,8 +370,9 @@ void FileDiffDialog::onPrevDiffClicked() {
 }
 
 void FileDiffDialog::onEditorAScrolled(int value) {
-    if (m_syncingScroll)
+    if (m_syncingScroll) {
         return;
+    }
     m_syncingScroll = true;
     if (auto *scrollB = m_editorB->verticalScrollBar()) {
         scrollB->setValue(value);
@@ -377,8 +381,9 @@ void FileDiffDialog::onEditorAScrolled(int value) {
 }
 
 void FileDiffDialog::onEditorBScrolled(int value) {
-    if (m_syncingScroll)
+    if (m_syncingScroll) {
         return;
+    }
     m_syncingScroll = true;
     if (auto *scrollA = m_editorA->verticalScrollBar()) {
         scrollA->setValue(value);

@@ -12,6 +12,7 @@
  */
 
 #include "MarkdownBrowser.h"
+#include "sparknotepad/version.h"
 #include <QAbstractTextDocumentLayout>
 #include <QFile>
 #include <QFileInfo>
@@ -22,6 +23,7 @@
 #include <QPainter>
 #include <QRegularExpression>
 #include <QScrollBar>
+#include <QSysInfo>
 #include <QtSvg/QSvgRenderer>
 #include <QSvgRenderer>
 #include <QWindow>
@@ -195,7 +197,9 @@ void MarkdownBrowser::fetchRemoteImage(const QUrl &url) {
 
     QNetworkRequest request(url);
     request.setHeader(QNetworkRequest::UserAgentHeader,
-                      QStringLiteral("SparkNotePad/1.5.0 (macOS; Universal; Scintilla/5.6.9)"));
+                      QStringLiteral("SparkNotePad/%1 (%2; %3; Scintilla/%4)")
+                          .arg(QStringLiteral(APP_VERSION), QSysInfo::kernelType(), QSysInfo::currentCpuArchitecture(),
+                               QStringLiteral(SNP_SCINTILLA_VERSION)));
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
 
     QNetworkReply *reply = m_networkManager->get(request);

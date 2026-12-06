@@ -128,4 +128,40 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_D_CHARACTER"] = 12,
+	["SCE_D_COMMENT"] = 1,
+	["SCE_D_COMMENTDOC"] = 3,
+	["SCE_D_COMMENTDOCKEYWORD"] = 16,
+	["SCE_D_COMMENTDOCKEYWORDERROR"] = 17,
+	["SCE_D_COMMENTLINE"] = 2,
+	["SCE_D_COMMENTLINEDOC"] = 15,
+	["SCE_D_COMMENTNESTED"] = 4,
+	["SCE_D_DEFAULT"] = 0,
+	["SCE_D_IDENTIFIER"] = 14,
+	["SCE_D_NUMBER"] = 5,
+	["SCE_D_OPERATOR"] = 13,
+	["SCE_D_STRING"] = 10,
+	["SCE_D_STRINGB"] = 18,
+	["SCE_D_STRINGEOL"] = 11,
+	["SCE_D_STRINGR"] = 19,
+	["SCE_D_TYPEDEF"] = 9,
+	["SCE_D_WORD"] = 6,
+	["SCE_D_WORD2"] = 7,
+	["SCE_D_WORD5"] = 20,
+	["SCE_D_WORD6"] = 21,
+	["SCE_D_WORD7"] = 22,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexD.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

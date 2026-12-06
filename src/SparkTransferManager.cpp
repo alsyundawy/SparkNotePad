@@ -30,6 +30,7 @@
 #include <QSysInfo>
 
 #ifdef Q_OS_UNIX
+#include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
 #endif
@@ -225,12 +226,13 @@ SparkTransferManager::TransferResult SparkTransferManager::exportBundle(const QS
         res.message = QStringLiteral("Failed to write bundle data: %1").arg(outFile.errorString());
         return res;
     }
-    outFile.close();
-
 #ifdef Q_OS_UNIX
-    // Enforce 0600 file permissions for secure export
-    chmod(QFile::encodeName(targetFilePath).constData(), S_IRUSR | S_IWUSR);
+    // Enforce 0600 file permissions for secure export via open handle (CWE-362 race-free)
+    if (outFile.handle() >= 0) {
+        ::fchmod(outFile.handle(), S_IRUSR | S_IWUSR);
+    }
 #endif
+    outFile.close();
 
     res.success = true;
     res.filesCount = filesCount;
@@ -419,8 +421,12 @@ SparkTransferManager::TransferResult SparkTransferManager::importBundle(const QS
         }
 
 #ifdef Q_OS_UNIX
-        // Enforce safe 0600 file permissions
-        chmod(QFile::encodeName(targetPath).constData(), S_IRUSR | S_IWUSR);
+        // Enforce safe 0600 file permissions without following symlinks (CWE-362)
+        if (const int fd = ::open(QFile::encodeName(targetPath).constData(), O_RDONLY | O_NOFOLLOW | O_NONBLOCK);
+            fd >= 0) {
+            ::fchmod(fd, S_IRUSR | S_IWUSR);
+            ::close(fd);
+        }
 #endif
 
         restoredCount++;

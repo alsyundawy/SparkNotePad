@@ -105,4 +105,34 @@ L.styles = {
     }
 }
 
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_NIX_COMMENTBLOCK"] = 2,
+	["SCE_NIX_COMMENTLINE"] = 1,
+	["SCE_NIX_DEFAULT"] = 0,
+	["SCE_NIX_ESCAPECHAR"] = 5,
+	["SCE_NIX_IDENTIFIER"] = 6,
+	["SCE_NIX_KEY"] = 10,
+	["SCE_NIX_KEYWORD1"] = 12,
+	["SCE_NIX_KEYWORD2"] = 13,
+	["SCE_NIX_KEYWORD3"] = 14,
+	["SCE_NIX_KEYWORD4"] = 15,
+	["SCE_NIX_NUMBER"] = 9,
+	["SCE_NIX_OPERATOR"] = 7,
+	["SCE_NIX_OPERATOR_STRING"] = 8,
+	["SCE_NIX_PATH"] = 11,
+	["SCE_NIX_STRING"] = 3,
+	["SCE_NIX_STRINGEOL"] = 16,
+	["SCE_NIX_STRING_MULTILINE"] = 4,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexNix.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

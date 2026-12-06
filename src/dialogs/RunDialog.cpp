@@ -67,10 +67,10 @@ void RunDialog::setupInsertVarMenu() {
                    {"$(APP_DIR)", "SparkNotePad application directory"}};
 
     for (const auto &e : entries) {
-        QString varStr = QString::fromLatin1(e.var);
-        QString descStr = QString::fromLatin1(e.desc);
-        QAction *act = varMenu->addAction(QStringLiteral("%1 (%2)").arg(varStr, descStr));
-        connect(act, &QAction::triggered, this, [this, varStr]() { onInsertVarTriggered(varStr); });
+        QString const varStr = QString::fromLatin1(e.var);
+        QString const descStr = QString::fromLatin1(e.desc);
+        QAction const *act = varMenu->addAction(QStringLiteral("%1 (%2)").arg(varStr, descStr));
+        connect(act, &QAction::triggered, this, [this, varStr] { onInsertVarTriggered(varStr); });
     }
 
     ui->btnInsertVar->setMenu(varMenu);
@@ -126,7 +126,8 @@ void RunDialog::onRunClicked() {
     }
 
     QString errorOut;
-    bool ok = ExternalToolManager::executeCommand(expanded, workDir, ui->chkRunInTerminal->isChecked(), &errorOut);
+    bool const ok =
+        ExternalToolManager::executeCommand(expanded, workDir, ui->chkRunInTerminal->isChecked(), &errorOut);
     if (!ok && !errorOut.isEmpty()) {
         QMessageBox::warning(this, tr("Run Error"), errorOut);
         return;
@@ -143,8 +144,8 @@ void RunDialog::onSaveClicked() {
     }
 
     bool ok = false;
-    QString toolName = QInputDialog::getText(this, tr("Save as External Tool"), tr("Tool Name:"), QLineEdit::Normal,
-                                             tr("My Custom Tool"), &ok);
+    QString const toolName = QInputDialog::getText(this, tr("Save as External Tool"), tr("Tool Name:"),
+                                                   QLineEdit::Normal, tr("My Custom Tool"), &ok);
     if (ok && !toolName.trimmed().isEmpty()) {
         ExternalTool tool;
         tool.name = toolName.trimmed();

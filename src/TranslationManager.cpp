@@ -45,7 +45,7 @@ QStringList TranslationManager::availableTranslations() const {
 
         if (it.fileName().startsWith(
                 QApplication::applicationName())) {  // Some are Qt translation files, not for the application
-            QString localeName = TranslationFileNameToLocaleName(it.fileInfo().baseName());
+            QString const localeName = TranslationFileNameToLocaleName(it.fileInfo().baseName());
 
             translations.append(localeName);
         }
@@ -70,7 +70,7 @@ void TranslationManager::loadSystemDefaultTranslation() {
     loadTranslation(QLocale(QLocale::system().name()));  // flawfinder: ignore
 }
 
-void TranslationManager::loadTranslation(QLocale locale) {
+void TranslationManager::loadTranslation(const QLocale &locale) {
     qInfo(Q_FUNC_INFO);
 
     const QStringList filenames{QStringList{QApplication::applicationName(), "qt", "qtbase"}};
@@ -78,15 +78,14 @@ void TranslationManager::loadTranslation(QLocale locale) {
     for (const auto &filename : filenames) {
         std::unique_ptr<QTranslator> translator = std::make_unique<QTranslator>();
 
-        if (translator->load(locale, filename, QStringLiteral("_"), path)) {
-            if (QCoreApplication::installTranslator(translator.get())) {
-                qInfo() << "Loaded translation" << translator.get()->filePath();
-                translators.append(translator.release());
-            }
+        if (translator->load(locale, filename, QStringLiteral("_"), path) &&
+            QCoreApplication::installTranslator(translator.get())) {
+            qInfo() << "Loaded translation" << translator->filePath();
+            translators.append(translator.release());
         }
     }
 }
 
-void TranslationManager::loadTranslation(QString localeName) {
+void TranslationManager::loadTranslation(const QString &localeName) {
     loadTranslation(QLocale(localeName));
 }

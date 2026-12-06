@@ -37,8 +37,9 @@ EncodingSelectionDialog::~EncodingSelectionDialog() {
 }
 
 void EncodingSelectionDialog::updateCurrentDocInfo() {
-    if (!m_editor)
+    if (!m_editor) {
         return;
+    }
 
     ui->labelActiveEncoding->setText(m_editor->encodingName());
 
@@ -59,9 +60,10 @@ void EncodingSelectionDialog::updateCurrentDocInfo() {
     }
 
     // Run quick detection on sample to show detection method and confidence
+    // NOLINTNEXTLINE(performance-no-int-to-ptr)
     const QByteArray sample = QByteArray::fromRawData(reinterpret_cast<const char *>(m_editor->characterPointer()),
                                                       qMin(m_editor->textLength(), 4096));
-    auto res = EncodingDetector::detect(sample);
+    auto const res = EncodingDetector::detect(sample);
     ui->labelDetectionMethod->setText(
         QStringLiteral("%1 (Confidence: %2%)").arg(res.detectionMethod).arg(res.confidence));
 }
@@ -108,7 +110,7 @@ void EncodingSelectionDialog::onFilterChanged(const QString &text) {
 }
 
 QString EncodingSelectionDialog::selectedEncoding() const {
-    QListWidgetItem *item = ui->listEncodings->currentItem();
+    QListWidgetItem const *item = ui->listEncodings->currentItem();
     if (item && (item->flags() & Qt::ItemIsEnabled)) {
         return item->data(Qt::UserRole).toString();
     }
@@ -121,10 +123,12 @@ ScintillaNext::BomType EncodingSelectionDialog::selectedBom() const {
         return (m_editor && m_editor->bom() == ScintillaNext::BomType::Utf8) ? ScintillaNext::BomType::Utf8
                                                                              : ScintillaNext::BomType::None;
     }
-    if (enc == QStringLiteral("UTF-16LE"))
+    if (enc == QStringLiteral("UTF-16LE")) {
         return ScintillaNext::BomType::Utf16LE;
-    if (enc == QStringLiteral("UTF-16BE"))
+    }
+    if (enc == QStringLiteral("UTF-16BE")) {
         return ScintillaNext::BomType::Utf16BE;
+    }
     return ScintillaNext::BomType::None;
 }
 
@@ -157,8 +161,9 @@ void EncodingSelectionDialog::selectQuickAnsi() {
 }
 
 void EncodingSelectionDialog::onApply() {
-    if (!m_editor)
+    if (!m_editor) {
         return;
+    }
 
     const QString enc = selectedEncoding();
     const bool reopen = isReopenMode();

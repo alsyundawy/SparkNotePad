@@ -26,15 +26,16 @@
 #include <QSet>
 #include <QTextStream>
 
-static QByteArray ScintillaColorToCssColor(int color) {
-    int r = color & 0xFF;
-    int g = (color >> 8) & 0xFF;
-    int b = (color >> 16) & 0xFF;
+namespace {
+QByteArray ScintillaColorToCssColor(int color) {
+    int const r = color & 0xFF;
+    int const g = (color >> 8) & 0xFF;
+    int const b = (color >> 16) & 0xFF;
 
     return QStringLiteral("rgb(%1, %2, %3)").arg(r).arg(g).arg(b).toLatin1();
 }
 
-static void StyleToCss(QTextStream &stream, ScintillaNext *editor, int style) {
+void StyleToCss(QTextStream &stream, ScintillaNext const *editor, int style) {
     stream << ".s" << style << " {" << Qt::endl;
     stream << "  font-family: '" << editor->styleFont(style) << "';" << Qt::endl;
     stream << "  font-size: " << editor->styleSize(style) << "pt;" << Qt::endl;
@@ -42,19 +43,22 @@ static void StyleToCss(QTextStream &stream, ScintillaNext *editor, int style) {
     stream << "  background: " << ScintillaColorToCssColor(static_cast<int>(editor->styleBack(style))) << ";"
            << Qt::endl;
 
-    if (editor->styleBold(style))
+    if (editor->styleBold(style)) {
         stream << "  font-weight: bold;" << Qt::endl;
+    }
 
-    if (editor->styleItalic(style))
+    if (editor->styleItalic(style)) {
         stream << "  font-style: italic;" << Qt::endl;
+    }
 
-    if (editor->styleUnderline(style))
+    if (editor->styleUnderline(style)) {
         stream << "  text-decoration: underline;" << Qt::endl;
+    }
 
     stream << "}" << Qt::endl;
 }
 
-static void AddCharEscaped(QTextStream &stream, int ch) {
+void AddCharEscaped(QTextStream &stream, int ch) {
     switch (ch) {
         case '<':
             stream << QByteArrayLiteral("&lt;");
@@ -69,6 +73,7 @@ static void AddCharEscaped(QTextStream &stream, int ch) {
             stream << static_cast<char>(ch);
     }
 }
+}  // namespace
 
 void HtmlConverter::convertRange(QTextStream &stream, int start, int end) {
     ensureDocumentStyled(start, end);
@@ -80,7 +85,7 @@ void HtmlConverter::convertRange(QTextStream &stream, int start, int end) {
     int currentStyle = -1;
 
     for (int i = start; i < end; ++i) {
-        int style = static_cast<int>(editor->styleAt(i));
+        int const style = static_cast<int>(editor->styleAt(i));
 
         if (style != currentStyle) {
             currentStyle = style;

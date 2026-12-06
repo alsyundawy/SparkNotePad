@@ -15,6 +15,7 @@
 #include <cstdint>
 #include <cmath>
 #include <algorithm>
+#include <optional>
 #include <QColor>
 #include <QHash>
 #include <QList>
@@ -96,6 +97,19 @@ public:
     void applyTheme(MainWindow *window);
     void applyThemeToEditor(ScintillaNext *editor) const;
     QString getThemeStyleSheet() const;
+
+    static std::optional<int> resolveStyleSymbol(const QString &symbol);
+    static int migrateLegacyStyleId(const QString &symbol, int legacyNumericId,
+                                    const QHash<int, QString> &legacyIdToSymbol = {}, QString *diagnosticOut = nullptr);
+
+    /// Resolve a hex color string from an optional palette field with dark/light fallbacks.
+    static QString resolveColor(const ThemePalette *pal, const char *ThemePalette::*field, bool dark,
+                                const char *darkFallback, const char *lightFallback) {
+        if (pal != nullptr && (pal->*field) != nullptr) {
+            return QString::fromLatin1(pal->*field);
+        }
+        return QString::fromLatin1(dark ? darkFallback : lightFallback);
+    }
 
 signals:
     void themeChanged(bool isDark);

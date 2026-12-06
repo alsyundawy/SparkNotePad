@@ -22,29 +22,30 @@ AutoIndentation::AutoIndentation(ScintillaNext *editor) : EditorDecorator(editor
 void AutoIndentation::notify(const NotificationData *pscn) {
     if (pscn->nmhdr.code == Notification::CharAdded && isEnabled()) {
         const int ch = pscn->ch;
-        const int eolMode = editor->eOLMode();
+        const auto eolMode = static_cast<int>(editor->eOLMode());
 
         if (((eolMode == SC_EOL_CRLF || eolMode == SC_EOL_LF) && ch == '\n') || (eolMode == SC_EOL_CR && ch == '\r')) {
-            autoIndentLine(editor->lineFromPosition(editor->currentPos()));
+            autoIndentLine(static_cast<int>(editor->lineFromPosition(editor->currentPos())));
         }
     }
 }
 
 void AutoIndentation::autoIndentLine(int line) const {
-    if (line <= 0 || !editor)
+    if (line <= 0 || !editor) {
         return;
+    }
 
     const int previousLine = line - 1;
-    int targetIndentation = editor->lineIndentation(previousLine);
+    int targetIndentation = static_cast<int>(editor->lineIndentation(previousLine));
 
     // Smart Indentation: inspect previous line's trimmed end character
-    const int prevStart = editor->positionFromLine(previousLine);
-    const int prevEnd = editor->lineEndPosition(previousLine);
+    const int prevStart = static_cast<int>(editor->positionFromLine(previousLine));
+    const int prevEnd = static_cast<int>(editor->lineEndPosition(previousLine));
     const QByteArray prevLineText = editor->get_text_range(prevStart, prevEnd).trimmed();
 
-    int indentWidth = editor->indent();
+    int indentWidth = static_cast<int>(editor->indent());
     if (indentWidth <= 0) {
-        indentWidth = editor->tabWidth();
+        indentWidth = static_cast<int>(editor->tabWidth());
     }
     if (indentWidth <= 0) {
         indentWidth = 4;
@@ -58,8 +59,8 @@ void AutoIndentation::autoIndentLine(int line) const {
     }
 
     // If current line begins with closing brace/bracket, adjust indentation back
-    const int curStart = editor->positionFromLine(line);
-    const int curEnd = editor->lineEndPosition(line);
+    const int curStart = static_cast<int>(editor->positionFromLine(line));
+    const int curEnd = static_cast<int>(editor->lineEndPosition(line));
     const QByteArray curLineText = editor->get_text_range(curStart, curEnd).trimmed();
 
     if (!curLineText.isEmpty()) {

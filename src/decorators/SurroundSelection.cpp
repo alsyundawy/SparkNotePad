@@ -36,8 +36,8 @@ bool SurroundSelection::eventFilter(QObject *obj, QEvent *event) {
     Q_UNUSED(obj)
 
     if (event->type() == QEvent::KeyPress) {
-        QKeyEvent *keyEvent = static_cast<QKeyEvent *>(event);
-        if (editor->selectionEmpty() == false) {
+        QKeyEvent const *keyEvent = static_cast<QKeyEvent *>(event);
+        if (!editor->selectionEmpty()) {
             switch (keyEvent->key()) {
                 case Qt::Key_Apostrophe:
                     surroundSelections('\'', '\'');
@@ -60,6 +60,8 @@ bool SurroundSelection::eventFilter(QObject *obj, QEvent *event) {
                 case Qt::Key_BracketRight:
                     surroundSelections('[', ']');
                     return true;
+                default:
+                    break;
             }
         }
     }
@@ -74,13 +76,14 @@ void SurroundSelection::notify(const Scintilla::NotificationData *pscn) {
 void SurroundSelection::surroundSelections(const char ch1, const char ch2) {
     std::vector<std::pair<int, int>> selections;
 
-    int num = editor->selections();
+    int const num = static_cast<int>(editor->selections());
     for (int i = 0; i < num; ++i) {
-        int start = editor->selectionNStart(i);
-        int end = editor->selectionNEnd(i);
+        int const start = static_cast<int>(editor->selectionNStart(i));
+        int const end = static_cast<int>(editor->selectionNEnd(i));
 
-        if (start != end /* && editor.LineFromPosition(start) == editor.LineFromPosition(end) */)
+        if (start != end /* && editor.LineFromPosition(start) == editor.LineFromPosition(end) */) {
             selections.push_back(std::make_pair(start, end));
+        }
     }
 
     // Sort so they are replaced top to bottom
@@ -103,10 +106,11 @@ void SurroundSelection::surroundSelections(const char ch1, const char ch2) {
         editor->replaceTarget(target.length(), target.data());
 
         // leave cursor at end of insertion
-        if (i == 0)
+        if (i == 0) {
             editor->setSelection(selection.second + offset + 1, selection.first + offset + 1);
-        else
+        } else {
             editor->addSelection(selection.second + offset + 1, selection.first + offset + 1);
+        }
 
         offset += 2;  // Add 2 since the replaced string is 2 chars longer
     }

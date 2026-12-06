@@ -173,4 +173,47 @@ L.styles = {
 		bgColor = rgb(0xFFFFFF),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_REBOL_BINARY"] = 11,
+	["SCE_REBOL_BRACEDSTRING"] = 7,
+	["SCE_REBOL_CHARACTER"] = 5,
+	["SCE_REBOL_COMMENTBLOCK"] = 2,
+	["SCE_REBOL_COMMENTLINE"] = 1,
+	["SCE_REBOL_DATE"] = 18,
+	["SCE_REBOL_DEFAULT"] = 0,
+	["SCE_REBOL_EMAIL"] = 16,
+	["SCE_REBOL_FILE"] = 15,
+	["SCE_REBOL_IDENTIFIER"] = 20,
+	["SCE_REBOL_ISSUE"] = 13,
+	["SCE_REBOL_MONEY"] = 12,
+	["SCE_REBOL_NUMBER"] = 8,
+	["SCE_REBOL_OPERATOR"] = 4,
+	["SCE_REBOL_PAIR"] = 9,
+	["SCE_REBOL_PREFACE"] = 3,
+	["SCE_REBOL_QUOTEDSTRING"] = 6,
+	["SCE_REBOL_TAG"] = 14,
+	["SCE_REBOL_TIME"] = 19,
+	["SCE_REBOL_TUPLE"] = 10,
+	["SCE_REBOL_URL"] = 17,
+	["SCE_REBOL_WORD"] = 21,
+	["SCE_REBOL_WORD2"] = 22,
+	["SCE_REBOL_WORD3"] = 23,
+	["SCE_REBOL_WORD4"] = 24,
+	["SCE_REBOL_WORD5"] = 25,
+	["SCE_REBOL_WORD6"] = 26,
+	["SCE_REBOL_WORD7"] = 27,
+	["SCE_REBOL_WORD8"] = 28,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexRebol.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

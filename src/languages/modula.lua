@@ -15,4 +15,34 @@ L.keywords = {
 	[1] = "INTEGER CARDINAL REAL BOOLEAN CHAR BITSET WORD ADDRESS PROC NIL TRUE FALSE",
 }
 
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_MODULA_BADSTR"] = 17,
+	["SCE_MODULA_BASENUM"] = 7,
+	["SCE_MODULA_CHAR"] = 11,
+	["SCE_MODULA_CHARSPEC"] = 12,
+	["SCE_MODULA_COMMENT"] = 1,
+	["SCE_MODULA_DEFAULT"] = 0,
+	["SCE_MODULA_DOXYCOMM"] = 2,
+	["SCE_MODULA_DOXYKEY"] = 3,
+	["SCE_MODULA_FLOAT"] = 8,
+	["SCE_MODULA_KEYWORD"] = 4,
+	["SCE_MODULA_NUMBER"] = 6,
+	["SCE_MODULA_OPERATOR"] = 16,
+	["SCE_MODULA_PRAGMA"] = 14,
+	["SCE_MODULA_PRGKEY"] = 15,
+	["SCE_MODULA_RESERVED"] = 5,
+	["SCE_MODULA_STRING"] = 9,
+	["SCE_MODULA_STRSPEC"] = 10,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexModula.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

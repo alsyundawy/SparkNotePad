@@ -20,8 +20,9 @@ ChangeHistoryDecorator::ChangeHistoryDecorator(ScintillaNext *editor) : EditorDe
 ChangeHistoryDecorator::~ChangeHistoryDecorator() {}
 
 void ChangeHistoryDecorator::setupMarkers() {
-    if (!editor)
+    if (!editor) {
         return;
+    }
 
     // Ensure Scintilla has at least 5 margins available
     if (editor->margins() < 5) {
@@ -57,8 +58,9 @@ void ChangeHistoryDecorator::setupMarkers() {
 
 void ChangeHistoryDecorator::setEnabled(bool b) {
     enabled = b;
-    if (!editor)
+    if (!editor) {
         return;
+    }
 
     if (b) {
         setupMarkers();
@@ -73,25 +75,27 @@ void ChangeHistoryDecorator::setEnabled(bool b) {
 }
 
 int ChangeHistoryDecorator::nextChangeAfter(int line) {
-    if (!editor)
+    if (!editor) {
         return -1;
+    }
 
-    int nextLine = editor->markerNext(line + 1, SC_MASK_HISTORY);
+    int const nextLine = static_cast<int>(editor->markerNext(line + 1, SC_MASK_HISTORY));
     if (nextLine == -1) {
         // Wrap around to beginning
-        return editor->markerNext(0, SC_MASK_HISTORY);
+        return static_cast<int>(editor->markerNext(0, SC_MASK_HISTORY));
     }
     return nextLine;
 }
 
 int ChangeHistoryDecorator::previousChangeBefore(int line) {
-    if (!editor)
+    if (!editor) {
         return -1;
+    }
 
-    int prevLine = editor->markerPrevious(line - 1, SC_MASK_HISTORY);
+    int const prevLine = static_cast<int>(editor->markerPrevious(line - 1, SC_MASK_HISTORY));
     if (prevLine == -1) {
         // Wrap around to end
-        return editor->markerPrevious(editor->lineCount() - 1, SC_MASK_HISTORY);
+        return static_cast<int>(editor->markerPrevious(editor->lineCount() - 1, SC_MASK_HISTORY));
     }
     return prevLine;
 }

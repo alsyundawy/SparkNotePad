@@ -66,4 +66,30 @@ L.styles = {
 		fontStyle = 1,
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = false
+L.styleMap = {
+	["SCE_KIX_COMMENT"] = 1,
+	["SCE_KIX_COMMENTSTREAM"] = 10,
+	["SCE_KIX_DEFAULT"] = 0,
+	["SCE_KIX_FUNCTIONS"] = 8,
+	["SCE_KIX_IDENTIFIER"] = 31,
+	["SCE_KIX_KEYWORD"] = 7,
+	["SCE_KIX_MACRO"] = 6,
+	["SCE_KIX_NUMBER"] = 4,
+	["SCE_KIX_OPERATOR"] = 9,
+	["SCE_KIX_STRING1"] = 2,
+	["SCE_KIX_STRING2"] = 3,
+	["SCE_KIX_VAR"] = 5,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexKix.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

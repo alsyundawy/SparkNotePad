@@ -41,14 +41,14 @@ bool TailMonitoringManager::toggleMonitoring(ScintillaNext *editor) {
     if (isMonitoring(editor)) {
         stopMonitoring(editor);
         return false;
-    } else {
-        return startMonitoring(editor);
     }
+    return startMonitoring(editor);
 }
 
 bool TailMonitoringManager::startMonitoring(ScintillaNext *editor) {
-    if (!editor)
+    if (!editor) {
         return false;
+    }
 
     const QString filePath = editor->getFilePath();
     if (filePath.isEmpty() || !QFile::exists(filePath)) {
@@ -56,7 +56,7 @@ bool TailMonitoringManager::startMonitoring(ScintillaNext *editor) {
         return false;
     }
 
-    QFileInfo info(filePath);
+    QFileInfo const info(filePath);
     MonitoredDocState state;
     state.filePath = filePath;
     state.lastSize = info.size();
@@ -86,10 +86,11 @@ bool TailMonitoringManager::startMonitoring(ScintillaNext *editor) {
 }
 
 void TailMonitoringManager::stopMonitoring(ScintillaNext *editor) {
-    if (!editor || !m_monitored.contains(editor))
+    if (!editor || !m_monitored.contains(editor)) {
         return;
+    }
 
-    auto state = m_monitored.take(editor);
+    auto const state = m_monitored.take(editor);
 
     bool pathStillUsed = false;
     for (auto it = m_monitored.constBegin(); it != m_monitored.constEnd(); ++it) {
@@ -111,7 +112,7 @@ void TailMonitoringManager::stopMonitoring(ScintillaNext *editor) {
     }
 
     emit monitoringStateChanged(editor, false);
-    QFileInfo info(state.filePath);
+    QFileInfo const info(state.filePath);
     emit statusMessage(tr("Monitoring (tail -f) stopped for %1").arg(info.fileName()));
 }
 
@@ -123,8 +124,9 @@ void TailMonitoringManager::stopAll() {
 }
 
 bool TailMonitoringManager::autoScrollToEnd(const ScintillaNext *editor) const {
-    if (!editor || !m_monitored.contains(const_cast<ScintillaNext *>(editor)))
+    if (!editor || !m_monitored.contains(const_cast<ScintillaNext *>(editor))) {
         return true;
+    }
     return m_monitored.value(const_cast<ScintillaNext *>(editor)).autoScrollToEnd;
 }
 
@@ -171,7 +173,7 @@ void TailMonitoringManager::onFileSystemChanged(const QString &path) {
 void TailMonitoringManager::onEditorDestroyed(const QObject *obj) {
     const auto *editor = static_cast<const ScintillaNext *>(obj);
     if (m_monitored.contains(const_cast<ScintillaNext *>(editor))) {
-        auto state = m_monitored.take(const_cast<ScintillaNext *>(editor));
+        auto const state = m_monitored.take(const_cast<ScintillaNext *>(editor));
         bool pathStillUsed = false;
         for (auto it = m_monitored.constBegin(); it != m_monitored.constEnd(); ++it) {
             if (it.value().filePath == state.filePath) {
@@ -189,11 +191,12 @@ void TailMonitoringManager::onEditorDestroyed(const QObject *obj) {
 }
 
 void TailMonitoringManager::checkEditorFile(ScintillaNext *editor) {
-    if (!editor || !m_monitored.contains(editor))
+    if (!editor || !m_monitored.contains(editor)) {
         return;
+    }
 
     auto &state = m_monitored[editor];
-    QFileInfo info(state.filePath);
+    QFileInfo const info(state.filePath);
     if (!info.exists()) {
         return;
     }
@@ -224,32 +227,30 @@ void TailMonitoringManager::checkEditorFile(ScintillaNext *editor) {
     }
 
     QFile file(state.filePath);
-    if (file.open(QIODevice::ReadOnly)) {
-        if (file.seek(state.lastSize)) {
-            const QByteArray newBytes = file.readAll();
-            file.close();
+    if (file.open(QIODevice::ReadOnly) && file.seek(state.lastSize)) {
+        const QByteArray newBytes = file.readAll();
+        file.close();
 
-            if (!newBytes.isEmpty()) {
-                const int beforeLines = editor->lineCount();
-                editor->setReadOnly(false);
-                editor->appendText(newBytes.length(), newBytes.constData());
-                if (m_readOnlyLock) {
-                    editor->setReadOnly(true);
-                }
-
-                state.lastSize = currentSize;
-                state.lastModified = currentMtime;
-
-                const int addedLines = editor->lineCount() - beforeLines;
-
-                if (state.autoScrollToEnd) {
-                    editor->gotoLine(editor->lineCount());
-                    editor->scrollCaret();
-                }
-
-                emit fileTailed(editor, newBytes.length(), addedLines);
-                emit statusMessage(tr("👁️ Tail: +%1 lines streamed (%2 bytes)").arg(addedLines).arg(newBytes.length()));
+        if (!newBytes.isEmpty()) {
+            const sptr_t beforeLines = editor->lineCount();
+            editor->setReadOnly(false);
+            editor->appendText(newBytes.length(), newBytes.constData());
+            if (m_readOnlyLock) {
+                editor->setReadOnly(true);
             }
+
+            state.lastSize = currentSize;
+            state.lastModified = currentMtime;
+
+            const int addedLines = static_cast<int>(editor->lineCount() - beforeLines);
+
+            if (state.autoScrollToEnd) {
+                editor->gotoLine(editor->lineCount());
+                editor->scrollCaret();
+            }
+
+            emit fileTailed(editor, newBytes.length(), addedLines);
+            emit statusMessage(tr("👁️ Tail: +%1 lines streamed (%2 bytes)").arg(addedLines).arg(newBytes.length()));
         }
     }
 }

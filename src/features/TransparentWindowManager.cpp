@@ -49,7 +49,7 @@ int TransparentWindowManager::opacity() const {
 }
 
 void TransparentWindowManager::setOpacity(int percent) {
-    int clamped = std::clamp(percent, 20, 100);
+    int const clamped = std::clamp(percent, 20, 100);
     if (m_opacity != clamped) {
         m_opacity = clamped;
         if (m_enabled) {
@@ -97,8 +97,9 @@ void TransparentWindowManager::setAlwaysOnTop(bool onTop) {
 }
 
 void TransparentWindowManager::applyOpacity() {
-    if (!m_window)
+    if (!m_window) {
         return;
+    }
 
     if (!m_enabled) {
         m_window->setWindowOpacity(1.0);
@@ -117,8 +118,9 @@ void TransparentWindowManager::applyOpacity() {
 }
 
 void TransparentWindowManager::updateWindowFlags() {
-    if (!m_window)
+    if (!m_window) {
         return;
+    }
 
     Qt::WindowFlags flags = m_window->windowFlags();
     if (m_alwaysOnTop) {
@@ -135,11 +137,11 @@ void TransparentWindowManager::updateWindowFlags() {
 }
 
 bool TransparentWindowManager::eventFilter(QObject *watched, QEvent *event) {
-    if (watched == m_window && m_enabled && m_mode == TransparencyMode::OnlyWhenInactive) {
-        if (event->type() == QEvent::WindowActivate || event->type() == QEvent::WindowDeactivate) {
-            applyOpacity();
-        }
+    if ((watched == m_window && m_enabled && m_mode == TransparencyMode::OnlyWhenInactive) &&
+        (event->type() == QEvent::WindowActivate || event->type() == QEvent::WindowDeactivate)) {
+        applyOpacity();
     }
+
     return QObject::eventFilter(watched, event);
 }
 
@@ -148,7 +150,7 @@ void TransparentWindowManager::loadSettings() {
     settings.beginGroup(QStringLiteral("Transparency"));
     m_enabled = settings.value(QStringLiteral("Enabled"), false).toBool();
     m_opacity = settings.value(QStringLiteral("Opacity"), 75).toInt();
-    int modeVal = settings.value(QStringLiteral("Mode"), static_cast<int>(TransparencyMode::Always)).toInt();
+    int const modeVal = settings.value(QStringLiteral("Mode"), static_cast<int>(TransparencyMode::Always)).toInt();
     m_mode = (modeVal == 1) ? TransparencyMode::OnlyWhenInactive : TransparencyMode::Always;
     m_alwaysOnTop = settings.value(QStringLiteral("AlwaysOnTop"), false).toBool();
     settings.endGroup();

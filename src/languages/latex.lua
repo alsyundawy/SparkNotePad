@@ -83,4 +83,32 @@ L.styles = {
 		bgColor = rgb(0xff0000),
 	},
 }
+
+-- BEGIN SPARKNOTEPAD METADATA
+L.isAlias = false
+L.substyles = false
+L.noKeywords = true
+L.noKeywordsReason = "LaTeX uses backslash commands tokenized dynamically without fixed word lists (0 wordListSets)."
+L.styleMap = {
+	["SCE_L_CMDOPT"] = 11,
+	["SCE_L_COMMAND"] = 1,
+	["SCE_L_COMMENT"] = 4,
+	["SCE_L_COMMENT2"] = 7,
+	["SCE_L_DEFAULT"] = 0,
+	["SCE_L_ERROR"] = 12,
+	["SCE_L_MATH"] = 3,
+	["SCE_L_MATH2"] = 6,
+	["SCE_L_SHORTCMD"] = 9,
+	["SCE_L_SPECIAL"] = 10,
+	["SCE_L_TAG"] = 2,
+	["SCE_L_TAG2"] = 5,
+	["SCE_L_VERBATIM"] = 8,
+}
+L.provenance = {
+	source = "thirdparty/lexilla/lexers/LexLaTeX.cxx",
+	license = "HPND/MIT (Lexilla License.txt)",
+	version = "5.6.0",
+}
+-- END SPARKNOTEPAD METADATA
+
 return L

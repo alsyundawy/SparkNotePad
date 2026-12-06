@@ -152,17 +152,17 @@ void AccessibilityHelpDialog::populateShortcuts() {
 }
 
 void AccessibilityHelpDialog::filterShortcuts(const QString &text) {
-    QString query = text.trimmed();
-    int count = ui->treeShortcuts->topLevelItemCount();
+    QString const query = text.trimmed();
+    int const count = ui->treeShortcuts->topLevelItemCount();
     for (int i = 0; i < count; ++i) {
         QTreeWidgetItem *item = ui->treeShortcuts->topLevelItem(i);
         if (query.isEmpty()) {
             item->setHidden(false);
         } else {
-            bool matches = item->text(0).contains(query, Qt::CaseInsensitive) ||
-                           item->text(1).contains(query, Qt::CaseInsensitive) ||
-                           item->text(2).contains(query, Qt::CaseInsensitive) ||
-                           item->text(3).contains(query, Qt::CaseInsensitive);
+            bool const matches = item->text(0).contains(query, Qt::CaseInsensitive) ||
+                                 item->text(1).contains(query, Qt::CaseInsensitive) ||
+                                 item->text(2).contains(query, Qt::CaseInsensitive) ||
+                                 item->text(3).contains(query, Qt::CaseInsensitive);
             item->setHidden(!matches);
         }
     }
