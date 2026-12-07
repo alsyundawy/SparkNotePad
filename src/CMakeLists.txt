@@ -133,6 +133,8 @@ qt_add_executable(SparkNotePad
 	features/ClipboardMonitor.cpp
 	features/TailMonitoringManager.h
 	features/TailMonitoringManager.cpp
+	features/FindInFilesEngine.h
+	features/FindInFilesEngine.cpp
 	features/PerformanceProfiler.h
 	features/PerformanceProfiler.cpp
 	features/TransparentWindowManager.h
@@ -143,6 +145,15 @@ qt_add_executable(SparkNotePad
 	features/CharacterInfo.cpp
 	features/LocalMcpServer.h
 	features/LocalMcpServer.cpp
+	features/spell/ISpellChecker.h
+	features/spell/NullSpellChecker.h
+	features/spell/NullSpellChecker.cpp
+	features/spell/HunspellRuntimeChecker.h
+	features/spell/HunspellRuntimeChecker.cpp
+	features/spell/SpellCheckDecorator.h
+	features/spell/SpellCheckDecorator.cpp
+	features/spell/SpellCheckerFactory.h
+	features/spell/SpellCheckerFactory.cpp
 	features/ClosedTabsManager.h
 	features/ClosedTabsManager.cpp
 	features/TabColorManager.h
@@ -458,7 +469,6 @@ target_link_libraries(SparkNotePad
         Qt6::Core5Compat
         Qt6::Svg
         qtadvanceddocking-qt6
-        QSimpleUpdater
         SingleApplication::SingleApplication
         editorconfig-core-qt
         lua
@@ -467,6 +477,11 @@ target_link_libraries(SparkNotePad
         uchardet
         ${SPARK_OPENSSL_CRYPTO}
 )
+
+if(SNP_USE_SIMDUTF AND TARGET simdutf)
+    target_link_libraries(SparkNotePad PRIVATE simdutf)
+    set_source_files_properties(utils/EncodingDetector.cpp PROPERTIES COMPILE_DEFINITIONS SNP_USE_SIMDUTF=1)
+endif()
 
 set_source_files_properties(
     resources.qrc
@@ -481,6 +496,8 @@ if(APPLE)
     target_sources(SparkNotePad PRIVATE
         features/MacServicesHandler.h
         features/MacServicesHandler.mm
+        features/spell/MacSpellChecker.h
+        features/spell/MacSpellChecker.mm
     )
     if(EXISTS "${CMAKE_SOURCE_DIR}/icon/SparkNotePad.icns")
         add_custom_command(TARGET SparkNotePad POST_BUILD
@@ -500,7 +517,6 @@ endif()
 target_compile_definitions(SparkNotePad
     PRIVATE
         ADS_STATIC
-        QSIMPLEUPDATER_STATIC
         QAPPLICATION_CLASS=QApplication
         APP_VERSION="${APP_VERSION}"
         APP_COPYRIGHT="${APP_COPYRIGHT}"

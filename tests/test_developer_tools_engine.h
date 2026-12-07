@@ -159,6 +159,12 @@ private slots:
         QVERIFY(errorMsg.isEmpty());
         QVERIFY(encPass.contains(QStringLiteral("crypto.subtle")));
         QVERIFY(encPass.contains(QStringLiteral("SPKENC01:")));
+        QVERIFY(encPass.contains(QStringLiteral("http-equiv=\"Content-Security-Policy\"")));
+        QVERIFY(encPass.contains(QStringLiteral("default-src 'none'")));
+        QVERIFY(encPass.contains(QStringLiteral("connect-src 'none'")));
+        QVERIFY(encPass.contains(QStringLiteral("object-src 'none'")));
+        QVERIFY(encPass.contains(QStringLiteral("frame-src 'none'")));
+        QVERIFY(encPass.contains(QStringLiteral("base-uri 'none'")));
     }
 
     static void testJwtParsing() {

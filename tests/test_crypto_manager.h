@@ -7,6 +7,7 @@
 
 #include <QObject>
 #include <QTest>
+#include <array>
 #include <cstddef>
 #include "utils/CryptoManager.h"
 
@@ -136,5 +137,27 @@ private slots:
 
         auto const strong = CryptoManager::evaluatePasswordStrength("S#p@rk!N0teP@d_2026_UltraLongSecret");
         QVERIFY(strong.score >= 70);
+    }
+
+    void testPbkdf2Rfc8018VectorsAndLargeStreamingHmac() const {
+        const auto saltBytes = QByteArray("salt");
+        std::array<uint8_t, 32> aesKey{};
+        std::array<uint8_t, 32> hmacKey{};
+        QVERIFY(CryptoManager::deriveKeys(QStringLiteral("password"),
+                                          reinterpret_cast<const uint8_t *>(saltBytes.constData()),
+                                          static_cast<size_t>(saltBytes.size()), 1, aesKey.data(), hmacKey.data()));
+        const QByteArray derivedHex = QByteArray(reinterpret_cast<const char *>(aesKey.data()), 32).toHex() +
+                                      QByteArray(reinterpret_cast<const char *>(hmacKey.data()), 32).toHex();
+        QCOMPARE(derivedHex, QByteArray("120fb6cffcf8b32c43e7225256c4f837a86548c92ccc35480805987cb70be17b"
+                                        "4dbf3a2f3dad3377264bb7b8e8330d4efc7451418617dabef683735361cdc18c"));
+
+        // Large unaligned payload verifies streaming HMAC + std::memcpy header iteration parsing
+        QByteArray largePlain(131079, 'S');
+        const auto pass = QStringLiteral("StreamingHmac!2026");
+        const auto enc = CryptoManager::encrypt(largePlain, pass);
+        QVERIFY(enc.success);
+        const auto dec = CryptoManager::decrypt(enc.data, pass);
+        QVERIFY(dec.success);
+        QCOMPARE(dec.data, largePlain);
     }
 };

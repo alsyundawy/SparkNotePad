@@ -47,12 +47,60 @@ bool SparkTransferManager::isPathContained(const QString &baseDir, const QString
     const QString cleanBase = QDir::cleanPath(baseDir);
     const QString cleanTarget = QDir::cleanPath(targetPath);
 
-    // Canonicalize paths to eliminate symlink escapes and '..' sequences
-    const QFileInfo baseInfo(cleanBase);
-    const QFileInfo targetInfo(cleanTarget);
+    if (cleanBase.isEmpty() || cleanTarget.isEmpty()) {
+        return false;
+    }
 
-    const QString canonicalBase = baseInfo.exists() ? baseInfo.canonicalFilePath() : cleanBase;
-    const QString canonicalTarget = targetInfo.exists() ? targetInfo.canonicalFilePath() : cleanTarget;
+    auto resolveWithExistingAncestor = [](const QString &cleanPath) -> QString {
+        QFileInfo info(cleanPath);
+        if (info.isSymLink() && !info.exists()) {
+            // Reject dangling symlinks rather than falling back to non-canonical text checks.
+            return {};
+        }
+        if (info.exists()) {
+            return info.canonicalFilePath();
+        }
+
+        QStringList pendingSegments;
+        QString cursor = cleanPath;
+        while (!cursor.isEmpty()) {
+            const QFileInfo curInfo(cursor);
+            if (curInfo.isSymLink() && !curInfo.exists()) {
+                return {};
+            }
+            if (curInfo.exists()) {
+                const QString canonicalAncestor = curInfo.canonicalFilePath();
+                if (canonicalAncestor.isEmpty()) {
+                    return {};
+                }
+                QString rebuilt = canonicalAncestor;
+                for (auto it = pendingSegments.crbegin(); it != pendingSegments.crend(); ++it) {
+                    if (!rebuilt.endsWith(QLatin1Char('/'))) {
+                        rebuilt += QLatin1Char('/');
+                    }
+                    rebuilt += *it;
+                }
+                return QDir::cleanPath(rebuilt);
+            }
+
+            const QString fileName = curInfo.fileName();
+            if (fileName == QLatin1String("..")) {
+                return {};
+            }
+            if (!fileName.isEmpty() && fileName != QLatin1String(".")) {
+                pendingSegments.append(fileName);
+            }
+            const QString parent = QDir::cleanPath(curInfo.path());
+            if (parent == cursor) {
+                break;
+            }
+            cursor = parent;
+        }
+        return {};
+    };
+
+    const QString canonicalBase = resolveWithExistingAncestor(cleanBase);
+    const QString canonicalTarget = resolveWithExistingAncestor(cleanTarget);
 
     if (canonicalBase.isEmpty() || canonicalTarget.isEmpty()) {
         return false;

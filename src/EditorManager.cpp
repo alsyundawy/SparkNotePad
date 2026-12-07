@@ -47,6 +47,7 @@
 #include "BookMarkDecorator.h"
 #include "ChangeHistoryDecorator.h"
 #include "HTMLAutoCompleteDecorator.h"
+#include "features/spell/SpellCheckDecorator.h"
 
 const int MARK_HIDELINESBEGIN = 23;
 const int MARK_HIDELINESEND = 22;
@@ -172,6 +173,14 @@ void EditorManager::setupFeatureDecoratorConnections() {
                 if (!b && editor->autoCActive()) {
                     editor->autoCCancel();
                 }
+            }
+        }
+    });
+
+    connect(settings, &ApplicationSettings::spellCheckEnabledChanged, this, [this](bool b) {
+        for (const auto &editor : getEditors()) {
+            if (auto *decorator = editor->findChild<SpellCheckDecorator *>(QString(), Qt::FindDirectChildrenOnly)) {
+                decorator->setEnabled(b);
             }
         }
     });
@@ -475,6 +484,9 @@ void EditorManager::setupEditor(ScintillaNext *editor) const {
     connect(settings, &ApplicationSettings::colorPreviewCallTipChanged, cp, &ColorPreviewCallTip::setEnabled);
 
     new HTMLAutoCompleteDecorator(editor);
+
+    auto *sc = new SpellCheckDecorator(editor);
+    sc->setEnabled(settings->spellCheckEnabled());
 }
 
 int EditorManager::detectEOLMode(const ScintillaNext *editor) {

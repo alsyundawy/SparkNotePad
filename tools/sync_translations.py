@@ -354,6 +354,78 @@ ID_MAP = {
         "Tail: Berkas dirotasi atau dipotong, dimuat ulang (%1)"
     ),
     "Tail: +%1 lines streamed (%2 bytes)": "Tail: +%1 baris baru dialirkan (%2 byte)",
+    # v1.6.0 Find in Files, Python Async, Spell Check & Local MCP Integrations
+    "Find in Files": "Cari dalam Berkas",
+    "Browse...": "Telusuri...",
+    "Directory:": "Direktori:",
+    "e.g. *.cpp; *.h; *.md (empty = all text files)": (
+        "mis. *.cpp; *.h; *.md (kosong = semua berkas teks)"
+    ),
+    "Filters:": "Filter:",
+    "e.g. .git; build; dist; node_modules": "mis. .git; build; dist; node_modules",
+    "Exclude:": "Kecualikan:",
+    "In sub-folders": "Di dalam sub-folder",
+    "Skip hidden files": "Lewati berkas tersembunyi",
+    "Follow symlinks": "Ikuti symlink",
+    "Accelerate with ripgrep (if installed)": "Percepat dengan ripgrep (jika terpasang)",
+    "Find All": "Cari Semua",
+    "Stop Search": "Hentikan Pencarian",
+    "Select Directory to Search": "Pilih Direktori Pencarian",
+    "Searching... %1 file(s) scanned, %2 match(es)": (
+        "Mencari... %1 berkas dipindai, %2 kecocokan"
+    ),
+    "Found %1 match(es) in %2 file(s) (%3 scanned)": (
+        "Ditemukan %1 kecocokan pada %2 berkas (%3 dipindai)"
+    ),
+    " [Cancelled]": " [Dibatalkan]",
+    " [Result cap reached]": " [Batas hasil tercapai]",
+    "Search text cannot be empty.": "Teks pencarian tidak boleh kosong.",
+    "Please choose a valid existing directory.": "Silakan pilih direktori valid yang tersedia.",
+    "Searching in %1...": "Mencari di %1...",
+    "Cancelling search...": "Membatalkan pencarian...",
+    "Search for text or regular expressions across multiple files or directory (Ctrl+Shift+F)": (
+        "Cari teks atau ekspresi reguler di banyak berkas atau direktori (Ctrl+Shift+F)"
+    ),
+    "File not found: %1": "Berkas tidak ditemukan: %1",
+    "Running Python script...": "Menjalankan skrip Python...",
+    "Running Python file...": "Menjalankan berkas Python...",
+    "(No spelling suggestions)": "(Tidak ada saran ejaan)",
+    'Add "%1" to Dictionary': 'Tambahkan "%1" ke Kamus',
+    'Ignore "%1"': 'Abaikan "%1"',
+    "Local Read-Only MCP Server (127.0.0.1)": "Server MCP Lokal Hanya-Baca (127.0.0.1)",
+    "Allows local AI assistants on this machine to read open tabs using a random per-session Bearer token. Disabled by default; binds strictly to loopback 127.0.0.1.": (
+        "Mengizinkan asisten AI lokal di mesin ini membaca tab terbuka menggunakan token Bearer acak per sesi. Non-aktif secara default; hanya terikat pada loopback 127.0.0.1."
+    ),
+    "Enable local MCP loopback server": "Aktifkan server loopback MCP lokal",
+    "Server Access:": "Akses Server:",
+    "Automatic ephemeral port (0)": "Port sementara otomatis (0)",
+    "Loopback Port:": "Port Loopback:",
+    "Stopped (Disabled)": "Berhenti (Dinonaktifkan)",
+    "Live Status:": "Status Langsung:",
+    "Reveal": "Tampilkan",
+    "Copy Token": "Salin Token",
+    "Rotate Token": "Putar Token",
+    "Bearer Token:": "Token Bearer:",
+    "Hide": "Sembunyikan",
+    " — Bearer token copied": " — Token Bearer disalin",
+    "Native Spell Checking": "Pemeriksaan Ejaan Native",
+    "Uses macOS native NSSpellChecker or runtime system Hunspell on Linux/FreeBSD without bundling extra dictionaries.": (
+        "Menggunakan NSSpellChecker native macOS atau runtime Hunspell sistem pada Linux/FreeBSD tanpa membundel kamus tambahan."
+    ),
+    "Highlight misspelled words in visible viewport": (
+        "Sorot kata salah eja pada viewport yang terlihat"
+    ),
+    "Spell Check:": "Periksa Ejaan:",
+    "Active (%1)": "Aktif (%1)",
+    "Unavailable (install system hunspell + dictionary on Linux/FreeBSD)": (
+        "Tidak tersedia (pasang paket hunspell sistem + kamus di Linux/FreeBSD)"
+    ),
+    "Backend Status:": "Status Backend:",
+    "&Integrations": "&Integrasi",
+    "Unavailable": "Tidak Tersedia",
+    "Listening on http://127.0.0.1:%1": "Mendengarkan pada http://127.0.0.1:%1",
+    "Failed to bind requested loopback port": "Gagal mengikat port loopback yang diminta",
+    "Stopped (Disabled by default)": "Berhenti (Non-aktif secara default)",
 }
 
 

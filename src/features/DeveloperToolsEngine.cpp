@@ -498,10 +498,12 @@ QString DeveloperToolsEngine::encryptHtml(const QString &rawHtml, HtmlEncryptMet
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src * data: blob:; font-src data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none';">
   <title>Protected Document</title>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; background: #0f141c; color: #e6edf3; }
     .box { background: #161b22; padding: 28px; border-radius: 12px; border: 1px solid #30363d; width: 100%; max-width: 380px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); text-align: center; }
+    .hint { font-size: 13px; color: #8b949e; }
     input { width: 100%; padding: 10px 12px; margin: 16px 0; border: 1px solid #30363d; background: #0d1117; color: #fff; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
     button { width: 100%; padding: 10px; background: #238636; color: #fff; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px; }
     button:hover { background: #2ea043; }
@@ -511,9 +513,9 @@ QString DeveloperToolsEngine::encryptHtml(const QString &rawHtml, HtmlEncryptMet
 <body>
   <div id="authBox" class="box">
     <h2>Protected Document</h2>
-    <p style="font-size: 13px; color: #8b949e;">This HTML file is encrypted. Enter the passphrase to view contents.</p>
-    <input type="password" id="pwd" placeholder="Enter passphrase..." autofocus onkeydown="if(event.key==='Enter')decrypt();" />
-    <button onclick="decrypt()">Unlock &amp; View</button>
+    <p class="hint">This HTML file is encrypted. Enter the passphrase to view contents.</p>
+    <input type="password" id="pwd" placeholder="Enter passphrase..." autofocus />
+    <button id="unlockBtn" type="button">Unlock &amp; View</button>
     <div id="err" class="err">Invalid passphrase or corrupted payload</div>
   </div>
   <script>
@@ -543,6 +545,10 @@ QString DeveloperToolsEngine::encryptHtml(const QString &rawHtml, HtmlEncryptMet
         err.style.display = "block";
       }
     }
+    document.getElementById("unlockBtn").addEventListener("click", decrypt);
+    document.getElementById("pwd").addEventListener("keydown", function(event) {
+      if (event.key === "Enter") { decrypt(); }
+    });
   </script>
 </body>
 </html>)SPK_HTML");

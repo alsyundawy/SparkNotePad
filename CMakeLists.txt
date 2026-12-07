@@ -208,10 +208,12 @@ endif()
 
 set(CPM_SOURCE_CACHE "${CMAKE_SOURCE_DIR}/.cpm-cache" CACHE PATH "CPM source cache directory")
 
+option(SNP_USE_SIMDUTF "Enable optional SIMD UTF-8/UTF-16 acceleration via simdutf" OFF)
+
 add_subdirectory(thirdparty)
 
 if(SNP_WERROR)
-    foreach(_tp_target scintilla lexilla lua uchardet qtadvanceddocking-qt6 QSimpleUpdater SingleApplication editorconfig-core-qt)
+    foreach(_tp_target scintilla lexilla lua uchardet simdutf qtadvanceddocking-qt6 SingleApplication editorconfig-core-qt)
         if(TARGET ${_tp_target})
             get_target_property(_tp_incs ${_tp_target} INTERFACE_INCLUDE_DIRECTORIES)
             if(_tp_incs)

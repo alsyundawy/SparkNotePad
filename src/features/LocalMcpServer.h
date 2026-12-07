@@ -19,12 +19,21 @@
 #include <QHash>
 #include <QJsonArray>
 #include <QJsonObject>
+#include <QList>
 #include <QObject>
 #include <QString>
 #include <QTcpServer>
 #include <QTcpSocket>
 
-class EditorManager;
+#include <functional>
+
+struct McpTabSnapshot {
+    QString name;
+    QString path;
+    bool isSaved = false;
+    qint64 lines = 0;
+    qint64 length = 0;
+};
 
 class LocalMcpServer : public QObject {
     Q_OBJECT
@@ -34,17 +43,26 @@ public:
     static constexpr int kDefaultReadMaxBytes = 65536;
     static constexpr int kAllowedMaxReadBytes = 262144;
 
-    explicit LocalMcpServer(EditorManager *editorManager, QObject *parent = nullptr);
+    using ListTabsCallback = std::function<QList<McpTabSnapshot>()>;
+    using ReadActiveTabCallback = std::function<QByteArray()>;
+
+    explicit LocalMcpServer(QObject *parent = nullptr);
     ~LocalMcpServer() override;
+
+    void setTabProviders(ListTabsCallback listTabs, ReadActiveTabCallback readActiveTab);
 
     bool start(quint16 targetPort = 0);
     void stop();
-    bool isRunning() const;
-    quint16 port() const;
-    const QString &authToken() const;
+    [[nodiscard]] bool isRunning() const;
+    [[nodiscard]] quint16 port() const;
+    [[nodiscard]] const QString &authToken() const;
+    void regenerateToken();
 
     [[nodiscard]] bool isTokenValid(const QString &presentedToken) const;
     static int clampReadMaxBytes(int requestedBytes);
+
+signals:
+    void stateChanged();
 
 private slots:
     void onNewConnection();
@@ -61,7 +79,8 @@ private:
     QJsonObject callReadActiveTab(const QJsonObject &arguments);
     static QByteArray buildErrorResponse(const QJsonValue &id, int code, const QString &message);
 
-    EditorManager *editorManager;
+    ListTabsCallback listTabsProvider;
+    ReadActiveTabCallback readActiveTabProvider;
     QTcpServer *tcpServer;
     QString token;
     QHash<QTcpSocket *, QByteArray> clientBuffers;

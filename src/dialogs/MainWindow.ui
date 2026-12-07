@@ -1419,8 +1419,11 @@
    <property name="text">
     <string>Find in Files...</string>
    </property>
+   <property name="shortcut">
+    <string notr="true">Ctrl+Shift+F</string>
+   </property>
      <property name="toolTip">
-    <string>Search for text or regular expressions across multiple files or directory</string>
+    <string>Search for text or regular expressions across multiple files or directory (Ctrl+Shift+F)</string>
    </property>
   </action>
   <action name="actionFindNext">

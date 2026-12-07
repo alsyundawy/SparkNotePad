@@ -11,6 +11,12 @@
  */
 
 #include "EncodingDetector.h"
+
+#include <memory>
+
+#ifdef SNP_USE_SIMDUTF
+#include "simdutf.h"
+#endif
 #include "uchardet.h"
 
 #include <QFile>
@@ -333,6 +339,35 @@ bool EncodingDetector::detectStrictUtf8(const QByteArray &data, DetectionResult 
     const int len = qMin(static_cast<int>(data.size()), 65536);
     const unsigned char *bytes = reinterpret_cast<const unsigned char *>(data.constData());
 
+#ifdef SNP_USE_SIMDUTF
+    const char *raw = reinterpret_cast<const char *>(bytes);
+    const size_t ulen = static_cast<size_t>(len);
+    const simdutf::result utf8Res = simdutf::validate_utf8_with_errors(raw, ulen);
+    const bool truncatedAtSampleBoundary = (data.size() > len && utf8Res.error == simdutf::TOO_SHORT &&
+                                            utf8Res.count > 0 && ulen >= 3 && utf8Res.count >= ulen - 3);
+    if (utf8Res.error != simdutf::SUCCESS && !truncatedAtSampleBoundary) {
+        return false;
+    }
+    const size_t validPrefixLen = (utf8Res.error == simdutf::SUCCESS) ? ulen : utf8Res.count;
+    const bool pureAscii = simdutf::validate_ascii(raw, validPrefixLen);
+    if (!pureAscii && validPrefixLen > 0) {
+        result.encoding = QStringLiteral("UTF-8");
+        result.bomType = ScintillaNext::BomType::None;
+        result.bomLength = 0;
+        result.confidence = 95;
+        result.detectionMethod = QStringLiteral("Strict UTF-8 Validator");
+        return true;
+    }
+    if (pureAscii && validPrefixLen > 0) {
+        result.encoding = QStringLiteral("UTF-8");
+        result.bomType = ScintillaNext::BomType::None;
+        result.bomLength = 0;
+        result.confidence = 90;
+        result.detectionMethod = QStringLiteral("ASCII (UTF-8 Compatible)");
+        return true;
+    }
+    return false;
+#else
     int validUtf8Count = 0;
     int asciiCount = 0;
     int i = 0;
@@ -452,24 +487,31 @@ bool EncodingDetector::detectStrictUtf8(const QByteArray &data, DetectionResult 
     }
 
     return false;
+#endif
 }
 
 bool EncodingDetector::detectUchardet(const QByteArray &data, DetectionResult &result) {
-    uchardet_t ud = uchardet_new();
+    struct UchardetDeleter {
+        void operator()(uchardet_t handle) const noexcept {
+            if (handle != nullptr) {
+                uchardet_delete(handle);
+            }
+        }
+    };
+
+    const std::unique_ptr<struct uchardet, UchardetDeleter> ud(uchardet_new());
     if (!ud) {
         return false;
     }
 
     const size_t sampleLen = static_cast<size_t>(qMin(static_cast<int>(data.size()), 65536));
-    const int err = uchardet_handle_data(ud, data.constData(), sampleLen);
-    uchardet_data_end(ud);
+    const int err = uchardet_handle_data(ud.get(), data.constData(), sampleLen);
+    uchardet_data_end(ud.get());
 
     if (err == 0) {
-        const char *cs = uchardet_get_charset(ud);
-        if (cs && cs[0] != '\0') {
+        const char *cs = uchardet_get_charset(ud.get());
+        if (cs != nullptr && cs[0] != '\0') {
             const QString detected = canonicalizeEncodingName(QString::fromLatin1(cs));
-            uchardet_delete(ud);
-
             if (isSupportedEncoding(detected)) {
                 result.encoding = detected;
                 result.bomType = ScintillaNext::BomType::None;
@@ -481,7 +523,6 @@ bool EncodingDetector::detectUchardet(const QByteArray &data, DetectionResult &r
         }
     }
 
-    uchardet_delete(ud);
     return false;
 }
 

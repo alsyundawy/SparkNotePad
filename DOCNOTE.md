@@ -1,11 +1,11 @@
-# SparkNotePad Release DocNote — v1.5.5
+# SparkNotePad Release DocNote — v1.6.0
 
 ```text
 ================================================================================
-Release Version     : 1.5.5 (Scintilla 5.7.0 & Lexilla 5.6.0 Upgrade, 139 Lexilla Lexers
-                      / 181 Verified Lua Profiles, Symbolic SCE_* Style Layer, Keyword &
-                      Substyle Hardening, Single-Source VERSION & Sanitizer Verification)
-Release Date        : 2026-12-06
+Release Version     : 1.6.0 (Multi-Threaded Find in Files + Optional rg,
+                      Hybrid Zero-Bloat Spell Checking, Hardened Opt-In MCP UI,
+                      OpenSSL PBKDF2, Async Python, FreeBSD CI & Optional simdutf)
+Release Date        : 2026-12-07
 Lead Maintainer     : Harry Dertin Sutisna Alsyundawy (@alsyundawy)
 Organization        : ALSYUNDAWY IT SOLUTION (https://alsyundawy.com)
 Repository          : https://github.com/alsyundawy/SparkNotePad
@@ -20,7 +20,18 @@ License             : GNU General Public License v3.0 (GPL-3.0-or-later)
 
 ---
 
-## 0. Executive Summary: Changes from v1.5.0 to v1.5.5
+## 0. Executive Summary: Changes from v1.5.5 to v1.6.0
+
+SparkNotePad **v1.6.0** builds cleanly on the verified `v1.5.5` (`Scintilla 5.7.0` / `Lexilla 5.6.0` / `139` lexers / `181` profiles) foundation across macOS, Linux, and FreeBSD with **7 feature, security, and verification milestones (`SNP-160-01`..`SNP-160-07`)**:
+
+- **Multi-Threaded `Find in Files` + Optional Runtime `rg` (`SNP-160-01`)**: Implemented the 4th **Find in Files** tab inside `FindReplaceDialog`, wired `actionFindInFiles` (`Cmd+Shift+F` / `Ctrl+Shift+F`), built `FindInFilesEngine` with glob filters, follow-symlinks toggle, canonical directory cycle prevention, binary skip, `< 100 ms` cancel, Replace in Files safety, optional `$PATH` `rg` acceleration (`--json` + `--`), and `SearchResultsDock` disk jump-to-location entries.
+- **Hybrid Zero-Bloat Native Spell Checking (`SNP-160-02`)**: Viewport-bounded (`±150` visible lines, `180 ms` debounce, `2048`-byte line cap) inline squiggle decorator (`"spell_checker"` indicator) powered by AppKit `NSSpellChecker` (`@autoreleasepool`, main-thread guard) on macOS and runtime `QLibrary` probing (`hunspell-1.7` / `1.6` / `hunspell`) against OS Hunspell directories on Linux & FreeBSD with silent `NullSpellChecker` fallback, personal dictionary (`spell_personal.dic`), context-menu suggestions, and Preferences toggle.
+- **Bloat Pruning & Opt-In Minimal `simdutf` (`SNP-160-03`)**: Removed unused `QSimpleUpdater` CPM dependency (reclaiming bundle size headroom under the strict macOS `30–40 MB` DMG cap; `ReleaseManager` owns 3-tier updates) and added opt-in minimal singleheader `simdutf` `v8.2.0` (`thirdparty/simdutf/`, SHA-256 pinned, `-DSNP_USE_SIMDUTF=ON`, default `OFF`, no `-march=native`).
+- **Crypto, HTML CSP, Async Python & Bounded Macros (`SNP-160-04`)**: Upgraded Linux/FreeBSD `CryptoManager` KDF to OpenSSL `PKCS5_PBKDF2_HMAC` + `OPENSSL_cleanse`, streaming `QMessageAuthenticationCode`, and `std::memcpy` alignment safety; hardened `SparkTransferManager::isPathContained()` with existing-ancestor canonicalization; added restrictive CSP `<meta>` + `addEventListener` in `DeveloperToolsEngine` HTML viewer; moved `PythonScriptEngine` off the UI thread (`PythonScriptTask` + `QPointer<ScintillaNext>` + cancel/timeout); and bounded `Macro::replayTillEndOfFile()` (`100,000` iterations max).
+- **Opt-In `LocalMcpServer` & Preferences `&Integrations` (`SNP-160-05`)**: Decoupled `LocalMcpServer` from `EditorManager` RTTI via signals/slots and exposed OFF-by-default loopback (`127.0.0.1` / `::1`) toggle and Bearer token copy/rotate controls in `PreferencesDialog`.
+- **Visibility Hygiene, FreeBSD 14.2 CI, Sanitizer Fixes & Test Coverage (`SNP-160-06`, `SNP-160-07`)**: Scoped `-fvisibility=hidden` onto `lua`/`uchardet`, added automated `freebsd-ci` (`vmactions/freebsd-vm` 14.2) in `.github/workflows/build.yml`, eliminated a `CWE-415` double-free in `EncodingDetector::detectUchardet()` and a `UBSan` `-fsanitize=vptr` downcast in `TailMonitoringManager`, expanded `SparkNotePadTests` to `36` suites (`255` tests passing under Release & `ASan+UBSan`), and synchronized `2,589`-entry `0`-unfinished `en`/`id` i18n catalogs + CycloneDX `sbom-1.6.0.cdx.json`.
+
+### Historical Baseline: Summary from v1.5.0 to v1.5.5
 
 SparkNotePad **v1.5.5** delivers core engine upgrades (`Scintilla 5.7.0` / `Lexilla 5.6.0`), `139` verified Lexilla lexers (`181` Lua profiles), symbolic `SCE_*` style stability (`src/StyleNames.h`, `2,211` constants, `0` ID regressions vs `v1.5.0`), bounded multi-set keyword hardening (`0..8`), opt-in substyles, single-source `VERSION` (`1.5.5`) propagation, upstream `LexDMIS.cxx` ASan UB remediation, CWE-674 recursion bounds and CWE-362 descriptor-based `fchmod` hardening, shared `ThemeManager::resolveColor`, uniform `16x16` (`@1x`/`@2x`) menu icon normalization and vertical text column alignment across all menubar dropdowns and context menus (replacing legacy `SparkNotePad.svg` on `File -> New Window` and fixing missing menu resource icon paths), hiding inert `actionFindInFiles` in `1.5.5`, full `clang-tidy`/`cppcheck`/`flawfinder`/`yamllint`/`actionlint`/`ruff`/`trunk` zero-warning compliance, `.vscode/settings.json` + `compile_commands.json` IDE cleanliness, `2,536`-entry `en`/`id` i18n parity, CycloneDX SBOM generation, synchronized `README*.md`/guides/`wiki/` documentation, and strict 30–40 MB macOS DMG validation.
 
@@ -210,8 +221,8 @@ SparkNotePad **v1.4.0** delivers high-impact productivity enhancements inspired 
    - Extended `MacroRunDialog` with execution scope selection: "Current Document" or "All Open Documents".
    - Automatically loops over all managed tabs sequentially.
 
-5. **Loopback Model Context Protocol (MCP) Server (`Opt-In UI Slated for v1.6.0`)**:
-   - High-integrity loopback backend in `src/features/LocalMcpServer` bound strictly to `127.0.0.1` with constant-time Bearer token validation, HTTP/NDJSON framing caps (`1 MiB`), and `max_bytes` clamping (kept inactive by default in `v1.5.5`; Preferences UI toggle slated for `v1.6.0`).
+5. **Loopback Model Context Protocol (MCP) Server (`Opt-In via Preferences -> Integrations`)**:
+   - High-integrity loopback backend in `src/features/LocalMcpServer` bound strictly to `127.0.0.1` / `::1` with constant-time Bearer token authentication, copy/rotate UI controls, HTTP/NDJSON framing caps (`1 MiB`), and `max_bytes` clamping (disabled by default in Preferences).
    - Provides standardized tools (`list_open_tabs`, `read_active_tab`).
 
 6. **Enterprise Security Hardening (2025–2026 CVE Mitigations)**:

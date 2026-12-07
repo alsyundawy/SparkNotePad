@@ -11,7 +11,7 @@ import subprocess  # nosec B404 - fixed argv version check binary execution
 import sys
 from pathlib import Path
 
-STALE_APP_RE = re.compile(r"\b(?:1\.3\.9|1\.4\.7|1\.5\.[0-4])\b")
+STALE_APP_RE = re.compile(r"\b(?:1\.3\.9|1\.4\.7|1\.5\.[0-5])\b")
 STALE_ENGINE_RE = re.compile(r"\b(?:5\.6\.9|5\.6\.x|5\.5\.5|5\.5\.x)\b")
 PIN_RE = re.compile(r'set\(\s*(SNP_[A-Z0-9_]+)\s+"([^"]+)"\s*\)')
 
@@ -176,8 +176,15 @@ def should_skip_line(rel: str, line: str) -> bool:
     ):
         return True
     if rel == "deploy/linux/io.github.alsyundawy.SparkNotePad.metainfo.xml" and (
-        '<release version="1.3.9"' in line or "SparkNotePad v1.3.9:" in line
+        '<release version="1.3.9"' in line
+        or "SparkNotePad v1.3.9:" in line
+        or '<release version="1.5.5"' in line
+        or "SparkNotePad v1.5.5:" in line
     ):
+        return True
+    if "migrations/style-id-map-1.5.5.json" in line:
+        return True
+    if rel == "tools/sync_translations.py" and "v1.5.5 Addendum" in line:
         return True
     if rel.startswith("doc/") and (
         "UPGRADE_NOTES" in rel or "BASELINE" in rel or "APPROVED_CHANGES" in rel

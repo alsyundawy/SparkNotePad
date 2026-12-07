@@ -34,7 +34,12 @@
 
 #include "Finder.h"
 #include "ISearchResultsHandler.h"
+#include "features/FindInFilesEngine.h"
 
+class QCheckBox;
+class QComboBox;
+class QLineEdit;
+class QPushButton;
 class ScintillaNext;
 class MainWindow;
 class BookMarkDecorator;
@@ -47,10 +52,11 @@ class FindReplaceDialog : public QDialog {  // NOSONAR(cpp:S1448)
     Q_OBJECT
 
 public:
-    enum class TabIndex : std::uint8_t { Find = 0, Replace = 1, Mark = 2 };
+    enum class TabIndex : std::uint8_t { Find = 0, Replace = 1, Mark = 2, FindInFiles = 3 };
     static constexpr int FIND_TAB = static_cast<int>(TabIndex::Find);
     static constexpr int REPLACE_TAB = static_cast<int>(TabIndex::Replace);
     static constexpr int MARK_TAB = static_cast<int>(TabIndex::Mark);
+    static constexpr int FIND_IN_FILES_TAB = static_cast<int>(TabIndex::FindInFiles);
 
     enum class SearchDirection : std::uint8_t { Forwards, Backwards };
 
@@ -58,6 +64,7 @@ public:
     ~FindReplaceDialog() override;
 
     void setFindString(const QString &string);
+    void setSearchDirectory(const QString &directory);
     void setTab(int tab);
 
     QString replaceString() const;
@@ -117,6 +124,11 @@ private:
 
     void updateFindList(const QString &text);
     void updateReplaceList(const QString &text);
+    void setupFindInFilesUi();
+    void startFindInFiles();
+    void cancelFindInFiles();
+    void setFindInFilesRunning(bool running);
+    void updateDirectoryList(const QString &dir);
 
     bool isFirstTime = true;
     QPoint lastClosedPosition;
@@ -127,6 +139,19 @@ private:
     QTabBar *tabBar = nullptr;
     ISearchResultsHandler *searchResultsHandler = nullptr;
     std::unique_ptr<Finder> finder;
+    FindInFilesEngine *findInFilesEngine = nullptr;
+    QWidget *findInFilesPanel = nullptr;
+    QComboBox *comboDirectory = nullptr;
+    QPushButton *buttonBrowseDirectory = nullptr;
+    QLineEdit *editIncludeFilters = nullptr;
+    QLineEdit *editExcludeFilters = nullptr;
+    QCheckBox *checkBoxInSubfolders = nullptr;
+    QCheckBox *checkBoxSkipHiddenFiles = nullptr;
+    QCheckBox *checkBoxFollowSymlinks = nullptr;
+    QCheckBox *checkBoxUseRipgrep = nullptr;
+    QPushButton *buttonFindInFiles = nullptr;
+    QPushButton *buttonCancelFindInFiles = nullptr;
+    bool findInFilesSearchActive = false;
 };
 
 #endif  // FINDREPLACEDIALOG_H

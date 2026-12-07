@@ -33,19 +33,24 @@
 #include "features/ThemePaletteData.h"
 #include "features/TransparentWindowManager.h"
 #include "features/ToolbarIconManager.h"
+#include "features/LocalMcpServer.h"
+#include "features/spell/SpellCheckerFactory.h"
 
 #include <QAbstractItemView>
-#include <QListView>
 #include <QButtonGroup>
+#include <QClipboard>
 #include <QDesktopServices>
 #include <QDir>
 #include <QFileDialog>
-#include <QMessageBox>
 #include <QFormLayout>
+#include <QGuiApplication>
+#include <QLineEdit>
+#include <QListView>
+#include <QMessageBox>
+#include <QPushButton>
 #include <QScrollArea>
 #include <QSlider>
 #include <QSpinBox>
-#include <QPushButton>
 #include <QTabWidget>
 #include <QToolBar>
 #include <QUrl>
@@ -94,6 +99,9 @@ PreferencesDialog::PreferencesDialog(ApplicationSettings *settings, QWidget *par
 
     // Tab 3: Custom Toolbar Config
     setupCustomToolbarTab(mainWin);
+
+    // Tab 4: Integrations & Security
+    setupIntegrationsTab(mainWin);
 
     // Insert tab widget at the top of the dialog layout
     ui->verticalLayout->insertWidget(0, m_tabWidget, 1);
@@ -619,6 +627,154 @@ void PreferencesDialog::setupCustomToolbarTab(QMainWindow *mainWindow) {
             &PreferencesDialog::toolbarChanged);
     m_tabWidget->addTab(m_toolbarCustomizerWidget, QIcon(QStringLiteral(":/icons/table_edit.svg")),
                         tr("&Custom Toolbar Config"));
+}
+
+void PreferencesDialog::setupIntegrationsTab(QMainWindow *mainWindow) {
+    auto *scrollArea = new QScrollArea(this);
+    scrollArea->setWidgetResizable(true);
+    scrollArea->setFrameShape(QFrame::NoFrame);
+
+    auto *container = new QWidget(scrollArea);
+    auto *mainLayout = new QVBoxLayout(container);
+    mainLayout->setSpacing(14);
+    mainLayout->setContentsMargins(14, 16, 14, 14);
+
+    auto *gbxMcp = new QGroupBox(tr("Local Read-Only MCP Server (127.0.0.1)"), container);
+    auto *mcpLayout = new QFormLayout(gbxMcp);
+    mcpLayout->setVerticalSpacing(10);
+    mcpLayout->setHorizontalSpacing(14);
+    mcpLayout->setContentsMargins(14, 16, 14, 14);
+
+    auto *lblInfo = new QLabel(
+        tr("Allows local AI assistants on this machine to read open tabs using a random per-session Bearer token. "
+           "Disabled by default; binds strictly to loopback 127.0.0.1."),
+        gbxMcp);
+    lblInfo->setWordWrap(true);
+    mcpLayout->addRow(lblInfo);
+
+    checkBoxMcpEnabled = new QCheckBox(tr("Enable local MCP loopback server"), gbxMcp);
+    MapSettingToCheckBox(checkBoxMcpEnabled, &ApplicationSettings::mcpServerEnabled,
+                         &ApplicationSettings::setMcpServerEnabled, &ApplicationSettings::mcpServerEnabledChanged);
+    mcpLayout->addRow(tr("Server Access:"), checkBoxMcpEnabled);
+
+    spinBoxMcpPort = new QSpinBox(gbxMcp);
+    spinBoxMcpPort->setRange(0, 65535);
+    spinBoxMcpPort->setSpecialValueText(tr("Automatic ephemeral port (0)"));
+    spinBoxMcpPort->setValue(settings->mcpServerPort());
+    connect(spinBoxMcpPort, &QSpinBox::valueChanged, settings, &ApplicationSettings::setMcpServerPort);
+    connect(settings, &ApplicationSettings::mcpServerPortChanged, spinBoxMcpPort, &QSpinBox::setValue);
+    mcpLayout->addRow(tr("Loopback Port:"), spinBoxMcpPort);
+
+    lblMcpStatus = new QLabel(tr("Stopped (Disabled)"), gbxMcp);
+    mcpLayout->addRow(tr("Live Status:"), lblMcpStatus);
+
+    auto *tokenRow = new QHBoxLayout();
+    tokenRow->setSpacing(6);
+    editMcpToken = new QLineEdit(gbxMcp);
+    editMcpToken->setReadOnly(true);
+    editMcpToken->setEchoMode(QLineEdit::Password);
+    btnMcpReveal = new QPushButton(tr("Reveal"), gbxMcp);
+    btnMcpReveal->setCheckable(true);
+    btnMcpCopy = new QPushButton(tr("Copy Token"), gbxMcp);
+    btnMcpRotate = new QPushButton(tr("Rotate Token"), gbxMcp);
+
+    tokenRow->addWidget(editMcpToken, 1);
+    tokenRow->addWidget(btnMcpReveal);
+    tokenRow->addWidget(btnMcpCopy);
+    tokenRow->addWidget(btnMcpRotate);
+    mcpLayout->addRow(tr("Bearer Token:"), tokenRow);
+
+    auto *mw = qobject_cast<MainWindow *>(mainWindow);
+    if (!mw) {
+        mw = qobject_cast<MainWindow *>(parentWidget());
+    }
+    if (mw != nullptr && mw->mcpServer() != nullptr) {
+        connect(mw->mcpServer(), &LocalMcpServer::stateChanged, this, &PreferencesDialog::updateMcpUiState);
+    }
+
+    connect(btnMcpReveal, &QPushButton::toggled, this, [this](bool revealed) {
+        if (editMcpToken != nullptr) {
+            editMcpToken->setEchoMode(revealed ? QLineEdit::Normal : QLineEdit::Password);
+        }
+        if (btnMcpReveal != nullptr) {
+            btnMcpReveal->setText(revealed ? tr("Hide") : tr("Reveal"));
+        }
+    });
+
+    connect(btnMcpCopy, &QPushButton::clicked, this, [this] {
+        if (editMcpToken != nullptr && !editMcpToken->text().isEmpty()) {
+            QGuiApplication::clipboard()->setText(editMcpToken->text());
+            if (lblMcpStatus != nullptr) {
+                lblMcpStatus->setText(lblMcpStatus->text() + tr(" — Bearer token copied"));
+            }
+        }
+    });
+
+    connect(btnMcpRotate, &QPushButton::clicked, this, [this] {
+        const auto *win = qobject_cast<const MainWindow *>(parentWidget());
+        if (win != nullptr && win->mcpServer() != nullptr) {
+            win->mcpServer()->regenerateToken();
+            updateMcpUiState();
+        }
+    });
+
+    connect(settings, &ApplicationSettings::mcpServerEnabledChanged, this, [this](bool) { updateMcpUiState(); });
+    connect(settings, &ApplicationSettings::mcpServerPortChanged, this, [this](int) { updateMcpUiState(); });
+
+    mainLayout->addWidget(gbxMcp);
+
+    auto *gbxSpell = new QGroupBox(tr("Native Spell Checking"), container);
+    auto *spellLayout = new QFormLayout(gbxSpell);
+    spellLayout->setVerticalSpacing(10);
+    spellLayout->setHorizontalSpacing(14);
+    spellLayout->setContentsMargins(14, 16, 14, 14);
+
+    auto *lblSpellInfo = new QLabel(
+        tr("Uses macOS native NSSpellChecker or runtime system Hunspell on Linux/FreeBSD without bundling extra "
+           "dictionaries."),
+        gbxSpell);
+    lblSpellInfo->setWordWrap(true);
+    spellLayout->addRow(lblSpellInfo);
+
+    checkBoxSpellCheck = new QCheckBox(tr("Highlight misspelled words in visible viewport"), gbxSpell);
+    MapSettingToCheckBox(checkBoxSpellCheck, &ApplicationSettings::spellCheckEnabled,
+                         &ApplicationSettings::setSpellCheckEnabled, &ApplicationSettings::spellCheckEnabledChanged);
+    spellLayout->addRow(tr("Spell Check:"), checkBoxSpellCheck);
+
+    const ISpellChecker *platformChecker = sharedPlatformSpellChecker();
+    const QString backendSummary = (platformChecker != nullptr && platformChecker->isAvailable())
+                                       ? tr("Active (%1)").arg(platformChecker->backendName())
+                                       : tr("Unavailable (install system hunspell + dictionary on Linux/FreeBSD)");
+    lblSpellStatus = new QLabel(backendSummary, gbxSpell);
+    spellLayout->addRow(tr("Backend Status:"), lblSpellStatus);
+
+    mainLayout->addWidget(gbxSpell);
+    mainLayout->addStretch();
+
+    scrollArea->setWidget(container);
+    m_tabWidget->addTab(scrollArea, QIcon(QStringLiteral(":/icons/settings.svg")), tr("&Integrations"));
+    updateMcpUiState();
+}
+
+void PreferencesDialog::updateMcpUiState() {
+    if (lblMcpStatus == nullptr || editMcpToken == nullptr) {
+        return;
+    }
+    const auto *win = qobject_cast<const MainWindow *>(parentWidget());
+    const LocalMcpServer *mcp = (win != nullptr) ? win->mcpServer() : nullptr;
+    if (mcp == nullptr) {
+        lblMcpStatus->setText(tr("Unavailable"));
+        editMcpToken->clear();
+        return;
+    }
+    editMcpToken->setText(mcp->authToken());
+    if (mcp->isRunning()) {
+        lblMcpStatus->setText(tr("Listening on http://127.0.0.1:%1").arg(mcp->port()));
+    } else if (settings != nullptr && settings->mcpServerEnabled()) {
+        lblMcpStatus->setText(tr("Failed to bind requested loopback port"));
+    } else {
+        lblMcpStatus->setText(tr("Stopped (Disabled by default)"));
+    }
 }
 
 void PreferencesDialog::populateIconPacksComboBox() {

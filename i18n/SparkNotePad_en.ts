@@ -74,7 +74,7 @@
     <message>
         <location filename="../src/dialogs/AboutDialog.cpp" line="72" />
         <location filename="../src/dialogs/AboutDialog.cpp" line="99" />
-        <location filename="../src/dialogs/AboutDialog.cpp" line="592" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="589" />
         <source>GNU General Public License v3.0</source>
         <translation>GNU General Public License v3.0</translation>
     </message>
@@ -250,92 +250,92 @@
         <translation>Created by Neil Hodgson and contributors. Syntax highlighting and styling lexers for over 135 programming languages.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="494" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="491" />
         <source>Curated classless CSS stylesheet collection and markdown-it formatting for live preview.</source>
         <translation>Curated classless CSS stylesheet collection and markdown-it formatting for live preview.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="495" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="492" />
         <source>Official GitHub Primer Markdown preview style specification and CSS tokens.</source>
         <translation>Official GitHub Primer Markdown preview style specification and CSS tokens.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="496" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="493" />
         <source>Notepad-- cross-platform architecture and Developer Tools suite inspiration.</source>
         <translation>Notepad-- cross-platform architecture and Developer Tools suite inspiration.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="512" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="509" />
         <source>Comprehensive 10-suite toolbar icon pack library (340 scalable SVGs and PNGs) spanning macOS Big Sur, Windows XP/Vista/10/11, Ubuntu Yaru, Arch Linux, Elementary OS, and modern minimalist styles.</source>
         <translation>Comprehensive 10-suite toolbar icon pack library (340 scalable SVGs and PNGs) spanning macOS Big Sur, Windows XP/Vista/10/11, Ubuntu Yaru, Arch Linux, Elementary OS, and modern minimalist styles.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="564" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="561" />
         <source>SparkNotePad Keyboard Shortcuts &amp;amp; Hotkeys</source>
         <translation>SparkNotePad Keyboard Shortcuts &amp;amp; Hotkeys</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="569" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="566" />
         <source>Developer &amp;amp; Documentation Tools</source>
         <translation>Developer &amp;amp; Documentation Tools</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="569" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="566" />
         <source>Get PHP Help (php.net)</source>
         <translation>Get PHP Help (php.net)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="570" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="567" />
         <source>Rust Documentation (rust-lang.org/learn)</source>
         <translation>Rust Documentation (rust-lang.org/learn)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="570" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="567" />
         <source>Python Documentation (w3schools.com/python)</source>
         <translation>Python Documentation (w3schools.com/python)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="571" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="568" />
         <source>Wikipedia Search</source>
         <translation>Wikipedia Search</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="571" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="568" />
         <source>Run External Tool</source>
         <translation>Run External Tool</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="571" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="568" />
         <source>Run Current File with Interpreter</source>
         <translation>Run Current File with Interpreter</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="572" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="569" />
         <source>Developer Tools Hub (JSON, XML, HTML, CSS, JS, Crypto, MIME, Radix)</source>
         <translation>Developer Tools Hub (JSON, XML, HTML, CSS, JS, Crypto, MIME, Radix)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="809" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="806" />
         <source>Unable to open %1 on disk.</source>
         <translation>Unable to open %1 on disk.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="829" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="826" />
         <source>Copy All</source>
         <translation>Copy All</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="573" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="570" />
         <source>Run Python Script / Selection (3.13+)</source>
         <translation>Run Python Script / Selection (3.13+)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="574" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="571" />
         <source>Generate Development SSL Certificate (mkcert/OpenSSL)</source>
         <translation>Generate Development SSL Certificate (mkcert/OpenSSL)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="574" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="571" />
         <source>Editing &amp;amp; Selection</source>
         <translation>Editing &amp;amp; Selection</translation>
     </message>
@@ -380,52 +380,47 @@
         <translation>Created by Roberto Ierusalimschy, Waldemar Celes, and Luiz Henrique de Figueiredo. Embedded scripting engine.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="486" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="484" />
         <source>Libraries &amp; Frameworks</source>
         <translation>Libraries &amp; Frameworks</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="487" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="485" />
         <source>Developed by The Qt Company and the Qt Open Source Community (Qt 6.5–6.12).</source>
         <translation>Developed by The Qt Company and the Qt Open Source Community (Qt 6.5–6.12).</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="488" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="486" />
         <source>Created by Manuel Freiholz. Advanced dock widget management and movable panels.</source>
         <translation>Created by Manuel Freiholz. Advanced dock widget management and movable panels.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="489" />
-        <source>Created by Alex Spataru. Multi-platform automatic updater integration.</source>
-        <translation>Created by Alex Spataru. Multi-platform automatic updater integration.</translation>
-    </message>
-    <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="490" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="487" />
         <source>Created by Itay Grudev. Secure single-instance process and IPC communication.</source>
         <translation>Created by Itay Grudev. Secure single-instance process and IPC communication.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="491" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="488" />
         <source>Created by Hong Xu. Universal .editorconfig format enforcement.</source>
         <translation>Created by Hong Xu. Universal .editorconfig format enforcement.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="493" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="490" />
         <source>Standard open-source cryptography and TLS/SSL security library.</source>
         <translation>Standard open-source cryptography and TLS/SSL security library.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="508" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="505" />
         <source>Visual Artwork &amp; Design</source>
         <translation>Visual Artwork &amp; Design</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="509" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="506" />
         <source>Designer of the open-source editor and chameleon artwork series, adapted for SparkNotePad official branding.</source>
         <translation>Designer of the open-source editor and chameleon artwork series, adapted for SparkNotePad official branding.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="511" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="508" />
         <source>Modern high-DPI Retina vector icons customized for 75 themes, menus, and toolbars.</source>
         <translation>Modern high-DPI Retina vector icons customized for 75 themes, menus, and toolbars.</translation>
     </message>
@@ -475,137 +470,137 @@
         <translation>Inspired UI elegance, theme architecture, and release documentation standards.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="492" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="489" />
         <source>Maintained by Freedesktop. Enables fast universal character encoding detection.</source>
         <translation>Maintained by Freedesktop. Enables fast universal character encoding detection.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="565" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="562" />
         <source>Create New File</source>
         <translation>Create New File</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="565" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="562" />
         <source>Open New Window (Independent Instance)</source>
         <translation>Open New Window (Independent Instance)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="565" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="562" />
         <source>Core &amp;amp; Productivity</source>
         <translation>Core &amp;amp; Productivity</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="566" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="563" />
         <source>Command Palette (Quick Actions &amp;amp; Navigation)</source>
         <translation>Command Palette (Quick Actions &amp;amp; Navigation)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="566" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="563" />
         <source>Quick Open File / Print Document</source>
         <translation>Quick Open File / Print Document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="567" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="564" />
         <source>Evaluate Inline Math Expression</source>
         <translation>Evaluate Inline Math Expression</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="567" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="564" />
         <source>Side-by-Side Dual-Editor Diff View</source>
         <translation>Side-by-Side Dual-Editor Diff View</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="568" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="565" />
         <source>Interactive Theme Switcher (75 Palettes)</source>
         <translation>Interactive Theme Switcher (75 Palettes)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="568" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="565" />
         <source>Find in Files / Workspace</source>
         <translation>Find in Files / Workspace</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="573" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="570" />
         <source>Toggle Dark / Light Mode</source>
         <translation>Toggle Dark / Light Mode</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="575" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="572" />
         <source>Duplicate Current Line or Selection</source>
         <translation>Duplicate Current Line or Selection</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="575" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="572" />
         <source>Toggle Single-Line Comment</source>
         <translation>Toggle Single-Line Comment</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="576" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="573" />
         <source>Toggle Block / Stream Comment</source>
         <translation>Toggle Block / Stream Comment</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="576" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="573" />
         <source>Convert Selection to UPPERCASE</source>
         <translation>Convert Selection to UPPERCASE</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="577" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="574" />
         <source>Convert Selection to lowercase</source>
         <translation>Convert Selection to lowercase</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="577" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="574" />
         <source>Toggle Clipboard Monitoring</source>
         <translation>Toggle Clipboard Monitoring</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="578" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="575" />
         <source>Column / Rectangular Box Selection</source>
         <translation>Column / Rectangular Box Selection</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="579" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="576" />
         <source>Customize all shortcuts anytime in &lt;b&gt;Preferences &amp;gt; Shortcuts&lt;/b&gt; (or &lt;b&gt;Settings &amp;gt; Shortcut Mapper&lt;/b&gt;).</source>
         <translation>Customize all shortcuts anytime in &lt;b&gt;Preferences &amp;gt; Shortcuts&lt;/b&gt; (or &lt;b&gt;Settings &amp;gt; Shortcut Mapper&lt;/b&gt;).</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="593" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="590" />
         <source>SparkNotePad is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.</source>
         <translation>SparkNotePad is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="597" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="594" />
         <source>This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.</source>
         <translation>This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="601" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="598" />
         <source>For complete license details, visit:</source>
         <translation>For complete license details, visit:</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="663" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="660" />
         <source>📄 View Docnote (Plaintext TXT)</source>
         <translation>📄 View Docnote (Plaintext TXT)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="666" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="663" />
         <source>DOCNOTE.txt (Plaintext)</source>
         <translation>DOCNOTE.txt (Plaintext)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="670" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="667" />
         <source>📋 View Changelog (Plaintext TXT)</source>
         <translation>📋 View Changelog (Plaintext TXT)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="673" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="670" />
         <source>CHANGELOG.txt (Plaintext)</source>
         <translation>CHANGELOG.txt (Plaintext)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/AboutDialog.cpp" line="738" />
+        <location filename="../src/dialogs/AboutDialog.cpp" line="735" />
         <source>Copy Diagnostics to Clipboard</source>
         <translation>Copy Diagnostics to Clipboard</translation>
     </message>
@@ -4366,7 +4361,7 @@ Modified: %6
     <message>
         <location filename="../src/dialogs/FindReplaceDialog.ui" line="20" />
         <location filename="../src/dialogs/FindReplaceDialog.ui" line="262" />
-        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="69" />
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="76" />
         <source>Find</source>
         <translation>Find</translation>
     </message>
@@ -4511,73 +4506,183 @@ Modified: %6
         <translation>Match scattered subsequence characters (e.g. fnpars matches FunctionParser)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="70" />
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="77" />
         <source>Replace</source>
         <translation>Replace</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="71" />
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="78" />
         <source>Mark</source>
         <translation>Mark</translation>
     </message>
+    <message>
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="79" />
+        <source>Find in Files</source>
+        <translation>Find in Files</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="185" />
-        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="383" />
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="195" />
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="406" />
         <source>Replaced %Ln matches</source>
         <translation><numerusform>Replaced %Ln match</numerusform>
             <numerusform>Replaced %Ln matches</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="283" />
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="306" />
         <source>The end of the document has been reached. Found 1st occurrence from the top.</source>
         <translation>The end of the document has been reached. Found 1st occurrence from the top.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="294" />
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="317" />
         <source>No matches found.</source>
         <translation>No matches found.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="355" />
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="378" />
         <source>1 occurrence was replaced</source>
         <translation>1 occurrence was replaced</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="363" />
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="386" />
         <source>No more occurrences were found</source>
         <translation>No more occurrences were found</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="395" />
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="418" />
         <source>Found %Ln matches</source>
         <translation><numerusform>Found %Ln match</numerusform>
             <numerusform>Found %Ln matches</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="804" />
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="932" />
         <source>Mark: %Ln match in entire file</source>
         <translation><numerusform>Mark: %Ln match in entire file</numerusform>
             <numerusform>Mark: %Ln matches in entire file</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="814" />
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="942" />
         <source>All marks cleared</source>
         <translation>All marks cleared</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="837" />
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="965" />
         <source>No marks to copy</source>
         <translation>No marks to copy</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="842" />
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="970" />
         <source>Copied %Ln marked text(s)</source>
         <translation><numerusform>Copied %Ln marked text</numerusform>
             <numerusform>Copied %Ln marked texts</numerusform>
         </translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="1007" />
+        <source>Browse...</source>
+        <translation>Browse...</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="1010" />
+        <source>Directory:</source>
+        <translation>Directory:</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="1013" />
+        <source>e.g. *.cpp; *.h; *.md (empty = all text files)</source>
+        <translation>e.g. *.cpp; *.h; *.md (empty = all text files)</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="1014" />
+        <source>Filters:</source>
+        <translation>Filters:</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="1017" />
+        <source>e.g. .git; build; dist; node_modules</source>
+        <translation>e.g. .git; build; dist; node_modules</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="1018" />
+        <source>Exclude:</source>
+        <translation>Exclude:</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="1022" />
+        <source>In sub-folders</source>
+        <translation>In sub-folders</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="1024" />
+        <source>Skip hidden files</source>
+        <translation>Skip hidden files</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="1033" />
+        <source>Follow symlinks</source>
+        <translation>Follow symlinks</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="1035" />
+        <source>Accelerate with ripgrep (if installed)</source>
+        <translation>Accelerate with ripgrep (if installed)</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="1045" />
+        <source>Find All</source>
+        <translation>Find All</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="1046" />
+        <source>Stop Search</source>
+        <translation>Stop Search</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="1060" />
+        <source>Select Directory to Search</source>
+        <translation>Select Directory to Search</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="1083" />
+        <source>Searching... %1 file(s) scanned, %2 match(es)</source>
+        <translation>Searching... %1 file(s) scanned, %2 match(es)</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="1099" />
+        <source>Found %1 match(es) in %2 file(s) (%3 scanned)</source>
+        <translation>Found %1 match(es) in %2 file(s) (%3 scanned)</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="1107" />
+        <source> [Cancelled]</source>
+        <translation> [Cancelled]</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="1109" />
+        <source> [Result cap reached]</source>
+        <translation> [Result cap reached]</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="1138" />
+        <source>Search text cannot be empty.</source>
+        <translation>Search text cannot be empty.</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="1145" />
+        <source>Please choose a valid existing directory.</source>
+        <translation>Please choose a valid existing directory.</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="1177" />
+        <source>Searching in %1...</source>
+        <translation>Searching in %1...</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/FindReplaceDialog.cpp" line="1184" />
+        <source>Cancelling search...</source>
+        <translation>Cancelling search...</translation>
     </message>
 </context>
 <context>
@@ -5686,7 +5791,7 @@ Modified: %6
     </message>
     <message>
         <location filename="../src/dialogs/MainWindow.ui" line="69" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="3671" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3746" />
         <source>Export As</source>
         <translation>Export As</translation>
     </message>
@@ -5747,7 +5852,7 @@ Modified: %6
     </message>
     <message>
         <location filename="../src/dialogs/MainWindow.ui" line="315" />
-        <location filename="../src/dialogs/MainWindow.ui" line="2603" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2606" />
         <source>Mark All Occurrences</source>
         <translation>Mark All Occurrences</translation>
     </message>
@@ -5763,7 +5868,7 @@ Modified: %6
     </message>
     <message>
         <location filename="../src/dialogs/MainWindow.ui" line="357" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="5617" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5740" />
         <source>&amp;Zoom</source>
         <translation>&amp;Zoom</translation>
     </message>
@@ -5994,13 +6099,13 @@ Modified: %6
     </message>
     <message>
         <location filename="../src/dialogs/MainWindow.ui" line="1165" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="1912" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1942" />
         <source>Zoom &amp;In</source>
         <translation>Zoom &amp;In</translation>
     </message>
     <message>
         <location filename="../src/dialogs/MainWindow.ui" line="1180" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="1921" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1951" />
         <source>Zoom &amp;Out</source>
         <translation>Zoom &amp;Out</translation>
     </message>
@@ -6073,143 +6178,148 @@ Modified: %6
         <translation>Find in Files...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1432" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1426" />
+        <source>Search for text or regular expressions across multiple files or directory (Ctrl+Shift+F)</source>
+        <translation>Search for text or regular expressions across multiple files or directory (Ctrl+Shift+F)</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/MainWindow.ui" line="1435" />
         <source>Find &amp;Next</source>
         <translation>Find &amp;Next</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1447" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1450" />
         <source>Find &amp;Previous</source>
         <translation>Find &amp;Previous</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1462" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1465" />
         <source>&amp;Replace...</source>
         <translation>&amp;Replace...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1476" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1479" />
         <source>Full Screen</source>
         <translation>Full Screen</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1495" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="2567" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1498" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2597" />
         <source>Start Recording</source>
         <translation>Start Recording</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1510" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1513" />
         <source>Playback</source>
         <translation>Playback</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1528" />
         <location filename="../src/dialogs/MainWindow.ui" line="1531" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1534" />
         <source>Save Current Recorded Macro...</source>
         <translation>Save Current Recorded Macro...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1543" />
         <location filename="../src/dialogs/MainWindow.ui" line="1546" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1549" />
         <source>Run a Macro Multiple Times...</source>
         <translation>Run a Macro Multiple Times...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1555" />
-        <location filename="../src/dialogs/MainWindow.ui" line="1561" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1558" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1564" />
         <source>Preferences...</source>
         <translation>Preferences...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1570" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1573" />
         <source>Quick Find</source>
         <translation>Quick Find</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1581" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1584" />
         <source>Select Next Instance</source>
         <translation>Select Next Instance</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1596" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1599" />
         <source>Move to Trash...</source>
         <translation>Move to Trash...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1599" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1602" />
         <source>Move to Trash</source>
         <translation>Move to Trash</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1611" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1614" />
         <source>Check for Updates...</source>
         <translation>Check for Updates...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1619" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1622" />
         <source>&amp;Go to Line...</source>
         <translation>&amp;Go to Line...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1634" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1637" />
         <source>Print...</source>
         <translation>Print...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1649" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1652" />
         <source>Open Folder as Workspace...</source>
         <translation>Open Folder as Workspace...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1657" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1660" />
         <source>Toggle Single Line Comment</source>
         <translation>Toggle Single Line Comment</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1668" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1671" />
         <source>Single Line Comment</source>
         <translation>Single Line Comment</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1679" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1682" />
         <source>Single Line Uncomment</source>
         <translation>Single Line Uncomment</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1697" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1700" />
         <source>Edit Macros...</source>
         <translation>Edit Macros...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1858" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1861" />
         <source>Column Mode...</source>
         <translation>Column Mode...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1866" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1869" />
         <source>Export as HTML...</source>
         <translation>Export as HTML...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1874" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1877" />
         <source>Export as RTF...</source>
         <translation>Export as RTF...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1890" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1893" />
         <source>Copy as HTML</source>
         <translation>Copy as HTML</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1898" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1901" />
         <source>Copy as RTF</source>
         <translation>Copy as RTF</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1926" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="1622" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="1624" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1929" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1643" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1645" />
         <source>URL Encode</source>
         <translation>URL Encode</translation>
     </message>
@@ -6614,3021 +6724,3035 @@ Modified: %6
         <translation>Search for selected text on Google (Ctrl+Alt+G)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1423" />
         <source>Search for text or regular expressions across multiple files or directory</source>
-        <translation>Search for text or regular expressions across multiple files or directory</translation>
+        <translation type="vanished">Search for text or regular expressions across multiple files or directory</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1438" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1441" />
         <source>Find next match of current search pattern</source>
         <translation>Find next match of current search pattern</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1453" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1456" />
         <source>Find previous match of current search pattern</source>
         <translation>Find previous match of current search pattern</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1468" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1471" />
         <source>Replace... (Ctrl+H)</source>
         <translation>Replace... (Ctrl+H)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1482" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1485" />
         <source>Toggle full screen editing mode</source>
         <translation>Toggle full screen editing mode</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1498" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1501" />
         <source>Start / Stop Recording</source>
         <translation>Start / Stop Recording</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1516" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1519" />
         <source>Playback (Ctrl+Shift+P)</source>
         <translation>Playback (Ctrl+Shift+P)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1576" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1579" />
         <source>Open inline quick search bar at bottom of editor</source>
         <translation>Open inline quick search bar at bottom of editor</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1587" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1590" />
         <source>Select next occurrence matching current word or selection</source>
         <translation>Select next occurrence matching current word or selection</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1602" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1605" />
         <source>Move active document file directly to system trash bin</source>
         <translation>Move active document file directly to system trash bin</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1614" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1617" />
         <source>Check for newer SparkNotePad releases and updates</source>
         <translation>Check for newer SparkNotePad releases and updates</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1625" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1628" />
         <source>Navigate directly to a specific line number in document</source>
         <translation>Navigate directly to a specific line number in document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1640" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1643" />
         <source>Print active document or export to paper/PDF</source>
         <translation>Print active document or export to paper/PDF</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1652" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1655" />
         <source>Open directory as workspace tree in side panel</source>
         <translation>Open directory as workspace tree in side panel</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1663" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1666" />
         <source>Toggle line comment syntax on current line or selection</source>
         <translation>Toggle line comment syntax on current line or selection</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1674" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1677" />
         <source>Comment out current line or selection with language line comment prefix</source>
         <translation>Comment out current line or selection with language line comment prefix</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1685" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1688" />
         <source>Uncomment current line or selection removing line comment prefix</source>
         <translation>Uncomment current line or selection removing line comment prefix</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1700" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1703" />
         <source>Open macro manager to inspect, edit, or delete recorded macros</source>
         <translation>Open macro manager to inspect, edit, or delete recorded macros</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1705" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1708" />
         <source>Encoding &amp;Information &amp;&amp; Conversion...</source>
         <translation>Encoding &amp;Information &amp;&amp; Conversion...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1708" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1711" />
         <source>Show detected encoding details, confidence, and conversion options</source>
         <translation>Show detected encoding details, confidence, and conversion options</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1711" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1714" />
         <source>Ctrl+Alt+Shift+E</source>
         <translation>Ctrl+Alt+Shift+E</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1716" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1719" />
         <source>Convert to &amp;UTF-8</source>
         <translation>Convert to &amp;UTF-8</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1719" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1722" />
         <source>Ctrl+Alt+U</source>
         <translation>Ctrl+Alt+U</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1722" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1725" />
         <source>Convert document buffer encoding to UTF-8 without BOM</source>
         <translation>Convert document buffer encoding to UTF-8 without BOM</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1727" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1730" />
         <source>Convert to UTF-8 with &amp;BOM</source>
         <translation>Convert to UTF-8 with &amp;BOM</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1730" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1733" />
         <source>Convert document buffer encoding to UTF-8 with BOM</source>
         <translation>Convert document buffer encoding to UTF-8 with BOM</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1735" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1738" />
         <source>Convert to &amp;ANSI (Windows-1252)</source>
         <translation>Convert to &amp;ANSI (Windows-1252)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1738" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1741" />
         <source>Ctrl+Alt+A</source>
         <translation>Ctrl+Alt+A</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1741" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1744" />
         <source>Convert document buffer encoding to ANSI / Windows-1252</source>
         <translation>Convert document buffer encoding to ANSI / Windows-1252</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1746" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1749" />
         <source>Convert to UTF-16 &amp;LE</source>
         <translation>Convert to UTF-16 &amp;LE</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1749" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1752" />
         <source>Convert document buffer encoding to UTF-16 Little Endian</source>
         <translation>Convert document buffer encoding to UTF-16 Little Endian</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1754" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1757" />
         <source>Convert to UTF-16 &amp;BE</source>
         <translation>Convert to UTF-16 &amp;BE</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1757" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1760" />
         <source>Convert document buffer encoding to UTF-16 Big Endian</source>
         <translation>Convert document buffer encoding to UTF-16 Big Endian</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1762" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1765" />
         <source>UTF-8</source>
         <translation>UTF-8</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1765" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1768" />
         <source>Reopen current file from disk decoding with UTF-8</source>
         <translation>Reopen current file from disk decoding with UTF-8</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1770" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1773" />
         <source>ANSI / Windows-1252</source>
         <translation>ANSI / Windows-1252</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1773" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1776" />
         <source>Reopen current file from disk decoding with ANSI / Windows-1252</source>
         <translation>Reopen current file from disk decoding with ANSI / Windows-1252</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1778" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1781" />
         <source>UTF-16 LE</source>
         <translation>UTF-16 LE</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1781" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1784" />
         <source>Reopen current file from disk decoding with UTF-16 Little Endian</source>
         <translation>Reopen current file from disk decoding with UTF-16 Little Endian</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1786" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1789" />
         <source>UTF-16 BE</source>
         <translation>UTF-16 BE</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1789" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1792" />
         <source>Reopen current file from disk decoding with UTF-16 Big Endian</source>
         <translation>Reopen current file from disk decoding with UTF-16 Big Endian</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1794" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1797" />
         <source>Shift-JIS (Japanese)</source>
         <translation>Shift-JIS (Japanese)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1797" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1800" />
         <source>Reopen current file from disk decoding with Shift-JIS (Japanese)</source>
         <translation>Reopen current file from disk decoding with Shift-JIS (Japanese)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1802" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1805" />
         <source>GB18030 / GBK (Chinese)</source>
         <translation>GB18030 / GBK (Chinese)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1805" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1808" />
         <source>Reopen current file from disk decoding with GB18030 / GBK (Chinese)</source>
         <translation>Reopen current file from disk decoding with GB18030 / GBK (Chinese)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1810" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1813" />
         <source>Big5 (Traditional Chinese)</source>
         <translation>Big5 (Traditional Chinese)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1813" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1816" />
         <source>Reopen current file from disk decoding with Big5 (Traditional Chinese)</source>
         <translation>Reopen current file from disk decoding with Big5 (Traditional Chinese)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1818" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1821" />
         <source>EUC-KR (Korean)</source>
         <translation>EUC-KR (Korean)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1821" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1824" />
         <source>Reopen current file from disk decoding with EUC-KR (Korean)</source>
         <translation>Reopen current file from disk decoding with EUC-KR (Korean)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1826" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1829" />
         <source>Windows-1251 (Cyrillic)</source>
         <translation>Windows-1251 (Cyrillic)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1829" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1832" />
         <source>Reopen current file from disk decoding with Windows-1251 (Cyrillic)</source>
         <translation>Reopen current file from disk decoding with Windows-1251 (Cyrillic)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1834" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1837" />
         <source>Windows-1250 (Central European)</source>
         <translation>Windows-1250 (Central European)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1837" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1840" />
         <source>Reopen current file from disk decoding with Windows-1250 (Central European)</source>
         <translation>Reopen current file from disk decoding with Windows-1250 (Central European)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1842" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1845" />
         <source>OEM-US (DOS CP437)</source>
         <translation>OEM-US (DOS CP437)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1845" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1848" />
         <source>Reopen current file from disk decoding with OEM-US (DOS CP437)</source>
         <translation>Reopen current file from disk decoding with OEM-US (DOS CP437)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1850" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1853" />
         <source>&amp;More Encodings...</source>
         <translation>&amp;More Encodings...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1853" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1856" />
         <source>Choose from complete catalog of international text encodings</source>
         <translation>Choose from complete catalog of international text encodings</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1861" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1864" />
         <source>Open column and multi-line sequential number editor</source>
         <translation>Open column and multi-line sequential number editor</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1869" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1872" />
         <source>Export styled source document as standalone HTML file</source>
         <translation>Export styled source document as standalone HTML file</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1877" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1880" />
         <source>Export styled source document as Rich Text Format (.rtf)</source>
         <translation>Export styled source document as Rich Text Format (.rtf)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1882" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1885" />
         <source>Export to &amp;PDF...</source>
         <translation>Export to &amp;PDF...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1885" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1888" />
         <source>Export current document to PDF format</source>
         <translation>Export current document to PDF format</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1893" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1896" />
         <source>Copy styled syntax-highlighted code to clipboard as HTML markup</source>
         <translation>Copy styled syntax-highlighted code to clipboard as HTML markup</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1901" />
         <location filename="../src/dialogs/MainWindow.ui" line="1904" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1907" />
         <source>Copy selection or document as syntax-colored Rich Text Format</source>
         <translation>Copy selection or document as syntax-colored Rich Text Format</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1907" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1910" />
         <source>Ctrl+Shift+R</source>
         <translation>Ctrl+Shift+R</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1912" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="1314" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1915" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1335" />
         <source>Base64 Encode</source>
         <translation>Base64 Encode</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1915" />
         <location filename="../src/dialogs/MainWindow.ui" line="1918" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1921" />
         <source>Base64 encode selection or entire document</source>
         <translation>Base64 encode selection or entire document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1921" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1924" />
         <source>Ctrl+Alt+B</source>
         <translation>Ctrl+Alt+B</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1929" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1932" />
         <source>Percent-encode selected URL text (RFC 3986)</source>
         <translation>Percent-encode selected URL text (RFC 3986)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1934" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="1344" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1937" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1365" />
         <source>Base64 Decode</source>
         <translation>Base64 Decode</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1937" />
         <location filename="../src/dialogs/MainWindow.ui" line="1940" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1943" />
         <source>Base64 decode selection or entire document</source>
         <translation>Base64 decode selection or entire document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1943" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1946" />
         <source>Ctrl+Alt+D</source>
         <translation>Ctrl+Alt+D</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1948" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="1446" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="1627" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="1629" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1951" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1467" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1648" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1650" />
         <source>URL Decode</source>
         <translation>URL Decode</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1951" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1954" />
         <source>Decode percent-encoded URL text</source>
         <translation>Decode percent-encoded URL text</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1960" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1963" />
         <source>Copy URL</source>
         <translation>Copy URL</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1963" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1966" />
         <source>Alt+Shift+U</source>
         <translation>Alt+Shift+U</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1966" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1969" />
         <source>Copy clicked URL link to clipboard</source>
         <translation>Copy clicked URL link to clipboard</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1975" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1978" />
         <source>Open URL</source>
         <translation>Open URL</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1978" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1981" />
         <source>Alt+U</source>
         <translation>Alt+U</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1981" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1984" />
         <source>Open clicked link in default web browser</source>
         <translation>Open clicked link in default web browser</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1989" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1992" />
         <source>Highlight URLs</source>
         <translation>Highlight URLs</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1992" />
+        <location filename="../src/dialogs/MainWindow.ui" line="1995" />
         <source>Toggle clickable hyperlink detection and highlighting in editor</source>
         <translation>Toggle clickable hyperlink detection and highlighting in editor</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="1997" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2000" />
         <source>Remove Empty Lines</source>
         <translation>Remove Empty Lines</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2000" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2003" />
         <source>Remove all blank lines from document buffer</source>
         <translation>Remove all blank lines from document buffer</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2005" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2008" />
         <source>Trim Trailing Space</source>
         <translation>Trim Trailing Space</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2008" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2011" />
         <source>Trim trailing whitespace and tabs from every line in document</source>
         <translation>Trim trailing whitespace and tabs from every line in document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2017" />
         <location filename="../src/dialogs/MainWindow.ui" line="2020" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2023" />
         <source>Show in Explorer</source>
         <translation>Show in Explorer</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2029" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2032" />
         <source>Open %1 Here</source>
         <translation>Open %1 Here</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2032" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2035" />
         <source>Open terminal shell in directory containing current file</source>
         <translation>Open terminal shell in directory containing current file</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2037" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2040" />
         <source>Toggle Bookmark</source>
         <translation>Toggle Bookmark</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2043" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2046" />
         <source>Toggle bookmark indicator on current line</source>
         <translation>Toggle bookmark indicator on current line</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2048" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2051" />
         <source>Search and Bookmark Lines...</source>
         <translation>Search and Bookmark Lines...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2054" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2057" />
         <source>Search for text or regex and bookmark all matching lines</source>
         <translation>Search for text or regex and bookmark all matching lines</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2059" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2062" />
         <source>Next Bookmark</source>
         <translation>Next Bookmark</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2065" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2068" />
         <source>Navigate to next bookmarked line in document</source>
         <translation>Navigate to next bookmarked line in document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2070" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2073" />
         <source>Previous Bookmark</source>
         <translation>Previous Bookmark</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2076" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2079" />
         <source>Navigate to previous bookmarked line in document</source>
         <translation>Navigate to previous bookmarked line in document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2081" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2084" />
         <source>Clear Bookmarks</source>
         <translation>Clear Bookmarks</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2084" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2087" />
         <source>Remove all bookmark indicators from document</source>
         <translation>Remove all bookmark indicators from document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2089" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2092" />
         <source>Invert Bookmarks</source>
         <translation>Invert Bookmarks</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2092" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2095" />
         <source>Invert bookmarks across document (bookmark unbookmarked lines and vice versa)</source>
         <translation>Invert bookmarks across document (bookmark unbookmarked lines and vice versa)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2097" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2100" />
         <source>Next Tab</source>
         <translation>Next Tab</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2106" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2109" />
         <source>Switch to next document tab</source>
         <translation>Switch to next document tab</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2111" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2114" />
         <source>Previous Tab</source>
         <translation>Previous Tab</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2120" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2123" />
         <source>Switch to previous document tab</source>
         <translation>Switch to previous document tab</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2125" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2128" />
         <source>Fold Level 1</source>
         <translation>Fold Level 1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2131" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2134" />
         <source>Fold all code blocks at indentation hierarchy level 1</source>
         <translation>Fold all code blocks at indentation hierarchy level 1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2136" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2139" />
         <source>Fold Level 2</source>
         <translation>Fold Level 2</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2142" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2145" />
         <source>Fold all code blocks at indentation hierarchy level 2</source>
         <translation>Fold all code blocks at indentation hierarchy level 2</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2147" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2150" />
         <source>Fold Level 3</source>
         <translation>Fold Level 3</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2153" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2156" />
         <source>Fold all code blocks at indentation hierarchy level 3</source>
         <translation>Fold all code blocks at indentation hierarchy level 3</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2158" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2161" />
         <source>Fold Level 4</source>
         <translation>Fold Level 4</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2164" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2167" />
         <source>Fold all code blocks at indentation hierarchy level 4</source>
         <translation>Fold all code blocks at indentation hierarchy level 4</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2169" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2172" />
         <source>Unfold Level 1</source>
         <translation>Unfold Level 1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2175" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2178" />
         <source>Unfold all code blocks at indentation hierarchy level 1</source>
         <translation>Unfold all code blocks at indentation hierarchy level 1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2180" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2183" />
         <source>Unfold Level 2</source>
         <translation>Unfold Level 2</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2186" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2189" />
         <source>Unfold all code blocks at indentation hierarchy level 2</source>
         <translation>Unfold all code blocks at indentation hierarchy level 2</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2191" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2194" />
         <source>Unfold Level 3</source>
         <translation>Unfold Level 3</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2197" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2200" />
         <source>Unfold all code blocks at indentation hierarchy level 3</source>
         <translation>Unfold all code blocks at indentation hierarchy level 3</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2202" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2205" />
         <source>Unfold Level 4</source>
         <translation>Unfold Level 4</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2208" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2211" />
         <source>Unfold all code blocks at indentation hierarchy level 4</source>
         <translation>Unfold all code blocks at indentation hierarchy level 4</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2213" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2216" />
         <source>Fold All</source>
         <translation>Fold All</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2219" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2222" />
         <source>Fold all code blocks in active document</source>
         <translation>Fold all code blocks in active document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2224" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2227" />
         <source>Unfold All</source>
         <translation>Unfold All</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2230" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2233" />
         <source>Unfold all code blocks in active document</source>
         <translation>Unfold all code blocks in active document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2235" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2238" />
         <source>Fold Level 5</source>
         <translation>Fold Level 5</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2241" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2244" />
         <source>Fold all code blocks at indentation hierarchy level 5</source>
         <translation>Fold all code blocks at indentation hierarchy level 5</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2246" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2249" />
         <source>Fold Level 6</source>
         <translation>Fold Level 6</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2252" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2255" />
         <source>Fold all code blocks at indentation hierarchy level 6</source>
         <translation>Fold all code blocks at indentation hierarchy level 6</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2257" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2260" />
         <source>Fold Level 7</source>
         <translation>Fold Level 7</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2263" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2266" />
         <source>Fold all code blocks at indentation hierarchy level 7</source>
         <translation>Fold all code blocks at indentation hierarchy level 7</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2268" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2271" />
         <source>Fold Level 8</source>
         <translation>Fold Level 8</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2274" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2277" />
         <source>Fold all code blocks at indentation hierarchy level 8</source>
         <translation>Fold all code blocks at indentation hierarchy level 8</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2279" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2282" />
         <source>Fold Level 9</source>
         <translation>Fold Level 9</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2285" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2288" />
         <source>Fold all code blocks at indentation hierarchy level 9</source>
         <translation>Fold all code blocks at indentation hierarchy level 9</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2290" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2293" />
         <source>Unfold Level 5</source>
         <translation>Unfold Level 5</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2296" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2299" />
         <source>Unfold all code blocks at indentation hierarchy level 5</source>
         <translation>Unfold all code blocks at indentation hierarchy level 5</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2301" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2304" />
         <source>Unfold Level 6</source>
         <translation>Unfold Level 6</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2307" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2310" />
         <source>Unfold all code blocks at indentation hierarchy level 6</source>
         <translation>Unfold all code blocks at indentation hierarchy level 6</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2312" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2315" />
         <source>Unfold Level 7</source>
         <translation>Unfold Level 7</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2318" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2321" />
         <source>Unfold all code blocks at indentation hierarchy level 7</source>
         <translation>Unfold all code blocks at indentation hierarchy level 7</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2323" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2326" />
         <source>Unfold Level 8</source>
         <translation>Unfold Level 8</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2329" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2332" />
         <source>Unfold all code blocks at indentation hierarchy level 8</source>
         <translation>Unfold all code blocks at indentation hierarchy level 8</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2334" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2337" />
         <source>Unfold Level 9</source>
         <translation>Unfold Level 9</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2340" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2343" />
         <source>Unfold all code blocks at indentation hierarchy level 9</source>
         <translation>Unfold all code blocks at indentation hierarchy level 9</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2345" />
         <location filename="../src/dialogs/MainWindow.ui" line="2348" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2351" />
         <source>Toggle Overtype</source>
         <translation>Toggle Overtype</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2359" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2362" />
         <source>&amp;Performance &amp;&amp; Diagnostics...</source>
         <translation>&amp;Performance &amp;&amp; Diagnostics...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2362" />
         <location filename="../src/dialogs/MainWindow.ui" line="2365" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2368" />
         <source>Inspect Apple Silicon and Linux system performance, memory footprint, and Scintilla benchmarks</source>
         <translation>Inspect Apple Silicon and Linux system performance, memory footprint, and Scintilla benchmarks</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2368" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2371" />
         <source>Ctrl+Alt+P</source>
         <translation>Ctrl+Alt+P</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2373" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2376" />
         <source>Debug Info...</source>
         <translation>Debug Info...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2376" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2379" />
         <source>Display detailed diagnostic and environment debug metrics</source>
         <translation>Display detailed diagnostic and environment debug metrics</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2381" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2384" />
         <source>Cut Bookmarked Lines</source>
         <translation>Cut Bookmarked Lines</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2384" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2387" />
         <source>Cut all bookmarked lines to clipboard and remove them</source>
         <translation>Cut all bookmarked lines to clipboard and remove them</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2389" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2392" />
         <source>Copy Bookmarked Lines</source>
         <translation>Copy Bookmarked Lines</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2392" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2395" />
         <source>Copy all bookmarked lines to clipboard</source>
         <translation>Copy all bookmarked lines to clipboard</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2397" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2400" />
         <source>Delete Bookmarked Lines</source>
         <translation>Delete Bookmarked Lines</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2400" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2403" />
         <source>Delete all bookmarked lines from document</source>
         <translation>Delete all bookmarked lines from document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2405" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2408" />
         <source>Mark Style 1</source>
         <translation>Mark Style 1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2411" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2414" />
         <source>Highlight all occurrences of selected text with Style 1 indicator</source>
         <translation>Highlight all occurrences of selected text with Style 1 indicator</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2416" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2419" />
         <source>Mark Style 2</source>
         <translation>Mark Style 2</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2422" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2425" />
         <source>Highlight all occurrences of selected text with Style 2 indicator</source>
         <translation>Highlight all occurrences of selected text with Style 2 indicator</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2427" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2430" />
         <source>Clear Style 1</source>
         <translation>Clear Style 1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2433" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2436" />
         <source>Clear all Style 1 highlight indicators from document</source>
         <translation>Clear all Style 1 highlight indicators from document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2438" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2441" />
         <source>Clear Style 2</source>
         <translation>Clear Style 2</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2444" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2447" />
         <source>Clear all Style 2 highlight indicators from document</source>
         <translation>Clear all Style 2 highlight indicators from document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2449" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2452" />
         <source>Mark Style 3</source>
         <translation>Mark Style 3</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2455" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2458" />
         <source>Highlight all occurrences of selected text with Style 3 indicator</source>
         <translation>Highlight all occurrences of selected text with Style 3 indicator</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2460" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2463" />
         <source>Clear Style 3</source>
         <translation>Clear Style 3</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2466" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2469" />
         <source>Clear all Style 3 highlight indicators from document</source>
         <translation>Clear all Style 3 highlight indicators from document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2471" />
         <location filename="../src/dialogs/MainWindow.ui" line="2474" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2477" />
         <source>Clear All Styles</source>
         <translation>Clear All Styles</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2479" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2482" />
         <source>Remove Duplicate Lines</source>
         <translation>Remove Duplicate Lines</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2482" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2485" />
         <source>Remove duplicate lines across entire document preserving first occurrence</source>
         <translation>Remove duplicate lines across entire document preserving first occurrence</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2487" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2490" />
         <source>Remove Consecutive Duplicate Lines</source>
         <translation>Remove Consecutive Duplicate Lines</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2490" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2493" />
         <source>Remove consecutive adjacent duplicate lines</source>
         <translation>Remove consecutive adjacent duplicate lines</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2495" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2498" />
         <source>Sort Lines Ascending</source>
         <translation>Sort Lines Ascending</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2498" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2501" />
         <source>Sort selected lines in ascending alphabetical order</source>
         <translation>Sort selected lines in ascending alphabetical order</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2503" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2506" />
         <source>Sort Lines Descending</source>
         <translation>Sort Lines Descending</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2506" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2509" />
         <source>Sort selected lines in descending alphabetical order</source>
         <translation>Sort selected lines in descending alphabetical order</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2511" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2514" />
         <source>Sort Lines Ascending (Case-Insensitive)</source>
         <translation>Sort Lines Ascending (Case-Insensitive)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2514" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2517" />
         <source>Sort selected lines in ascending alphabetical order ignoring case</source>
         <translation>Sort selected lines in ascending alphabetical order ignoring case</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2519" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2522" />
         <source>Sort Lines Descending (Case-Insensitive)</source>
         <translation>Sort Lines Descending (Case-Insensitive)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2522" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2525" />
         <source>Sort selected lines in descending alphabetical order ignoring case</source>
         <translation>Sort selected lines in descending alphabetical order ignoring case</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2527" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2530" />
         <source>Sort Lines by Length Ascending</source>
         <translation>Sort Lines by Length Ascending</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2530" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2533" />
         <source>Sort selected lines by string length in ascending order</source>
         <translation>Sort selected lines by string length in ascending order</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2535" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2538" />
         <source>Sort Lines by Length Descending</source>
         <translation>Sort Lines by Length Descending</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2538" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2541" />
         <source>Sort selected lines by string length in descending order</source>
         <translation>Sort selected lines by string length in descending order</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2543" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2546" />
         <source>Reverse Line Order</source>
         <translation>Reverse Line Order</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2546" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2549" />
         <source>Reverse the order of selected lines or entire document</source>
         <translation>Reverse the order of selected lines or entire document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2551" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2554" />
         <source>Split Horizontal</source>
         <translation>Split Horizontal</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2554" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2557" />
         <source>Split editor horizontally (left/right)</source>
         <translation>Split editor horizontally (left/right)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2562" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2565" />
         <source>Split Vertical</source>
         <translation>Split Vertical</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2565" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2568" />
         <source>Split editor vertically (top/bottom)</source>
         <translation>Split editor vertically (top/bottom)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2577" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2580" />
         <source>Select and Find Next</source>
         <translation>Select and Find Next</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2583" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2586" />
         <source>Select current word or pattern and find next occurrence</source>
         <translation>Select current word or pattern and find next occurrence</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2592" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2595" />
         <source>Select and Find Previous</source>
         <translation>Select and Find Previous</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2598" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2601" />
         <source>Select current word or pattern and find previous occurrence</source>
         <translation>Select current word or pattern and find previous occurrence</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2606" />
         <location filename="../src/dialogs/MainWindow.ui" line="2609" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2612" />
         <source>Mark all occurrences of selected text or word under cursor and display matched count</source>
         <translation>Mark all occurrences of selected text or word under cursor and display matched count</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2612" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2615" />
         <source>Ctrl+Shift+M</source>
         <translation>Ctrl+Shift+M</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2617" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2620" />
         <source>Clear Marked Occurrences</source>
         <translation>Clear Marked Occurrences</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2620" />
         <location filename="../src/dialogs/MainWindow.ui" line="2623" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2626" />
         <source>Clear all marked occurrence highlights</source>
         <translation>Clear all marked occurrence highlights</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2626" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2629" />
         <source>Alt+Shift+M</source>
         <translation>Alt+Shift+M</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2631" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2634" />
         <source>To Hexadecimal (0x...)</source>
         <translation>To Hexadecimal (0x...)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2634" />
         <location filename="../src/dialogs/MainWindow.ui" line="2637" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2640" />
         <source>Convert number at cursor or selection to hexadecimal</source>
         <translation>Convert number at cursor or selection to hexadecimal</translation>
     </message>
     <message>
         <location filename="../src/dialogs/MainWindow.ui" line="1255" />
-        <location filename="../src/dialogs/MainWindow.ui" line="2640" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2643" />
         <source>Ctrl+Alt+H</source>
         <translation>Ctrl+Alt+H</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2645" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2648" />
         <source>To Decimal</source>
         <translation>To Decimal</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2648" />
         <location filename="../src/dialogs/MainWindow.ui" line="2651" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2654" />
         <source>Convert number at cursor or selection to decimal</source>
         <translation>Convert number at cursor or selection to decimal</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2654" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2657" />
         <source>Ctrl+Alt+I</source>
         <translation>Ctrl+Alt+I</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2659" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2662" />
         <source>To Binary (0b...)</source>
         <translation>To Binary (0b...)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2662" />
         <location filename="../src/dialogs/MainWindow.ui" line="2665" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2668" />
         <source>Convert number at cursor or selection to binary</source>
         <translation>Convert number at cursor or selection to binary</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2670" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2673" />
         <source>To Octal (0o...)</source>
         <translation>To Octal (0o...)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2673" />
         <location filename="../src/dialogs/MainWindow.ui" line="2676" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2679" />
         <source>Convert number at cursor or selection to octal</source>
         <translation>Convert number at cursor or selection to octal</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2681" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2684" />
         <source>Current Date &amp; Time (Short)</source>
         <translation>Current Date &amp; Time (Short)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2684" />
         <location filename="../src/dialogs/MainWindow.ui" line="2687" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2690" />
         <source>Insert current date and time</source>
         <translation>Insert current date and time</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2690" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2693" />
         <source>F5</source>
         <translation>F5</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2695" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2698" />
         <source>Current Date &amp; Time (Long / Locale)</source>
         <translation>Current Date &amp; Time (Long / Locale)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2698" />
         <location filename="../src/dialogs/MainWindow.ui" line="2701" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2704" />
         <source>Insert formatted long date and time</source>
         <translation>Insert formatted long date and time</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2706" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2709" />
         <source>ISO-8601 Timestamp</source>
         <translation>ISO-8601 Timestamp</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2709" />
         <location filename="../src/dialogs/MainWindow.ui" line="2712" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2715" />
         <source>Insert ISO-8601 formatted timestamp</source>
         <translation>Insert ISO-8601 formatted timestamp</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2715" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2718" />
         <source>Shift+F5</source>
         <translation>Shift+F5</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2720" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2723" />
         <source>Unix Timestamp (Epoch Seconds)</source>
         <translation>Unix Timestamp (Epoch Seconds)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2723" />
         <location filename="../src/dialogs/MainWindow.ui" line="2726" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2729" />
         <source>Insert current Unix timestamp in seconds</source>
         <translation>Insert current Unix timestamp in seconds</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2731" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2734" />
         <source>Current Date (yyyy-MM-dd)</source>
         <translation>Current Date (yyyy-MM-dd)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2734" />
         <location filename="../src/dialogs/MainWindow.ui" line="2737" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2740" />
         <source>Insert current date</source>
         <translation>Insert current date</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2742" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2745" />
         <source>Current Time (HH:mm:ss)</source>
         <translation>Current Time (HH:mm:ss)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2745" />
         <location filename="../src/dialogs/MainWindow.ui" line="2748" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2751" />
         <source>Insert current time</source>
         <translation>Insert current time</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2753" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2756" />
         <source>New GUID / UUID (Hyphenated)</source>
         <translation>New GUID / UUID (Hyphenated)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2756" />
         <location filename="../src/dialogs/MainWindow.ui" line="2759" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2762" />
         <source>Insert new UUID (xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)</source>
         <translation>Insert new UUID (xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2762" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2765" />
         <source>Ctrl+Alt+G</source>
         <translation>Ctrl+Alt+G</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2767" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2770" />
         <source>New GUID (with Braces { ... })</source>
         <translation>New GUID (with Braces { ... })</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2770" />
         <location filename="../src/dialogs/MainWindow.ui" line="2773" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2776" />
         <source>Insert new GUID ({XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX})</source>
         <translation>Insert new GUID ({XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX})</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2778" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2781" />
         <source>New GUID (32-digit Hex / Compact)</source>
         <translation>New GUID (32-digit Hex / Compact)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2781" />
         <location filename="../src/dialogs/MainWindow.ui" line="2784" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2787" />
         <source>Insert new GUID without hyphens</source>
         <translation>Insert new GUID without hyphens</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2789" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2792" />
         <source>Color Preview / Pick Color...</source>
         <translation>Color Preview / Pick Color...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2792" />
         <location filename="../src/dialogs/MainWindow.ui" line="2795" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2798" />
         <source>Preview color under cursor or open color picker</source>
         <translation>Preview color under cursor or open color picker</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2798" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2801" />
         <source>Alt+C</source>
         <translation>Alt+C</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2803" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2806" />
         <source>Format / Prettify (Auto)</source>
         <translation>Format / Prettify (Auto)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2806" />
         <location filename="../src/dialogs/MainWindow.ui" line="2809" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2812" />
         <source>Format and indent current selection or entire document</source>
         <translation>Format and indent current selection or entire document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2812" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2815" />
         <source>Alt+Shift+F</source>
         <translation>Alt+Shift+F</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2817" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2820" />
         <source>Minify / Compress (Auto)</source>
         <translation>Minify / Compress (Auto)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2820" />
         <location filename="../src/dialogs/MainWindow.ui" line="2823" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2826" />
         <source>Minify and compact current selection or entire document</source>
         <translation>Minify and compact current selection or entire document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2826" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2829" />
         <source>Ctrl+Alt+M</source>
         <translation>Ctrl+Alt+M</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2831" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="1559" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2834" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1580" />
         <source>JSON Prettify</source>
         <translation>JSON Prettify</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2834" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2837" />
         <source>Format and beautify JSON markup with indentation</source>
         <translation>Format and beautify JSON markup with indentation</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2839" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="1565" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2842" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1586" />
         <source>JSON Minify</source>
         <translation>JSON Minify</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2842" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2845" />
         <source>Minify JSON markup by removing whitespace</source>
         <translation>Minify JSON markup by removing whitespace</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2847" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2850" />
         <source>JSON5 Prettify</source>
         <translation>JSON5 Prettify</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2850" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2853" />
         <source>Format and beautify ECMAScript-compatible JSON5 markup</source>
         <translation>Format and beautify ECMAScript-compatible JSON5 markup</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2855" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2858" />
         <source>JSON5 Minify</source>
         <translation>JSON5 Minify</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2858" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2861" />
         <source>Minify JSON5 markup by removing unnecessary formatting</source>
         <translation>Minify JSON5 markup by removing unnecessary formatting</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2863" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="1600" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2866" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1621" />
         <source>CSS Prettify</source>
         <translation>CSS Prettify</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2866" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2869" />
         <source>Format and beautify CSS stylesheet rules</source>
         <translation>Format and beautify CSS stylesheet rules</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2871" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="1605" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2874" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1626" />
         <source>CSS Minify</source>
         <translation>CSS Minify</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2874" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2877" />
         <source>Minify CSS stylesheet by compressing whitespace</source>
         <translation>Minify CSS stylesheet by compressing whitespace</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2879" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2882" />
         <source>JavaScript Prettify</source>
         <translation>JavaScript Prettify</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2882" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2885" />
         <source>Format and beautify JavaScript / TypeScript source code</source>
         <translation>Format and beautify JavaScript / TypeScript source code</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2887" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2890" />
         <source>JavaScript Minify</source>
         <translation>JavaScript Minify</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2890" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2893" />
         <source>Minify JavaScript source code by compressing whitespace</source>
         <translation>Minify JavaScript source code by compressing whitespace</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2895" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2898" />
         <source>Evaluate JS Expression (Replace)</source>
         <translation>Evaluate JS Expression (Replace)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2898" />
         <location filename="../src/dialogs/MainWindow.ui" line="2901" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2904" />
         <source>Evaluate selected JavaScript expression and replace with result</source>
         <translation>Evaluate selected JavaScript expression and replace with result</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2904" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2907" />
         <source>Ctrl+Shift+J</source>
         <translation>Ctrl+Shift+J</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2909" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2912" />
         <source>Evaluate JS Expression (Append // -&gt; ...)</source>
         <translation>Evaluate JS Expression (Append // -&gt; ...)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2912" />
         <location filename="../src/dialogs/MainWindow.ui" line="2915" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2918" />
         <source>Evaluate selected JavaScript expression and append result as comment</source>
         <translation>Evaluate selected JavaScript expression and append result as comment</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2920" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2923" />
         <source>Interactive JS Evaluation Dialog...</source>
         <translation>Interactive JS Evaluation Dialog...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2923" />
         <location filename="../src/dialogs/MainWindow.ui" line="2926" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2929" />
         <source>Open interactive JavaScript expression evaluator dialog</source>
         <translation>Open interactive JavaScript expression evaluator dialog</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2929" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2932" />
         <source>Ctrl+Alt+J</source>
         <translation>Ctrl+Alt+J</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2934" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2937" />
         <source>Calculate &amp; Append Result (= ...)</source>
         <translation>Calculate &amp; Append Result (= ...)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2937" />
         <location filename="../src/dialogs/MainWindow.ui" line="2940" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2943" />
         <source>Calculate mathematical expression and append result</source>
         <translation>Calculate mathematical expression and append result</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2943" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2946" />
         <source>Ctrl+Shift+E</source>
         <translation>Ctrl+Shift+E</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2948" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2951" />
         <source>Calculate &amp; Replace with Result</source>
         <translation>Calculate &amp; Replace with Result</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2951" />
         <location filename="../src/dialogs/MainWindow.ui" line="2954" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2957" />
         <source>Calculate mathematical expression and replace with result</source>
         <translation>Calculate mathematical expression and replace with result</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2957" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2960" />
         <source>Ctrl+Alt+E</source>
         <translation>Ctrl+Alt+E</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2965" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2968" />
         <source>Toggle &amp;Focused View</source>
         <translation>Toggle &amp;Focused View</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2968" />
         <location filename="../src/dialogs/MainWindow.ui" line="2971" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2974" />
         <source>Toggle line filtering based on current word or selection</source>
         <translation>Toggle line filtering based on current word or selection</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2974" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2977" />
         <source>Ctrl+Alt+V</source>
         <translation>Ctrl+Alt+V</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2979" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2982" />
         <source>&amp;Filter Lines...</source>
         <translation>&amp;Filter Lines...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2982" />
         <location filename="../src/dialogs/MainWindow.ui" line="2985" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2988" />
         <source>Open Focused View line filter dialog</source>
         <translation>Open Focused View line filter dialog</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2988" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2991" />
         <source>Ctrl+Shift+F10</source>
         <translation>Ctrl+Shift+F10</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2993" />
+        <location filename="../src/dialogs/MainWindow.ui" line="2996" />
         <source>Filter to &amp;Bookmarked Lines</source>
         <translation>Filter to &amp;Bookmarked Lines</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="2996" />
         <location filename="../src/dialogs/MainWindow.ui" line="2999" />
+        <location filename="../src/dialogs/MainWindow.ui" line="3002" />
         <source>Show only lines with bookmarks</source>
         <translation>Show only lines with bookmarks</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="3004" />
+        <location filename="../src/dialogs/MainWindow.ui" line="3007" />
         <source>&amp;Show All Hidden Lines (Reset)</source>
         <translation>&amp;Show All Hidden Lines (Reset)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="3007" />
         <location filename="../src/dialogs/MainWindow.ui" line="3010" />
+        <location filename="../src/dialogs/MainWindow.ui" line="3013" />
         <source>Restore visibility of all lines in document</source>
         <translation>Restore visibility of all lines in document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="3013" />
+        <location filename="../src/dialogs/MainWindow.ui" line="3016" />
         <source>Alt+Shift+V</source>
         <translation>Alt+Shift+V</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="3018" />
+        <location filename="../src/dialogs/MainWindow.ui" line="3021" />
         <source>&amp;Status Bar Fields...</source>
         <translation>&amp;Status Bar Fields...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="3021" />
         <location filename="../src/dialogs/MainWindow.ui" line="3024" />
+        <location filename="../src/dialogs/MainWindow.ui" line="3027" />
         <source>Customize fields displayed on the status bar</source>
         <translation>Customize fields displayed on the status bar</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="3027" />
+        <location filename="../src/dialogs/MainWindow.ui" line="3030" />
         <source>Alt+Shift+B</source>
         <translation>Alt+Shift+B</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="3032" />
+        <location filename="../src/dialogs/MainWindow.ui" line="3035" />
         <source>Insert .LOG Header</source>
         <translation>Insert .LOG Header</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="3035" />
         <location filename="../src/dialogs/MainWindow.ui" line="3038" />
+        <location filename="../src/dialogs/MainWindow.ui" line="3041" />
         <source>Insert .LOG header at beginning of document</source>
         <translation>Insert .LOG header at beginning of document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="3041" />
+        <location filename="../src/dialogs/MainWindow.ui" line="3044" />
         <source>Ctrl+Alt+L</source>
         <translation>Ctrl+Alt+L</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="3046" />
+        <location filename="../src/dialogs/MainWindow.ui" line="3049" />
         <source>Append .LOG Timestamp</source>
         <translation>Append .LOG Timestamp</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="3049" />
         <location filename="../src/dialogs/MainWindow.ui" line="3052" />
+        <location filename="../src/dialogs/MainWindow.ui" line="3055" />
         <source>Append current timestamp at end of document</source>
         <translation>Append current timestamp at end of document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="3055" />
+        <location filename="../src/dialogs/MainWindow.ui" line="3058" />
         <source>Ctrl+F5</source>
         <translation>Ctrl+F5</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="3063" />
+        <location filename="../src/dialogs/MainWindow.ui" line="3066" />
         <source>Auto .LOG Timestamp on Open</source>
         <translation>Auto .LOG Timestamp on Open</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="3066" />
         <location filename="../src/dialogs/MainWindow.ui" line="3069" />
+        <location filename="../src/dialogs/MainWindow.ui" line="3072" />
         <source>Automatically append timestamp when opening files with .LOG header</source>
         <translation>Automatically append timestamp when opening files with .LOG header</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="3074" />
+        <location filename="../src/dialogs/MainWindow.ui" line="3077" />
         <source>Show Character &amp;Info</source>
         <translation>Show Character &amp;Info</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="3077" />
         <location filename="../src/dialogs/MainWindow.ui" line="3080" />
+        <location filename="../src/dialogs/MainWindow.ui" line="3083" />
         <source>Show Unicode code point, name, category, and encoding bytes for character under caret</source>
         <translation>Show Unicode code point, name, category, and encoding bytes for character under caret</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.ui" line="3083" />
+        <location filename="../src/dialogs/MainWindow.ui" line="3086" />
         <source>Alt+Shift+I</source>
         <translation>Alt+Shift+I</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2558" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2588" />
         <source>Stop Recording</source>
         <translation>Stop Recording</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2701" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2731" />
         <source>Debug Info</source>
         <translation>Debug Info</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2951" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3026" />
         <source>New %1</source>
         <translation>New %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2990" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3065" />
         <source>Create File</source>
         <translation>Create File</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2989" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3064" />
         <source>&lt;b&gt;%1&lt;/b&gt; does not exist. Do you want to create it?</source>
         <translation>&lt;b&gt;%1&lt;/b&gt; does not exist. Do you want to create it?</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="360" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="5041" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="361" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5164" />
         <source>Reopen Closed Tab</source>
         <translation>Reopen Closed Tab</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="366" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="367" />
         <source>Switch Header / Source</source>
         <translation>Switch Header / Source</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3706" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3781" />
         <source>Export HTML Document</source>
         <translation>Export HTML Document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3707" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3782" />
         <source>HTML files (*.html);;All Files (*)</source>
         <translation>HTML files (*.html);;All Files (*)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3714" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3789" />
         <source>Successfully exported HTML to %1</source>
         <translation>Successfully exported HTML to %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3716" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3791" />
         <source>Failed to export HTML</source>
         <translation>Failed to export HTML</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="480" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="575" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="584" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="593" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="481" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="576" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="585" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="594" />
         <source>Converted '%1' → %2</source>
         <translation>Converted '%1' → %2</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="491" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="501" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="492" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="502" />
         <source>Inserted timestamp: %1</source>
         <translation>Inserted timestamp: %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="511" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="512" />
         <source>Inserted ISO timestamp: %1</source>
         <translation>Inserted ISO timestamp: %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="521" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="522" />
         <source>Inserted Unix timestamp: %1</source>
         <translation>Inserted Unix timestamp: %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="530" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="531" />
         <source>Inserted date: %1</source>
         <translation>Inserted date: %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="539" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="540" />
         <source>Inserted time: %1</source>
         <translation>Inserted time: %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="548" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="557" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="566" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="549" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="558" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="567" />
         <source>Inserted GUID: %1</source>
         <translation>Inserted GUID: %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="602" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="687" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="701" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="715" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="731" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="757" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="1743" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="2061" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="2077" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="2086" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="2097" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="2115" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="2128" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="3449" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="3477" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="3491" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="3505" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="3519" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="3533" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="3728" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="5448" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="5468" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="5560" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="603" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="688" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="702" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="716" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="732" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="758" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1764" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2091" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2107" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2116" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2127" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2145" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2158" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3524" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3552" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3566" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3580" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3594" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3608" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3803" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5571" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5591" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5683" />
         <source>No active editor</source>
         <translation>No active editor</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="608" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="609" />
         <source>Minified</source>
         <translation>Minified</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="608" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="609" />
         <source>Prettified</source>
         <translation>Prettified</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="609" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="3823" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="610" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3898" />
         <source>entire document</source>
         <translation>entire document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="609" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="3823" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="610" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3898" />
         <source>selection</source>
         <translation>selection</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="611" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="612" />
         <source>%1 %2 as %3</source>
         <translation>%1 %2 as %3</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="640" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="641" />
         <source>Prettify XML / HTML</source>
         <translation>Prettify XML / HTML</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="645" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="646" />
         <source>Minify XML / HTML</source>
         <translation>Minify XML / HTML</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="652" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="653" />
         <source>Prettify SQL Query</source>
         <translation>Prettify SQL Query</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="658" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="659" />
         <source>&amp;Document Statistics &amp; Forensics...</source>
         <translation>&amp;Document Statistics &amp; Forensics...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="660" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="661" />
         <source>View document lines, words, characters, reading time, and Shannon entropy</source>
         <translation>View document lines, words, characters, reading time, and Shannon entropy</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="665" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="666" />
         <source>&amp;Compare Files / Tabs (Diff)...</source>
         <translation>&amp;Compare Files / Tabs (Diff)...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="670" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="671" />
         <source>Compare two open tabs or files side-by-side with synchronized scrolling</source>
         <translation>Compare two open tabs or files side-by-side with synchronized scrolling</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="676" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="677" />
         <source>&amp;Decode JSON Web Token (JWT)</source>
         <translation>&amp;Decode JSON Web Token (JWT)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="677" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="678" />
         <source>Decode selected JWT token or current document into formatted JSON</source>
         <translation>Decode selected JWT token or current document into formatted JSON</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="692" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="693" />
         <source>Calculated: %1 = %2</source>
         <translation>Calculated: %1 = %2</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="706" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="707" />
         <source>Calculated: %1 → %2</source>
         <translation>Calculated: %1 → %2</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="720" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="721" />
         <source>JS Evaluated in %1 ms: %2</source>
         <translation>JS Evaluated in %1 ms: %2</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="724" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="739" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="725" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="740" />
         <source>JS Error: %1</source>
         <translation>JS Error: %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="736" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="737" />
         <source>JS Evaluated in %1 ms</source>
         <translation>JS Evaluated in %1 ms</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="768" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="769" />
         <source>No color code found under cursor (supports #HEX, rgb(), rgba(), hsl())</source>
         <translation>No color code found under cursor (supports #HEX, rgb(), rgba(), hsl())</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="779" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="780" />
         <source>Base64 encoded entire document</source>
         <translation>Base64 encoded entire document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="779" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="780" />
         <source>Base64 encoded selection</source>
         <translation>Base64 encoded selection</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="794" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="795" />
         <source>Base64 decoded entire document</source>
         <translation>Base64 decoded entire document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="794" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="795" />
         <source>Base64 decoded selection</source>
         <translation>Base64 decoded selection</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="868" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="910" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="869" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="911" />
         <source>SparkNotePad</source>
         <translation>SparkNotePad</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="869" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="870" />
         <source>Cannot reopen unsaved new buffer from disk.</source>
         <translation>Cannot reopen unsaved new buffer from disk.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="910" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="911" />
         <source>No character found at the current position.</source>
         <translation>No character found at the current position.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1124" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1145" />
         <source>Regular Expression &amp;Tester &amp;&amp; Reference...</source>
         <translation>Regular Expression &amp;Tester &amp;&amp; Reference...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1132" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1153" />
         <source>&amp;Encryption (AES-256)</source>
         <translation>&amp;Encryption (AES-256)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1133" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1154" />
         <source>&amp;Encrypt Current Document...</source>
         <translation>&amp;Encrypt Current Document...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1138" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1159" />
         <source>&amp;Remove Encryption / Decrypt...</source>
         <translation>&amp;Remove Encryption / Decrypt...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1182" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1203" />
         <source>&amp;Quick Open File or Tab...</source>
         <translation>&amp;Quick Open File or Tab...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1542" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1563" />
         <source>&amp;Developer Tools</source>
         <translation>&amp;Developer Tools</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3750" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3825" />
         <source>%1 applied</source>
         <translation>%1 applied</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1556" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1577" />
         <source>JSON Format / Prettify</source>
         <translation>JSON Format / Prettify</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1562" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1583" />
         <source>JSON Minify / Compact</source>
         <translation>JSON Minify / Compact</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1634" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1655" />
         <source>Unicode Escape (\uXXXX)</source>
         <translation>Unicode Escape (\uXXXX)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1636" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1657" />
         <source>Unicode Escape</source>
         <translation>Unicode Escape</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1639" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="1641" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1660" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1662" />
         <source>Unicode Unescape</source>
         <translation>Unicode Unescape</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1646" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1667" />
         <source>Generate UUID v4</source>
         <translation>Generate UUID v4</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1655" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1676" />
         <source>Generated UUID: %1</source>
         <translation>Generated UUID: %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1658" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1679" />
         <source>Timestamp Converter...</source>
         <translation>Timestamp Converter...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1666" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1687" />
         <source>&amp;Markdown Preview</source>
         <translation>&amp;Markdown Preview</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1670" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1691" />
         <source>&amp;Live Preview (Markdown)</source>
         <translation>&amp;Live Preview (Markdown)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1685" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1706" />
         <source>&amp;Auto-Show Preview on Markdown Tabs</source>
         <translation>&amp;Auto-Show Preview on Markdown Tabs</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1721" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1742" />
         <source>Clipboard &amp;Monitoring</source>
         <translation>Clipboard &amp;Monitoring</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1722" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1743" />
         <source>&amp;Monitor Clipboard (Append to Document)</source>
         <translation>&amp;Monitor Clipboard (Append to Document)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1729" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1750" />
         <source>View Clipboard &amp;History...</source>
         <translation>View Clipboard &amp;History...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1737" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1758" />
         <source>&amp;Python Scripting (3.13+)</source>
         <translation>&amp;Python Scripting (3.13+)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1738" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1759" />
         <source>&amp;Run Script / Selection</source>
         <translation>&amp;Run Script / Selection</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1751" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1776" />
         <source>Run Python &amp;File...</source>
         <translation>Run Python &amp;File...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1753" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1778" />
         <source>Select Python Script</source>
         <translation>Select Python Script</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1754" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1779" />
         <source>Python Scripts (*.py);;All Files (*)</source>
         <translation>Python Scripts (*.py);;All Files (*)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1763" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1791" />
         <source>Script executed successfully.</source>
         <translation>Script executed successfully.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1764" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1792" />
         <source>Script finished with exit code %1</source>
         <translation>Script finished with exit code %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1773" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1803" />
         <source>Monitoring (tail -f)</source>
         <translation>Monitoring (tail -f)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1774" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1804" />
         <source>&amp;Monitoring (tail -f)</source>
         <translation>&amp;Monitoring (tail -f)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1778" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="1780" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1808" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1810" />
         <source>Live disk tail monitoring: streaming appended log lines without modal dialogs</source>
         <translation>Live disk tail monitoring: streaming appended log lines without modal dialogs</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1783" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1813" />
         <source>&amp;Auto-scroll to End on Update</source>
         <translation>&amp;Auto-scroll to End on Update</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1789" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1819" />
         <source>&amp;Force Check / Reload Now</source>
         <translation>&amp;Force Check / Reload Now</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1793" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1823" />
         <source>Tail Monitoring &amp;Options...</source>
         <translation>Tail Monitoring &amp;Options...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1816" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1846" />
         <source>&amp;Window Transparency</source>
         <translation>&amp;Window Transparency</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1817" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1847" />
         <source>&amp;Toggle Transparent Mode</source>
         <translation>&amp;Toggle Transparent Mode</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1824" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1854" />
         <source>&amp;Increase Opacity (+10%)</source>
         <translation>&amp;Increase Opacity (+10%)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1829" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1859" />
         <source>&amp;Decrease Opacity (-10%)</source>
         <translation>&amp;Decrease Opacity (-10%)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1834" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1864" />
         <source>Opacity &amp;Presets</source>
         <translation>Opacity &amp;Presets</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1849" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1879" />
         <source>Transparency &amp;Options...</source>
         <translation>Transparency &amp;Options...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2119" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2149" />
         <source>Inserted .LOG header at line 1</source>
         <translation>Inserted .LOG header at line 1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2121" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2151" />
         <source>Document already contains .LOG header</source>
         <translation>Document already contains .LOG header</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2132" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2162" />
         <source>Appended log timestamp at end of document</source>
         <translation>Appended log timestamp at end of document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2150" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2180" />
         <source>Marked %1 occurrence(s) of "%2"</source>
         <translation>Marked %1 occurrence(s) of "%2"</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2152" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2182" />
         <source>No occurrences found for "%1"</source>
         <translation>No occurrences found for "%1"</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2154" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2184" />
         <source>No text selected to mark</source>
         <translation>No text selected to mark</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2164" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2194" />
         <source>Occurrence marks cleared</source>
         <translation>Occurrence marks cleared</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2403" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2433" />
         <source>Change &amp;History Margin</source>
         <translation>Change &amp;History Margin</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2412" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2442" />
         <source>&amp;Next Change</source>
         <translation>&amp;Next Change</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2428" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2458" />
         <source>&amp;Previous Change</source>
         <translation>&amp;Previous Change</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2445" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2475" />
         <source>&amp;Quick Open...</source>
         <translation>&amp;Quick Open...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2448" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2478" />
         <source>Quickly switch open tabs, recent files, or jump to line</source>
         <translation>Quickly switch open tabs, recent files, or jump to line</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2454" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2484" />
         <source>&amp;Command Palette...</source>
         <translation>&amp;Command Palette...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2458" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2488" />
         <source>Search and execute any editor command</source>
         <translation>Search and execute any editor command</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2659" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2689" />
         <source>&amp;Keyboard Shortcuts &amp;&amp; Accessibility...</source>
         <translation>&amp;Keyboard Shortcuts &amp;&amp; Accessibility...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2670" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2700" />
         <source>SparkNotePad &amp;User Guide</source>
         <translation>SparkNotePad &amp;User Guide</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2679" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2709" />
         <source>SparkNotePad &amp;Developer Guide</source>
         <translation>SparkNotePad &amp;Developer Guide</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2738" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2768" />
         <source>Language Inspector</source>
         <translation>Language Inspector</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2757" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2787" />
         <source>File Browser</source>
         <translation>File Browser</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2774" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2804" />
         <source>Function List</source>
         <translation>Function List</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3006" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3081" />
         <source>Cannot open file: %1</source>
         <translation>Cannot open file: %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1143" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1164" />
         <source>&amp;Hash &amp;&amp; Authenticity Validator...</source>
         <translation>&amp;Hash &amp;&amp; Authenticity Validator...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1188" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1209" />
         <source>&amp;Tools</source>
         <translation>&amp;Tools</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1203" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1224" />
         <source>&amp;Hash</source>
         <translation>&amp;Hash</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1225" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1246" />
         <source>&amp;Generate...</source>
         <translation>&amp;Generate...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1242" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1263" />
         <source>Generate &amp;From File...</source>
         <translation>Generate &amp;From File...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1244" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1265" />
         <source>Select File for %1 Hash</source>
         <translation>Select File for %1 Hash</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1251" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1272" />
         <source>Error</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1256" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1277" />
         <source>%1 hash of file: %2</source>
         <translation>%1 hash of file: %2</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1262" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1283" />
         <source>Generate From &amp;Selection</source>
         <translation>Generate From &amp;Selection</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1270" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1291" />
         <source>No selection to hash.</source>
         <translation>No selection to hash.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1276" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1297" />
         <source>%1 hash of selection copied: %2</source>
         <translation>%1 hash of selection copied: %2</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1283" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1304" />
         <source>&amp;Verify / Hash Authenticity Validator...</source>
         <translation>&amp;Verify / Hash Authenticity Validator...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1294" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1315" />
         <source>&amp;MIME Tools</source>
         <translation>&amp;MIME Tools</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1251" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1272" />
         <source>Cannot open file: %1 (%2)</source>
         <translation>Cannot open file: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="434" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="435" />
         <source>System Transfer</source>
         <translation>System Transfer</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="436" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="437" />
         <source>Export / Import Workspace Bundle (.sparkbundle)...</source>
         <translation>Export / Import Workspace Bundle (.sparkbundle)...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="444" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="445" />
         <source>File Permissions</source>
         <translation>File Permissions</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="445" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="446" />
         <source>Toggle Executable Bit (chmod +x)</source>
         <translation>Toggle Executable Bit (chmod +x)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="450" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="451" />
         <source>Updated executable bit for "%1"</source>
         <translation>Updated executable bit for "%1"</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="452" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="453" />
         <source>Failed to update executable bit: %1</source>
         <translation>Failed to update executable bit: %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="456" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="457" />
         <source>Enforce Owner-Only Private Mode (chmod 0600)</source>
         <translation>Enforce Owner-Only Private Mode (chmod 0600)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="461" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="462" />
         <source>Enforced owner-only 0600 permissions for "%1"</source>
         <translation>Enforced owner-only 0600 permissions for "%1"</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="464" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="465" />
         <source>Failed to set 0600 permissions: %1</source>
         <translation>Failed to set 0600 permissions: %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1190" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1131" />
+        <source>File not found: %1</source>
+        <translation>File not found: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/MainWindow.cpp" line="1211" />
         <source>Tools &amp;Hub &amp; Utilities Suite...</source>
         <translation>Tools &amp;Hub &amp; Utilities Suite...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1316" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1337" />
         <source>Base64 encoded.</source>
         <translation>Base64 encoded.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1321" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1342" />
         <source>Base64 Encode with padding</source>
         <translation>Base64 Encode with padding</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1324" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1345" />
         <source>Base64 encoded with padding.</source>
         <translation>Base64 encoded with padding.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1329" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1350" />
         <source>Base64 Encode with Unix EOL</source>
         <translation>Base64 Encode with Unix EOL</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1332" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1353" />
         <source>Base64 encoded with Unix EOL.</source>
         <translation>Base64 encoded with Unix EOL.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1337" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1358" />
         <source>Base64 Encode by line</source>
         <translation>Base64 Encode by line</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1339" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1360" />
         <source>Base64 encoded by line.</source>
         <translation>Base64 encoded by line.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1346" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1367" />
         <source>Base64 decoded.</source>
         <translation>Base64 decoded.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1351" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1372" />
         <source>Base64 Decode strict</source>
         <translation>Base64 Decode strict</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1363" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1384" />
         <source>Base64 Decode Strict Error</source>
         <translation>Base64 Decode Strict Error</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1364" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1385" />
         <source>Invalid Base64 data, illegal character, or incorrect padding detected.</source>
         <translation>Invalid Base64 data, illegal character, or incorrect padding detected.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1369" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1390" />
         <source>Base64 strict decoded successfully.</source>
         <translation>Base64 strict decoded successfully.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1374" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1395" />
         <source>Base64 Decode by line</source>
         <translation>Base64 Decode by line</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1376" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1397" />
         <source>Base64 decoded by line.</source>
         <translation>Base64 decoded by line.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1383" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1404" />
         <source>Quoted-printable Encode</source>
         <translation>Quoted-printable Encode</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1386" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1407" />
         <source>Quoted-printable encoded.</source>
         <translation>Quoted-printable encoded.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1391" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1412" />
         <source>Quoted-printable Decode</source>
         <translation>Quoted-printable Decode</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1394" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1415" />
         <source>Quoted-printable decoded.</source>
         <translation>Quoted-printable decoded.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1401" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1422" />
         <source>URL Encode (RFC1738)</source>
         <translation>URL Encode (RFC1738)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1403" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1424" />
         <source>URL encoded (RFC1738).</source>
         <translation>URL encoded (RFC1738).</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1408" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1429" />
         <source>URL Encode (RFC1738) by line</source>
         <translation>URL Encode (RFC1738) by line</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1411" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1432" />
         <source>URL encoded (RFC1738) by line.</source>
         <translation>URL encoded (RFC1738) by line.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1416" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1437" />
         <source>URL Encode (Extended)</source>
         <translation>URL Encode (Extended)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1418" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1439" />
         <source>URL encoded (Extended).</source>
         <translation>URL encoded (Extended).</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1423" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1444" />
         <source>URL Encode (Extended) by line</source>
         <translation>URL Encode (Extended) by line</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1426" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1447" />
         <source>URL encoded (Extended) by line.</source>
         <translation>URL encoded (Extended) by line.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1431" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1452" />
         <source>URL Encode (Full)</source>
         <translation>URL Encode (Full)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1433" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1454" />
         <source>URL encoded (Full).</source>
         <translation>URL encoded (Full).</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1438" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1459" />
         <source>URL Encode (Full) by line</source>
         <translation>URL Encode (Full) by line</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1441" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1462" />
         <source>URL encoded (Full) by line.</source>
         <translation>URL encoded (Full) by line.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1448" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1469" />
         <source>URL decoded.</source>
         <translation>URL decoded.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1455" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1476" />
         <source>&amp;Converter</source>
         <translation>&amp;Converter</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1457" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1478" />
         <source>&amp;ASCII to HEX</source>
         <translation>&amp;ASCII to HEX</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1465" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1486" />
         <source>No selection.</source>
         <translation>No selection.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1470" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1491" />
         <source>ASCII converted to HEX.</source>
         <translation>ASCII converted to HEX.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1474" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1495" />
         <source>&amp;HEX to ASCII</source>
         <translation>&amp;HEX to ASCII</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1483" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1504" />
         <source>Invalid HEX input.</source>
         <translation>Invalid HEX input.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1487" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1508" />
         <source>HEX converted to ASCII.</source>
         <translation>HEX converted to ASCII.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1493" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1514" />
         <source>&amp;Decimal to HEX</source>
         <translation>&amp;Decimal to HEX</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1502" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1523" />
         <source>Selection is not a valid decimal number.</source>
         <translation>Selection is not a valid decimal number.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1507" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1528" />
         <source>Decimal converted to HEX: %1</source>
         <translation>Decimal converted to HEX: %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1511" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1532" />
         <source>HEX to &amp;Decimal</source>
         <translation>HEX to &amp;Decimal</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1524" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1545" />
         <source>Selection is not a valid HEX number.</source>
         <translation>Selection is not a valid HEX number.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1529" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1550" />
         <source>HEX converted to Decimal: %1</source>
         <translation>HEX converted to Decimal: %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1545" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1566" />
         <source>Developer Tools &amp;Hub...</source>
         <translation>Developer Tools &amp;Hub...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1570" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1591" />
         <source>HTML Format / Prettify</source>
         <translation>HTML Format / Prettify</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1573" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1594" />
         <source>HTML Prettify</source>
         <translation>HTML Prettify</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1576" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1597" />
         <source>HTML Minify / Compact</source>
         <translation>HTML Minify / Compact</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1579" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1600" />
         <source>HTML Minify</source>
         <translation>HTML Minify</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1584" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1605" />
         <source>XML Format / Prettify</source>
         <translation>XML Format / Prettify</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1587" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1608" />
         <source>XML Prettify</source>
         <translation>XML Prettify</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1590" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1611" />
         <source>XML Minify / Compact</source>
         <translation>XML Minify / Compact</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1592" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1613" />
         <source>XML Minify</source>
         <translation>XML Minify</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1597" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1618" />
         <source>CSS Format / Prettify</source>
         <translation>CSS Format / Prettify</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1603" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1624" />
         <source>CSS Minify / Compact</source>
         <translation>CSS Minify / Compact</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1610" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1631" />
         <source>JavaScript Format / Prettify</source>
         <translation>JavaScript Format / Prettify</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1612" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1633" />
         <source>JS Prettify</source>
         <translation>JS Prettify</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1615" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1636" />
         <source>JavaScript Minify / Compact</source>
         <translation>JavaScript Minify / Compact</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1617" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1638" />
         <source>JS Minify</source>
         <translation>JS Minify</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1675" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1696" />
         <source>Open Preview in &amp;New Tab</source>
         <translation>Open Preview in &amp;New Tab</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1694" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1715" />
         <source>&amp;Copy Formatted HTML</source>
         <translation>&amp;Copy Formatted HTML</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1699" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1720" />
         <source>&amp;Export as HTML Document...</source>
         <translation>&amp;Export as HTML Document...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1859" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1767" />
+        <source>Running Python script...</source>
+        <translation>Running Python script...</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/MainWindow.cpp" line="1783" />
+        <source>Running Python file...</source>
+        <translation>Running Python file...</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/MainWindow.cpp" line="1889" />
         <source>Toggle &amp;Line Numbers</source>
         <translation>Toggle &amp;Line Numbers</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1869" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1899" />
         <source>Toggle Code &amp;Folding Margin</source>
         <translation>Toggle Code &amp;Folding Margin</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1879" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1909" />
         <source>Toggle &amp;Indentation Guides</source>
         <translation>Toggle &amp;Indentation Guides</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1889" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1919" />
         <source>Toggle &amp;Caret Line Highlight</source>
         <translation>Toggle &amp;Caret Line Highlight</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1899" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1929" />
         <source>Toggle &amp;Read-Only</source>
         <translation>Toggle &amp;Read-Only</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1930" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1960" />
         <source>&amp;Reset Zoom (100%)</source>
         <translation>&amp;Reset Zoom (100%)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1940" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1970" />
         <source>F&amp;ormat</source>
         <translation>F&amp;ormat</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1941" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1971" />
         <source>File &amp;Encoding</source>
         <translation>File &amp;Encoding</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1943" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1973" />
         <source>&amp;Line Endings</source>
         <translation>&amp;Line Endings</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="2539" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="2569" />
         <source>Shortcut &amp;Mapper / Customize Shortcuts...</source>
         <translation>Shortcut &amp;Mapper / Customize Shortcuts...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3026" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3101" />
         <source>Unlocked encrypted file "%1" (AES-256)</source>
         <translation>Unlocked encrypted file "%1" (AES-256)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3120" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3195" />
         <source>Open Folder as Workspace</source>
         <translation>Open Folder as Workspace</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3143" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="4331" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3218" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4415" />
         <source>Reload File</source>
         <translation>Reload File</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3144" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3219" />
         <source>Are you sure you want to reload &lt;b&gt;%1&lt;/b&gt;? Any unsaved changes will be lost.</source>
         <translation>Are you sure you want to reload &lt;b&gt;%1&lt;/b&gt;? Any unsaved changes will be lost.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3148" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="4216" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3223" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4300" />
         <source>.LOG auto-timestamp appended to log file</source>
         <translation>.LOG auto-timestamp appended to log file</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3371" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="3585" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3446" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3660" />
         <source>Encryption Failed</source>
         <translation>Encryption Failed</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3372" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="3586" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3447" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3661" />
         <source>Could not encrypt document: %1</source>
         <translation>Could not encrypt document: %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3389" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="3603" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3464" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3678" />
         <source>Saved "%1" encrypted (AES-256)</source>
         <translation>Saved "%1" encrypted (AES-256)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3407" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="3437" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3482" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3512" />
         <source>Saved "%1" with original modification time preserved (%2)</source>
         <translation>Saved "%1" with original modification time preserved (%2)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3408" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="3438" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3483" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3513" />
         <source>unchanged</source>
         <translation>unchanged</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3429" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3504" />
         <source>File "%1" has no unsaved changes</source>
         <translation>File "%1" has no unsaved changes</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3454" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3529" />
         <source>Cannot update file time: document has not been saved to disk yet</source>
         <translation>Cannot update file time: document has not been saved to disk yet</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3461" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3536" />
         <source>Updated file timestamp for "%1" to %2</source>
         <translation>Updated file timestamp for "%1" to %2</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3464" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3539" />
         <source>Failed to update file time: %1</source>
         <translation>Failed to update file time: %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3471" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3546" />
         <source>Preserve File Time on Save: Enabled</source>
         <translation>Preserve File Time on Save: Enabled</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3471" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3546" />
         <source>Preserve File Time on Save: Disabled</source>
         <translation>Preserve File Time on Save: Disabled</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3622" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3697" />
         <source>Save a Copy As</source>
         <translation>Save a Copy As</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3654" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3729" />
         <source>Save All Confirmation</source>
         <translation>Save All Confirmation</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3655" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3730" />
         <source>Are you sure you want to save all %1 modified document(s)?</source>
         <translation>Are you sure you want to save all %1 modified document(s)?</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3819" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3894" />
         <source>RTF</source>
         <translation>RTF</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3820" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3895" />
         <source>HTML</source>
         <translation>HTML</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3821" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3896" />
         <source>Copied syntax-colored %1 to clipboard (%2)</source>
         <translation>Copied syntax-colored %1 to clipboard (%2)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3834" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="3848" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3909" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3923" />
         <source>Rename</source>
         <translation>Rename</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3848" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3923" />
         <source>Name:</source>
         <translation>Name:</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3866" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3941" />
         <source>Delete File</source>
         <translation>Delete File</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3867" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3942" />
         <source>Are you sure you want to move &lt;b&gt;%1&lt;/b&gt; to the trash?</source>
         <translation>Are you sure you want to move &lt;b&gt;%1&lt;/b&gt; to the trash?</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3874" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3949" />
         <source>Error Deleting File</source>
         <translation>Error Deleting File</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3875" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3950" />
         <source>Something went wrong deleting &lt;b&gt;%1&lt;/b&gt;?</source>
         <translation>Something went wrong deleting &lt;b&gt;%1&lt;/b&gt;?</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3949" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4033" />
         <source>Administrator</source>
         <translation>Administrator</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4332" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4416" />
         <source>&lt;b&gt;%1&lt;/b&gt; has been modified by another program. Do you want to reload it?</source>
         <translation>&lt;b&gt;%1&lt;/b&gt; has been modified by another program. Do you want to reload it?</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4353" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4437" />
         <source>Read error</source>
         <translation>Read error</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4356" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4440" />
         <source>Write error</source>
         <translation>Write error</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4359" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4443" />
         <source>Fatal error</source>
         <translation>Fatal error</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4362" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4446" />
         <source>Resource error</source>
         <translation>Resource error</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4365" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4449" />
         <source>Open error</source>
         <translation>Open error</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4368" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4452" />
         <source>Abort error</source>
         <translation>Abort error</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4371" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4455" />
         <source>Timeout error</source>
         <translation>Timeout error</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4374" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4458" />
         <source>Unspecified error</source>
         <translation>Unspecified error</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4377" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4461" />
         <source>Remove error</source>
         <translation>Remove error</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4380" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4464" />
         <source>Rename error</source>
         <translation>Rename error</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4383" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4467" />
         <source>Position error</source>
         <translation>Position error</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4386" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4470" />
         <source>Resize error</source>
         <translation>Resize error</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4389" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4473" />
         <source>Permissions error</source>
         <translation>Permissions error</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4392" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4476" />
         <source>Copy error</source>
         <translation>Copy error</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4395" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4479" />
         <source>Unknown error (%1)</source>
         <translation>Unknown error (%1)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4399" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4483" />
         <source>Error Saving File</source>
         <translation>Error Saving File</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4400" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4484" />
         <source>An error occurred when saving &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;&lt;br&gt;Error: %2</source>
         <translation>An error occurred when saving &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;&lt;br&gt;Error: %2</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4404" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4488" />
         <source>Zoom: %1%</source>
         <translation>Zoom: %1%</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4446" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4530" />
         <source>Untitled</source>
         <translation>Untitled</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4460" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4544" />
         <source>Export to PDF</source>
         <translation>Export to PDF</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4461" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4545" />
         <source>PDF Documents (*.pdf);;All Files (*)</source>
         <translation>PDF Documents (*.pdf);;All Files (*)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4488" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4572" />
         <source>Export Failed</source>
         <translation>Export Failed</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4489" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4573" />
         <source>Could not initialize PDF renderer for:
 %1</source>
         <translation>Could not initialize PDF renderer for:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4512" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="4533" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4596" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4617" />
         <source>%1 — SparkNotePad</source>
         <translation>%1 — SparkNotePad</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4526" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="4557" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4610" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4641" />
         <source>Page %1</source>
         <translation>Page %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4473" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="4560" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4557" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4644" />
         <source>Exported to PDF: %1</source>
         <translation>Exported to PDF: %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3188" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3263" />
         <source>No saved file to switch</source>
         <translation>No saved file to switch</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3196" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3271" />
         <source>No corresponding file found for: %1</source>
         <translation>No corresponding file found for: %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3204" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3279" />
         <source>Switched to %1</source>
         <translation>Switched to %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="3207" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="3282" />
         <source>Opened %1</source>
         <translation>Opened %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4474" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4558" />
         <source>Successfully exported Markdown PDF to %1</source>
         <translation>Successfully exported Markdown PDF to %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="4785" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4908" />
         <source>Search on &amp;Google for "%1"</source>
         <translation>Search on &amp;Google for "%1"</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5058" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5181" />
         <source>Preview Markdown in New Tab</source>
         <translation>Preview Markdown in New Tab</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5071" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5194" />
         <source>Set Tab Color</source>
         <translation>Set Tab Color</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5129" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5252" />
         <source>Clear Tab Color</source>
         <translation>Clear Tab Color</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5215" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5338" />
         <source>&amp;Run...</source>
         <translation>&amp;Run...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5224" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5347" />
         <source>Run Current &amp;File in Terminal</source>
         <translation>Run Current &amp;File in Terminal</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5231" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5354" />
         <source>Open &amp;Terminal Here</source>
         <translation>Open &amp;Terminal Here</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5238" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5361" />
         <source>Reveal in &amp;File Manager</source>
         <translation>Reveal in &amp;File Manager</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5244" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5367" />
         <source>Generate Development SSL &amp;Certificate (mkcert/OpenSSL)...</source>
         <translation>Generate Development SSL &amp;Certificate (mkcert/OpenSSL)...</translation>
     </message>
     <message>
         <location filename="../src/dialogs/MainWindow.ui" line="1405" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="4788" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="4837" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4911" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4960" />
         <source>Search on &amp;Google</source>
         <translation>Search on &amp;Google</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5254" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5377" />
         <source>Search on &amp;Wikipedia</source>
         <translation>Search on &amp;Wikipedia</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5260" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5383" />
         <source>Get &amp;PHP Help</source>
         <translation>Get &amp;PHP Help</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5265" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5388" />
         <source>&amp;Rust Documentation</source>
         <translation>&amp;Rust Documentation</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5270" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5393" />
         <source>P&amp;ython Documentation</source>
         <translation>P&amp;ython Documentation</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5275" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5398" />
         <source>Search on &amp;GitHub</source>
         <translation>Search on &amp;GitHub</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5279" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5402" />
         <source>Search on &amp;Stack Overflow</source>
         <translation>Search on &amp;Stack Overflow</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5286" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5409" />
         <source>&amp;Manage External Tools...</source>
         <translation>&amp;Manage External Tools...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5291" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5414" />
         <source>Saved &amp;Tools</source>
         <translation>Saved &amp;Tools</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5304" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5427" />
         <source>(No saved tools)</source>
         <translation>(No saved tools)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5317" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5440" />
         <source>Tool Execution Error</source>
         <translation>Tool Execution Error</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5333" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5456" />
         <source>Run Current File</source>
         <translation>Run Current File</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5457" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5580" />
         <source>🔒 Document configured for AES-256 encryption. Save to write to disk.</source>
         <translation>🔒 Document configured for AES-256 encryption. Save to write to disk.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5458" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5581" />
         <source>Encryption Configured</source>
         <translation>Encryption Configured</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5459" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5582" />
         <source>This document is now set to be encrypted with AES-256 upon saving.
 
 Warning: Lost passphrases cannot be recovered by SparkNotePad. Ensure you keep your passphrase secure.</source>
@@ -9637,330 +9761,345 @@ Warning: Lost passphrases cannot be recovered by SparkNotePad. Ensure you keep y
 Warning: Lost passphrases cannot be recovered by SparkNotePad. Ensure you keep your passphrase secure.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5473" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5596" />
         <source>Document is not encrypted</source>
         <translation>Document is not encrypted</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5477" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5600" />
         <source>Remove Encryption</source>
         <translation>Remove Encryption</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5478" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5601" />
         <source>Are you sure you want to remove encryption from &lt;b&gt;%1&lt;/b&gt;?&lt;br&gt;The next save will store it as plain unencrypted text.</source>
         <translation>Are you sure you want to remove encryption from &lt;b&gt;%1&lt;/b&gt;?&lt;br&gt;The next save will store it as plain unencrypted text.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5484" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5607" />
         <source>🔓 Encryption removed. Save to write as plain text.</source>
         <translation>🔓 Encryption removed. Save to write as plain text.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5508" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5631" />
         <source>📋 Clipboard Monitoring: ACTIVE (capturing copied text to document)</source>
         <translation>📋 Clipboard Monitoring: ACTIVE (capturing copied text to document)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5510" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5633" />
         <source>📋 Clipboard Monitoring: STOPPED (Total captured: %1)</source>
         <translation>📋 Clipboard Monitoring: STOPPED (Total captured: %1)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5517" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5640" />
         <source>📋 Captured clipboard item #%1 (%2 chars)</source>
         <translation>📋 Captured clipboard item #%1 (%2 chars)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5551" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5674" />
         <source>Window Transparency: ON (Opacity: %1%)</source>
         <translation>Window Transparency: ON (Opacity: %1%)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5553" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5676" />
         <source>Window Transparency: OFF (100% Opaque)</source>
         <translation>Window Transparency: OFF (100% Opaque)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5568" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5691" />
         <source>Cannot monitor: File is not saved to disk.</source>
         <translation>Cannot monitor: File is not saved to disk.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5603" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5726" />
         <source>&amp;Window</source>
         <translation>&amp;Window</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5607" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5730" />
         <source>&amp;Minimize</source>
         <translation>&amp;Minimize</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5636" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5759" />
         <source>Focus &amp;Editor</source>
         <translation>Focus &amp;Editor</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5642" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5765" />
         <source>Editor focused</source>
         <translation>Editor focused</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5650" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5773" />
         <source>&amp;Bring All to Front</source>
         <translation>&amp;Bring All to Front</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5660" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5783" />
         <source>Move to &amp;Next Screen</source>
         <translation>Move to &amp;Next Screen</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5665" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5788" />
         <source>Move to &amp;Previous Screen</source>
         <translation>Move to &amp;Previous Screen</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5670" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5793" />
         <source>&amp;Center Window on Screen</source>
         <translation>&amp;Center Window on Screen</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5675" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5798" />
         <source>&amp;Display &amp; Retina Diagnostics...</source>
         <translation>&amp;Display &amp; Retina Diagnostics...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5758" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5881" />
         <source>&amp;Themes</source>
         <translation>&amp;Themes</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5776" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="6348" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5899" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6471" />
         <source>20 x 20 (Medium)</source>
         <translation>20 x 20 (Medium)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5777" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="6349" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5900" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6472" />
         <source>24 x 24 (Default / Recommended)</source>
         <translation>24 x 24 (Default / Recommended)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5779" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="6351" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5902" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6474" />
         <source>48 x 48 (Extra Large)</source>
         <translation>48 x 48 (Extra Large)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5780" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="6352" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5903" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6475" />
         <source>64 x 64 (Ultra High-DPI)</source>
         <translation>64 x 64 (Ultra High-DPI)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5820" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5943" />
         <source>Open Theme Switcher...</source>
         <translation>Open Theme Switcher...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5831" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5954" />
         <source>Light Themes Only</source>
         <translation>Light Themes Only</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5837" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="5848" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="5870" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5960" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5971" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5993" />
         <source>Theme applied: %1</source>
         <translation>Theme applied: %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5842" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5965" />
         <source>Dark Themes Only</source>
         <translation>Dark Themes Only</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5855" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5978" />
         <source>Themes by Family</source>
         <translation>Themes by Family</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5885" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6008" />
         <source>Default Dark Mode</source>
         <translation>Default Dark Mode</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5888" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6011" />
         <source>Theme set to Dark Mode (Dracula)</source>
         <translation>Theme set to Dark Mode (Dracula)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5892" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6015" />
         <source>Toggle Dark / Light Mode</source>
         <translation>Toggle Dark / Light Mode</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5897" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6020" />
         <source>Switched to Dark Mode</source>
         <translation>Switched to Dark Mode</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5897" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6020" />
         <source>Switched to Light Mode</source>
         <translation>Switched to Light Mode</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5797" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5920" />
         <source>&amp;Toolbar Icon Packs</source>
         <translation>&amp;Toolbar Icon Packs</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5813" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="6334" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5936" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6457" />
         <source>Toolbar icon pack changed to: %1</source>
         <translation>Toolbar icon pack changed to: %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5766" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="6339" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5889" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6462" />
         <source>Toolbar Icon Size</source>
         <translation>Toolbar Icon Size</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5775" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="6347" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5898" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6470" />
         <source>16 x 16 (Compact)</source>
         <translation>16 x 16 (Compact)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5778" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="6350" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5901" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6473" />
         <source>32 x 32 (Large / High-DPI)</source>
         <translation>32 x 32 (Large / High-DPI)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5792" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="6362" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5915" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6485" />
         <source>Toolbar icon size changed to: %1</source>
         <translation>Toolbar icon size changed to: %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="1710" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="6312" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="1731" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6435" />
         <source>Customize Toolbar Buttons...</source>
         <translation>Customize Toolbar Buttons...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5105" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="4826" />
+        <source>(No spelling suggestions)</source>
+        <translation>(No spelling suggestions)</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/MainWindow.cpp" line="4843" />
+        <source>Add "%1" to Dictionary</source>
+        <translation>Add "%1" to Dictionary</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/MainWindow.cpp" line="4848" />
+        <source>Ignore "%1"</source>
+        <translation>Ignore "%1"</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/MainWindow.cpp" line="5228" />
         <source>Custom Color...</source>
         <translation>Custom Color...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5111" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5234" />
         <source>Select Tab Color</source>
         <translation>Select Tab Color</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5205" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="5328" />
         <source>&amp;Run &amp; External Execution</source>
         <translation>&amp;Run &amp; External Execution</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5878" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6001" />
         <source>Reset to Default (Light Mode - SparkNotepad)</source>
         <translation>Reset to Default (Light Mode - SparkNotepad)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5881" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6004" />
         <source>Theme reset to default Light Mode (SparkNotepad)</source>
         <translation>Theme reset to default Light Mode (SparkNotepad)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5935" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="5945" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6058" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6068" />
         <source>Documentation Error</source>
         <translation>Documentation Error</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5936" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6059" />
         <source>Unable to locate DOCNOTE.txt on disk or in application resources.</source>
         <translation>Unable to locate DOCNOTE.txt on disk or in application resources.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="5946" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6069" />
         <source>Unable to locate CHANGELOG.txt on disk or in application resources.</source>
         <translation>Unable to locate CHANGELOG.txt on disk or in application resources.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="6023" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6146" />
         <source>Hex / Binary View: Enabled (%1 bytes)</source>
         <translation>Hex / Binary View: Enabled (%1 bytes)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="6042" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6165" />
         <source>Hex / Binary View: Disabled (Restored original document)</source>
         <translation>Hex / Binary View: Disabled (Restored original document)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="6056" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6179" />
         <source>Preparing to restart SparkNotePad...</source>
         <translation>Preparing to restart SparkNotePad...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="6060" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6183" />
         <source>Restart canceled.</source>
         <translation>Restart canceled.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="6117" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="6124" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6240" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6247" />
         <source>Restart Failed</source>
         <translation>Restart Failed</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="6118" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="6125" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6241" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6248" />
         <source>Unable to relaunch SparkNotePad automatically from:
 %1</source>
         <translation>Unable to relaunch SparkNotePad automatically from:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="6134" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6257" />
         <source>Closing SparkNotePad...</source>
         <translation>Closing SparkNotePad...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="6138" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6261" />
         <source>Exit canceled.</source>
         <translation>Exit canceled.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="6205" />
-        <location filename="../src/dialogs/MainWindow.cpp" line="6219" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6328" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6342" />
         <source>No active document</source>
         <translation>No active document</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="6233" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6356" />
         <source>JWT Decode Error</source>
         <translation>JWT Decode Error</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="6239" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6362" />
         <source>JWT-Decoded.json</source>
         <translation>JWT-Decoded.json</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="6322" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6445" />
         <source>Toolbar Icon Packs</source>
         <translation>Toolbar Icon Packs</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="6368" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="6491" />
         <source>Reset Toolbar to Defaults</source>
         <translation>Reset Toolbar to Defaults</translation>
     </message>
@@ -9980,12 +10119,12 @@ Warning: Lost passphrases cannot be recovered by SparkNotePad. Ensure you keep y
         <translation>Gracefully save settings and relaunch the application</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="394" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="395" />
         <source>Gracefully saves settings and restarts SparkNotePad</source>
         <translation>Gracefully saves settings and restarts SparkNotePad</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="397" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="398" />
         <source>Prompts to save open documents and quits SparkNotePad</source>
         <translation>Prompts to save open documents and quits SparkNotePad</translation>
     </message>
@@ -10800,7 +10939,7 @@ Key: %2</translation>
     </message>
     <message>
         <location filename="../src/dialogs/PreferencesDialog.ui" line="380" />
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="253" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="261" />
         <source>Default Directory</source>
         <translation>Default Directory</translation>
     </message>
@@ -10830,192 +10969,323 @@ Key: %2</translation>
         <translation>An application restart is required to apply certain settings.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="71" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="76" />
         <source>&amp;General</source>
         <translation>&amp;General</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="90" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="95" />
         <source>&amp;Shortcuts</source>
         <translation>&amp;Shortcuts</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="130" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="138" />
         <source>Warning</source>
         <translation>Warning</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="131" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="139" />
         <source>This feature is experimental and it should not be considered safe for critically important work. It may lead to possible data loss. Use at your own risk.</source>
         <translation>This feature is experimental and it should not be considered safe for critically important work. It may lead to possible data loss. Use at your own risk.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="174" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="182" />
         <source>System Default</source>
         <translation>System Default</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="175" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="183" />
         <source>Windows (CR LF)</source>
         <translation>Windows (CR LF)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="176" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="184" />
         <source>Linux (LF)</source>
         <translation>Linux (LF)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="177" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="185" />
         <source>Macintosh (CR)</source>
         <translation>Macintosh (CR)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="342" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="350" />
         <source>&lt;System Default&gt;</source>
         <translation>&lt;System Default&gt;</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="365" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="373" />
         <source>Themes &amp; Visual Styling</source>
         <translation>Themes &amp; Visual Styling</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="389" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="397" />
         <source>Dark</source>
         <translation>Dark</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="389" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="397" />
         <source>Light</source>
         <translation>Light</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="411" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="419" />
         <source>Toggle Dark/Light</source>
         <translation>Toggle Dark/Light</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="412" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="420" />
         <source>Quickly switch between active dark and light modes</source>
         <translation>Quickly switch between active dark and light modes</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="424" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="432" />
         <source>Active Theme:</source>
         <translation>Active Theme:</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="452" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="460" />
         <source>Window Opacity:</source>
         <translation>Window Opacity:</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="458" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="466" />
         <source> ms</source>
         <translation> ms</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="463" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="471" />
         <source>Tail -f Reload Interval:</source>
         <translation>Tail -f Reload Interval:</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="467" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="475" />
         <source>Guard windows against offscreen placement across multi-DPI displays</source>
         <translation>Guard windows against offscreen placement across multi-DPI displays</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="472" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="480" />
         <source>Display Safety:</source>
         <translation>Display Safety:</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="479" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="487" />
         <source>Toolbar Icon Packs &amp; Icon Size</source>
         <translation>Toolbar Icon Packs &amp; Icon Size</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="519" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="527" />
         <source>No description provided for this icon pack.</source>
         <translation>No description provided for this icon pack.</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="488" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="496" />
         <source>Active Icon Pack:</source>
         <translation>Active Icon Pack:</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="491" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="499" />
         <source>Description:</source>
         <translation>Description:</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="533" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="541" />
         <source>16 x 16 (Compact)</source>
         <translation>16 x 16 (Compact)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="534" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="542" />
         <source>20 x 20 (Medium)</source>
         <translation>20 x 20 (Medium)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="535" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="543" />
         <source>24 x 24 (Default / Recommended)</source>
         <translation>24 x 24 (Default / Recommended)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="536" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="544" />
         <source>32 x 32 (Large / High-DPI)</source>
         <translation>32 x 32 (Large / High-DPI)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="537" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="545" />
         <source>48 x 48 (Extra Large)</source>
         <translation>48 x 48 (Extra Large)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="538" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="546" />
         <source>64 x 64 (Ultra High-DPI)</source>
         <translation>64 x 64 (Ultra High-DPI)</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="558" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="566" />
         <source>Toolbar Icon Size:</source>
         <translation>Toolbar Icon Size:</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="566" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="574" />
         <source>Icon Preview:</source>
         <translation>Icon Preview:</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="570" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="578" />
         <source>Open Custom Icon Packs Folder...</source>
         <translation>Open Custom Icon Packs Folder...</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="579" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="587" />
         <source>Rescan Icon Packs</source>
         <translation>Rescan Icon Packs</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="589" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="597" />
         <source>Management:</source>
         <translation>Management:</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="609" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="617" />
         <source>&amp;Themes &amp;&amp; Toolbar</source>
         <translation>&amp;Themes &amp;&amp; Toolbar</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="621" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="629" />
         <source>&amp;Custom Toolbar Config</source>
         <translation>&amp;Custom Toolbar Config</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/PreferencesDialog.cpp" line="637" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="642" />
+        <source>Local Read-Only MCP Server (127.0.0.1)</source>
+        <translation>Local Read-Only MCP Server (127.0.0.1)</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="649" />
+        <source>Allows local AI assistants on this machine to read open tabs using a random per-session Bearer token. Disabled by default; binds strictly to loopback 127.0.0.1.</source>
+        <translation>Allows local AI assistants on this machine to read open tabs using a random per-session Bearer token. Disabled by default; binds strictly to loopback 127.0.0.1.</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="655" />
+        <source>Enable local MCP loopback server</source>
+        <translation>Enable local MCP loopback server</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="658" />
+        <source>Server Access:</source>
+        <translation>Server Access:</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="662" />
+        <source>Automatic ephemeral port (0)</source>
+        <translation>Automatic ephemeral port (0)</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="666" />
+        <source>Loopback Port:</source>
+        <translation>Loopback Port:</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="668" />
+        <source>Stopped (Disabled)</source>
+        <translation>Stopped (Disabled)</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="669" />
+        <source>Live Status:</source>
+        <translation>Live Status:</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="676" />
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="700" />
+        <source>Reveal</source>
+        <translation>Reveal</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="678" />
+        <source>Copy Token</source>
+        <translation>Copy Token</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="679" />
+        <source>Rotate Token</source>
+        <translation>Rotate Token</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="685" />
+        <source>Bearer Token:</source>
+        <translation>Bearer Token:</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="700" />
+        <source>Hide</source>
+        <translation>Hide</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="708" />
+        <source> — Bearer token copied</source>
+        <translation> — Bearer token copied</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="726" />
+        <source>Native Spell Checking</source>
+        <translation>Native Spell Checking</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="733" />
+        <source>Uses macOS native NSSpellChecker or runtime system Hunspell on Linux/FreeBSD without bundling extra dictionaries.</source>
+        <translation>Uses macOS native NSSpellChecker or runtime system Hunspell on Linux/FreeBSD without bundling extra dictionaries.</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="739" />
+        <source>Highlight misspelled words in visible viewport</source>
+        <translation>Highlight misspelled words in visible viewport</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="742" />
+        <source>Spell Check:</source>
+        <translation>Spell Check:</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="746" />
+        <source>Active (%1)</source>
+        <translation>Active (%1)</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="747" />
+        <source>Unavailable (install system hunspell + dictionary on Linux/FreeBSD)</source>
+        <translation>Unavailable (install system hunspell + dictionary on Linux/FreeBSD)</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="749" />
+        <source>Backend Status:</source>
+        <translation>Backend Status:</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="755" />
+        <source>&amp;Integrations</source>
+        <translation>&amp;Integrations</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="766" />
+        <source>Unavailable</source>
+        <translation>Unavailable</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="772" />
+        <source>Listening on http://127.0.0.1:%1</source>
+        <translation>Listening on http://127.0.0.1:%1</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="774" />
+        <source>Failed to bind requested loopback port</source>
+        <translation>Failed to bind requested loopback port</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="776" />
+        <source>Stopped (Disabled by default)</source>
+        <translation>Stopped (Disabled by default)</translation>
+    </message>
+    <message>
+        <location filename="../src/dialogs/PreferencesDialog.cpp" line="793" />
         <source> [Custom]</source>
         <translation> [Custom]</translation>
     </message>
@@ -11120,7 +11390,7 @@ Key: %2</translation>
         <translation>[Error: Invalid Base64 Data or Padding]</translation>
     </message>
     <message>
-        <location filename="../src/dialogs/MainWindow.cpp" line="233" />
+        <location filename="../src/dialogs/MainWindow.cpp" line="234" />
         <source>(Unknown algorithm %1)</source>
         <translation>(Unknown algorithm %1)</translation>
     </message>
@@ -11875,36 +12145,24 @@ Key: %2</translation>
         <translation>Cannot monitor: File is not saved to disk.</translation>
     </message>
     <message>
-        <location filename="../src/features/TailMonitoringManager.cpp" line="168" />
+        <location filename="../src/features/TailMonitoringManager.cpp" line="169" />
         <source>Monitoring (tail -f) started on %1</source>
         <translation>Monitoring (tail -f) started on %1</translation>
     </message>
     <message>
-        <location filename="../src/features/TailMonitoringManager.cpp" line="298" />
+        <location filename="../src/features/TailMonitoringManager.cpp" line="303" />
         <source>Tail: File rotated or truncated, reloaded (%1)</source>
         <translation>Tail: File rotated or truncated, reloaded (%1)</translation>
     </message>
     <message>
-        <location filename="../src/features/TailMonitoringManager.cpp" line="326" />
+        <location filename="../src/features/TailMonitoringManager.cpp" line="331" />
         <source>Tail: +%1 lines streamed (%2 bytes)</source>
         <translation>Tail: +%1 lines streamed (%2 bytes)</translation>
-    </message>
-    <message>
-        <source>👁️ Monitoring (tail -f) started on %1</source>
-        <translation type="vanished">👁️ Monitoring (tail -f) started on %1</translation>
     </message>
     <message>
         <location filename="../src/features/TailMonitoringManager.cpp" line="111" />
         <source>Monitoring (tail -f) stopped for %1</source>
         <translation>Monitoring (tail -f) stopped for %1</translation>
-    </message>
-    <message>
-        <source>👁️ Tail: File rotated or truncated, reloaded (%1)</source>
-        <translation type="vanished">👁️ Tail: File rotated or truncated, reloaded (%1)</translation>
-    </message>
-    <message>
-        <source>👁️ Tail: +%1 lines streamed (%2 bytes)</source>
-        <translation type="vanished">👁️ Tail: +%1 lines streamed (%2 bytes)</translation>
     </message>
 </context>
 <context>

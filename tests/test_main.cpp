@@ -39,6 +39,10 @@
 #include "test_local_mcp_server.h"             // ADD-155-04 LocalMcpServer token auth & bounds
 #include "test_encoding_seam_diff.h"
 #include "test_tail_monitoring.h"
+#include "test_find_in_files.h"
+#include "test_python_macro_async.h"
+#include "test_spell_checker.h"
+#include "test_core_modules_coverage.h"
 #include <QApplication>
 
 int runAllTests(int argc, char *argv[]) {
@@ -169,6 +173,22 @@ int runAllTests(int argc, char *argv[]) {
     }
     {
         TestTailAndSearchDock t;
+        status |= QTest::qExec(&t, argc, argv);
+    }
+    {
+        TestFindInFiles t;
+        status |= QTest::qExec(&t, argc, argv);
+    }
+    {
+        TestPythonMacroAsync t;
+        status |= QTest::qExec(&t, argc, argv);
+    }
+    {
+        TestSpellChecker t;
+        status |= QTest::qExec(&t, argc, argv);
+    }
+    {
+        TestCoreModulesCoverage t;
         status |= QTest::qExec(&t, argc, argv);
     }
     return status;

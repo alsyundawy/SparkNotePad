@@ -17,6 +17,11 @@
     <binary>SparkNotePad</binary>
   </provides>
   <releases>
+    <release version="1.6.0" date="2026-12-07">
+      <description>
+        <p>SparkNotePad v1.6.0: Multi-threaded Find in Files (optional ripgrep acceleration), hybrid zero-bloat native spell checking (macOS NSSpellChecker and Linux/FreeBSD runtime Hunspell), opt-in LocalMcpServer Integrations UI, OpenSSL PBKDF2-HMAC-SHA256 &amp; streaming HMAC, non-blocking async Python execution, bounded macro replay, encrypted HTML CSP, FreeBSD CI matrix, and core test expansion.</p>
+      </description>
+    </release>
     <release version="1.5.5" date="2026-12-06">
       <description>
         <p>SparkNotePad v1.5.5: Vendored Scintilla 5.7.0 &amp; Lexilla 5.6.0 upgrade, 139 verified Lexilla lexers (181 language profiles), symbolic SCE_* style migration layer, bounded multi-set keyword hardening, opt-in substyle support, single-source VERSION propagation, and sanitizer/security verification.</p>

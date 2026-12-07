@@ -35,6 +35,12 @@ set(TEST_HEADERS
     test_local_mcp_server.h
     test_encoding_seam_diff.h
     test_tail_monitoring.h
+    test_find_in_files.h
+    test_python_macro_async.h
+    test_spell_checker.h
+    test_core_modules_coverage.h
+    ${CMAKE_SOURCE_DIR}/src/decorators/EditorDecorator.h
+    ${CMAKE_SOURCE_DIR}/src/decorators/URLFinder.h
 )
 
 set(TEST_SOURCES
@@ -47,6 +53,7 @@ set(TEST_SOURCES
     ${CMAKE_SOURCE_DIR}/src/features/TabColorManager.cpp
     ${CMAKE_SOURCE_DIR}/src/features/AutosaveRecoveryManager.cpp
     ${CMAKE_SOURCE_DIR}/src/features/TailMonitoringManager.cpp
+    ${CMAKE_SOURCE_DIR}/src/features/FindInFilesEngine.cpp
     ${CMAKE_SOURCE_DIR}/src/docks/SearchResultsDock.cpp
     ${CMAKE_SOURCE_DIR}/src/SearchResultHighlighterDelegate.cpp
     ${CMAKE_SOURCE_DIR}/src/features/DocumentExportManager.cpp
@@ -82,6 +89,21 @@ set(TEST_SOURCES
     ${CMAKE_SOURCE_DIR}/src/utils/MyersDiffEngine.cpp
     ${CMAKE_SOURCE_DIR}/src/widgets/MarkdownBrowser.cpp
     ${CMAKE_SOURCE_DIR}/src/features/LocalMcpServer.cpp
+    ${CMAKE_SOURCE_DIR}/src/features/PythonScriptEngine.cpp
+    ${CMAKE_SOURCE_DIR}/src/Macro.cpp
+    ${CMAKE_SOURCE_DIR}/src/MacroStep.cpp
+    ${CMAKE_SOURCE_DIR}/src/decorators/EditorDecorator.cpp
+    ${CMAKE_SOURCE_DIR}/src/decorators/URLFinder.cpp
+    ${CMAKE_SOURCE_DIR}/src/features/UrlUtils.cpp
+    ${CMAKE_SOURCE_DIR}/src/RecentFilesListManager.cpp
+    ${CMAKE_SOURCE_DIR}/src/Sorter.cpp
+    ${CMAKE_SOURCE_DIR}/src/ScintillaSorter.cpp
+    ${CMAKE_SOURCE_DIR}/src/utils/HashIntegrityManager.cpp
+    ${CMAKE_SOURCE_DIR}/src/utils/NetworkSecurityPolicy.cpp
+    ${CMAKE_SOURCE_DIR}/src/features/spell/NullSpellChecker.cpp
+    ${CMAKE_SOURCE_DIR}/src/features/spell/HunspellRuntimeChecker.cpp
+    ${CMAKE_SOURCE_DIR}/src/features/spell/SpellCheckDecorator.cpp
+    ${CMAKE_SOURCE_DIR}/src/features/spell/SpellCheckerFactory.cpp
     ${CMAKE_SOURCE_DIR}/src/Finder.cpp
     ${CMAKE_SOURCE_DIR}/src/RangeAllocator.cpp
     ${CMAKE_SOURCE_DIR}/src/UndoAction.cpp
@@ -109,6 +131,7 @@ target_include_directories(SparkNotePadTests PRIVATE
     ${CMAKE_SOURCE_DIR}/src
     ${CMAKE_SOURCE_DIR}/src/utils
     ${CMAKE_SOURCE_DIR}/src/features
+    ${CMAKE_SOURCE_DIR}/src/decorators
     ${CMAKE_SOURCE_DIR}/src/docks
     ${CMAKE_SOURCE_DIR}/src/widgets
     ${CMAKE_SOURCE_DIR}/thirdparty/lua/src
@@ -135,9 +158,19 @@ target_link_libraries(SparkNotePadTests PRIVATE
     ${SPARK_OPENSSL_CRYPTO}
 )
 
+if(SNP_USE_SIMDUTF AND TARGET simdutf)
+    target_link_libraries(SparkNotePadTests PRIVATE simdutf)
+    set_source_files_properties(${CMAKE_SOURCE_DIR}/src/utils/EncodingDetector.cpp
+                                PROPERTIES COMPILE_DEFINITIONS SNP_USE_SIMDUTF=1)
+    set_source_files_properties(test_main.cpp PROPERTIES COMPILE_DEFINITIONS SNP_USE_SIMDUTF=1)
+endif()
+
 if(APPLE)
+    target_sources(SparkNotePadTests PRIVATE
+        ${CMAKE_SOURCE_DIR}/src/features/spell/MacSpellChecker.mm
+    )
     target_link_directories(SparkNotePadTests PRIVATE "${CMAKE_BINARY_DIR}/dummy_frameworks")
-    target_link_libraries(SparkNotePadTests PRIVATE "-framework Security" "-framework WebKit")
+    target_link_libraries(SparkNotePadTests PRIVATE "-framework Security" "-framework WebKit" "-framework AppKit")
 endif()
 
 snp_apply_project_warnings(SparkNotePadTests)

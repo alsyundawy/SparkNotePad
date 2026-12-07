@@ -38,6 +38,24 @@ private slots:
         QCOMPARE(valid, QStringLiteral("themes/mytheme.json"));
     }
 
+    void testIsPathContainedRejectsSymlinkParentForNonExistentTarget() {
+        const QTemporaryDir rootDir;
+        QVERIFY(rootDir.isValid());
+        const QString baseDir = rootDir.filePath(QStringLiteral("bundle_base"));
+        const QString outsideDir = rootDir.filePath(QStringLiteral("outside_secret"));
+        QVERIFY(QDir().mkpath(baseDir));
+        QVERIFY(QDir().mkpath(outsideDir));
+        QVERIFY(SparkTransferManager::isPathContained(baseDir, baseDir + QStringLiteral("/nested/new_file.ini")));
+
+#ifdef Q_OS_UNIX
+        const QString escapeLink = baseDir + QStringLiteral("/escape_link");
+        QVERIFY(QFile::link(outsideDir, escapeLink));
+        QVERIFY2(
+            !SparkTransferManager::isPathContained(baseDir, escapeLink + QStringLiteral("/nonexistent_sub/stolen.ini")),
+            "Non-existent path inside a symlink escaping baseDir must be rejected");
+#endif
+    }
+
     void testTransferBundleExportAndImportRoundtrip() {
         const QTemporaryDir tempDir;
         QVERIFY(tempDir.isValid());

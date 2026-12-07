@@ -47,6 +47,7 @@ class ShortcutCustomizerWidget;
 class CustomizeToolbarWidget;
 class QLabel;
 class QHBoxLayout;
+class QLineEdit;
 class QMainWindow;
 
 class PreferencesDialog : public QDialog {
@@ -83,6 +84,8 @@ private:
     void setupThemesGroup(QWidget *container);
     void setupToolbarPacksGroup(QWidget *container);
     void setupCustomToolbarTab(QMainWindow *mainWindow);
+    void setupIntegrationsTab(QMainWindow *mainWindow);
+    void updateMcpUiState();
     void populateIconPacksComboBox();
     void updateIconPreview();
 
@@ -106,6 +109,17 @@ private:
     QHBoxLayout *layoutIconPreview = nullptr;
     QWidget *widgetIconPreview = nullptr;
     QList<QLabel *> m_previewLabels;
+
+    // Integrations & Security (Local MCP) controls
+    QCheckBox *checkBoxMcpEnabled = nullptr;
+    QSpinBox *spinBoxMcpPort = nullptr;
+    QLabel *lblMcpStatus = nullptr;
+    QLineEdit *editMcpToken = nullptr;
+    QPushButton *btnMcpReveal = nullptr;
+    QPushButton *btnMcpCopy = nullptr;
+    QPushButton *btnMcpRotate = nullptr;
+    QCheckBox *checkBoxSpellCheck = nullptr;
+    QLabel *lblSpellStatus = nullptr;
 };
 
 #endif  // PREFERENCESDIALOG_H

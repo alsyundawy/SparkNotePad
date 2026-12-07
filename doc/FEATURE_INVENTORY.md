@@ -1,7 +1,7 @@
 # SparkNotePad — Feature Inventory & Implementation Status
 
 - **Date:** 2026-12-06
-- **Release Version:** SparkNotePad v1.5.5
+- **Release Version:** SparkNotePad v1.6.0
 - **Editor Engine:** Scintilla 5.7.0 + Lexilla 5.6.0 (139 lexers / 181 audited profiles)
 - **Standard:** C++20 / Qt 6.2–6.12
 
@@ -29,7 +29,9 @@
 - **QuickFindWidget**: In-buffer search bar with forward/backward find and incremental search.
 - **Find / Replace Dialog**: Extended search with case sensitivity, whole word, wrap around, and regular expressions (`SCI_OWNREGEX`). Strictly enforces 1 search input box on Find and Mark tabs.
 - **Goto Line / Position**: Modal dialog for direct buffer navigation.
-- **Find in Files**: UI action (`actionFindInFiles`, cleanly hidden from `Search` menu in `1.5.5`) and results dock frame present; full background multi-threaded workspace crawler & Preferences opt-in `LocalMcpServer` UI integration are scheduled for **`v1.6.0`**.
+- **Find in Files & Optional Runtime `ripgrep`**: Multi-threaded workspace search (`FindInFilesEngine`) wired into the 4th tab of `FindReplaceDialog` (`actionFindInFiles`, `Cmd+Shift+F`/`Ctrl+Shift+F`), supporting glob filters, symlink-cycle protection, binary skipping, `< 100 ms` cooperative cancellation, Replace in Files backup safety, optional `$PATH` `rg --json --` acceleration, and jump-to-location entries inside `SearchResultsDock`.
+- **Hybrid Zero-Bloat Native Spell Checking**: Viewport-bounded (`±150` visible lines, `180 ms` debounce) inline squiggle checking via `"spell_checker"` indicator (`MacSpellChecker.mm` AppKit `NSSpellChecker` on macOS; runtime `QLibrary("hunspell-1.7")` on Linux/FreeBSD with `NullSpellChecker` fallback, personal dictionary `spell_personal.dic`, context-menu suggestions, and Preferences toggle).
+- **Opt-In Loopback `LocalMcpServer` & Preferences Integrations**: Decoupled signal/slot loopback MCP integration (`127.0.0.1` / `::1`, OFF by default) with constant-time Bearer token copy/rotate UI inside `PreferencesDialog` (`&Integrations` tab).
 - **Mark All Occurrences**: Real-time Scintilla indicator marking with match count display in status bar.
 
 ### 1.3 Text Editing & Transformation Utilities
@@ -119,66 +121,78 @@
 
 ## 2. Capability Implementation Matrix
 
-| Capability                                  | Status in v1.5.5 | Engine / Implementation                                               |
-| :------------------------------------------ | :--------------: | :-------------------------------------------------------------------- |
-| **Scintilla 5.7.0 Official Engine**         |   ✅ Complete    | Pinned core text rendering canvas, fold margins, Unicode 17           |
-| **Lexilla 5.6.0 Official Lexer Library**    |   ✅ Complete    | 139 verified lexers / 181 audited profiles + `LexDMIS.cxx` UB patch   |
-| **Markdown Front-Matter Syntax Styling**    |   ✅ Complete    | YAML (`---`), TOML (`+++`), JSON (`{}`) front-matter styling          |
-| **Sandboxed Lua 5.5.1 Runtime**             |   ✅ Complete    | Patched Lua 5.5.1 + read-only `sparknotepad` metadata table           |
-| **Default Language for New Documents**      |   ✅ Complete    | `ApplicationSettings::DefaultLanguage` in Preferences > Editor        |
-| **Infinite-Loop Regex Fix (CWE-835)**       |   ✅ Complete    | `Finder::replaceAll()` with enforced forward cursor advancement       |
-| **Single-Source VERSION Metadata**          |   ✅ Complete    | Root `VERSION`, `sparknotepad/version.h`, `AboutDialog`               |
-| **Qt 6.2–6.12 Compatibility**               |   ✅ Complete    | macOS 12–26 canonical (10.15/11 Intel CI) & Ubuntu 20.04–26.04        |
-| **Multi-Arch Linux ARM64 & x64 Matrix**     |   ✅ Complete    | Binary release packages across DEB, RPM, and DMG                      |
-| **Lean macOS DMG Packaging (30–40 MB)**     |   ✅ Complete    | Strictly within 30MB–40MB ceiling with pre-baked `.DS_Store` layout   |
-| **Toolbar Icon Packs Suite (69 Packs)**     |   ✅ Complete    | `ToolbarIconManager` (69 modern and classic multi-DPI icon packs)     |
-| **Dynamic Menu & Context Menu Icon Sync**   |   ✅ Complete    | `ToolbarIconManager::applyToWindow()` & `applyToMenu()`               |
-| **Paste & Match Style & Google Search**     |   ✅ Complete    | Editor context menu ergonomics with direct UPPER/lowercase actions    |
-| **General Preferences Additions**           |   ✅ Complete    | Encoding auto-detection and save all confirmation toggle checks       |
-| **WCAG 2.1 Contrast Syntax Highlighting**   |   ✅ Complete    | 76 palettes, 4.0:1 contrast calculation, Gold Badges `#FFD700`        |
-| **Tab Bar Plus (+) Button**                 |   ✅ Complete    | `DockedEditorTitleBar` (`m_plusButton`)                               |
-| **In-Tab HTML & Markdown Preview**          |   ✅ Complete    | `PreviewTabWidget` + sandboxed `MarkdownSafePreviewDock`              |
-| **Symbolic `SCE_*` Style Layer**            |   ✅ Complete    | `src/StyleNames.h` (`2,211` symbols) & `LexerStyleHelper`             |
-| **Modern File Commander Browser**           |   ✅ Complete    | `FileBrowserDock` with bookmarks bar & storage metrics status bar     |
-| **Reversible Hex / Binary View**            |   ✅ Complete    | `MainWindow::toggleHexBinaryView()` (`Ctrl+Alt+H`)                    |
-| **139 Lexilla Lexers (181 Profiles)**       |   ✅ Complete    | `src/languages/*.lua` synced with `tools/gate_profiles.py`            |
-| **Multi-DPI Icon Sizing (16x16–64x64)**     |   ✅ Complete    | `ToolbarIconManager::setIconSize()` (16, 20, 24, 32, 48, 64)          |
-| **Omnibar Command Palette & Quick Open**    |   ✅ Complete    | `CommandPaletteDialog` (`Cmd+P`, `Cmd+Shift+P`)                       |
-| **Side-by-Side Visual Diff**                |   ✅ Complete    | `FileDiffDialog` + pure C++20 `MyersDiffEngine`                       |
-| **Project Tree Live Filter Bar**            |   ✅ Complete    | `FolderAsWorkspaceDock` filter bar & context menu                     |
-| **Document Statistics & Shannon Entropy**   |   ✅ Complete    | `DocumentStatisticsDialog` & `TokenForensicUtils`                     |
-| **XML / HTML & SQL Prettify / Minify**      |   ✅ Complete    | `CodeCompressPretty` streaming formatter                              |
-| **JWT Token Inspector & Validator**         |   ✅ Complete    | `TokenForensicUtils::decodeJwt()`                                     |
-| **Multi-Cursor Active Counter**             |   ✅ Complete    | `EditorInfoStatusBar` (`[N Cursors]`)                                 |
-| **Mark All Occurrences + Match Count**      |   ✅ Complete    | Scintilla indicator marking + real-time status bar counter            |
-| **Enhanced Auto-completion & Auto-close**   |   ✅ Complete    | Auto-close pairs `()`, `[]`, `{}`, `""`, `''`, context completion     |
-| **File Browser Dock**                       |   ✅ Complete    | Integrated file tree explorer dock widget                             |
-| **Base64 Encode / Decode**                  |   ✅ Complete    | Direct in-place selection encode/decode                               |
-| **Number Conversion**                       |   ✅ Complete    | Dec ↔ Hex ↔ Oct ↔ Bin conversion                                      |
-| **Insert GUID & Timestamps**                |   ✅ Complete    | Configurable GUID formats and timestamp insertion                     |
-| **Full-Screen Mode**                        |   ✅ Complete    | Native macOS + Qt full-screen toggle                                  |
-| **Color Preview CallTip**                   |   ✅ Complete    | Hex/RGB hover swatch preview via Scintilla CallTip                    |
-| **Pretty & Compress (JSON/CSS/JS/XML/SQL)** |   ✅ Complete    | In-place formatters without external dependencies                     |
-| **Focused View**                            |   ✅ Complete    | Filter editor buffer to display only matching lines                   |
-| **Show Character Info**                     |   ✅ Complete    | Unicode code point, category, and byte sequence dump                  |
-| **File Time Utilities**                     |   ✅ Complete    | Touch file time & save preserving original timestamp                  |
-| **AES-256 File & Text Encryption**          |   ✅ Complete    | `CryptoManager` with PBKDF2 100k + HMAC-SHA256                        |
-| **Log Tail Monitoring (`tail -f`)**         |   ✅ Complete    | Non-modal real-time log monitoring engine                             |
-| **JavaScript Expression Evaluator**         |   ✅ Complete    | Sandboxed JS expression and math evaluation                           |
-| **Application Restart & Explicit Exit**     |   ✅ Complete    | `MainWindow::restartApplication()` and clean exit                     |
-| **Preferences Themes & Toolbar Tab**        |   ✅ Complete    | `PreferencesDialog` (Themes & Toolbar Icon Packs with card layout)    |
-| **Preferences Custom Toolbar Config Tab**   |   ✅ Complete    | `PreferencesDialog` (Embedded visual toolbar customizer widget)       |
-| **Standard Desktop Editor Menu Hierarchy**  |   ✅ Complete    | `MainWindow` (Hex/Binary below Compare, macOS app menu Restart)       |
-| **System Transfer (.sparkbundle)**          |   ✅ Complete    | `SparkTransferManager` & `TransferBundleDialog` with Zip-Slip defense |
-| **POSIX Shell Inspector & Touch Utility**   |   ✅ Complete    | `PosixFileInspector`, shebang dialect, octal/symbolic, `chmod +x`     |
-| **Stateless 3-Point Encoding Detector**     |   ✅ Complete    | `EncodingDetector` (header, middle, tail 16KB), UTF-32 LE/BE BOM      |
-| **Atomic File Save & Sibling Tmp Guard**    |   ✅ Complete    | `ScintillaNext::writeToDisk` with atomic rename and 0600 permissions  |
-| **Multi-Mode Goto Dialog (Line/Char/Byte)** |   ✅ Complete    | `GotoDialog` with live preview and target pos calculation             |
-| **Project Tree Safe Rename Preview**        |   ✅ Complete    | `FolderAsWorkspaceDock` safe rename with traversal & collision checks |
-| **2025–2026 CVE Security Hardening**        |   ✅ Complete    | Immunity against CVE-2026-42214, 48778, 52885, 52886, 57233, etc.     |
-| **Complete Indonesian Localization**        |   ✅ Complete    | 2,247 translations finished (100% complete, 0 unfinished, EYD V)      |
-| **Developer Tools Suite (5-Tab Hub)**       |   ✅ Complete    | Format/Minify, Regex, Hashes, Case/Radix, HTML AES-GCM Encrypt (v1.5) |
-| **GitHub Primer Markdown Safe Preview**     |   ✅ Complete    | GFM styling (`mjbvz`), Alert callouts, zero external browser bloat    |
-| **Format & Tools Menu Restructuring**       |   ✅ Complete    | Format menu (Encodings & EOL), Tools (Run & External Execution)       |
-| **Window Controls & View Toggles**          |   ✅ Complete    | NotepadMac Window controls (Zoom/Tile/Tabs), 8 editor view toggles    |
-| **Lightweight DMG Standard (30MB–40MB)**    |   ✅ Complete    | Canonical ~39.2MB DMG via native hdiutil with preserved background    |
+### 1.12 Workspace Search, Hybrid Spell Checking, Crypto/Async Hardening & 3-OS CI (`v1.6.0`)
+
+- **Bloat Removal & Opt-In `simdutf`**: Pruned obsolete `QSimpleUpdater` CPM dependency (`ReleaseManager` natively manages updates) and gated minimal `simdutf` `v8.2.0` (`-DSNP_USE_SIMDUTF=ON`, default `OFF`) for optional fast UTF-8 validation in `EncodingDetector`.
+- **OpenSSL PBKDF2, Streaming HMAC, CSP & Async Engines**: Accelerated Linux/FreeBSD `CryptoManager` via `PKCS5_PBKDF2_HMAC`, streaming MAC verification, and `std::memcpy` alignment safety; hardened `.sparkbundle` destination containment; added strict CSP `<meta>` + `addEventListener` handlers in `DeveloperToolsEngine`; moved `PythonScriptEngine` to non-blocking async `PythonScriptTask`; and bounded `Macro::replayTillEndOfFile()` to `100,000` iterations.
+- **Visibility Scoping, FreeBSD CI & Coverage**: Applied hidden visibility strictly to `lua` and `uchardet`, added automated `freebsd-ci` (`vmactions/freebsd-vm` 14.2), fixed `CWE-415` double-free in `EncodingDetector::detectUchardet()` and `UBSan` `vptr` downcast in `TailMonitoringManager`, and expanded `SparkNotePadTests` to `36` suites (`255` tests) + `2,589` EN/ID translation strings (`0` unfinished).
+
+| Capability                                       | Status in v1.6.0 | Engine / Implementation                                               |
+| :----------------------------------------------- | :--------------: | :-------------------------------------------------------------------- |
+| **Scintilla 5.7.0 Official Engine**              |   ✅ Complete    | Pinned core text rendering canvas, fold margins, Unicode 17           |
+| **Lexilla 5.6.0 Official Lexer Library**         |   ✅ Complete    | 139 verified lexers / 181 audited profiles + `LexDMIS.cxx` UB patch   |
+| **Markdown Front-Matter Syntax Styling**         |   ✅ Complete    | YAML (`---`), TOML (`+++`), JSON (`{}`) front-matter styling          |
+| **Sandboxed Lua 5.5.1 Runtime**                  |   ✅ Complete    | Patched Lua 5.5.1 + read-only `sparknotepad` metadata table           |
+| **Default Language for New Documents**           |   ✅ Complete    | `ApplicationSettings::DefaultLanguage` in Preferences > Editor        |
+| **Infinite-Loop Regex Fix (CWE-835)**            |   ✅ Complete    | `Finder::replaceAll()` with enforced forward cursor advancement       |
+| **Single-Source VERSION Metadata**               |   ✅ Complete    | Root `VERSION`, `sparknotepad/version.h`, `AboutDialog`               |
+| **Qt 6.2–6.12 Compatibility**                    |   ✅ Complete    | macOS 12–26 canonical (10.15/11 Intel CI) & Ubuntu 20.04–26.04        |
+| **Multi-Arch Linux ARM64 & x64 Matrix**          |   ✅ Complete    | Binary release packages across DEB, RPM, and DMG                      |
+| **Lean macOS DMG Packaging (30–40 MB)**          |   ✅ Complete    | Strictly within 30MB–40MB ceiling with pre-baked `.DS_Store` layout   |
+| **Toolbar Icon Packs Suite (69 Packs)**          |   ✅ Complete    | `ToolbarIconManager` (69 modern and classic multi-DPI icon packs)     |
+| **Dynamic Menu & Context Menu Icon Sync**        |   ✅ Complete    | `ToolbarIconManager::applyToWindow()` & `applyToMenu()`               |
+| **Paste & Match Style & Google Search**          |   ✅ Complete    | Editor context menu ergonomics with direct UPPER/lowercase actions    |
+| **General Preferences Additions**                |   ✅ Complete    | Encoding auto-detection and save all confirmation toggle checks       |
+| **WCAG 2.1 Contrast Syntax Highlighting**        |   ✅ Complete    | 76 palettes, 4.0:1 contrast calculation, Gold Badges `#FFD700`        |
+| **Tab Bar Plus (+) Button**                      |   ✅ Complete    | `DockedEditorTitleBar` (`m_plusButton`)                               |
+| **In-Tab HTML & Markdown Preview**               |   ✅ Complete    | `PreviewTabWidget` + sandboxed `MarkdownSafePreviewDock`              |
+| **Symbolic `SCE_*` Style Layer**                 |   ✅ Complete    | `src/StyleNames.h` (`2,211` symbols) & `LexerStyleHelper`             |
+| **Modern File Commander Browser**                |   ✅ Complete    | `FileBrowserDock` with bookmarks bar & storage metrics status bar     |
+| **Reversible Hex / Binary View**                 |   ✅ Complete    | `MainWindow::toggleHexBinaryView()` (`Ctrl+Alt+H`)                    |
+| **139 Lexilla Lexers (181 Profiles)**            |   ✅ Complete    | `src/languages/*.lua` synced with `tools/gate_profiles.py`            |
+| **Multi-DPI Icon Sizing (16x16–64x64)**          |   ✅ Complete    | `ToolbarIconManager::setIconSize()` (16, 20, 24, 32, 48, 64)          |
+| **Omnibar Command Palette & Quick Open**         |   ✅ Complete    | `CommandPaletteDialog` (`Cmd+P`, `Cmd+Shift+P`)                       |
+| **Side-by-Side Visual Diff**                     |   ✅ Complete    | `FileDiffDialog` + pure C++20 `MyersDiffEngine`                       |
+| **Project Tree Live Filter Bar**                 |   ✅ Complete    | `FolderAsWorkspaceDock` filter bar & context menu                     |
+| **Document Statistics & Shannon Entropy**        |   ✅ Complete    | `DocumentStatisticsDialog` & `TokenForensicUtils`                     |
+| **XML / HTML & SQL Prettify / Minify**           |   ✅ Complete    | `CodeCompressPretty` streaming formatter                              |
+| **JWT Token Inspector & Validator**              |   ✅ Complete    | `TokenForensicUtils::decodeJwt()`                                     |
+| **Multi-Cursor Active Counter**                  |   ✅ Complete    | `EditorInfoStatusBar` (`[N Cursors]`)                                 |
+| **Mark All Occurrences + Match Count**           |   ✅ Complete    | Scintilla indicator marking + real-time status bar counter            |
+| **Enhanced Auto-completion & Auto-close**        |   ✅ Complete    | Auto-close pairs `()`, `[]`, `{}`, `""`, `''`, context completion     |
+| **File Browser Dock**                            |   ✅ Complete    | Integrated file tree explorer dock widget                             |
+| **Base64 Encode / Decode**                       |   ✅ Complete    | Direct in-place selection encode/decode                               |
+| **Number Conversion**                            |   ✅ Complete    | Dec ↔ Hex ↔ Oct ↔ Bin conversion                                      |
+| **Insert GUID & Timestamps**                     |   ✅ Complete    | Configurable GUID formats and timestamp insertion                     |
+| **Full-Screen Mode**                             |   ✅ Complete    | Native macOS + Qt full-screen toggle                                  |
+| **Color Preview CallTip**                        |   ✅ Complete    | Hex/RGB hover swatch preview via Scintilla CallTip                    |
+| **Pretty & Compress (JSON/CSS/JS/XML/SQL)**      |   ✅ Complete    | In-place formatters without external dependencies                     |
+| **Focused View**                                 |   ✅ Complete    | Filter editor buffer to display only matching lines                   |
+| **Show Character Info**                          |   ✅ Complete    | Unicode code point, category, and byte sequence dump                  |
+| **File Time Utilities**                          |   ✅ Complete    | Touch file time & save preserving original timestamp                  |
+| **AES-256 File & Text Encryption**               |   ✅ Complete    | `CryptoManager` with PBKDF2 100k + HMAC-SHA256                        |
+| **Log Tail Monitoring (`tail -f`)**              |   ✅ Complete    | Non-modal real-time log monitoring engine                             |
+| **JavaScript Expression Evaluator**              |   ✅ Complete    | Sandboxed JS expression and math evaluation                           |
+| **Application Restart & Explicit Exit**          |   ✅ Complete    | `MainWindow::restartApplication()` and clean exit                     |
+| **Preferences Themes & Toolbar Tab**             |   ✅ Complete    | `PreferencesDialog` (Themes & Toolbar Icon Packs with card layout)    |
+| **Preferences Custom Toolbar Config Tab**        |   ✅ Complete    | `PreferencesDialog` (Embedded visual toolbar customizer widget)       |
+| **Standard Desktop Editor Menu Hierarchy**       |   ✅ Complete    | `MainWindow` (Hex/Binary below Compare, macOS app menu Restart)       |
+| **System Transfer (.sparkbundle)**               |   ✅ Complete    | `SparkTransferManager` & `TransferBundleDialog` with Zip-Slip defense |
+| **POSIX Shell Inspector & Touch Utility**        |   ✅ Complete    | `PosixFileInspector`, shebang dialect, octal/symbolic, `chmod +x`     |
+| **Stateless 3-Point Encoding Detector**          |   ✅ Complete    | `EncodingDetector` (header, middle, tail 16KB), UTF-32 LE/BE BOM      |
+| **Atomic File Save & Sibling Tmp Guard**         |   ✅ Complete    | `ScintillaNext::writeToDisk` with atomic rename and 0600 permissions  |
+| **Multi-Mode Goto Dialog (Line/Char/Byte)**      |   ✅ Complete    | `GotoDialog` with live preview and target pos calculation             |
+| **Project Tree Safe Rename Preview**             |   ✅ Complete    | `FolderAsWorkspaceDock` safe rename with traversal & collision checks |
+| **2025–2026 CVE Security Hardening**             |   ✅ Complete    | Immunity against CVE-2026-42214, 48778, 52885, 52886, 57233, etc.     |
+| **Complete Indonesian Localization**             |   ✅ Complete    | 2,247 translations finished (100% complete, 0 unfinished, EYD V)      |
+| **Developer Tools Suite (5-Tab Hub)**            |   ✅ Complete    | Format/Minify, Regex, Hashes, Case/Radix, HTML AES-GCM Encrypt (v1.5) |
+| **Multi-Threaded Find in Files + Optional `rg`** |   ✅ Complete    | `FindInFilesEngine` + 4th `FindReplaceDialog` tab + `$PATH` `rg`      |
+| **Hybrid Zero-Bloat Native Spell Checking**      |   ✅ Complete    | `NSSpellChecker` (macOS) + runtime `QLibrary(hunspell)` (Linux/BSD)   |
+| **Opt-In Loopback `LocalMcpServer` UI**          |   ✅ Complete    | `PreferencesDialog` `&Integrations` tab (disabled default + Bearer)   |
+| **Optional Minimal `simdutf` UTF-8 Path**        |   ✅ Complete    | `-DSNP_USE_SIMDUTF=ON` (`thirdparty/simdutf` `v8.2.0`, default `OFF`) |
+| **Async Python & Bounded Macro Replay**          |   ✅ Complete    | `PythonScriptTask` non-blocking bridge + `100k` EOF iteration cap     |
+| **FreeBSD 14.2 Automated CI (`freebsd-ci`)**     |   ✅ Complete    | `.github/workflows/build.yml` (`vmactions/freebsd-vm` Clang `libc++`) |
+| **GitHub Primer Markdown Safe Preview**          |   ✅ Complete    | GFM styling (`mjbvz`), Alert callouts, zero external browser bloat    |
+| **Format & Tools Menu Restructuring**            |   ✅ Complete    | Format menu (Encodings & EOL), Tools (Run & External Execution)       |
+| **Window Controls & View Toggles**               |   ✅ Complete    | NotepadMac Window controls (Zoom/Tile/Tabs), 8 editor view toggles    |
+| **Lightweight DMG Standard (30MB–40MB)**         |   ✅ Complete    | Canonical ~39.2MB DMG via native hdiutil with preserved background    |

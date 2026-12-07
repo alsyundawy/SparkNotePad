@@ -160,15 +160,15 @@ cmake --build build --target rpm
 
 The compiled distribution packages will be created inside `build/`:
 
-- `build/sparknotepad_1.5.5_amd64.deb`
-- `build/sparknotepad-1.5.5-1.x86_64.rpm`
+- `build/sparknotepad_1.6.0_amd64.deb`
+- `build/sparknotepad-1.6.0-1.x86_64.rpm`
 
 Install with automatic dependency resolution:
 
 ```bash
 # Ubuntu / Debian
-sudo apt install ./build/sparknotepad_1.5.5_amd64.deb
+sudo apt install ./build/sparknotepad_1.6.0_amd64.deb
 
 # Fedora / RHEL
-sudo dnf install ./build/sparknotepad-1.5.5-1.x86_64.rpm
+sudo dnf install ./build/sparknotepad-1.6.0-1.x86_64.rpm
 ```

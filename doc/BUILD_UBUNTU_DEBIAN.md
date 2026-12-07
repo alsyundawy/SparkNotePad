@@ -63,9 +63,10 @@ SparkNotePad vendors core editing algorithms directly within `thirdparty/` for r
 Auxiliary Qt utilities are retrieved automatically via **CPM (CMake Package Manager)** during CMake configuration (internet connection required only on the first configure):
 
 - **Qt-Advanced-Docking-System (ADS)**
-- **QSimpleUpdater**
 - **SingleApplication**
 - **EditorConfig Core Qt**
+
+> **Optional Runtime Tools (`v1.6.0`):** `libhunspell-dev` / `hunspell` + dictionaries (e.g., `hunspell-en-us`, `hunspell-id`) unlock live spell checking via runtime `QLibrary` probing, and `ripgrep` (`rg`) optionally accelerates workspace Find in Files; neither is required to compile or run SparkNotePad (`-DSNP_USE_SIMDUTF=ON` also enables the opt-in minimal `simdutf` UTF-8 validator).
 
 ---
 
@@ -119,17 +120,17 @@ cmake --build build --target rpm
 
 The resulting files will be placed in `build/`:
 
-- `build/sparknotepad_1.5.5_amd64.deb`
-- `build/sparknotepad-1.5.5-1.x86_64.rpm`
+- `build/sparknotepad_1.6.0_amd64.deb`
+- `build/sparknotepad-1.6.0-1.x86_64.rpm`
 
 ### 6.1 Inspect Package Metadata
 
 ```bash
 # Inspect generated Debian package control metadata:
-dpkg-deb -I build/sparknotepad_1.5.5_amd64.deb
+dpkg-deb -I build/sparknotepad_1.6.0_amd64.deb
 
 # Verify file contents inside .deb:
-dpkg-deb -c build/sparknotepad_1.5.5_amd64.deb
+dpkg-deb -c build/sparknotepad_1.6.0_amd64.deb
 ```
 
 ---
@@ -140,7 +141,7 @@ To install the `.deb` package while automatically resolving and downloading all 
 
 ```bash
 # ✅ Recommended APT installation command (local file):
-sudo apt install ./build/sparknotepad_1.5.5_amd64.deb
+sudo apt install ./build/sparknotepad_1.6.0_amd64.deb
 ```
 
 > **Why `apt install ./file.deb` instead of `dpkg -i`?**  

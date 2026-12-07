@@ -36,6 +36,7 @@ public:
     static constexpr int kRearmDelayMs = 175;
 
     struct MonitoredDocState {
+        QPointer<ScintillaNext> editor;
         QString filePath;
         QString parentDir;
         qint64 lastSize{0};
@@ -49,7 +50,7 @@ public:
     bool isMonitoring(const ScintillaNext *editor) const;
     bool toggleMonitoring(ScintillaNext *editor);
     bool startMonitoring(ScintillaNext *editor);
-    void stopMonitoring(ScintillaNext *editor);
+    void stopMonitoring(const ScintillaNext *editor);
     void stopAll();
 
     bool autoScrollToEnd(const ScintillaNext *editor) const;
@@ -64,7 +65,7 @@ public:
     qint64 maxChunkBytes() const { return m_maxChunkBytes; }
     void setMaxChunkBytes(qint64 bytes) { m_maxChunkBytes = bytes; }
 
-    void forceCheck(ScintillaNext *editor);
+    void forceCheck(const ScintillaNext *editor);
 
     [[nodiscard]] int monitoredFileWatchCount() const;
     [[nodiscard]] int monitoredDirectoryWatchCount() const;
@@ -86,12 +87,12 @@ private:
     explicit TailMonitoringManager(QObject *parent = nullptr);
     void acquireWatch(const QString &filePath, const QString &dirPath);
     void releaseWatch(const QString &filePath, const QString &dirPath);
-    void detachMonitoredEditor(ScintillaNext *editor, bool restoreReadOnly);
-    void checkEditorFile(ScintillaNext *editor);
+    void detachMonitoredEditor(const QObject *editorKey, bool restoreReadOnly);
+    void checkEditorFile(const QObject *editorKey);
 
     static TailMonitoringManager *s_instance;
 
-    QMap<ScintillaNext *, MonitoredDocState> m_monitored;
+    QMap<const QObject *, MonitoredDocState> m_monitored;
     QHash<QString, int> m_watchedFileRefs;
     QHash<QString, int> m_watchedDirRefs;
     QSet<QString> m_pendingRearmDirs;

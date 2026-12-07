@@ -521,7 +521,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
 
-  # ─── Automated v1.5.5 Release Verification Gates ───────────────────
+  # ─── Automated v1.6.0 Release Verification Gates ───────────────────
   verify-gates:
     name: Verify Gates (Pins, Lexers, Versions, Security, i18n, Unit Tests)
     runs-on: ubuntu-24.04
@@ -559,7 +559,7 @@ jobs:
           python3 tools/verify_pins.py --check-vendored --strict
           bash scripts/verify-engine-invariants.sh
           bash scripts/run-security-audit.sh
-          python3 tools/gen_sbom.py --out artifacts/sbom-1.5.5.cdx.json
+          python3 tools/gen_sbom.py --out artifacts/sbom-1.6.0.cdx.json
           python3 tools/check_i18n.py --i18n-dir i18n
 
       - name: Configure & Build With Warnings-as-Errors (G6)
@@ -638,3 +638,30 @@ jobs:
           cmake -S tests/fuzz -B build-fuzz -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_COMPILER=clang++
           cmake --build build-fuzz -j2
           ./build-fuzz/fuzz_lexers -max_total_time=180 -timeout=2 -max_len=8192 -rss_limit_mb=2048
+
+  # ─── FreeBSD Native CI (14.x Release) ──────────────────────────────
+  freebsd-ci:
+    name: build (freebsd-14.2)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build and Test on FreeBSD VM
+        uses: vmactions/freebsd-vm@811efaaac0668df8bfb8308c3ec997b5ab50037b # v1.6.0
+        with:
+          release: "14.2"
+          mem: 6144
+          cpu: 2
+          prepare: |
+            pkg update -f
+            pkg install -y cmake pkgconf qt6-base qt6-5compat qt6-svg qt6-tools python3
+          run: |
+            cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSNP_WERROR=ON -DCMAKE_PREFIX_PATH=/usr/local
+            cmake --build build --target SparkNotePad SparkNotePadTests lexer_probe profile_probe -j2
+            QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure
+            ./build/tools/lexer_probe --self-test
+            ./build/tools/profile_probe --init src/scripts/init.lua --languages-dir src/languages >/dev/null

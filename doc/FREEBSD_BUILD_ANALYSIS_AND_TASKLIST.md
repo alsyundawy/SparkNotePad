@@ -164,7 +164,7 @@ Gunakan checklist berikut saat mengeksekusi kompilasi di mesin FreeBSD Anda:
 
 - [ ] **3.2 Verifikasi `thirdparty/CMakeLists.txt`**
 
-  Pastikan `EXCLUDE_FROM_ALL YES` aktif untuk `ads`, `QSimpleUpdater`, `SingleApplication`, dan `editorconfig_core_qt` agar target instalasi subproject tidak mengotori direktori `/usr/local`.
+  Pastikan `EXCLUDE_FROM_ALL YES` aktif untuk `ads`, `SingleApplication`, dan `editorconfig_core_qt` (`QSimpleUpdater` telah dihapus pada `v1.6.0`) agar target instalasi subproject tidak mengotori direktori `/usr/local`.
 
 - [ ] **3.3 Verifikasi `CMakeLists.txt`**
 

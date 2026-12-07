@@ -68,6 +68,7 @@ class ClipboardHistoryDock;
 class CharacterInfoDock;
 class DocumentMinimapDock;
 class QuickSwitcherDialog;
+class LocalMcpServer;
 
 class MainWindow : public QMainWindow {  // NOSONAR(cpp:S1448, cpp:S1820)
     Q_OBJECT
@@ -173,6 +174,7 @@ public slots:
     void switchToEditor(const ScintillaNext *editor) const;
 
     [[nodiscard]] QStringList currentToolbarActionNames() const;
+    [[nodiscard]] LocalMcpServer *mcpServer() const { return localMcpServer; }
     void updateToolbarActions(const QStringList &actionNames);
     void resetToolbarToDefaults();
 
@@ -348,6 +350,7 @@ private:
     QList<QAction *> m_windowDocActions;
     FocusedViewDialog *focusedViewDialog = nullptr;
     LanguageInspectorDock *languageInspectorDock = nullptr;
+    LocalMcpServer *localMcpServer = nullptr;
 
     MacroManager macroManager;
     DefaultDirectoryManager *defaultDirectoryManager;

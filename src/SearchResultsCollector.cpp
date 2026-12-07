@@ -40,6 +40,16 @@ void SearchResultsCollector::newFileEntry(ScintillaNext *editor) {
     child->newFileEntry(editor);
 }
 
+void SearchResultsCollector::newDiskFileEntry(const QString &filePath) {
+    if (runningHitCount > 0) {
+        child->newResultsEntry(prevLine, prevLineNumber, prevStartPositionFromBeginning, prevEndPositionFromBeginning,
+                               runningHitCount);
+    }
+    runningHitCount = 0;
+
+    child->newDiskFileEntry(filePath);
+}
+
 void SearchResultsCollector::newResultsEntry(const QString &line, int lineNumber, int startPositionFromBeginning,
                                              int endPositionFromBeginning, int hitCount) {
     if (runningHitCount == 0) {

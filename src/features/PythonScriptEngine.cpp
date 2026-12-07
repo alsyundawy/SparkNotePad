@@ -14,8 +14,146 @@
 #include <QCoreApplication>
 #include <QDir>
 #include <QFileInfo>
+#include <QPointer>
 #include <QProcess>
 #include <QStandardPaths>
+#include <QTimer>
+
+namespace {
+QString formatCombinedOutput(const QString &stdOut, const QString &stdErr) {
+    if (!stdOut.isEmpty() && !stdErr.isEmpty()) {
+        return stdOut + QStringLiteral("\n[STDERR]\n") + stdErr;
+    }
+    if (!stdOut.isEmpty()) {
+        return stdOut;
+    }
+    return stdErr;
+}
+}  // namespace
+
+PythonScriptTask::PythonScriptTask(const QString &interpreter, const QStringList &args, const QByteArray &stdinPayload,
+                                   int timeoutMs, QObject *parent)
+    : QObject(parent),
+      m_interpreter(interpreter),
+      m_args(args),
+      m_stdinPayload(stdinPayload),
+      m_timeoutMs(timeoutMs),
+      m_process(new QProcess(this)),
+      m_timeoutTimer(new QTimer(this)) {
+    m_timeoutTimer->setSingleShot(true);
+
+    connect(m_timeoutTimer, &QTimer::timeout, this, [this]() {
+        if (m_finished) {
+            return;
+        }
+        if (m_process && m_process->state() != QProcess::NotRunning) {
+            m_process->kill();
+            m_process->waitForFinished(1000);
+        }
+        PythonExecutionResult res;
+        res.success = false;
+        res.errorMessage = QStringLiteral("Python script execution timed out (limit: %1ms).").arg(m_timeoutMs);
+        res.standardError = res.errorMessage;
+        res.combinedOutput = res.standardError;
+        completeWithResult(res);
+    });
+
+    connect(m_process, &QProcess::finished, this, [this](int exitCode, QProcess::ExitStatus status) {
+        if (m_finished) {
+            return;
+        }
+        m_timeoutTimer->stop();
+        PythonExecutionResult res;
+        res.exitCode = exitCode;
+        res.standardOutput = QString::fromUtf8(m_process->readAllStandardOutput());
+        res.standardError = QString::fromUtf8(m_process->readAllStandardError());
+        if (m_canceled) {
+            res.success = false;
+            res.errorMessage = QStringLiteral("Python script execution canceled.");
+            if (res.standardError.isEmpty()) {
+                res.standardError = res.errorMessage;
+            }
+        } else {
+            res.success = (status == QProcess::NormalExit && exitCode == 0);
+        }
+        res.combinedOutput = formatCombinedOutput(res.standardOutput, res.standardError);
+        completeWithResult(res);
+    });
+
+    connect(m_process, &QProcess::errorOccurred, this, [this](QProcess::ProcessError err) {
+        if (m_finished || err != QProcess::FailedToStart) {
+            return;
+        }
+        m_timeoutTimer->stop();
+        PythonExecutionResult res;
+        res.success = false;
+        res.errorMessage = QStringLiteral("Failed to launch Python interpreter: ") + m_interpreter;
+        res.standardError = res.errorMessage;
+        res.combinedOutput = res.standardError;
+        completeWithResult(res);
+    });
+}
+
+PythonScriptTask::~PythonScriptTask() {
+    if (m_process && m_process->state() != QProcess::NotRunning) {
+        m_process->kill();
+        m_process->waitForFinished(500);
+    }
+}
+
+bool PythonScriptTask::isRunning() const {
+    return !m_finished && m_process && m_process->state() != QProcess::NotRunning;
+}
+
+void PythonScriptTask::cancel() {
+    if (m_finished) {
+        return;
+    }
+    m_canceled = true;
+    m_timeoutTimer->stop();
+    if (m_process && m_process->state() != QProcess::NotRunning) {
+        m_process->kill();
+    } else {
+        PythonExecutionResult res;
+        res.success = false;
+        res.errorMessage = QStringLiteral("Python script execution canceled.");
+        res.standardError = res.errorMessage;
+        res.combinedOutput = res.standardError;
+        completeWithResult(res);
+    }
+}
+
+void PythonScriptTask::start() {
+    if (m_finished) {
+        return;
+    }
+    if (m_interpreter.isEmpty()) {
+        PythonExecutionResult res;
+        res.success = false;
+        res.errorMessage = QStringLiteral("No Python 3 interpreter found.");
+        res.standardError = res.errorMessage;
+        res.combinedOutput = res.standardError;
+        completeWithResult(res);
+        return;
+    }
+    if (m_timeoutMs > 0) {
+        m_timeoutTimer->start(m_timeoutMs);
+    }
+    m_process->start(m_interpreter, m_args);
+    if (!m_stdinPayload.isEmpty()) {
+        m_process->write(m_stdinPayload);
+    }
+    m_process->closeWriteChannel();
+}
+
+void PythonScriptTask::completeWithResult(const PythonExecutionResult &result) {
+    if (m_finished) {
+        return;
+    }
+    m_finished = true;
+    m_timeoutTimer->stop();
+    emit finished(result);
+}
 
 QString PythonScriptEngine::getPythonInterpreterPath() {
     // Search candidates prioritizing Python 3.14, 3.13, then standard python3
@@ -200,4 +338,98 @@ bool PythonScriptEngine::executeInEditor(ScintillaNext *editor, bool replaceSele
     }
 
     return execRes.success;
+}
+
+PythonScriptTask *PythonScriptEngine::startExecuteCodeAsync(const QString &pythonCode, const QStringList &arguments,
+                                                            QObject *parent, int timeoutMs) {
+    const QString interpreter = getPythonInterpreterPath();
+    QStringList args;
+    args << QStringLiteral("-u") << QStringLiteral("-");
+    args.append(arguments);
+
+    auto *task = new PythonScriptTask(interpreter, args, pythonCode.toUtf8(), timeoutMs, parent);
+    task->start();
+    return task;
+}
+
+PythonScriptTask *PythonScriptEngine::startExecuteFileAsync(const QString &scriptFilePath, const QStringList &arguments,
+                                                            QObject *parent, int timeoutMs) {
+    if (!QFileInfo::exists(scriptFilePath)) {
+        auto *task = new PythonScriptTask(QString(), {}, QByteArray(), timeoutMs, parent);
+        PythonExecutionResult res;
+        res.success = false;
+        res.errorMessage = QStringLiteral("Script file not found: ") + scriptFilePath;
+        res.standardError = res.errorMessage;
+        res.combinedOutput = res.standardError;
+        QTimer::singleShot(0, task, [task, res]() { task->completeWithResult(res); });
+        return task;
+    }
+
+    const QString interpreter = getPythonInterpreterPath();
+    QStringList args;
+    args << QStringLiteral("-u") << scriptFilePath;
+    args.append(arguments);
+
+    auto *task = new PythonScriptTask(interpreter, args, QByteArray(), timeoutMs, parent);
+    task->start();
+    return task;
+}
+
+PythonScriptTask *PythonScriptEngine::startExecuteInEditorAsync(
+    ScintillaNext *editor, bool replaceSelection, std::function<void(bool ok, const QString &message)> onComplete,
+    int timeoutMs, QObject *parent) {
+    if (!editor) {
+        if (onComplete) {
+            onComplete(false, QStringLiteral("No active editor."));
+        }
+        return nullptr;
+    }
+
+    QString codeToRun;
+    const bool hasSelection = (editor->selectionStart() != editor->selectionEnd());
+    if (hasSelection) {
+        codeToRun = QString::fromUtf8(editor->get_text_range(static_cast<int>(editor->selectionStart()),
+                                                             static_cast<int>(editor->selectionEnd())));
+    } else {
+        codeToRun = QString::fromUtf8(editor->get_text_range(0, static_cast<int>(editor->length())));
+    }
+
+    if (codeToRun.trimmed().isEmpty()) {
+        if (onComplete) {
+            onComplete(false, QStringLiteral("No code to execute."));
+        }
+        return nullptr;
+    }
+
+    const QPointer<ScintillaNext> guardedEditor(editor);
+    auto *task = startExecuteCodeAsync(codeToRun, {}, parent, timeoutMs);
+    QObject::connect(task, &PythonScriptTask::finished, task,
+                     [guardedEditor, replaceSelection, hasSelection,
+                      onComplete = std::move(onComplete)](const PythonExecutionResult &execRes) {
+                         if (!execRes.success && execRes.combinedOutput.isEmpty()) {
+                             if (onComplete) {
+                                 onComplete(false, QStringLiteral("Execution error: exit code ") +
+                                                       QString::number(execRes.exitCode));
+                             }
+                             return;
+                         }
+
+                         if (guardedEditor) {
+                             const QByteArray utf8 = execRes.combinedOutput.toUtf8();
+                             if (replaceSelection && hasSelection) {
+                                 guardedEditor->replaceSel(utf8.constData());
+                             } else {
+                                 const sptr_t docEnd = guardedEditor->length();
+                                 const QByteArray payload = QByteArray("\n") + utf8;
+                                 guardedEditor->insertText(docEnd, payload.constData());
+                                 guardedEditor->gotoPos(docEnd + utf8.length() + 1);
+                             }
+                         }
+
+                         if (onComplete) {
+                             onComplete(true, execRes.success ? QStringLiteral("Script executed successfully.")
+                                                              : QStringLiteral("Execution returned warnings/errors."));
+                         }
+                     });
+    return task;
 }

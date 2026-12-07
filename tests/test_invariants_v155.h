@@ -63,7 +63,7 @@ private slots:
         QVERIFY(!lfOut.contains('\r'));
 
         // Multi-encoding roundtrips via EncodingDetector
-        const QByteArray utf8Text = "SparkNotePad v1.5.5 UTF-8: αβγδ 日本語\nLine two\n";
+        const QByteArray utf8Text = "SparkNotePad v1.6.0 UTF-8: αβγδ 日本語\nLine two\n";
         const QByteArray utf8Sha = QCryptographicHash::hash(utf8Text, QCryptographicHash::Sha256);
 
         for (const QString &enc : {QStringLiteral("UTF-8"), QStringLiteral("UTF-16LE"), QStringLiteral("UTF-16BE")}) {

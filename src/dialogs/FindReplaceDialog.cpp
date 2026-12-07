@@ -26,14 +26,21 @@
 #include "ui_FindReplaceDialog.h"
 #include "features/ThemeManager.h"
 
-#include <QStatusBar>
-#include <QLineEdit>
-#include <QAbstractItemView>
-#include <QListView>
-#include <QShortcut>
+#include <QCheckBox>
 #include <QClipboard>
+#include <QComboBox>
+#include <QDir>
+#include <QFileDialog>
+#include <QFormLayout>
 #include <QGuiApplication>
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QLineEdit>
+#include <QListView>
+#include <QPushButton>
 #include <QScreen>
+#include <QShortcut>
+#include <QStatusBar>
 
 #include "ScintillaNext.h"
 #include "MainWindow.h"
@@ -69,9 +76,12 @@ FindReplaceDialog::FindReplaceDialog(ISearchResultsHandler *searchResults, MainW
     tabBar->addTab(tr("Find"));
     tabBar->addTab(tr("Replace"));
     tabBar->addTab(tr("Mark"));
+    tabBar->addTab(tr("Find in Files"));
     tabBar->setExpanding(false);
     qobject_cast<QVBoxLayout *>(layout())->insertWidget(0, tabBar, 0, Qt::AlignLeft);
     connect(tabBar, &QTabBar::currentChanged, this, &FindReplaceDialog::changeTab);
+
+    setupFindInFilesUi();
 
     statusBar = new QStatusBar(this);
     statusBar->setSizeGripEnabled(false);  // the dialog has one already
@@ -203,7 +213,20 @@ FindReplaceDialog::FindReplaceDialog(ISearchResultsHandler *searchResults, MainW
     changeTab(tabBar->currentIndex());
 }
 
-FindReplaceDialog::~FindReplaceDialog() = default;
+FindReplaceDialog::~FindReplaceDialog() {
+    if (findInFilesEngine) {
+        findInFilesEngine->cancel();
+    }
+}
+
+void FindReplaceDialog::setSearchDirectory(const QString &directory) {
+    if (comboDirectory == nullptr || directory.trimmed().isEmpty()) {
+        return;
+    }
+    if (comboDirectory->currentText().trimmed().isEmpty()) {
+        comboDirectory->setCurrentText(directory);
+    }
+}
 
 void FindReplaceDialog::setFindString(const QString &string) {
     ui->comboFind->setCurrentText(string);
@@ -467,7 +490,20 @@ void FindReplaceDialog::adjustOpacityAlways(bool checked) {
 }
 
 void FindReplaceDialog::changeTab(int index) {
+    const auto setFindInFilesUiVisible = [this](bool visible) {
+        if (findInFilesPanel) {
+            findInFilesPanel->setVisible(visible);
+        }
+        if (buttonFindInFiles) {
+            buttonFindInFiles->setVisible(visible);
+        }
+        if (buttonCancelFindInFiles) {
+            buttonCancelFindInFiles->setVisible(visible);
+        }
+    };
+
     if (index == FIND_TAB) {
+        setFindInFilesUiVisible(false);
         ui->labelReplaceWith->hide();
         ui->comboReplace->hide();
         ui->labelReplaceWith->setMaximumHeight(0);
@@ -476,6 +512,7 @@ void FindReplaceDialog::changeTab(int index) {
         ui->comboReplace->setFocusPolicy(Qt::NoFocus);
 
         ui->buttonFind->show();
+        ui->buttonFind->setDefault(true);
 
         ui->buttonReplace->hide();
         ui->buttonReplaceAll->hide();
@@ -488,12 +525,16 @@ void FindReplaceDialog::changeTab(int index) {
         ui->buttonFindAllInCurrent->show();
         ui->buttonFindAllInDocuments->show();
 
+        ui->checkBoxBackwardsDirection->show();
+        ui->checkBoxWrapAround->show();
+        ui->checkBoxFuzzy->show();
         ui->checkBoxBookmarkLine->hide();
         ui->checkBoxPurgeForEachSearch->hide();
 
         // Backwards regex supported
         ui->checkBoxWrapAround->setEnabled(true);
     } else if (index == REPLACE_TAB) {
+        setFindInFilesUiVisible(false);
         ui->labelReplaceWith->setMaximumHeight(QWIDGETSIZE_MAX);
         ui->comboReplace->setMaximumHeight(QWIDGETSIZE_MAX);
         ui->labelReplaceWith->show();
@@ -501,6 +542,7 @@ void FindReplaceDialog::changeTab(int index) {
         ui->comboReplace->setFocusPolicy(Qt::StrongFocus);  // Reset its focus policy
 
         ui->buttonFind->show();
+        ui->buttonFind->setDefault(true);
 
         ui->buttonReplace->show();
         ui->buttonReplaceAll->show();
@@ -513,12 +555,16 @@ void FindReplaceDialog::changeTab(int index) {
         ui->buttonFindAllInCurrent->hide();
         ui->buttonFindAllInDocuments->hide();
 
+        ui->checkBoxBackwardsDirection->show();
+        ui->checkBoxWrapAround->show();
+        ui->checkBoxFuzzy->show();
         ui->checkBoxBookmarkLine->hide();
         ui->checkBoxPurgeForEachSearch->hide();
 
         // Backwards regex supported
         ui->checkBoxWrapAround->setEnabled(true);
     } else if (index == MARK_TAB) {
+        setFindInFilesUiVisible(false);
         ui->labelReplaceWith->hide();
         ui->comboReplace->hide();
         ui->labelReplaceWith->setMaximumHeight(0);
@@ -537,12 +583,44 @@ void FindReplaceDialog::changeTab(int index) {
         ui->buttonMarkAll->show();
         ui->buttonClearAllMarks->show();
         ui->buttonCopyMarkedText->show();
+        ui->buttonMarkAll->setDefault(true);
 
+        ui->checkBoxBackwardsDirection->show();
+        ui->checkBoxWrapAround->show();
+        ui->checkBoxFuzzy->show();
         ui->checkBoxBookmarkLine->show();
         ui->checkBoxPurgeForEachSearch->show();
 
         // Backwards regex supported
         ui->checkBoxWrapAround->setEnabled(true);
+    } else if (index == FIND_IN_FILES_TAB) {
+        setFindInFilesUiVisible(true);
+        ui->labelReplaceWith->hide();
+        ui->comboReplace->hide();
+        ui->labelReplaceWith->setMaximumHeight(0);
+        ui->comboReplace->setMaximumHeight(0);
+        ui->comboReplace->setFocusPolicy(Qt::NoFocus);
+
+        ui->buttonFind->hide();
+        ui->buttonReplace->hide();
+        ui->buttonReplaceAll->hide();
+        ui->buttonReplaceAllInDocuments->hide();
+        ui->buttonCount->hide();
+        ui->buttonFindAllInCurrent->hide();
+        ui->buttonFindAllInDocuments->hide();
+        ui->buttonMarkAll->hide();
+        ui->buttonClearAllMarks->hide();
+        ui->buttonCopyMarkedText->hide();
+
+        ui->checkBoxBackwardsDirection->hide();
+        ui->checkBoxWrapAround->hide();
+        ui->checkBoxFuzzy->hide();
+        ui->checkBoxBookmarkLine->hide();
+        ui->checkBoxPurgeForEachSearch->hide();
+
+        if (buttonFindInFiles) {
+            buttonFindInFiles->setDefault(true);
+        }
     }
 
     ui->comboFind->setFocus();
@@ -645,6 +723,30 @@ void FindReplaceDialog::loadSettings() {
         }
     }
 
+    if (comboDirectory != nullptr) {
+        comboDirectory->addItems(settings.value(QStringLiteral("RecentDirList")).toStringList());
+    }
+    if (editIncludeFilters != nullptr) {
+        editIncludeFilters->setText(settings.value(QStringLiteral("IncludeFilters")).toString());
+    }
+    if (editExcludeFilters != nullptr) {
+        editExcludeFilters->setText(
+            settings.value(QStringLiteral("ExcludeFilters"), QStringLiteral(".git; build; dist; node_modules"))
+                .toString());
+    }
+    if (checkBoxInSubfolders != nullptr) {
+        checkBoxInSubfolders->setChecked(settings.value(QStringLiteral("InSubfolders"), true).toBool());
+    }
+    if (checkBoxSkipHiddenFiles != nullptr) {
+        checkBoxSkipHiddenFiles->setChecked(settings.value(QStringLiteral("SkipHidden"), true).toBool());
+    }
+    if (checkBoxFollowSymlinks != nullptr) {
+        checkBoxFollowSymlinks->setChecked(settings.value(QStringLiteral("FollowSymlinks"), false).toBool());
+    }
+    if (checkBoxUseRipgrep != nullptr) {
+        checkBoxUseRipgrep->setChecked(settings.value(QStringLiteral("PreferRipgrep"), true).toBool());
+    }
+
     settings.endGroup();
 }
 
@@ -689,6 +791,32 @@ void FindReplaceDialog::saveSettings() const {
     if (ui->transparency->isChecked()) {
         settings.setValue("Transparency", ui->horizontalSlider->value());
         settings.setValue("TransparencyMode", ui->radioOnLosingFocus->isChecked() ? "focus" : "always");
+    }
+
+    if (comboDirectory != nullptr) {
+        QStringList recentDirs;
+        for (int i = 0; i < comboDirectory->count(); ++i) {
+            recentDirs << comboDirectory->itemText(i);
+        }
+        settings.setValue(QStringLiteral("RecentDirList"), recentDirs);
+    }
+    if (editIncludeFilters != nullptr) {
+        settings.setValue(QStringLiteral("IncludeFilters"), editIncludeFilters->text());
+    }
+    if (editExcludeFilters != nullptr) {
+        settings.setValue(QStringLiteral("ExcludeFilters"), editExcludeFilters->text());
+    }
+    if (checkBoxInSubfolders != nullptr) {
+        settings.setValue(QStringLiteral("InSubfolders"), checkBoxInSubfolders->isChecked());
+    }
+    if (checkBoxSkipHiddenFiles != nullptr) {
+        settings.setValue(QStringLiteral("SkipHidden"), checkBoxSkipHiddenFiles->isChecked());
+    }
+    if (checkBoxFollowSymlinks != nullptr) {
+        settings.setValue(QStringLiteral("FollowSymlinks"), checkBoxFollowSymlinks->isChecked());
+    }
+    if (checkBoxUseRipgrep != nullptr) {
+        settings.setValue(QStringLiteral("PreferRipgrep"), checkBoxUseRipgrep->isChecked());
     }
 
     settings.endGroup();
@@ -855,4 +983,204 @@ void FindReplaceDialog::showMessage(const QString &message, MessageType type) {
     };
     statusBar->setStyleSheet(QStringLiteral("color: %1; font-weight: 500;").arg(resolveColor(type)));
     statusBar->showMessage(message);
+}
+
+void FindReplaceDialog::setupFindInFilesUi() {
+    findInFilesEngine = new FindInFilesEngine(this);
+    findInFilesPanel = new QWidget(this);
+    auto *panelLayout = new QFormLayout(findInFilesPanel);
+    panelLayout->setContentsMargins(0, 6, 0, 4);
+    panelLayout->setHorizontalSpacing(8);
+    panelLayout->setVerticalSpacing(6);
+
+    auto *dirRow = new QHBoxLayout();
+    dirRow->setSpacing(6);
+    comboDirectory = new QComboBox(findInFilesPanel);
+    comboDirectory->setEditable(true);
+    comboDirectory->setMaxCount(12);
+    comboDirectory->setInsertPolicy(QComboBox::NoInsert);
+    comboDirectory->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::Fixed);
+    auto *dirListView = new QListView(comboDirectory);
+    dirListView->setUniformItemSizes(true);
+    comboDirectory->setView(dirListView);
+
+    buttonBrowseDirectory = new QPushButton(tr("Browse..."), findInFilesPanel);
+    dirRow->addWidget(comboDirectory, 1);
+    dirRow->addWidget(buttonBrowseDirectory);
+    panelLayout->addRow(tr("Directory:"), dirRow);
+
+    editIncludeFilters = new QLineEdit(findInFilesPanel);
+    editIncludeFilters->setPlaceholderText(tr("e.g. *.cpp; *.h; *.md (empty = all text files)"));
+    panelLayout->addRow(tr("Filters:"), editIncludeFilters);
+
+    editExcludeFilters = new QLineEdit(findInFilesPanel);
+    editExcludeFilters->setPlaceholderText(tr("e.g. .git; build; dist; node_modules"));
+    panelLayout->addRow(tr("Exclude:"), editExcludeFilters);
+
+    auto *flagsRow1 = new QHBoxLayout();
+    flagsRow1->setSpacing(12);
+    checkBoxInSubfolders = new QCheckBox(tr("In sub-folders"), findInFilesPanel);
+    checkBoxInSubfolders->setChecked(true);
+    checkBoxSkipHiddenFiles = new QCheckBox(tr("Skip hidden files"), findInFilesPanel);
+    checkBoxSkipHiddenFiles->setChecked(true);
+    flagsRow1->addWidget(checkBoxInSubfolders);
+    flagsRow1->addWidget(checkBoxSkipHiddenFiles);
+    flagsRow1->addStretch(1);
+    panelLayout->addRow(QString(), flagsRow1);
+
+    auto *flagsRow2 = new QHBoxLayout();
+    flagsRow2->setSpacing(12);
+    checkBoxFollowSymlinks = new QCheckBox(tr("Follow symlinks"), findInFilesPanel);
+    checkBoxFollowSymlinks->setChecked(false);
+    checkBoxUseRipgrep = new QCheckBox(tr("Accelerate with ripgrep (if installed)"), findInFilesPanel);
+    checkBoxUseRipgrep->setChecked(!FindInFilesEngine::findRipgrepExecutable().isEmpty());
+    flagsRow2->addWidget(checkBoxFollowSymlinks);
+    flagsRow2->addWidget(checkBoxUseRipgrep);
+    flagsRow2->addStretch(1);
+    panelLayout->addRow(QString(), flagsRow2);
+
+    ui->verticalLayout_5->insertWidget(1, findInFilesPanel);
+    findInFilesPanel->hide();
+
+    buttonFindInFiles = new QPushButton(tr("Find All"), this);
+    buttonCancelFindInFiles = new QPushButton(tr("Stop Search"), this);
+    buttonCancelFindInFiles->setEnabled(false);
+
+    const int closeIdx = ui->verticalLayout_4->indexOf(ui->buttonClose);
+    const int insertPos = (closeIdx >= 0) ? closeIdx : ui->verticalLayout_4->count();
+    ui->verticalLayout_4->insertWidget(insertPos, buttonFindInFiles);
+    ui->verticalLayout_4->insertWidget(insertPos + 1, buttonCancelFindInFiles);
+    buttonFindInFiles->hide();
+    buttonCancelFindInFiles->hide();
+
+    connect(buttonBrowseDirectory, &QPushButton::clicked, this, [this] {
+        const QString startDir = comboDirectory->currentText().trimmed().isEmpty()
+                                     ? QDir::homePath()
+                                     : comboDirectory->currentText().trimmed();
+        const QString picked = QFileDialog::getExistingDirectory(this, tr("Select Directory to Search"), startDir,
+                                                                 QFileDialog::ShowDirsOnly);
+        if (!picked.isEmpty()) {
+            comboDirectory->setCurrentText(picked);
+        }
+    });
+
+    connect(buttonFindInFiles, &QPushButton::clicked, this, &FindReplaceDialog::startFindInFiles);
+    connect(buttonCancelFindInFiles, &QPushButton::clicked, this, &FindReplaceDialog::cancelFindInFiles);
+
+    connect(findInFilesEngine, &FindInFilesEngine::fileMatchesReady, this, [this](const FindInFilesFileResult &fr) {
+        if (!findInFilesSearchActive || searchResultsHandler == nullptr) {
+            return;
+        }
+        searchResultsHandler->newDiskFileEntry(fr.filePath);
+        for (const FindInFilesMatch &m : fr.matches) {
+            searchResultsHandler->newResultsEntry(m.lineText, m.lineNumber, m.startColumnByte, m.endColumnByte,
+                                                  m.hitCount);
+        }
+    });
+
+    connect(findInFilesEngine, &FindInFilesEngine::progressUpdated, this, [this](int scanned, int matched) {
+        if (findInFilesSearchActive) {
+            showMessage(tr("Searching... %1 file(s) scanned, %2 match(es)").arg(scanned).arg(matched),
+                        MessageType::Info);
+        }
+    });
+
+    connect(findInFilesEngine, &FindInFilesEngine::searchFinished, this, [this](const FindInFilesSummary &summary) {
+        if (findInFilesSearchActive && searchResultsHandler != nullptr) {
+            searchResultsHandler->completeSearch();
+        }
+        setFindInFilesRunning(false);
+
+        if (!summary.errorMessage.isEmpty()) {
+            showMessage(summary.errorMessage, MessageType::Error);
+            return;
+        }
+
+        QString status = tr("Found %1 match(es) in %2 file(s) (%3 scanned)")
+                             .arg(summary.totalMatches)
+                             .arg(summary.filesMatched)
+                             .arg(summary.filesSearched);
+        if (summary.usedRipgrep) {
+            status += QStringLiteral(" [rg]");
+        }
+        if (summary.cancelled) {
+            status += tr(" [Cancelled]");
+        } else if (summary.truncated) {
+            status += tr(" [Result cap reached]");
+        }
+        showMessage(status, summary.totalMatches > 0 ? MessageType::Success : MessageType::Info);
+    });
+}
+
+void FindReplaceDialog::updateDirectoryList(const QString &dir) {
+    if (comboDirectory != nullptr && !dir.trimmed().isEmpty()) {
+        updateComboList(comboDirectory, dir.trimmed());
+    }
+}
+
+void FindReplaceDialog::setFindInFilesRunning(bool running) {
+    findInFilesSearchActive = running;
+    if (buttonFindInFiles != nullptr) {
+        buttonFindInFiles->setEnabled(!running);
+    }
+    if (buttonCancelFindInFiles != nullptr) {
+        buttonCancelFindInFiles->setEnabled(running);
+    }
+}
+
+void FindReplaceDialog::startFindInFiles() {
+    if (findInFilesEngine == nullptr || searchResultsHandler == nullptr) {
+        return;
+    }
+
+    const QString pattern = findString();
+    if (pattern.isEmpty()) {
+        showMessage(tr("Search text cannot be empty."), MessageType::Error);
+        return;
+    }
+
+    const QString directory = comboDirectory ? comboDirectory->currentText().trimmed() : QString();
+    const QFileInfo dirInfo(directory);
+    if (directory.isEmpty() || !dirInfo.exists() || !dirInfo.isDir()) {
+        showMessage(tr("Please choose a valid existing directory."), MessageType::Error);
+        return;
+    }
+
+    if (ui->radioRegexSearch->isChecked()) {
+        QString redosWarning;
+        if (!RegexSafetyEngine::isSafeRegex(pattern, &redosWarning)) {
+            showMessage(redosWarning, MessageType::Error);
+            return;
+        }
+    }
+
+    updateFindList(pattern);
+    updateDirectoryList(directory);
+
+    FindInFilesRequest req;
+    req.directory = dirInfo.canonicalFilePath().isEmpty() ? dirInfo.absoluteFilePath() : dirInfo.canonicalFilePath();
+    req.pattern = pattern;
+    req.includeFilters = editIncludeFilters ? editIncludeFilters->text() : QString();
+    req.excludeFilters = editExcludeFilters ? editExcludeFilters->text() : QString();
+    req.matchCase = ui->checkBoxMatchCase->isChecked();
+    req.wholeWord = ui->checkBoxMatchWholeWord->isChecked();
+    req.extendedMode = ui->radioExtendedSearch->isChecked();
+    req.regexMode = ui->radioRegexSearch->isChecked();
+    req.regexMatchesNewline = ui->checkBoxRegexMatchesNewline->isChecked();
+    req.includeSubfolders = checkBoxInSubfolders ? checkBoxInSubfolders->isChecked() : true;
+    req.skipHidden = checkBoxSkipHiddenFiles ? checkBoxSkipHiddenFiles->isChecked() : true;
+    req.followSymlinks = checkBoxFollowSymlinks ? checkBoxFollowSymlinks->isChecked() : false;
+    req.preferRipgrep = checkBoxUseRipgrep ? checkBoxUseRipgrep->isChecked() : true;
+
+    searchResultsHandler->newSearch(pattern);
+    setFindInFilesRunning(true);
+    showMessage(tr("Searching in %1...").arg(QDir::toNativeSeparators(req.directory)), MessageType::Info);
+    findInFilesEngine->startSearch(req);
+}
+
+void FindReplaceDialog::cancelFindInFiles() {
+    if (findInFilesEngine != nullptr && findInFilesEngine->isRunning()) {
+        findInFilesEngine->cancel();
+        showMessage(tr("Cancelling search..."), MessageType::Info);
+    }
 }

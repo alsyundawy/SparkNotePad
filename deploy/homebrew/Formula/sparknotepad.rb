@@ -1,7 +1,7 @@
 class Sparknotepad < Formula
   desc "Lightweight and high-performance native text and source code editor"
   homepage "https://github.com/alsyundawy/SparkNotePad"
-  url "https://github.com/alsyundawy/SparkNotePad/archive/refs/tags/v1.3.0.tar.gz"
+  url "https://github.com/alsyundawy/SparkNotePad/archive/refs/tags/v1.6.0.tar.gz"
   sha256 "0000000000000000000000000000000000000000000000000000000000000000"
   license "GPL-3.0-or-later"
   head "https://github.com/alsyundawy/SparkNotePad.git", branch: "main"

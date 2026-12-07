@@ -22,6 +22,9 @@ REQUIRED_KEYS = (
     "SNP_LUA_VERSION",
     "SNP_LUA_URL",
     "SNP_LUA_SHA256",
+    "SNP_SIMDUTF_VERSION",
+    "SNP_SIMDUTF_URL",
+    "SNP_SIMDUTF_SHA256",
 )
 
 
@@ -47,7 +50,12 @@ def verify_pin_values(pins: dict[str, str]) -> list[str]:
         val = pins.get(key, "")
         if not val or "TRACKED" in val or "VERIFY" in val:
             errors.append(f"Pin {key} is missing or still a placeholder: {val!r}")
-    for sha_key in ("SNP_SCINTILLA_SHA256", "SNP_LEXILLA_SHA256", "SNP_LUA_SHA256"):
+    for sha_key in (
+        "SNP_SCINTILLA_SHA256",
+        "SNP_LEXILLA_SHA256",
+        "SNP_LUA_SHA256",
+        "SNP_SIMDUTF_SHA256",
+    ):
         val = pins.get(sha_key, "")
         if not SHA256_PATTERN.match(val):
             errors.append(f"Pin {sha_key} is not a valid 64-char hex SHA-256: {val!r}")
@@ -131,10 +139,26 @@ def verify_vendored_trees(pins: dict[str, str], repo_root: Path) -> list[str]:
         else:
             print(f"[PASS] Vendored Lua version == {pins['SNP_LUA_VERSION']}")
 
+    simdutf_ver_file = repo_root / "thirdparty" / "simdutf" / "version.txt"
+    if not simdutf_ver_file.is_file():
+        errors.append(f"Missing simdutf version.txt: {simdutf_ver_file}")
+    elif (
+        simdutf_ver_file.read_text(encoding="utf-8").strip()
+        != pins["SNP_SIMDUTF_VERSION"]
+    ):
+        actual = simdutf_ver_file.read_text(encoding="utf-8").strip()
+        errors.append(
+            f"simdutf version mismatch: actual={actual} expected={pins['SNP_SIMDUTF_VERSION']}"
+        )
+    else:
+        print(f"[PASS] Vendored simdutf version.txt == {pins['SNP_SIMDUTF_VERSION']}")
+
     for lic_rel in (
         "thirdparty/scintilla/License.txt",
         "thirdparty/lexilla/License.txt",
         "thirdparty/uchardet/COPYING",
+        "thirdparty/simdutf/LICENSE-MIT",
+        "thirdparty/simdutf/LICENSE-APACHE",
     ):
         lic_path = repo_root / lic_rel
         if not lic_path.is_file():

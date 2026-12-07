@@ -10,6 +10,7 @@
 #include <QTcpSocket>
 #include <QTest>
 
+#include "ApplicationSettings.h"
 #include "features/LocalMcpServer.h"
 
 class TestLocalMcpServer : public QObject {
@@ -17,8 +18,23 @@ class TestLocalMcpServer : public QObject {
 
 private slots:
     // NOLINTNEXTLINE(readability-convert-member-functions-to-static)
+    void testDefaultSettingsDisabledAndSafe() {
+        const ApplicationSettings settings;
+        QCOMPARE(settings.mcpServerEnabled(), false);
+        QCOMPARE(settings.mcpServerPort(), 0);
+    }
+
+    // NOLINTNEXTLINE(readability-convert-member-functions-to-static)
     void testLoopbackSocketAuthFramingAndOversizeCap() {
-        LocalMcpServer server(nullptr);
+        LocalMcpServer server;
+        server.setTabProviders(
+            []() {
+                QList<McpTabSnapshot> tabs;
+                tabs.append({QStringLiteral("main.cpp"), QStringLiteral("/tmp/main.cpp"), true, 12, 256});
+                return tabs;
+            },
+            []() { return QByteArrayLiteral("hello_world_mcp_active_content"); });
+
         QVERIFY(!server.authToken().isEmpty());
         QVERIFY(server.start(0));
         const quint16 port = server.port();
@@ -84,6 +100,51 @@ private slots:
         const QByteArray okJsonReply = sendAndReceive(okJson);
         const QJsonObject listObj = QJsonDocument::fromJson(okJsonReply.trimmed()).object();
         QVERIFY(listObj.contains(QStringLiteral("result")));
+
+        // 4b. Verify decoupled tab providers: list_open_tabs & read_active_tab max_bytes clamp
+        const QByteArray tabsReq =
+            QStringLiteral(
+                R"({"jsonrpc":"2.0","id":41,"method":"tools/call","params":{"name":"list_open_tabs"},"auth_token":"%1"})")
+                .arg(server.authToken())
+                .toUtf8() +
+            "\n";
+        const QByteArray tabsReply = sendAndReceive(tabsReq);
+        QVERIFY(tabsReply.contains("main.cpp"));
+
+        const QByteArray readReq =
+            QStringLiteral(
+                R"({"jsonrpc":"2.0","id":42,"method":"tools/call","params":{"name":"read_active_tab","arguments":{"max_bytes":5}},"auth_token":"%1"})")
+                .arg(server.authToken())
+                .toUtf8() +
+            "\n";
+        const QByteArray readReply = sendAndReceive(readReq);
+        QVERIFY(readReply.contains(R"("text":"hello")"));
+        QVERIFY(!readReply.contains("mcp_active_content"));
+
+        // 4c. Verify Bearer token rotation invalidates prior token immediately
+        const QString oldToken = server.authToken();
+        server.regenerateToken();
+        QVERIFY(server.authToken() != oldToken);
+        const QByteArray staleReq =
+            QStringLiteral(R"({"jsonrpc":"2.0","id":43,"method":"tools/list","auth_token":"%1"})")
+                .arg(oldToken)
+                .toUtf8() +
+            "\n";
+        const QByteArray staleReply = sendAndReceive(staleReq);
+        QVERIFY(staleReply.contains("-32001"));
+
+        // 4d. Verify DNS rebinding defense rejects non-loopback HTTP Host header
+        const QByteArray evilHostBody = R"({"jsonrpc":"2.0","id":44,"method":"initialize"})";
+        const QByteArray evilHostHttp = QStringLiteral(
+                                            "POST / HTTP/1.1\r\nHost: evil.example.com:%1\r\nAuthorization: Bearer "
+                                            "%2\r\nContent-Length: %3\r\n\r\n")
+                                            .arg(port)
+                                            .arg(server.authToken())
+                                            .arg(evilHostBody.size())
+                                            .toUtf8() +
+                                        evilHostBody;
+        const QByteArray evilHostReply = sendAndReceive(evilHostHttp);
+        QVERIFY(evilHostReply.contains("403 Forbidden"));
 
         // 5. Verify max_bytes clamping bounds (0/negative -> default, >262144 -> 262144)
         QCOMPARE(LocalMcpServer::clampReadMaxBytes(-5), LocalMcpServer::kDefaultReadMaxBytes);

@@ -21,8 +21,14 @@
 #include <QtEndian>
 #include <vector>
 #include <cstring>
+#include <limits>
 #include <algorithm>
 #include <utility>
+
+#ifndef Q_OS_MACOS
+#include <openssl/crypto.h>
+#include <openssl/evp.h>
+#endif
 
 // Portable secure memory zeroing: prevents compiler optimization from eliding the memset
 // (equivalent to explicit_bzero on Linux, SecureZeroMemory on Windows).
@@ -33,6 +39,20 @@ void secureZeroMemory(void *ptr, size_t len) noexcept {
     for (size_t i = 0; i < len; ++i) {
         p[i] = 0;
     }
+}
+
+QByteArray computeContainerMac(const char *magic, quint32 iterBigEndian, const uint8_t *salt, const uint8_t *iv,
+                               const QByteArray &cipher, const uint8_t *hmacKey, size_t hmacKeyLen) {
+    QByteArray keyBytes(reinterpret_cast<const char *>(hmacKey), static_cast<qsizetype>(hmacKeyLen));
+    QMessageAuthenticationCode macCalc(QCryptographicHash::Sha256, keyBytes);
+    macCalc.addData(magic, static_cast<qsizetype>(CryptoManager::MAGIC_HEADER_LEN));
+    macCalc.addData(reinterpret_cast<const char *>(&iterBigEndian), sizeof(iterBigEndian));
+    macCalc.addData(reinterpret_cast<const char *>(salt), static_cast<qsizetype>(CryptoManager::SALT_LEN));
+    macCalc.addData(reinterpret_cast<const char *>(iv), static_cast<qsizetype>(CryptoManager::IV_LEN));
+    macCalc.addData(cipher);
+    const QByteArray digest = macCalc.result();
+    secureZeroMemory(keyBytes.data(), static_cast<size_t>(keyBytes.size()));
+    return digest;
 }
 
 struct KeyScopeGuard {
@@ -320,39 +340,16 @@ bool CryptoManager::deriveKeys(const QString &passphrase, const uint8_t *salt, s
         return false;
     }
 #else
-    // Standard RFC 8018 PBKDF2-HMAC-SHA256 using QMessageAuthenticationCode
-    uint32_t blockCount = (sizeof(derived) + 31) / 32;
-    std::vector<uint8_t> u(32);
-    std::vector<uint8_t> uPrev(32);
-    QByteArray saltBlock(reinterpret_cast<const char *>(salt), static_cast<int>(saltLen));
-    saltBlock.resize(static_cast<int>(saltLen + 4));
-
-    size_t offset = 0;
-    for (uint32_t block = 1; block <= blockCount; ++block) {
-        saltBlock[static_cast<int>(saltLen + 0)] = static_cast<char>((block >> 24) & 0xff);
-        saltBlock[static_cast<int>(saltLen + 1)] = static_cast<char>((block >> 16) & 0xff);
-        saltBlock[static_cast<int>(saltLen + 2)] = static_cast<char>((block >> 8) & 0xff);
-        saltBlock[static_cast<int>(saltLen + 3)] = static_cast<char>(block & 0xff);
-
-        QByteArray h = QMessageAuthenticationCode::hash(saltBlock, passBytes, QCryptographicHash::Sha256);
-        std::memcpy(uPrev.data(), h.constData(), 32);
-        std::memcpy(u.data(), h.constData(), 32);
-
-        for (uint32_t iter = 1; iter < iterations; ++iter) {
-            h = QMessageAuthenticationCode::hash(QByteArray(reinterpret_cast<const char *>(uPrev.data()), 32),
-                                                 passBytes, QCryptographicHash::Sha256);
-            std::memcpy(uPrev.data(), h.constData(), 32);
-            for (size_t k = 0; k < 32; ++k) {
-                u[k] ^= uPrev[k];
-            }
-        }
-
-        size_t toCopy = std::min(static_cast<size_t>(32), sizeof(derived) - offset);
-        std::memcpy(derived + offset, u.data(), toCopy);
-        offset += toCopy;
+    if (passBytes.size() > std::numeric_limits<int>::max() ||
+        saltLen > static_cast<size_t>(std::numeric_limits<int>::max()) ||
+        iterations > static_cast<uint32_t>(std::numeric_limits<int>::max())) {
+        return false;
     }
-    secureZeroMemory(u.data(), u.size());
-    secureZeroMemory(uPrev.data(), uPrev.size());
+    if (PKCS5_PBKDF2_HMAC(passBytes.constData(), static_cast<int>(passBytes.size()), salt, static_cast<int>(saltLen),
+                          static_cast<int>(iterations), EVP_sha256(), sizeof(derived), derived) != 1) {
+        OPENSSL_cleanse(derived, sizeof(derived));
+        return false;
+    }
 #endif
 
     std::memcpy(aesKey, derived, 32);
@@ -518,22 +515,13 @@ CryptoManager::CryptoResult CryptoManager::encrypt(const QByteArray &plaintext, 
         return res;
     }
 
-    // 4. Assemble authenticated container:
-    // Header (8) + Iterations (4) + Salt (16) + IV (16) + Ciphertext
-    QByteArray authenticatedPayload;
-    authenticatedPayload.append(MAGIC_HEADER, static_cast<int>(MAGIC_HEADER_LEN));
+    // 4. Calculate streaming HMAC-SHA256 without copying full payload buffer
+    quint32 const iterBigEndian = qToBigEndian<quint32>(DEFAULT_PBKDF2_ITERATIONS);
+    const QByteArray mac = computeContainerMac(MAGIC_HEADER, iterBigEndian, salt, iv, cipher, hmacKey, sizeof(hmacKey));
 
-    quint32 iterBigEndian = qToBigEndian<quint32>(DEFAULT_PBKDF2_ITERATIONS);
-    authenticatedPayload.append(reinterpret_cast<const char *>(&iterBigEndian), sizeof(iterBigEndian));
-    authenticatedPayload.append(reinterpret_cast<const char *>(salt), static_cast<int>(SALT_LEN));
-    authenticatedPayload.append(reinterpret_cast<const char *>(iv), static_cast<int>(IV_LEN));
-    authenticatedPayload.append(cipher);
-
-    // 5. Calculate HMAC-SHA256 over entire authenticatedPayload
-    const QByteArray mac = hmacSha256(authenticatedPayload, hmacKey, sizeof(hmacKey));
-
-    // 6. Final format: Magic (8) + Iter (4) + Salt (16) + IV (16) + MAC (32) + Ciphertext
+    // 5. Final format: Magic (8) + Iter (4) + Salt (16) + IV (16) + MAC (32) + Ciphertext
     QByteArray container;
+    container.reserve(static_cast<qsizetype>(HEADER_META_LEN) + cipher.size());
     container.append(MAGIC_HEADER, static_cast<int>(MAGIC_HEADER_LEN));
     container.append(reinterpret_cast<const char *>(&iterBigEndian), sizeof(iterBigEndian));
     container.append(reinterpret_cast<const char *>(salt), static_cast<int>(SALT_LEN));
@@ -566,8 +554,9 @@ CryptoManager::CryptoResult CryptoManager::decrypt(const QByteArray &ciphertext,
     const char *fileMagic = ptr;
     ptr += MAGIC_HEADER_LEN;
 
-    // Parse iterations
-    quint32 iterRaw = *reinterpret_cast<const quint32 *>(ptr);
+    // Parse iterations safely without unaligned pointer cast
+    quint32 iterRaw = 0;
+    std::memcpy(&iterRaw, ptr, sizeof(iterRaw));
     quint32 const iterations = qFromBigEndian<quint32>(iterRaw);
     ptr += sizeof(quint32);
 
@@ -587,9 +576,10 @@ CryptoManager::CryptoResult CryptoManager::decrypt(const QByteArray &ciphertext,
     // Parse stored MAC
     const uint8_t *storedMac = reinterpret_cast<const uint8_t *>(ptr);
 
-    // Remaining is ciphertext
+    // Remaining is ciphertext (zero-copy view bounded to ciphertext buffer lifetime)
     int const cipherOffset = static_cast<int>(HEADER_META_LEN);
-    const QByteArray actualCipher = ciphertext.mid(cipherOffset);
+    const QByteArray actualCipher =
+        QByteArray::fromRawData(ciphertext.constData() + cipherOffset, ciphertext.size() - cipherOffset);
 
     // 1. Derive Keys
     uint8_t aesKey[32];
@@ -602,15 +592,9 @@ CryptoManager::CryptoResult CryptoManager::decrypt(const QByteArray &ciphertext,
     // CWE-316: RAII scope guard guarantees keys are zeroed on ANY return path (tamper, padding error, etc.)
     const KeyScopeGuard keyGuard{aesKey, sizeof(aesKey), hmacKey, sizeof(hmacKey)};
 
-    // 2. Reconstruct authenticated payload and verify HMAC
-    QByteArray authenticatedPayload;
-    authenticatedPayload.append(fileMagic, static_cast<int>(MAGIC_HEADER_LEN));
-    authenticatedPayload.append(reinterpret_cast<const char *>(&iterRaw), sizeof(iterRaw));
-    authenticatedPayload.append(reinterpret_cast<const char *>(salt), static_cast<int>(SALT_LEN));
-    authenticatedPayload.append(reinterpret_cast<const char *>(iv), static_cast<int>(IV_LEN));
-    authenticatedPayload.append(actualCipher);
-
-    const QByteArray calculatedMac = hmacSha256(authenticatedPayload, hmacKey, sizeof(hmacKey));
+    // 2. Compute and verify HMAC-SHA256 in streaming mode
+    const QByteArray calculatedMac =
+        computeContainerMac(fileMagic, iterRaw, salt, iv, actualCipher, hmacKey, sizeof(hmacKey));
 
     if (!constantTimeCompare(reinterpret_cast<const uint8_t *>(calculatedMac.constData()), storedMac, MAC_LEN)) {
         res.errorMessage = QStringLiteral("Incorrect passphrase or file has been corrupted/tampered with.");

@@ -50,7 +50,7 @@ SparkNotePad menyatu secara harmonis dengan antarmuka grafis sistem operasi:
 
 ### Lingkungan Desktop FreeBSD (13.x / 14.x / 15.x)
 
-- **KDE Plasma 6 & XFCE (ELF Native):** Berjalan murni melalui Qt 6 (`qt6-base`, `qt6-5compat`) tanpa Linuxulator maupun Wine, lengkap dengan deteksi perangkat keras (`sysctlbyname("hw.model")`), fallback shell POSIX `/bin/sh`, dan pemantauan tail refcounted berbasis `kqueue`.
+- **KDE Plasma 6 & XFCE (ELF Native):** Berjalan murni melalui Qt 6 (`qt6-base`, `qt6-5compat`) tanpa Linuxulator maupun Wine, lengkap dengan deteksi perangkat keras (`sysctlbyname("hw.model")`), fallback shell POSIX `/bin/sh`, dukungan opsional runtime `hunspell`/`rg` (`v1.6.0`), dan pemantauan tail refcounted berbasis `kqueue`, terverifikasi lewat CI otomatis `vmactions/freebsd-vm` 14.2.
 - **Jalur Standar XDG:** Terpasang ke `/usr/local/bin/SparkNotePad` dan `/usr/local/share/applications/` dengan konfigurasi tersimpan di `~/.config/SparkNotePad/SparkNotePad.ini`.
 
 ---

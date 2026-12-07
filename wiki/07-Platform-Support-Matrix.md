@@ -51,7 +51,7 @@ SparkNotePad integrates natively with the primary window managers and desktop en
 
 ### FreeBSD Desktop Environments (13.x / 14.x / 15.x)
 
-- **KDE Plasma 6 & XFCE (Native ELF):** Runs natively via Qt 6 (`qt6-base`, `qt6-5compat`) without Linuxulator or Wine, featuring hardware detection (`sysctlbyname("hw.model")`), POSIX `/bin/sh` external tool fallback, and `kqueue`-backed refcounted tail monitoring.
+- **KDE Plasma 6 & XFCE (Native ELF):** Runs natively via Qt 6 (`qt6-base`, `qt6-5compat`) without Linuxulator or Wine, featuring hardware detection (`sysctlbyname("hw.model")`), POSIX `/bin/sh` external tool fallback, optional runtime `hunspell`/`rg` probing (`v1.6.0`), and `kqueue`-backed refcounted tail monitoring, verified on automated `vmactions/freebsd-vm` 14.2 CI.
 - **Standard XDG Paths:** Installs under `/usr/local/bin/SparkNotePad` and `/usr/local/share/applications/` with settings persisted at `~/.config/SparkNotePad/SparkNotePad.ini`.
 
 ---

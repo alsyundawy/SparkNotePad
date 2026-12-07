@@ -41,8 +41,10 @@ public:
 
     qsizetype size() const { return steps.size(); }
 
+    static constexpr int kMaxReplayTillEofIterations = 100000;
+
     void replay(ScintillaNext *editor, int n = 1) const;
-    void replayTillEndOfFile(ScintillaNext *editor) const;
+    bool replayTillEndOfFile(ScintillaNext *editor, int maxIterations = kMaxReplayTillEofIterations) const;
 
     const QString &getName() const;
     void setName(const QString &value);

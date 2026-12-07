@@ -76,6 +76,22 @@ def build_sbom(repo_root: Path) -> dict[str, Any]:
         },
         {
             "type": "library",
+            "name": "simdutf",
+            "version": f"{pins['SNP_SIMDUTF_VERSION']}-amalgamated-utf8-utf16-ascii",
+            "licenses": [
+                {"license": {"id": "MIT"}},
+                {"license": {"id": "Apache-2.0"}},
+            ],
+            "hashes": [{"alg": "SHA-256", "content": pins["SNP_SIMDUTF_SHA256"]}],
+            "externalReferences": [
+                {
+                    "type": "distribution",
+                    "url": pins["SNP_SIMDUTF_URL"],
+                }
+            ],
+        },
+        {
+            "type": "library",
             "name": "uchardet",
             "version": "vendored",
             "licenses": [{"license": {"id": "MPL-1.1"}}],
@@ -91,12 +107,6 @@ def build_sbom(repo_root: Path) -> dict[str, Any]:
             "name": "qt-advanced-docking-system",
             "version": "5.1.1",
             "licenses": [{"license": {"id": "LGPL-2.1-only"}}],
-        },
-        {
-            "type": "library",
-            "name": "QSimpleUpdater",
-            "version": "c5c136c0f79ca6423b0914a2676ae3d0e3811c5b",
-            "licenses": [{"license": {"id": "MIT"}}],
         },
         {
             "type": "library",

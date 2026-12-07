@@ -88,16 +88,16 @@ void TailMonitoringManager::releaseWatch(const QString &filePath, const QString 
     }
 }
 
-void TailMonitoringManager::detachMonitoredEditor(ScintillaNext *editor, bool restoreReadOnly) {
-    if (!editor || !m_monitored.contains(editor)) {
+void TailMonitoringManager::detachMonitoredEditor(const QObject *editorKey, bool restoreReadOnly) {
+    if (!editorKey || !m_monitored.contains(editorKey)) {
         return;
     }
 
-    const MonitoredDocState state = m_monitored.take(editor);
+    const MonitoredDocState state = m_monitored.take(editorKey);
     releaseWatch(state.filePath, state.parentDir);
 
-    if (restoreReadOnly && m_readOnlyLock) {
-        editor->setReadOnly(state.wasReadOnly);
+    if (restoreReadOnly && state.editor && m_readOnlyLock) {
+        state.editor->setReadOnly(state.wasReadOnly);
     }
 
     if (m_monitored.isEmpty()) {
@@ -106,14 +106,14 @@ void TailMonitoringManager::detachMonitoredEditor(ScintillaNext *editor, bool re
         m_pendingRearmDirs.clear();
     }
 
-    if (restoreReadOnly) {
-        emit monitoringStateChanged(editor, false);
+    if (restoreReadOnly && state.editor) {
+        emit monitoringStateChanged(state.editor, false);
         emit statusMessage(tr("Monitoring (tail -f) stopped for %1").arg(QFileInfo(state.filePath).fileName()));
     }
 }
 
 bool TailMonitoringManager::isMonitoring(const ScintillaNext *editor) const {
-    return editor && m_monitored.contains(const_cast<ScintillaNext *>(editor));
+    return editor && m_monitored.contains(static_cast<const QObject *>(editor));
 }
 
 bool TailMonitoringManager::toggleMonitoring(ScintillaNext *editor) {
@@ -141,6 +141,7 @@ bool TailMonitoringManager::startMonitoring(ScintillaNext *editor) {
 
     const QFileInfo info(filePath);
     MonitoredDocState state;
+    state.editor = editor;
     state.filePath = filePath;
     state.parentDir = info.dir().absolutePath();
     state.lastSize = info.size();
@@ -169,22 +170,22 @@ bool TailMonitoringManager::startMonitoring(ScintillaNext *editor) {
     return true;
 }
 
-void TailMonitoringManager::stopMonitoring(ScintillaNext *editor) {
+void TailMonitoringManager::stopMonitoring(const ScintillaNext *editor) {
     detachMonitoredEditor(editor, true);
 }
 
 void TailMonitoringManager::stopAll() {
-    const auto editors = m_monitored.keys();
-    for (auto *ed : editors) {
-        stopMonitoring(ed);
+    const auto keys = m_monitored.keys();
+    for (const QObject *key : keys) {
+        detachMonitoredEditor(key, true);
     }
 }
 
 bool TailMonitoringManager::autoScrollToEnd(const ScintillaNext *editor) const {
-    if (!editor || !m_monitored.contains(const_cast<ScintillaNext *>(editor))) {
+    if (!editor || !m_monitored.contains(static_cast<const QObject *>(editor))) {
         return true;
     }
-    return m_monitored.value(const_cast<ScintillaNext *>(editor)).autoScrollToEnd;
+    return m_monitored.value(static_cast<const QObject *>(editor)).autoScrollToEnd;
 }
 
 void TailMonitoringManager::setAutoScrollToEnd(ScintillaNext *editor, bool enable) {
@@ -202,16 +203,16 @@ void TailMonitoringManager::setPollIntervalMs(int ms) {
     m_timer->setInterval(m_pollIntervalMs);
 }
 
-void TailMonitoringManager::forceCheck(ScintillaNext *editor) {
+void TailMonitoringManager::forceCheck(const ScintillaNext *editor) {
     if (editor && m_monitored.contains(editor)) {
         checkEditorFile(editor);
     }
 }
 
 void TailMonitoringManager::onHeartbeatTimer() {
-    const auto editors = m_monitored.keys();
-    for (auto *ed : editors) {
-        checkEditorFile(ed);
+    const auto keys = m_monitored.keys();
+    for (const QObject *key : keys) {
+        checkEditorFile(key);
     }
 }
 
@@ -223,10 +224,10 @@ void TailMonitoringManager::onFileSystemChanged(const QString &path) {
         m_rearmTimer->start(kRearmDelayMs);
     }
 
-    const auto editors = m_monitored.keys();
-    for (auto *ed : editors) {
-        if (m_monitored.value(ed).filePath == path) {
-            checkEditorFile(ed);
+    const auto keys = m_monitored.keys();
+    for (const QObject *key : keys) {
+        if (m_monitored.value(key).filePath == path) {
+            checkEditorFile(key);
         }
     }
 }
@@ -244,9 +245,9 @@ void TailMonitoringManager::onRearmWatchesTimeout() {
     m_pendingRearmDirs.clear();
 
     const QStringList watchedFiles = m_fileWatcher->files();
-    const auto editors = m_monitored.keys();
-    for (auto *ed : editors) {
-        const auto state = m_monitored.value(ed);
+    const auto keys = m_monitored.keys();
+    for (const QObject *key : keys) {
+        const auto state = m_monitored.value(key);
         if (!dirs.isEmpty() && !dirs.contains(state.parentDir)) {
             continue;
         }
@@ -254,21 +255,25 @@ void TailMonitoringManager::onRearmWatchesTimeout() {
             static_cast<int>(m_watchedFileRefs.size() + m_watchedDirRefs.size()) <= kMaxWatchedPaths) {
             (void)m_fileWatcher->addPath(state.filePath);
         }
-        checkEditorFile(ed);
+        checkEditorFile(key);
     }
 }
 
 void TailMonitoringManager::onEditorDestroyed(const QObject *obj) {
-    auto *editor = static_cast<ScintillaNext *>(const_cast<QObject *>(obj));
-    detachMonitoredEditor(editor, false);
+    detachMonitoredEditor(obj, false);
 }
 
-void TailMonitoringManager::checkEditorFile(ScintillaNext *editor) {
-    if (!editor || !m_monitored.contains(editor)) {
+void TailMonitoringManager::checkEditorFile(const QObject *editorKey) {
+    if (!editorKey || !m_monitored.contains(editorKey)) {
         return;
     }
 
-    auto &state = m_monitored[editor];
+    auto &state = m_monitored[editorKey];
+    ScintillaNext *const editor = state.editor.data();
+    if (!editor) {
+        detachMonitoredEditor(editorKey, false);
+        return;
+    }
     QFileInfo const info(state.filePath);
     if (!info.exists()) {
         return;

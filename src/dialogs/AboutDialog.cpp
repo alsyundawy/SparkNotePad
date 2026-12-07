@@ -467,26 +467,23 @@ void AboutDialog::updateThemeColors() {
                 "<li><b>The Qt Project:</b> %3 (<a style='color: %1;' href='https://www.qt.io'>qt.io</a>)</li>"
                 "<li><b>Qt Advanced Docking System (ADS 5.1.1):</b> %4 (<a style='color: %1;' "
                 "href='https://github.com/githubuser0xFFFF/Qt-Advanced-Docking-System'>github.com</a>)</li>"
-                "<li><b>QSimpleUpdater:</b> %5 (<a style='color: %1;' "
-                "href='https://github.com/alex-spataru/QSimpleUpdater'>github.com</a>)</li>"
-                "<li><b>SingleApplication (3.5.6):</b> %6 (<a style='color: %1;' "
+                "<li><b>SingleApplication (3.5.6):</b> %5 (<a style='color: %1;' "
                 "href='https://github.com/itay-grudev/SingleApplication'>github.com</a>)</li>"
-                "<li><b>EditorConfig Core Qt:</b> %7 (<a style='color: %1;' "
+                "<li><b>EditorConfig Core Qt:</b> %6 (<a style='color: %1;' "
                 "href='https://github.com/editorconfig/editorconfig-core-qt'>github.com</a>)</li>"
-                "<li><b>uchardet:</b> %8 (<a style='color: %1;' "
+                "<li><b>uchardet:</b> %7 (<a style='color: %1;' "
                 "href='https://www.freedesktop.org/wiki/Software/uchardet/'>freedesktop.org</a>)</li>"
-                "<li><b>OpenSSL:</b> %9 (<a style='color: %1;' href='https://www.openssl.org'>openssl.org</a>)</li>"
-                "<li><b>cleanrmd & markdown-viewer Themes:</b> %10 (<a style='color: %1;' "
+                "<li><b>OpenSSL:</b> %8 (<a style='color: %1;' href='https://www.openssl.org'>openssl.org</a>)</li>"
+                "<li><b>cleanrmd & markdown-viewer Themes:</b> %9 (<a style='color: %1;' "
                 "href='https://github.com/simov/markdown-viewer'>github.com</a>)</li>"
-                "<li><b>GitHub Primer Markdown Preview:</b> %11 (<a style='color: %1;' "
+                "<li><b>GitHub Primer Markdown Preview:</b> %10 (<a style='color: %1;' "
                 "href='https://github.com/mjbvz/vscode-github-markdown-preview-style'>github.com</a>)</li>"
-                "<li><b>Notepad-- & NotepadMac Architecture:</b> %12 (<a style='color: %1;' "
+                "<li><b>Notepad-- & NotepadMac Architecture:</b> %11 (<a style='color: %1;' "
                 "href='https://github.com/cxasm/notepad--'>github.com</a>)</li>"
                 "</ul>")
                 .arg(accentCol, tr("Libraries & Frameworks"),
                      tr("Developed by The Qt Company and the Qt Open Source Community (Qt 6.5–6.12)."),
                      tr("Created by Manuel Freiholz. Advanced dock widget management and movable panels."),
-                     tr("Created by Alex Spataru. Multi-platform automatic updater integration."),
                      tr("Created by Itay Grudev. Secure single-instance process and IPC communication."),
                      tr("Created by Hong Xu. Universal .editorconfig format enforcement."),
                      tr("Maintained by Freedesktop. Enables fast universal character encoding detection."),

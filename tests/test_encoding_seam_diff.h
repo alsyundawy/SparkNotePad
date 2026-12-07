@@ -176,4 +176,37 @@ private slots:
         }
 #endif
     }
+
+    // NOLINTNEXTLINE(readability-convert-member-functions-to-static)
+    void testEncodingDetectorStrictUtf8AndBoundaryCases() {
+        const auto asciiRes = EncodingDetector::detect(QByteArray("Hello SparkNotePad ASCII line 1\nline 2\n"));
+        QCOMPARE(asciiRes.encoding, QStringLiteral("UTF-8"));
+        QCOMPARE(asciiRes.confidence, 90);
+        QCOMPARE(asciiRes.detectionMethod, QStringLiteral("ASCII (UTF-8 Compatible)"));
+
+        const auto utf8Res = EncodingDetector::detect(QByteArray("Halo Café 🚀 日本語 €\n"));
+        QCOMPARE(utf8Res.encoding, QStringLiteral("UTF-8"));
+        QCOMPARE(utf8Res.confidence, 95);
+        QCOMPARE(utf8Res.detectionMethod, QStringLiteral("Strict UTF-8 Validator"));
+
+        // Overlong, lone continuation, UTF-16 surrogate in UTF-8, and > U+10FFFF must NOT be detected as strict UTF-8
+        const QByteArray invalidSamples[] = {
+            QByteArray("bad\xC0\xAFoverlong"), QByteArray("bad\x80\x81"),      QByteArray("bad\xED\xA0\x80"),
+            QByteArray("bad\xF4\x90\x80\x80"), QByteArray("Caf\xE9 cr\xE8me"),
+        };
+        for (const QByteArray &bad : invalidSamples) {
+            const auto res = EncodingDetector::detect(bad);
+            QVERIFY(res.detectionMethod != QStringLiteral("Strict UTF-8 Validator"));
+            QVERIFY(res.detectionMethod != QStringLiteral("ASCII (UTF-8 Compatible)"));
+        }
+
+        // Valid >65536-byte UTF-8 where a multi-byte sequence straddles the 65536-byte detector sample edge
+        QByteArray splitSample(65534, 'x');
+        splitSample.append("\xF0\x9F\x9A\x80");  // bytes at 65534..65537
+        splitSample.append("_\xC3\xA9_tail");
+        const auto splitRes = EncodingDetector::detect(splitSample);
+        QCOMPARE(splitRes.encoding, QStringLiteral("UTF-8"));
+        QVERIFY(splitRes.detectionMethod == QStringLiteral("ASCII (UTF-8 Compatible)") ||
+                splitRes.detectionMethod == QStringLiteral("Strict UTF-8 Validator"));
+    }
 };

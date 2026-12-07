@@ -171,8 +171,11 @@ cmake --build build -j 4
 Proses kompilasi akan membangun:
 
 1. Pustaka vendor lokal: Scintilla, Lexilla, Lua, dan uchardet
-2. Pustaka UI internal: Qt-Advanced-Docking-System (ADS), SingleApplication, QSimpleUpdater
-3. Seluruh modul dialog, editor, styling, dan executable utama `SparkNotePad`
+2. Pustaka UI internal: Qt-Advanced-Docking-System (ADS), SingleApplication, EditorConfig Core Qt (seluruhnya terpasang via CPM; `QSimpleUpdater` telah dihapus pada `v1.6.0` karena `ReleaseManager` menangani pembaruan secara native).
+3. Dependensi runtime opsional (tidak wajib):
+   - **Pemeriksa Ejaan (`v1.6.0`)**: Pasang `hunspell` dan kamus (`en_US` / `id_ID` via `pkg install -y hunspell en-hunspell`) jika menginginkan garis bawah ejaan — SparkNotePad tetap berjalan normal dengan fallback `NullSpellChecker` bila pustaka/kamus tidak terpasang.
+   - **Find in Files Cepat**: Pasang `ripgrep` (`pkg install -y ripgrep`) untuk akselerasi `rg` opsional dari `$PATH`; mesin C++ multi-thread bawaan bekerja mandiri tanpa `rg`.
+4. Seluruh modul dialog, editor, styling, dan executable utama `SparkNotePad`
 
 ### 5.1 Uji Coba Binary Langsung (Lokal)
 
@@ -284,7 +287,7 @@ sudo pkg install -y git cmake pkgconf qt6 qt6-base qt6-5compat qt6-tools python3
 git clone https://github.com/alsyundawy/SparkNotePad.git
 cd SparkNotePad
 
-# 3. Konfigurasi CMake
+# 3. Konfigurasi CMake (opsi -DSNP_USE_SIMDUTF=ON tersedia bila ingin mengaktifkan jalur cepat UTF-8 minimal simdutf)
 export CMAKE_PREFIX_PATH=/usr/local
 cmake -B build \
     -DCMAKE_BUILD_TYPE=Release \

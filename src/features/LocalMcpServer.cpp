@@ -12,8 +12,6 @@
  */
 
 #include "LocalMcpServer.h"
-#include "EditorManager.h"
-#include "ScintillaNext.h"
 
 #include <QHostAddress>
 #include <QJsonArray>
@@ -34,6 +32,20 @@ bool constantTimeEqual(const QByteArray &a, const QByteArray &b) {
     return diff == 0U;
 }
 
+bool isLoopbackHostHeader(const QByteArray &rawHost) {
+    const QByteArray lower = rawHost.trimmed().toLower();
+    if (lower.isEmpty()) {
+        return true;
+    }
+    if (lower == "localhost" || lower.startsWith("localhost:")) {
+        return true;
+    }
+    if (lower == "127.0.0.1" || lower.startsWith("127.0.0.1:")) {
+        return true;
+    }
+    return lower == "[::1]" || lower.startsWith("[::1]:") || lower == "::1";
+}
+
 QByteArray wrapHttpResponse(int statusCode, const char *statusText, const QByteArray &jsonBody) {
     return QByteArrayLiteral("HTTP/1.1 ") + QByteArray::number(statusCode) + " " + statusText +
            "\r\nContent-Type: application/json\r\nContent-Length: " + QByteArray::number(jsonBody.size()) +
@@ -41,11 +53,8 @@ QByteArray wrapHttpResponse(int statusCode, const char *statusText, const QByteA
 }
 }  // namespace
 
-LocalMcpServer::LocalMcpServer(EditorManager *editorManager, QObject *parent)
-    : QObject(parent),
-      editorManager(editorManager),
-      tcpServer(new QTcpServer(this)),
-      token(QUuid::createUuid().toString(QUuid::WithoutBraces)) {
+LocalMcpServer::LocalMcpServer(QObject *parent)
+    : QObject(parent), tcpServer(new QTcpServer(this)), token(QUuid::createUuid().toString(QUuid::WithoutBraces)) {
     connect(tcpServer, &QTcpServer::newConnection, this, &LocalMcpServer::onNewConnection);
 }
 
@@ -53,18 +62,28 @@ LocalMcpServer::~LocalMcpServer() {
     stop();
 }
 
+void LocalMcpServer::setTabProviders(ListTabsCallback listTabs, ReadActiveTabCallback readActiveTab) {
+    listTabsProvider = std::move(listTabs);
+    readActiveTabProvider = std::move(readActiveTab);
+}
+
 bool LocalMcpServer::start(quint16 targetPort) {
     if (tcpServer->isListening()) {
         return true;
     }
     // Strictly loopback only (127.0.0.1)
-    return tcpServer->listen(QHostAddress::LocalHost, targetPort);
+    const bool ok = tcpServer->listen(QHostAddress::LocalHost, targetPort);
+    if (ok) {
+        emit stateChanged();
+    }
+    return ok;
 }
 
 void LocalMcpServer::stop() {
     clientBuffers.clear();
     if (tcpServer->isListening()) {
         tcpServer->close();
+        emit stateChanged();
     }
 }
 
@@ -78,6 +97,11 @@ quint16 LocalMcpServer::port() const {
 
 const QString &LocalMcpServer::authToken() const {
     return token;
+}
+
+void LocalMcpServer::regenerateToken() {
+    token = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    emit stateChanged();
 }
 
 bool LocalMcpServer::isTokenValid(const QString &presentedToken) const {
@@ -144,7 +168,7 @@ void LocalMcpServer::onClientReadyRead() {
         return;
     }
 
-    // Handle HTTP POST framing (with Authorization: Bearer <token>) if detected
+    // Handle HTTP POST framing (with Authorization: Bearer <token> and loopback Host verification)
     if (buffer.startsWith("POST ") || buffer.startsWith("GET ")) {
         const qsizetype headerEnd = buffer.indexOf("\r\n\r\n");
         if (headerEnd < 0) {
@@ -154,6 +178,7 @@ void LocalMcpServer::onClientReadyRead() {
         const QByteArray headerBlock = buffer.left(headerEnd);
         const qsizetype bodyOffset = headerEnd + 4;
         QString bearerToken;
+        QByteArray hostHeader;
         qsizetype contentLength = 0;
 
         for (const QByteArray &line : headerBlock.split('\n')) {
@@ -164,7 +189,9 @@ void LocalMcpServer::onClientReadyRead() {
             }
             const QByteArray key = trimmedLine.left(colon).trimmed().toLower();
             const QByteArray val = trimmedLine.mid(colon + 1).trimmed();
-            if (key == "authorization" && val.toLower().startsWith("bearer ")) {
+            if (key == "host") {
+                hostHeader = val;
+            } else if (key == "authorization" && val.toLower().startsWith("bearer ")) {
                 bearerToken = QString::fromUtf8(val.mid(7).trimmed());
             } else if (key == "content-length") {
                 bool ok = false;
@@ -180,6 +207,16 @@ void LocalMcpServer::onClientReadyRead() {
                 }
                 contentLength = parsed;
             }
+        }
+
+        if (!isLoopbackHostHeader(hostHeader)) {
+            const QByteArray err =
+                buildErrorResponse(QJsonValue::Null, -32001, QStringLiteral("Forbidden non-loopback Host header"));
+            socket->write(wrapHttpResponse(403, "Forbidden", err));
+            socket->flush();
+            clientBuffers.remove(socket);
+            socket->disconnectFromHost();
+            return;
         }
 
         if (buffer.size() < bodyOffset + contentLength) {
@@ -256,7 +293,7 @@ QJsonObject LocalMcpServer::handleInitialize() {
     result[QStringLiteral("protocolVersion")] = QStringLiteral("2024-11-05");
     QJsonObject serverInfo;
     serverInfo[QStringLiteral("name")] = QStringLiteral("SparkNotePad-MCP");
-    serverInfo[QStringLiteral("version")] = QStringLiteral("1.4.0");
+    serverInfo[QStringLiteral("version")] = QStringLiteral("1.6.0");
     result[QStringLiteral("serverInfo")] = serverInfo;
 
     QJsonObject capabilities;
@@ -298,17 +335,14 @@ QJsonObject LocalMcpServer::handleToolsList() {
 
 QJsonObject LocalMcpServer::callListOpenTabs() {
     QJsonArray tabsArr;
-    if (editorManager != nullptr) {
-        for (const auto &ed : editorManager->getEditors()) {
-            if (!ed) {
-                continue;
-            }
+    if (listTabsProvider) {
+        for (const McpTabSnapshot &tab : listTabsProvider()) {
             QJsonObject tabObj;
-            tabObj[QStringLiteral("name")] = ed->getName();
-            tabObj[QStringLiteral("path")] = ed->isFile() ? ed->getFilePath() : QString();
-            tabObj[QStringLiteral("is_saved")] = ed->isSavedToDisk();
-            tabObj[QStringLiteral("lines")] = static_cast<qint64>(ed->lineCount());
-            tabObj[QStringLiteral("length")] = static_cast<qint64>(ed->length());
+            tabObj[QStringLiteral("name")] = tab.name;
+            tabObj[QStringLiteral("path")] = tab.path;
+            tabObj[QStringLiteral("is_saved")] = tab.isSaved;
+            tabObj[QStringLiteral("lines")] = tab.lines;
+            tabObj[QStringLiteral("length")] = tab.length;
             tabsArr.append(tabObj);
         }
     }
@@ -324,17 +358,14 @@ QJsonObject LocalMcpServer::callListOpenTabs() {
 
 QJsonObject LocalMcpServer::callReadActiveTab(const QJsonObject &arguments) {
     QString textContent;
-    if (editorManager != nullptr) {
-        const auto eds = editorManager->getEditors();
-        if (!eds.isEmpty() && eds.first() != nullptr) {
-            const int maxBytes =
-                clampReadMaxBytes(arguments.value(QStringLiteral("max_bytes")).toInt(kDefaultReadMaxBytes));
-            QByteArray raw = eds.first()->getText();
-            if (raw.size() > maxBytes) {
-                raw.truncate(maxBytes);
-            }
-            textContent = QString::fromUtf8(raw);
+    if (readActiveTabProvider) {
+        const int maxBytes =
+            clampReadMaxBytes(arguments.value(QStringLiteral("max_bytes")).toInt(kDefaultReadMaxBytes));
+        QByteArray raw = readActiveTabProvider();
+        if (raw.size() > maxBytes) {
+            raw.truncate(maxBytes);
         }
+        textContent = QString::fromUtf8(raw);
     }
 
     QJsonObject result;

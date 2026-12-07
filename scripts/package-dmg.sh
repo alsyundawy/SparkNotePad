@@ -10,7 +10,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
-SNP_VERSION="$(tr -d '[:space:]' <"${REPO_ROOT}/VERSION" 2>/dev/null || echo "1.5.5")"
+SNP_VERSION="$(tr -d '[:space:]' <"${REPO_ROOT}/VERSION" 2>/dev/null || echo "1.6.0")"
 
 # Input parameters
 APP_DIR="${1:-${REPO_ROOT}/build/install/SparkNotePad.app}"

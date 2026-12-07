@@ -127,4 +127,7 @@ public:
     DEFINE_SETTING(FuzzySearchEnabled, fuzzySearchEnabled, bool)
     DEFINE_SETTING(AutoDetectEncoding, autoDetectEncoding, bool)
     DEFINE_SETTING(ConfirmSaveAll, confirmSaveAll, bool)
+    DEFINE_SETTING(McpServerEnabled, mcpServerEnabled, bool)
+    DEFINE_SETTING(McpServerPort, mcpServerPort, int)
+    DEFINE_SETTING(SpellCheckEnabled, spellCheckEnabled, bool)
 };

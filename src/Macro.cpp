@@ -83,12 +83,17 @@ void Macro::replay(ScintillaNext *editor, int n) const {
     editor->endUndoAction();
 }
 
-void Macro::replayTillEndOfFile(ScintillaNext *editor) const {
+bool Macro::replayTillEndOfFile(ScintillaNext *editor, int maxIterations) const {
     qInfo(Q_FUNC_INFO);
 
-    editor->beginUndoAction();
+    if (!editor || steps.isEmpty() || maxIterations <= 0) {
+        return true;
+    }
 
-    do {
+    editor->beginUndoAction();
+    bool completedNormally = false;
+
+    for (int iteration = 0; iteration < maxIterations; ++iteration) {
         sptr_t const length = editor->length();
         sptr_t const curPos = editor->currentPos();
 
@@ -116,10 +121,12 @@ void Macro::replayTillEndOfFile(ScintillaNext *editor) const {
             }
         }
 
+        completedNormally = true;
         break;
-    } while (true);
+    }
 
     editor->endUndoAction();
+    return completedNormally;
 }
 
 const QString &Macro::getName() const {

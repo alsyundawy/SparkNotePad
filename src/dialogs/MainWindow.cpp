@@ -70,6 +70,7 @@
 #include "features/DocumentExportManager.h"
 #include "features/DeveloperToolsEngine.h"
 #include "features/CorrespondingFileSwitcher.h"
+#include "features/LocalMcpServer.h"
 #include "dialogs/CrashRecoveryDialog.h"
 #include "dialogs/DeveloperToolsDialog.h"
 #include "dialogs/ExportOptionsDialog.h"
@@ -106,7 +107,6 @@
 #include <QCryptographicHash>
 
 #ifdef Q_OS_WIN
-#include <QSimpleUpdater.h>
 #include <Windows.h>
 #endif
 
@@ -153,6 +153,7 @@
 #include "../features/TransparentWindowManager.h"
 #include "../features/ClipboardMonitor.h"
 #include "../features/PythonScriptEngine.h"
+#include "../features/spell/SpellCheckDecorator.h"
 #include "../utils/CryptoManager.h"
 #include "../features/TailMonitoringManager.h"
 #include "TailOptionsDialog.h"
@@ -1121,6 +1122,26 @@ MainWindow::MainWindow(SparkNotePadApplication *app)  // NOSONAR(cpp:S3776, cpp:
             });
     // NOLINTEND(bugprone-easily-swappable-parameters)
 
+    // NOLINTBEGIN(bugprone-easily-swappable-parameters)
+    connect(srDock, &SearchResultsDock::diskSearchResultActivated, this,
+            [this, app](const QString &filePath, int lineNumber, int startPositionFromBeginning,
+                        int endPositionFromBeginning)  // NOSONAR(cpp:S5817)
+            {
+                if (!QFileInfo::exists(filePath)) {
+                    ui->statusBar->showMessage(tr("File not found: %1").arg(filePath), 4000);
+                    return;
+                }
+                openFile(filePath);
+                if (ScintillaNext *editor = app->getEditorManager()->getEditorByFilePath(filePath); editor != nullptr) {
+                    dockedEditor->switchToEditor(editor);
+                    const auto linePos = static_cast<int>(editor->positionFromLine(lineNumber));
+                    editor->goToRange({linePos + startPositionFromBeginning, linePos + endPositionFromBeginning});
+                    editor->verticalCentreCaret();
+                    editor->grabFocus();
+                }
+            });
+    // NOLINTEND(bugprone-easily-swappable-parameters)
+
     auto *actionRegexHelper = new QAction(tr("Regular Expression &Tester && Reference..."), this);
     actionRegexHelper->setObjectName(QStringLiteral("actionRegexHelper"));
     actionRegexHelper->setIcon(QIcon(QStringLiteral(":/icons/find.svg")));
@@ -1743,9 +1764,13 @@ MainWindow::MainWindow(SparkNotePadApplication *app)  // NOSONAR(cpp:S3776, cpp:
             ui->statusBar->showMessage(tr("No active editor"), 3000);
             return;
         }
-        QString msg;
-        const bool ok = PythonScriptEngine::executeInEditor(editor, false, &msg);
-        ui->statusBar->showMessage(msg, ok ? 4000 : 6000);
+        ui->statusBar->showMessage(tr("Running Python script..."), 2000);
+        auto *task = PythonScriptEngine::startExecuteInEditorAsync(
+            editor, false, [this](bool ok, const QString &msg) { ui->statusBar->showMessage(msg, ok ? 4000 : 6000); },
+            10000, this);
+        if (task) {
+            connect(task, &PythonScriptTask::finished, task, &QObject::deleteLater);
+        }
     });
 
     auto *actionRunPythonFile = new QAction(tr("Run Python &File..."), this);
@@ -1755,14 +1780,19 @@ MainWindow::MainWindow(SparkNotePadApplication *app)  // NOSONAR(cpp:S3776, cpp:
         if (filePath.isEmpty()) {
             return;
         }
-        const auto res = PythonScriptEngine::executeFile(filePath);
-        if (auto *editor = currentEditor(); editor && !res.combinedOutput.isEmpty()) {
-            const QByteArray outBytes = ("\n" + res.combinedOutput).toUtf8();
-            editor->insertText(editor->length(), outBytes.constData());
-        }
-        ui->statusBar->showMessage(res.success ? tr("Script executed successfully.")
-                                               : tr("Script finished with exit code %1").arg(res.exitCode),
-                                   4000);
+        ui->statusBar->showMessage(tr("Running Python file..."), 2000);
+        const QPointer<ScintillaNext> targetEditor(currentEditor());
+        auto *task = PythonScriptEngine::startExecuteFileAsync(filePath, {}, this);
+        connect(task, &PythonScriptTask::finished, this, [this, targetEditor, task](const PythonExecutionResult &res) {
+            if (targetEditor && !res.combinedOutput.isEmpty()) {
+                const QByteArray outBytes = ("\n" + res.combinedOutput).toUtf8();
+                targetEditor->insertText(targetEditor->length(), outBytes.constData());
+            }
+            ui->statusBar->showMessage(res.success ? tr("Script executed successfully.")
+                                                   : tr("Script finished with exit code %1").arg(res.exitCode),
+                                       4000);
+            task->deleteLater();
+        });
     });
 
     menuPython->addAction(actionRunPython);
@@ -1949,8 +1979,8 @@ MainWindow::MainWindow(SparkNotePadApplication *app)  // NOSONAR(cpp:S3776, cpp:
     connect(ClipboardMonitor::instance(), &ClipboardMonitor::clipCaptured, this, &MainWindow::onClipboardClipCaptured);
 
     connect(ui->actionFind, &QAction::triggered, this, [this] { showFindReplaceDialog(FindReplaceDialog::FIND_TAB); });
-    // Full workspace Find in Files dialog is deferred to v1.6.0; hide the inert menu item in 1.5.5.
-    ui->actionFindInFiles->setVisible(false);
+    connect(ui->actionFindInFiles, &QAction::triggered, this,
+            [this] { showFindReplaceDialog(FindReplaceDialog::FIND_IN_FILES_TAB); });
 
     connect(ui->actionFindNext, &QAction::triggered, this, [this] {
         FindReplaceDialog *f = findChild<FindReplaceDialog *>(QString(), Qt::FindDirectChildrenOnly);
@@ -2852,6 +2882,51 @@ MainWindow::MainWindow(SparkNotePadApplication *app)  // NOSONAR(cpp:S3776, cpp:
     ensureMenuIconsVisible(this);
     connect(ToolbarIconManager::instance(), &ToolbarIconManager::packChanged, this,
             [this](const QString &) { ensureMenuIconsVisible(this); });
+
+    // Local Read-Only MCP Server (opt-in OFF by default in Security settings)
+    localMcpServer = new LocalMcpServer(this);
+    localMcpServer->setTabProviders(
+        [app]() {
+            QList<McpTabSnapshot> snapshots;
+            if (!app || !app->getEditorManager()) {
+                return snapshots;
+            }
+            for (const auto &ed : app->getEditorManager()->getEditors()) {
+                if (!ed) {
+                    continue;
+                }
+                snapshots.append({ed->getName(), ed->isFile() ? ed->getFilePath() : QString(), ed->isSavedToDisk(),
+                                  static_cast<qint64>(ed->lineCount()), static_cast<qint64>(ed->length())});
+            }
+            return snapshots;
+        },
+        [this]() {
+            ScintillaNext *ed = currentEditor();
+            return ed ? ed->getText() : QByteArray();
+        });
+
+    const auto syncMcpServerState = [this, app]() {
+        if (!localMcpServer || !app || !app->getSettings()) {
+            return;
+        }
+        if (!app->getSettings()->mcpServerEnabled()) {
+            localMcpServer->stop();
+            return;
+        }
+        const auto configuredPort = static_cast<quint16>(std::clamp(app->getSettings()->mcpServerPort(), 0, 65535));
+        if (localMcpServer->isRunning() && configuredPort != 0 && localMcpServer->port() != configuredPort) {
+            localMcpServer->stop();
+        }
+        if (!localMcpServer->isRunning()) {
+            localMcpServer->start(configuredPort);
+        }
+    };
+
+    connect(app->getSettings(), &ApplicationSettings::mcpServerEnabledChanged, this,
+            [syncMcpServerState](bool) { syncMcpServerState(); });
+    connect(app->getSettings(), &ApplicationSettings::mcpServerPortChanged, this,
+            [syncMcpServerState](int) { syncMcpServerState(); });
+    syncMcpServerState();
 }
 
 MainWindow::~MainWindow() {
@@ -3927,6 +4002,15 @@ void MainWindow::showFindReplaceDialog(int index) {
     }
 
     frd->setTab(index);
+    if (index == FindReplaceDialog::FIND_IN_FILES_TAB) {
+        QString defaultDir;
+        if (editor && editor->isFile()) {
+            defaultDir = editor->getPath();
+        } else if (defaultDirectoryManager != nullptr) {
+            defaultDir = defaultDirectoryManager->getDefaultDirectory();
+        }
+        frd->setSearchDirectory(defaultDir);
+    }
     frd->show();
     frd->raise();
     frd->activateWindow();
@@ -4729,6 +4813,45 @@ void MainWindow::showEditorContextMenu(ScintillaNext *editor, const QPoint &pos)
     }
 
     auto *menu = buildMenu(actionNames);
+
+    // Prepend native spell-check suggestions when right-clicking a flagged word
+    if (auto *spellDec = editor->findChild<SpellCheckDecorator *>(QString(), Qt::FindDirectChildrenOnly); spellDec) {
+        QString misspelledWord;
+        sptr_t wordStart = -1;
+        sptr_t wordEnd = -1;
+        if (spellDec->misspelledWordAt(contextMenuPos, &misspelledWord, &wordStart, &wordEnd)) {
+            QAction *const insertBefore = menu->actions().isEmpty() ? nullptr : menu->actions().first();
+            const QStringList candidates = spellDec->suggestionsForWord(misspelledWord, 6);
+            if (candidates.isEmpty()) {
+                auto *noSug = new QAction(tr("(No spelling suggestions)"), menu);
+                noSug->setEnabled(false);
+                menu->insertAction(insertBefore, noSug);
+            } else {
+                for (const QString &cand : candidates) {
+                    auto *sugAction = new QAction(cand, menu);
+                    QFont boldFont = sugAction->font();
+                    boldFont.setBold(true);
+                    sugAction->setFont(boldFont);
+                    connect(sugAction, &QAction::triggered, this, [spellDec, wordStart, wordEnd, cand] {
+                        spellDec->replaceWordRange(wordStart, wordEnd, cand);
+                    });
+                    menu->insertAction(insertBefore, sugAction);
+                }
+            }
+
+            menu->insertSeparator(insertBefore);
+            auto *actAddDict = new QAction(tr("Add \"%1\" to Dictionary").arg(misspelledWord), menu);
+            connect(actAddDict, &QAction::triggered, this,
+                    [spellDec, misspelledWord] { spellDec->addWordToDictionary(misspelledWord); });
+            menu->insertAction(insertBefore, actAddDict);
+
+            auto *actIgnore = new QAction(tr("Ignore \"%1\"").arg(misspelledWord), menu);
+            connect(actIgnore, &QAction::triggered, this,
+                    [spellDec, misspelledWord] { spellDec->ignoreWord(misspelledWord); });
+            menu->insertAction(insertBefore, actIgnore);
+            menu->insertSeparator(insertBefore);
+        }
+    }
 
     // Ensure UPPERCASE and lowercase are always distinctly separated from Select All
     const auto actions = menu->actions();

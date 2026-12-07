@@ -7,6 +7,48 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.6.0] - 2026-12-07
+
+### Added
+
+- **Multi-Threaded Find in Files + Optional Runtime `ripgrep` (`SNP-160-01`)**:
+  - Completed the 4th tab (**Find in Files**) in `FindReplaceDialog` and connected `actionFindInFiles` (`Cmd+Shift+F` / `Ctrl+Shift+F`) in `MainWindow`.
+  - Implemented streaming worker `FindInFilesEngine` (`src/features/FindInFilesEngine.{h,cpp}`) with filter globs, follow-symlinks toggle, canonical directory cycle guard, binary NUL detection & 1 MiB line cap, `< 100 ms` cooperative cancellation, Replace in Files preview/backup safety, and optional runtime `rg` accelerator via `$PATH` (never bundled; separated argv + `--` option terminator).
+  - Extended `SearchResultsDock` (`src/docks/SearchResultsDock.cpp`) with disk file/line jump-to-location entries.
+- **Hybrid Zero-Bloat Native Spell Checking (`SNP-160-02`)**:
+  - Added viewport-bounded (`±150` visible lines, `180 ms` debounce, `2048`-byte line cap) inline squiggle spell checking via dedicated `ScintillaNext` `"spell_checker"` indicator slot (`src/features/spell/`).
+  - macOS (`MacSpellChecker.mm`): native AppKit `NSSpellChecker` wrapped in `@autoreleasepool` with main-thread guard and per-document tags (`+0 KB` external libraries).
+  - Linux & FreeBSD (`HunspellRuntimeChecker`): optional runtime `QLibrary` probe (`hunspell-1.7` / `1.6` / `hunspell`) scanning standard OS dictionary roots (`/usr/share/hunspell`, `/usr/local/share/hunspell`, `~/.local/share/hunspell`, `/usr/share/myspell`) with user personal dictionary (`spell_personal.dic`) and silent `NullSpellChecker` fallback when dictionaries or libraries are absent.
+  - Added context-menu spelling suggestions, `Add to Dictionary`, `Ignore Word`, and Preferences toggle (`SpellCheckEnabled` in `Integrations`).
+- **Hardened Opt-In `LocalMcpServer` UI & Protocol Controls (`SNP-160-05`)**:
+  - Decoupled `LocalMcpServer` from `EditorManager` RTTI via signal/slot queries (`activeDocumentState`, `openDocumentsList`, `openDocumentByPath`) and added **&Integrations** tab in `PreferencesDialog` (disabled by default, loopback `127.0.0.1` / `::1`, constant-time Bearer token copy/rotate UI).
+- **Optional Minimal `simdutf` UTF-8/UTF-16 Fast-Path & Toolchain Hygiene (`SNP-160-03b`, `SNP-160-06`)**:
+  - Added opt-in minimal singleheader `simdutf` `v8.2.0` amalgamation (`thirdparty/simdutf/`, pinned SHA-256 in `cmake/pins.cmake`) gated behind `-DSNP_USE_SIMDUTF=ON` (default `OFF` to keep release DMG bundles comfortably under the `40 MB` ceiling, without `-march=native`).
+  - Added `-fvisibility=hidden -fvisibility-inlines-hidden` scoping strictly on `lua` and `uchardet` without touching Qt/ADS C++ RTTI, plus automated FreeBSD 14.2 CI job (`vmactions/freebsd-vm` pinned SHA) in `.github/workflows/build.yml`.
+  - Expanded `SparkNotePadTests` to `36` test suites (`255` unit/integration tests, `100%` passing under `-DSNP_WERROR=ON` and `ASan + UBSan`).
+
+### Changed
+
+- **Cryptographic Acceleration, Non-Blocking Python & Bounded Macros (`SNP-160-04`)**:
+  - Upgraded non-macOS `CryptoManager` key derivation to OpenSSL `PKCS5_PBKDF2_HMAC` + `OPENSSL_cleanse` with `INT_MAX` overflow guards (preserving `SPKENC01` / `NSPENC01` compatibility), converted container MACs to incremental streaming `QMessageAuthenticationCode`, and eliminated unaligned/strict-aliasing casts via `std::memcpy`.
+  - Converted `PythonScriptEngine` (`src/features/PythonScriptEngine.{h,cpp}`) to non-blocking async execution (`PythonScriptTask` + `QPointer<ScintillaNext>` + timer timeout + cancellation) so long Python scripts never freeze the UI thread.
+  - Bounded `Macro::replayTillEndOfFile()` with `kMaxReplayTillEofIterations = 100000` to halt infinite cyclic macros cleanly.
+- **Documentation, Licensing & i18n Parity (`SNP-160-07`)**:
+  - Updated single-source `VERSION` to `1.6.0` across CMake, `Info.plist`, `metainfo.xml`, `updates.json`, `sonar-project.properties`, Homebrew Formula/Cask, CycloneDX `artifacts/sbom-1.6.0.cdx.json`, and docs/wiki.
+  - Synchronized `2,589` active translation entries (`0` unfinished) across `SparkNotePad_en.ts` and `SparkNotePad_id.ts`.
+
+### Removed
+
+- **Pruned Dead `QSimpleUpdater` CPM Dependency (`SNP-160-03a`)**:
+  - Removed unused `QSimpleUpdater` submodule, CMake pin, compiler defines, and obsolete translation contexts (`ReleaseManager` natively handles 3-tier update checks).
+
+### Fixed
+
+- Fixed a `CWE-415` double-free in `EncodingDetector::detectUchardet()` when `uchardet` reported an unsupported charset (`std::unique_ptr` RAII deleter).
+- Fixed an `ASan+UBSan` `-fsanitize=vptr` downcast in `TailMonitoringManager::onEditorDestroyed()` by keying `m_monitored` on `const QObject *` + `QPointer<ScintillaNext>`.
+- Hardened `.sparkbundle` destination containment (`isPathContained()`) in `SparkTransferManager` with existing-ancestor canonicalization & dangling-symlink rejection, and added a restrictive CSP `<meta>` policy with `addEventListener` handlers in `DeveloperToolsEngine` password-protected HTML output.
+- Resolved APFS case-insensitive `#include <version>` collision by naming vendored metadata `thirdparty/simdutf/version.txt`.
+
 ## [1.5.5] - 2026-12-06
 
 ### ⚡ Release: Scintilla 5.7.0 & Lexilla 5.6.0 Upgrade, 139 Verified Lexers / 181 Profiles, Symbolic `SCE_*` Style Layer & Release Integrity

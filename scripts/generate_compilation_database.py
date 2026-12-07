@@ -39,8 +39,6 @@ def get_include_dirs(root: Path) -> list[str]:
         str(root / "build" / "tests" / "SparkNotePadTests_autogen" / "include"),
         str(root / CPM_CACHE_DIR / "ads" / "fb9d" / "src"),
         str(root / "build" / "_deps" / "ads-build" / "src"),
-        str(root / CPM_CACHE_DIR / "qsimpleupdater" / "531e" / "include"),
-        str(root / CPM_CACHE_DIR / "qsimpleupdater" / "531e" / "src"),
         str(root / CPM_CACHE_DIR / "singleapplication" / "d282"),
         str(root / CPM_CACHE_DIR / "editorconfig_core_qt" / "87f1"),
         str(root / "thirdparty" / "scintilla" / "include"),
@@ -84,7 +82,7 @@ def get_project_version() -> str:
     version_file = Path(__file__).resolve().parent.parent / "VERSION"
     if version_file.exists():
         return version_file.read_text(encoding="utf-8").strip()
-    return "1.5.5"
+    return "1.6.0"
 
 
 def get_base_defines() -> list[str]:
@@ -97,7 +95,6 @@ def get_base_defines() -> list[str]:
         '-DAPP_COPYRIGHT_BUILDER="Copyright 2026 HARRY DS ALSYUNDAWY (SparkNotePad Maintainer)"',
         "-DSCI_OWNREGEX",
         "-DADS_STATIC",
-        "-DQSIMPLEUPDATER_STATIC",
         "-DQAPPLICATION_CLASS=QApplication",
         "-DQT_CORE_LIB",
         "-DQT_GUI_LIB",

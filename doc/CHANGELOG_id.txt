@@ -7,6 +7,25 @@ dan proyek ini sepenuhnya mematuhi [Semantic Versioning](https://semver.org/spec
 
 ---
 
+## [1.6.0] - 2026-12-07
+
+### Penambahan Fitur & Peningkatan Baru
+- Engine Find in Files Multi-Thread (`FindInFilesEngine`) & tab ke-4 pada `FindReplaceDialog` (`Cmd+Shift+F` / `Ctrl+Shift+F`) lengkap dengan filter glob, pelindung siklus symlink, lewati biner, pembatalan `< 100 ms`, Ganti di Banyak File, serta akselerasi opsional `rg` dari `$PATH` (`--`).
+- Pemeriksa Ejaan Native Hibrida Tanpa Bloat (`src/features/spell/`): berbasis viewport (`±150` baris) memakai `NSSpellChecker` di macOS serta probing runtime `QLibrary("hunspell-1.7")` di Linux/FreeBSD dengan fallback `NullSpellChecker`, saran menu konteks, kamus pribadi, dan tombol preferensi.
+- Integrasi `LocalMcpServer` Opt-In & Tab `&Integrations` pada `PreferencesDialog` (non-aktif secara default, loopback `127.0.0.1` / `::1`, rotasi/salin token Bearer constant-time, terpisah via sinyal/slot).
+- Jalur cepat opsional `simdutf` `v8.2.0` minimal (`-DSNP_USE_SIMDUTF=ON`, default `OFF`) pada `EncodingDetector`, scoping visibilitas `lua`/`uchardet`, alur CI FreeBSD 14.2 (`vmactions/freebsd-vm`), serta perluasan uji menjadi `36` suite (`255` kasus uji).
+
+### Perubahan & Optimalisasi
+- Akselerasi KDF `CryptoManager` Linux/FreeBSD menggunakan OpenSSL `PKCS5_PBKDF2_HMAC` + `OPENSSL_cleanse`, HMAC streaming, dan pembacaan aman `std::memcpy`.
+- Eksekusi non-blocking asinkron pada `PythonScriptEngine` (`PythonScriptTask` + `QPointer<ScintillaNext>` + batas waktu/batal) serta batas `100.000` iterasi pada `Macro::replayTillEndOfFile()`.
+- Menghapus dependensi mati `QSimpleUpdater` dari CPM (`ReleaseManager` menangani pembaruan secara mandiri).
+- Pembaruan `VERSION` -> `1.6.0`, SBOM CycloneDX (`10` komponen), serta `2.589` entri terjemahan EN/ID (`0` unfinished).
+
+### Perbaikan Bug & Keamanan
+- Menutup potensi double-free `CWE-415` pada `EncodingDetector::detectUchardet()` menggunakan `std::unique_ptr`.
+- Memperbaiki pelanggaran `UBSan` `-fsanitize=vptr` pada `TailMonitoringManager::onEditorDestroyed()`.
+- Memperketat `SparkTransferManager::isPathContained()` terhadap symlink menggantung dan menambahkan header CSP ketat + `addEventListener` pada HTML terproteksi `DeveloperToolsEngine`.
+
 ## [1.5.5] - 2026-12-06
 
 ### ⚡ Rilis: Pembaruan Engine Scintilla 5.7.0 & Lexilla 5.6.0, 139 Lexer / 181 Profil Terverifikasi, Stabilitas Gaya Simbolik `SCE_*` & Integritas Rilis

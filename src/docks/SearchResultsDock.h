@@ -45,6 +45,7 @@ public:
 
     void newSearch(const QString &searchTerm) override;
     void newFileEntry(ScintillaNext *editor) override;
+    void newDiskFileEntry(const QString &filePath) override;
     void newResultsEntry(const QString &line, int lineNumber, int startPositionFromBeginning,
                          int endPositionFromBeginning, int hitCount = 1) override;
     void completeSearch() override;
@@ -64,6 +65,8 @@ private slots:
 signals:
     void searchResultActivated(ScintillaNext *editor, int lineNumber, int startPositionFromBeginning,
                                int endPositionFromBeginning);
+    void diskSearchResultActivated(const QString &filePath, int lineNumber, int startPositionFromBeginning,
+                                   int endPositionFromBeginning);
 
 private:
     void updateSearchStatus();

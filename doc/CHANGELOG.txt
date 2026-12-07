@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.6.0] - 2026-12-07
+
+### Added
+- Multi-Threaded Find in Files Engine (`FindInFilesEngine`) & 4th `FindReplaceDialog` tab (`Cmd+Shift+F` / `Ctrl+Shift+F`) with glob filters, symlink-cycle protection, binary skip, cancel `< 100 ms`, Replace in Files, and optional runtime `$PATH` `rg` acceleration (`--`).
+- Hybrid Zero-Bloat Native Spell Checking (`src/features/spell/`): viewport-bounded (`±150` lines) macOS `NSSpellChecker` and Linux/FreeBSD runtime `QLibrary("hunspell-1.7")` with `NullSpellChecker` fallback, context-menu suggestions, personal dictionary, and Preferences toggle.
+- Hardened Opt-In `LocalMcpServer` & `&Integrations` tab in `PreferencesDialog` (disabled by default, loopback `127.0.0.1` / `::1`, constant-time Bearer token copy/rotate, signal/slot decoupled).
+- Opt-in minimal `simdutf` `v8.2.0` (`-DSNP_USE_SIMDUTF=ON`, default `OFF`) for `EncodingDetector`, visibility scoping on `lua`/`uchardet`, FreeBSD 14.2 CI (`vmactions/freebsd-vm`), and expanded test suite (`36` suites / `255` tests).
+
+### Changed & Improved
+- `CryptoManager` Linux/FreeBSD KDF upgraded to OpenSSL `PKCS5_PBKDF2_HMAC` + `OPENSSL_cleanse`, streaming HMAC, and `std::memcpy` alignment safety.
+- `PythonScriptEngine` non-blocking async `PythonScriptTask` execution (`QPointer<ScintillaNext>` + timeout/cancel) and bounded `Macro::replayTillEndOfFile()` (`100,000` iterations max).
+- Pruned unused `QSimpleUpdater` CPM dependency (`ReleaseManager` natively manages 3-tier updates).
+- Updated `VERSION` -> `1.6.0`, CycloneDX SBOM (`10` components), and `2,589` EN/ID translation strings (`0` unfinished).
+
+### Fixed
+- Eliminated `CWE-415` double-free in `EncodingDetector::detectUchardet()` via `std::unique_ptr` RAII deleter.
+- Eliminated `UBSan` `-fsanitize=vptr` downcast in `TailMonitoringManager::onEditorDestroyed()`.
+- Hardened `SparkTransferManager::isPathContained()` against dangling-symlink escapes and added restrictive CSP `<meta>` + `addEventListener` handlers in `DeveloperToolsEngine` HTML output.
+
 ## [1.5.5] - 2026-12-06
 
 ### ⚡ Release: Scintilla 5.7.0 & Lexilla 5.6.0 Upgrade, 139 Verified Lexers / 181 Profiles, Symbolic `SCE_*` Style Layer & Release Integrity

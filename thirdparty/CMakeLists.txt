@@ -10,15 +10,6 @@ CPMAddPackage(
         "BUILD_EXAMPLES OFF"
 )
 
-CPMAddPackage(
-    NAME QSimpleUpdater
-    GITHUB_REPOSITORY alex-spataru/QSimpleUpdater
-    GIT_TAG c5c136c0f79ca6423b0914a2676ae3d0e3811c5b
-    EXCLUDE_FROM_ALL YES
-    OPTIONS
-        "QSIMPLE_UPDATER_BUILD_TESTS OFF"
-)
-
 set(QAPPLICATION_CLASS QApplication CACHE STRING "Inheritance class for SingleApplication" FORCE)
 CPMAddPackage(
     NAME SingleApplication
@@ -38,6 +29,15 @@ add_subdirectory(lua)
 add_subdirectory(scintilla)
 add_subdirectory(lexilla)
 add_subdirectory(uchardet)
+if(SNP_USE_SIMDUTF)
+    add_subdirectory(simdutf)
+endif()
+
+set_target_properties(lua uchardet PROPERTIES
+    CXX_VISIBILITY_PRESET hidden
+    C_VISIBILITY_PRESET hidden
+    VISIBILITY_INLINES_HIDDEN ON
+)
 
 find_package(Python3 3.13 QUIET COMPONENTS Interpreter)
 if(NOT Python3_FOUND)

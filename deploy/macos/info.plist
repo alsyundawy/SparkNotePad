@@ -13,9 +13,9 @@
 	<key>CFBundleIdentifier</key>
 	<string>io.github.alsyundawy.SparkNotePad</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.5.5</string>
+	<string>1.6.0</string>
 	<key>CFBundleVersion</key>
-	<string>10505.1</string>
+	<string>10600.1</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>LSMinimumSystemVersion</key>
