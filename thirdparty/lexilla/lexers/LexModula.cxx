@@ -375,19 +375,19 @@ void ColouriseModulaDoc(	Sci_PositionU startPos,
 
 					if( keyWords.InList( buf ) ) {
 						sc.SetState( SCE_MODULA_KEYWORD );
-						sc.Forward( kl );
+						sc.Forward( kl > 0 ? kl : 1 );
 						sc.SetState( SCE_MODULA_DEFAULT );
 						continue;
 					}
 					else
 					if( reservedWords.InList( buf ) ) {
 						sc.SetState( SCE_MODULA_RESERVED );
-						sc.Forward( kl );
+						sc.Forward( kl > 0 ? kl : 1 );
 						sc.SetState( SCE_MODULA_DEFAULT );
 						continue;
 					} else {
 						/** check procedure identifier */
-						sc.Forward( kl );
+						sc.Forward( kl > 0 ? kl : 1 );
 						continue;
 					}
 				} else {
@@ -402,7 +402,7 @@ void ColouriseModulaDoc(	Sci_PositionU startPos,
 					buf[kl] = 0;
 
 					sc.SetState( SCE_MODULA_DEFAULT );
-					sc.Forward( kl );
+					sc.Forward( kl > 0 ? kl : 1 );
 					continue;
 				}
 			}
@@ -717,7 +717,7 @@ void ColouriseModulaDoc(	Sci_PositionU startPos,
 				buf[kl] = 0;
 				if( pragmaWords.InList( buf ) ) {
 					sc.SetState( SCE_MODULA_PRGKEY );
-					sc.Forward( kl );
+					sc.Forward( kl > 0 ? kl : 1 );
 					sc.SetState( SCE_MODULA_PRAGMA );
 					continue;
 				}

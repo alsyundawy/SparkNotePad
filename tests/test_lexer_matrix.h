@@ -140,4 +140,21 @@ private slots:
             editor.setILexer(0);
         }
     }
+
+    // NOLINTNEXTLINE(readability-convert-member-functions-to-static)
+    void testLexModulaMalformedUtf8NoInfiniteLoop() {
+        const Scintilla::ILexer5 *const lexer = CreateLexer("modula");
+        QVERIFY(lexer != nullptr);
+
+        ScintillaEdit editor;
+        editor.setCodePage(SC_CP_UTF8);
+        editor.setILexer(reinterpret_cast<sptr_t>(lexer));
+        editor.clearAll();
+        const QByteArray fuzzRepro("\x01\x36\x00\xe0\x01\x41", 6);
+        editor.appendText(fuzzRepro.size(), fuzzRepro.constData());
+        editor.colourise(0, -1);
+        QVERIFY(editor.styleAt(0) >= 0);
+
+        editor.setILexer(0);
+    }
 };

@@ -54,15 +54,15 @@ SparkNotePad **v1.6.0** extends the verified `v1.5.5` (`Scintilla 5.7.0` / `Lexi
 6. **Visibility Hygiene, Automated FreeBSD 14.4 CI & Sanitizer Fixes (`SNP-160-06`)**:
    - Applied `-fvisibility=hidden -fvisibility-inlines-hidden` strictly onto C/internal targets `lua` and `uchardet` without touching Qt/ADS C++ RTTI.
    - Added automated `freebsd-ci` (`ubuntu-24.04`, `vmactions/freebsd-vm` 14.4 pinned SHA, `IGNORE_OSVERSION=yes`) in `.github/workflows/build.yml` enforcing `-DSNP_WERROR=ON`, `ctest`, `lexer_probe --self-test`, and `profile_probe`.
-   - Fixed `CWE-415` double-free in `EncodingDetector::detectUchardet()` (`std::unique_ptr` RAII deleter) and an `ASan+UBSan` `-fsanitize=vptr` downcast in `TailMonitoringManager::onEditorDestroyed()` (`const QObject *` key + `QPointer<ScintillaNext>`), and removed dead stubs (`MainWindow::checkForUpdatesFinished`, unused SciTE helpers in `LuaExtension.cpp`).
+   - Fixed `CWE-415` double-free in `EncodingDetector::detectUchardet()` (`std::unique_ptr` RAII deleter), fixed `ASan+UBSan` `-fsanitize=vptr` downcast in `TailMonitoringManager::onEditorDestroyed()` (`const QObject *` key + `QPointer<ScintillaNext>`), patched `thirdparty/lexilla/lexers/LexModula.cxx` (`sc.Forward(kl > 0 ? kl : 1)`) to eliminate a `CWE-835` infinite-loop hang caught by `G9` libFuzzer on malformed UTF-8 sequences, and removed dead stubs (`MainWindow::checkForUpdatesFinished`, unused SciTE helpers in `LuaExtension.cpp`).
 
 ---
 
 ## Verification & Release Artifact Checksums (`v1.6.0`)
 
 - **macOS Installer (`x86_64`):** `SparkNotePad-v1.6.0-x64.dmg`
-  - **Size:** `41,498,360 bytes` (`40M` / `39.58 MiB`, strictly inside `31,457,280..41,943,040 B`)
-  - **SHA-256:** `4420d03aaa6a9fb998ed36dd9f5ec38ca5668611f9483a5c3a2bffa591be9b31`
+  - **Size:** `38,995,731 bytes` (`37M` / `37.19 MiB`, strictly inside `31,457,280..41,943,040 B`)
+  - **SHA-256:** `45f46cac279d40d9701557315d97c17c6d40a2eb9568b029e2f1a616b54f3aee`
   - **DMG Verification:** `hdiutil verify` `VALID`, custom `.background/dmg-background*.png` + `backgroundImageAlias` preserved, mounted launch test passed (`SparkNotePad 1.6.0`)
-- **Automated Test Suite:** `SparkNotePadTests` (`36` test suites, `256` tests passing cleanly in Release, `-DSNP_USE_SIMDUTF=ON`, & `ASan+UBSan`)
+- **Automated Test Suite:** `SparkNotePadTests` (`36` test suites, `257` tests passing cleanly in Release, `-DSNP_USE_SIMDUTF=ON`, & `ASan+UBSan`)
 - **Catalog & Localization Gates:** `139` lexers / `181` audited Lua profiles, `2,589` EN/ID `.ts` translation strings (`0` unfinished), CycloneDX `artifacts/sbom-1.6.0.cdx.json` (`10` components)

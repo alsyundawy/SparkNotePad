@@ -26,6 +26,7 @@ This document records every vendored or pinned third-party component in `thirdpa
 - **Core C++ Source Patches:**
   1. `lexers/LexDMIS.cxx`: Replaced redundant self-overlapping `strncpy(tmpStr, this->UpperCase(tmpStr), MAX_STR_LEN - 1)` in `LexerDMIS::Lex()` with `this->UpperCase(tmpStr)` (since `UpperCase()` already mutates `tmpStr` in place, mirroring line 333 in `LexerDMIS::Fold()`); eliminates ASan `strncpy-param-overlap` undefined behavior caught during `G8` verification.
   2. `lexers/LexMagik.cxx`: Fixed infinite loop in `ColouriseMagikDoc()` when a `#` comment sits on the final line without a trailing newline (`sc.atLineEnd == true` at `#` skipped `for(; sc.More() && !(sc.atLineEnd); sc.Forward())` and jumped back via `goto repeat` indefinitely). Advancing `sc.Forward()` unconditionally on `#` and breaking when `!sc.More()` at `repeat:` eliminates the CWE-835 hang caught by `G9` libFuzzer (`0x45 0x5f 0x00 0x23`).
+  3. `lexers/LexModula.cxx`: Prevented `sc.Forward(0)` infinite loop (`CWE-835`) in `ColouriseModulaDoc()` when multi-byte/non-ASCII sequences decode `sc.ch` to an ASCII letter while `sc.GetRelative(0)` returns a non-ASCII raw byte (`kl == 0`, caught by `G9` libFuzzer `0xd7 0x01 0x36 0x00 0xe0 0x01 0x41`); clamped `sc.Forward(kl > 0 ? kl : 1)` across identifier/keyword/pragma advancement paths.
 
 ### 2.3 Lua (`thirdparty/lua/`)
 

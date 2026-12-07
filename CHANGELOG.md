@@ -25,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Optional Minimal `simdutf` UTF-8/UTF-16 Fast-Path & Toolchain Hygiene (`SNP-160-03b`, `SNP-160-06`)**:
   - Added opt-in minimal singleheader `simdutf` `v8.2.0` amalgamation (`thirdparty/simdutf/`, pinned SHA-256 in `cmake/pins.cmake`) gated behind `-DSNP_USE_SIMDUTF=ON` (default `OFF` to keep release DMG bundles comfortably under the `40 MB` ceiling, without `-march=native`).
   - Added `-fvisibility=hidden -fvisibility-inlines-hidden` scoping strictly on `lua` and `uchardet` without touching Qt/ADS C++ RTTI, plus automated FreeBSD 14.4 CI job (`vmactions/freebsd-vm` pinned SHA) in `.github/workflows/build.yml`.
-  - Expanded `SparkNotePadTests` to `36` test suites (`256` unit/integration tests, `100%` passing under `-DSNP_WERROR=ON` and `ASan + UBSan`).
+  - Expanded `SparkNotePadTests` to `36` test suites (`257` unit/integration tests, `100%` passing under `-DSNP_WERROR=ON`, `-DSNP_USE_SIMDUTF=ON`, and `ASan + UBSan`).
 
 ### Changed
 
@@ -46,7 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fixed a `CWE-415` double-free in `EncodingDetector::detectUchardet()` when `uchardet` reported an unsupported charset (`std::unique_ptr` RAII deleter).
-- Fixed an `ASan+UBSan` `-fsanitize=vptr` downcast in `TailMonitoringManager::onEditorDestroyed()` by keying `m_monitored` on `const QObject *` + `QPointer<ScintillaNext>`.
+- Fixed an `ASan+UBSan` `-fsanitize=vptr` downcast in `TailMonitoringManager::onEditorDestroyed()` by keying `m_monitored` on `const QObject *` + `QPointer<ScintillaNext>`, and patched `thirdparty/lexilla/lexers/LexModula.cxx` (`sc.Forward(kl > 0 ? kl : 1)`) to eliminate a `CWE-835` infinite loop hang caught by `G9` libFuzzer on malformed UTF-8 sequences.
 - Hardened `.sparkbundle` destination containment (`isPathContained()`) in `SparkTransferManager` with existing-ancestor canonicalization & dangling-symlink rejection, and added a restrictive CSP `<meta>` policy with `addEventListener` handlers in `DeveloperToolsEngine` password-protected HTML output.
 - Resolved APFS case-insensitive `#include <version>` collision by naming vendored metadata `thirdparty/simdutf/version.txt`.
 

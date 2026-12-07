@@ -13,7 +13,7 @@ dan proyek ini sepenuhnya mematuhi [Semantic Versioning](https://semver.org/spec
 - Engine Find in Files Multi-Thread (`FindInFilesEngine`) & tab ke-4 pada `FindReplaceDialog` (`Cmd+Shift+F` / `Ctrl+Shift+F`) lengkap dengan filter glob, pelindung siklus symlink, lewati biner, batas baris `1 MiB`, pembatalan `< 100 ms`, entri lompat ke berkas di `SearchResultsDock`, serta akselerasi opsional `rg` dari `$PATH` (`--`).
 - Pemeriksa Ejaan Native Hibrida Tanpa Bloat (`src/features/spell/`): berbasis viewport (`±150` baris) memakai `NSSpellChecker` di macOS serta probing runtime `QLibrary("hunspell-1.7")` di Linux/FreeBSD dengan fallback `NullSpellChecker`, proteksi offset UTF-8 via `QStringDecoder`, saran menu konteks, kamus pribadi `0600`, dan tombol preferensi.
 - Integrasi `LocalMcpServer` Opt-In & Tab `&Integrations` pada `PreferencesDialog` (non-aktif secara default, loopback `127.0.0.1` / `::1`, rotasi/salin token Bearer constant-time, terpisah via sinyal/slot, pelacakan status HTTP `401` akurat).
-- Jalur cepat opsional `simdutf` `v8.2.0` minimal (`-DSNP_USE_SIMDUTF=ON`, default `OFF`) pada `EncodingDetector`, scoping visibilitas `lua`/`uchardet`, alur CI FreeBSD 14.4 (`vmactions/freebsd-vm`), serta perluasan uji menjadi `36` suite (`256` kasus uji).
+- Jalur cepat opsional `simdutf` `v8.2.0` minimal (`-DSNP_USE_SIMDUTF=ON`, default `OFF`) pada `EncodingDetector`, scoping visibilitas `lua`/`uchardet`, alur CI FreeBSD 14.4 (`vmactions/freebsd-vm`), perbaikan hang `LexModula.cxx` `CWE-835`, serta perluasan uji menjadi `36` suite (`257` kasus uji).
 
 ### Perubahan & Optimalisasi
 - Akselerasi KDF `CryptoManager` Linux/FreeBSD menggunakan OpenSSL `PKCS5_PBKDF2_HMAC` + `OPENSSL_cleanse`, HMAC streaming, dan pembacaan aman `std::memcpy`.

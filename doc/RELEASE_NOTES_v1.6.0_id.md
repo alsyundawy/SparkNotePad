@@ -54,15 +54,15 @@ SparkNotePad **v1.6.0** membangun di atas fondasi `v1.5.5` (`Scintilla 5.7.0` / 
 6. **Kebersihan Visibilitas, CI Otomatis FreeBSD 14.4 & Perbaikan Sanitizer (`SNP-160-06`)**:
    - Mengisolasi `-fvisibility=hidden` secara ketat pada target internal `lua` dan `uchardet` tanpa mengganggu RTTI Qt/ADS.
    - Menambahkan job `freebsd-ci` (`vmactions/freebsd-vm` 14.4 SHA terpin, `IGNORE_OSVERSION=yes`) pada `.github/workflows/build.yml` dengan `-DSNP_WERROR=ON`, `ctest`, `lexer_probe`, dan `profile_probe`.
-   - Menutup bug double-free `CWE-415` pada `EncodingDetector::detectUchardet()` (`std::unique_ptr`), pelanggaran `UBSan` `-fsanitize=vptr` pada `TailMonitoringManager::onEditorDestroyed()`, dan membersihkan fungsi mati (`MainWindow::checkForUpdatesFinished`, helper SciTE tak terpakai di `LuaExtension.cpp`).
+   - Menutup bug double-free `CWE-415` pada `EncodingDetector::detectUchardet()` (`std::unique_ptr`), pelanggaran `UBSan` `-fsanitize=vptr` pada `TailMonitoringManager::onEditorDestroyed()`, menambal hang `CWE-835` infinite loop pada `thirdparty/lexilla/lexers/LexModula.cxx` (`sc.Forward(kl > 0 ? kl : 1)`) yang tertangkap libFuzzer `G9`, dan membersihkan fungsi mati (`MainWindow::checkForUpdatesFinished`, helper SciTE tak terpakai di `LuaExtension.cpp`).
 
 ---
 
 ## Verifikasi & Checksum Artefak Rilis (`v1.6.0`)
 
 - **Installer macOS (`x86_64`):** `SparkNotePad-v1.6.0-x64.dmg`
-  - **Ukuran:** `41.498.360` byte (`40M` / `39,58 MiB`, aman di rentang `31.457.280..41.943.040 B`)
-  - **SHA-256:** `4420d03aaa6a9fb998ed36dd9f5ec38ca5668611f9483a5c3a2bffa591be9b31`
+  - **Ukuran:** `38.995.731` byte (`37M` / `37,19 MiB`, aman di rentang `31.457.280..41.943.040 B`)
+  - **SHA-256:** `45f46cac279d40d9701557315d97c17c6d40a2eb9568b029e2f1a616b54f3aee`
   - **Verifikasi DMG:** `hdiutil verify` `VALID`, aset latar `.background/dmg-background*.png` + `backgroundImageAlias` utuh, uji peluncuran biner dari DMG mounted lulus (`SparkNotePad 1.6.0`)
-- **Rangkaian Pengujian Otomatis:** `SparkNotePadTests` (`36` suite uji, `256` kasus uji lulus di Release, `-DSNP_USE_SIMDUTF=ON`, & `ASan+UBSan`)
+- **Rangkaian Pengujian Otomatis:** `SparkNotePadTests` (`36` suite uji, `257` kasus uji lulus di Release, `-DSNP_USE_SIMDUTF=ON`, & `ASan+UBSan`)
 - **Gerbang Katalog & Lokalisasi:** `139` lexer / `181` profil Lua, `2.589` entri terjemahan EN/ID (`0` unfinished), CycloneDX `artifacts/sbom-1.6.0.cdx.json` (`10` komponen)
