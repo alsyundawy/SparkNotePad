@@ -2,10 +2,10 @@
 
 - **Release Target:** SparkNotePad v1.6.0+
 - **Updated:** 2026-12-07
-- **Notes:** Automated 3-OS verification covers macOS (AppleClang), Linux (Ubuntu/Debian/Fedora/RHEL), and FreeBSD 14.2 (`vmactions/freebsd-vm` Clang + `libc++`). Spell checking (`NSSpellChecker` on macOS; optional runtime `QLibrary("hunspell-1.7")` on Linux/FreeBSD) and `ripgrep` (`rg`) require zero mandatory extra runtime dependencies.
-- **Release Date:** 2026-12-06
+- **Notes:** Automated 3-OS verification covers macOS (AppleClang), Linux (Ubuntu/Debian/Fedora/RHEL), and FreeBSD 14.4 (`vmactions/freebsd-vm` Clang + `libc++`). Spell checking (`NSSpellChecker` on macOS; optional runtime `QLibrary("hunspell-1.7")` on Linux/FreeBSD) and `ripgrep` (`rg`) require zero mandatory extra runtime dependencies.
+- **Release Date:** 2026-12-07
 - **Baseline Standard:** C++20 / Qt 6.2–6.12
-- **Binary Baseline:** Ubuntu 22.04 LTS (glibc 2.35, GCC 12) & Ubuntu 20.04 LTS (glibc 2.31, Qt 6.2 LTS); Local Verification Host: macOS 15.8.3 (`x86_64`) with Qt 6.12.0 & LLVM Clang 23.1.6
+- **Binary Baseline:** Ubuntu 22.04 LTS (glibc 2.35, GCC 12) & Ubuntu 20.04 LTS (glibc 2.31, Qt 6.2 LTS); Local Verification Host: macOS 15.8.3 (`x86_64`) with Qt 6.12.0 & AppleClang 17.0.0
 - **Lead Maintainer:** HARRY DERTIN SUTISNA ALSYUNDAWY (`@alsyundawy`)
 
 ---

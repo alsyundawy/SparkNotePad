@@ -185,6 +185,19 @@ private slots:
         QCOMPARE(mbWord, QStringLiteral("wroong"));
         QCOMPARE(mbStart, static_cast<sptr_t>(9));
         QCOMPARE(mbEnd, static_cast<sptr_t>(15));
+
+        // Invalid UTF-8 bytes on one line must not shift squiggles; subsequent valid UTF-8 line remains accurate
+        editor->setText("Halo \xFF\xFE wroong!\nSecond wroong\n");
+        decorator->recheckVisibleRegionNow();
+        QVERIFY(!decorator->misspelledWordAt(9, nullptr, nullptr, nullptr));
+        const QByteArray line0 = QByteArrayLiteral("Halo \xFF\xFE wroong!\n");
+        sptr_t nextLineStart = -1;
+        sptr_t nextLineEnd = -1;
+        QString nextLineWord;
+        QVERIFY(decorator->misspelledWordAt(line0.size() + 8, &nextLineWord, &nextLineStart, &nextLineEnd));
+        QCOMPARE(nextLineWord, QStringLiteral("wroong"));
+        QCOMPARE(nextLineStart, static_cast<sptr_t>(line0.size() + 7));
+        QCOMPARE(nextLineEnd, static_cast<sptr_t>(line0.size() + 13));
     }
 
 #ifdef Q_OS_MACOS

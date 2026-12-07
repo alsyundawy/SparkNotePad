@@ -3,7 +3,7 @@ cask "sparknotepad" do
 
   version "1.6.0"
   sha256 arm:   "4f85e5055b7d605c45e8f52636a0d4c885faee9c8491c1b3fbc917025fb3eb3c",
-         intel: "9587c3f86aa77c938445288fd5866b420571271afa360b2f7b4d743009da9cd6"
+         intel: "4420d03aaa6a9fb998ed36dd9f5ec38ca5668611f9483a5c3a2bffa591be9b31"
 
   url "https://github.com/alsyundawy/SparkNotePad/releases/download/v#{version}/SparkNotePad-v#{version}-#{arch}.dmg",
       verified: "github.com/alsyundawy/SparkNotePad/"

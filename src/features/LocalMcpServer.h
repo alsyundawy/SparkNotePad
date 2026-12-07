@@ -70,7 +70,8 @@ private slots:
     void onClientDisconnected();
 
 private:
-    QByteArray processJsonRpcRequest(const QByteArray &requestData, const QString &headerToken = QString());
+    QByteArray processJsonRpcRequest(const QByteArray &requestData, const QString &headerToken = QString(),
+                                     bool *outUnauthorized = nullptr);
     QJsonObject handleRpcMethod(const QString &method, const QJsonObject &params, const QJsonValue &id);
     static QJsonObject handleInitialize();
     static QJsonObject handleToolsList();

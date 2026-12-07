@@ -13,6 +13,8 @@
 
 #include "DeveloperToolsEngine.h"
 #include <cmath>
+#include <limits>
+#include <memory>
 #include <openssl/evp.h>
 #include <openssl/rand.h>
 #include <QByteArray>
@@ -437,6 +439,13 @@ QString DeveloperToolsEngine::encryptHtml(const QString &rawHtml, HtmlEncryptMet
             }
 
             unsigned char key[32];
+            struct KeyGuard {
+                unsigned char *buf;
+                size_t len;
+                ~KeyGuard() { OPENSSL_cleanse(buf, len); }
+            };
+            const KeyGuard keyGuard{key, sizeof(key)};
+
             const QByteArray passUtf8 = pass.toUtf8();
             if (PKCS5_PBKDF2_HMAC(passUtf8.constData(), static_cast<int>(passUtf8.size()), salt, sizeof(salt), 100000,
                                   EVP_sha256(), sizeof(key), key) != 1) {
@@ -447,10 +456,18 @@ QString DeveloperToolsEngine::encryptHtml(const QString &rawHtml, HtmlEncryptMet
             }
 
             const QByteArray plainUtf8 = trimmed.toUtf8();
+            if (plainUtf8.size() > std::numeric_limits<int>::max() - 16) {
+                if (errorMsg) {
+                    *errorMsg = QStringLiteral("Input exceeds maximum encryptable size");
+                }
+                return QString();
+            }
+
             QByteArray cipherBytes(plainUtf8.size() + 16, Qt::Uninitialized);
             unsigned char tag[16];
 
-            EVP_CIPHER_CTX *ctx = EVP_CIPHER_CTX_new();
+            const std::unique_ptr<EVP_CIPHER_CTX, decltype(&EVP_CIPHER_CTX_free)> ctx(EVP_CIPHER_CTX_new(),
+                                                                                      &EVP_CIPHER_CTX_free);
             if (!ctx) {
                 if (errorMsg) {
                     *errorMsg = QStringLiteral("EVP_CIPHER_CTX_new failure");
@@ -461,20 +478,17 @@ QString DeveloperToolsEngine::encryptHtml(const QString &rawHtml, HtmlEncryptMet
             int outLen1 = 0;
             int outLen2 = 0;
             bool ok = true;
-            if (EVP_EncryptInit_ex(ctx, EVP_aes_256_gcm(), nullptr, nullptr, nullptr) != 1 ||
-                EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_IVLEN, sizeof(nonce), nullptr) != 1 ||
-                EVP_EncryptInit_ex(ctx, nullptr, nullptr, key, nonce) != 1 ||
-                EVP_EncryptUpdate(ctx, reinterpret_cast<unsigned char *>(cipherBytes.data()), &outLen1,
+            if (EVP_EncryptInit_ex(ctx.get(), EVP_aes_256_gcm(), nullptr, nullptr, nullptr) != 1 ||
+                EVP_CIPHER_CTX_ctrl(ctx.get(), EVP_CTRL_GCM_SET_IVLEN, sizeof(nonce), nullptr) != 1 ||
+                EVP_EncryptInit_ex(ctx.get(), nullptr, nullptr, key, nonce) != 1 ||
+                EVP_EncryptUpdate(ctx.get(), reinterpret_cast<unsigned char *>(cipherBytes.data()), &outLen1,
                                   reinterpret_cast<const unsigned char *>(plainUtf8.constData()),
                                   static_cast<int>(plainUtf8.size())) != 1 ||
-                EVP_EncryptFinal_ex(ctx, reinterpret_cast<unsigned char *>(cipherBytes.data()) + outLen1, &outLen2) !=
-                    1 ||
-                EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_GET_TAG, sizeof(tag), tag) != 1) {
+                EVP_EncryptFinal_ex(ctx.get(), reinterpret_cast<unsigned char *>(cipherBytes.data()) + outLen1,
+                                    &outLen2) != 1 ||
+                EVP_CIPHER_CTX_ctrl(ctx.get(), EVP_CTRL_GCM_GET_TAG, sizeof(tag), tag) != 1) {
                 ok = false;
             }
-
-            EVP_CIPHER_CTX_free(ctx);
-            OPENSSL_cleanse(key, sizeof(key));
 
             if (!ok) {
                 if (errorMsg) {

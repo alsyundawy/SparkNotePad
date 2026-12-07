@@ -226,10 +226,12 @@ void LocalMcpServer::onClientReadyRead() {
         const QByteArray body = buffer.mid(bodyOffset, contentLength);
         buffer.remove(0, bodyOffset + contentLength);
 
-        const QByteArray jsonResp = processJsonRpcRequest(body, bearerToken);
-        const bool isUnauth = jsonResp.contains("-32001");
+        bool isUnauth = false;
+        const QByteArray jsonResp = processJsonRpcRequest(body, bearerToken, &isUnauth);
         socket->write(wrapHttpResponse(isUnauth ? 401 : 200, isUnauth ? "Unauthorized" : "OK", jsonResp));
         socket->flush();
+        clientBuffers.remove(socket);
+        socket->disconnectFromHost();
         return;
     }
 
@@ -259,7 +261,11 @@ void LocalMcpServer::onClientDisconnected() {
     }
 }
 
-QByteArray LocalMcpServer::processJsonRpcRequest(const QByteArray &requestData, const QString &headerToken) {
+QByteArray LocalMcpServer::processJsonRpcRequest(const QByteArray &requestData, const QString &headerToken,
+                                                 bool *outUnauthorized) {
+    if (outUnauthorized != nullptr) {
+        *outUnauthorized = false;
+    }
     QJsonParseError parseError;
     const QJsonDocument doc = QJsonDocument::fromJson(requestData, &parseError);
 
@@ -280,6 +286,9 @@ QByteArray LocalMcpServer::processJsonRpcRequest(const QByteArray &requestData, 
     }
 
     if (!isTokenValid(presentedToken)) {
+        if (outUnauthorized != nullptr) {
+            *outUnauthorized = true;
+        }
         return buildErrorResponse(id, -32001, QStringLiteral("Unauthorized: valid Bearer token required"));
     }
 

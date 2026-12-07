@@ -3,6 +3,7 @@
 #include "SpellCheckerFactory.h"
 
 #include <QRegularExpression>
+#include <QStringDecoder>
 #include <QStringView>
 #include <QTimer>
 #include <algorithm>
@@ -158,7 +159,11 @@ void SpellCheckDecorator::recheckVisibleRegionNow() {
         }
 
         const QByteArray utf8Line = editor->get_text_range(static_cast<int>(lineStart), static_cast<int>(lineEnd));
-        const QString lineText = QString::fromUtf8(utf8Line);
+        QStringDecoder utf8Decoder(QStringDecoder::Utf8);
+        const QString lineText = utf8Decoder(utf8Line);
+        if (utf8Decoder.hasError()) {
+            continue;
+        }
 
         qsizetype prevCharIdx = 0;
         qsizetype prevByteOffset = 0;

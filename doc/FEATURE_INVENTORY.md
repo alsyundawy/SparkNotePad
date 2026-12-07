@@ -29,7 +29,7 @@
 - **QuickFindWidget**: In-buffer search bar with forward/backward find and incremental search.
 - **Find / Replace Dialog**: Extended search with case sensitivity, whole word, wrap around, and regular expressions (`SCI_OWNREGEX`). Strictly enforces 1 search input box on Find and Mark tabs.
 - **Goto Line / Position**: Modal dialog for direct buffer navigation.
-- **Find in Files & Optional Runtime `ripgrep`**: Multi-threaded workspace search (`FindInFilesEngine`) wired into the 4th tab of `FindReplaceDialog` (`actionFindInFiles`, `Cmd+Shift+F`/`Ctrl+Shift+F`), supporting glob filters, symlink-cycle protection, binary skipping, `< 100 ms` cooperative cancellation, Replace in Files backup safety, optional `$PATH` `rg --json --` acceleration, and jump-to-location entries inside `SearchResultsDock`.
+- **Find in Files & Optional Runtime `ripgrep`**: Multi-threaded workspace search (`FindInFilesEngine`) wired into the 4th tab of `FindReplaceDialog` (`actionFindInFiles`, `Cmd+Shift+F`/`Ctrl+Shift+F`), supporting glob filters, symlink-cycle protection, binary skipping, `1 MiB` oversized-line skipping, `< 100 ms` cooperative cancellation, optional `$PATH` `rg --json --` acceleration, and jump-to-location entries inside `SearchResultsDock` (with `deleteAll()` safety).
 - **Hybrid Zero-Bloat Native Spell Checking**: Viewport-bounded (`±150` visible lines, `180 ms` debounce) inline squiggle checking via `"spell_checker"` indicator (`MacSpellChecker.mm` AppKit `NSSpellChecker` on macOS; runtime `QLibrary("hunspell-1.7")` on Linux/FreeBSD with `NullSpellChecker` fallback, personal dictionary `spell_personal.dic`, context-menu suggestions, and Preferences toggle).
 - **Opt-In Loopback `LocalMcpServer` & Preferences Integrations**: Decoupled signal/slot loopback MCP integration (`127.0.0.1` / `::1`, OFF by default) with constant-time Bearer token copy/rotate UI inside `PreferencesDialog` (`&Integrations` tab).
 - **Mark All Occurrences**: Real-time Scintilla indicator marking with match count display in status bar.
@@ -184,15 +184,15 @@
 | **Multi-Mode Goto Dialog (Line/Char/Byte)**      |   ✅ Complete    | `GotoDialog` with live preview and target pos calculation             |
 | **Project Tree Safe Rename Preview**             |   ✅ Complete    | `FolderAsWorkspaceDock` safe rename with traversal & collision checks |
 | **2025–2026 CVE Security Hardening**             |   ✅ Complete    | Immunity against CVE-2026-42214, 48778, 52885, 52886, 57233, etc.     |
-| **Complete Indonesian Localization**             |   ✅ Complete    | 2,247 translations finished (100% complete, 0 unfinished, EYD V)      |
+| **Complete Indonesian Localization**             |   ✅ Complete    | 2,589 translations finished (100% complete, 0 unfinished, EYD V)      |
 | **Developer Tools Suite (5-Tab Hub)**            |   ✅ Complete    | Format/Minify, Regex, Hashes, Case/Radix, HTML AES-GCM Encrypt (v1.5) |
 | **Multi-Threaded Find in Files + Optional `rg`** |   ✅ Complete    | `FindInFilesEngine` + 4th `FindReplaceDialog` tab + `$PATH` `rg`      |
 | **Hybrid Zero-Bloat Native Spell Checking**      |   ✅ Complete    | `NSSpellChecker` (macOS) + runtime `QLibrary(hunspell)` (Linux/BSD)   |
 | **Opt-In Loopback `LocalMcpServer` UI**          |   ✅ Complete    | `PreferencesDialog` `&Integrations` tab (disabled default + Bearer)   |
 | **Optional Minimal `simdutf` UTF-8 Path**        |   ✅ Complete    | `-DSNP_USE_SIMDUTF=ON` (`thirdparty/simdutf` `v8.2.0`, default `OFF`) |
 | **Async Python & Bounded Macro Replay**          |   ✅ Complete    | `PythonScriptTask` non-blocking bridge + `100k` EOF iteration cap     |
-| **FreeBSD 14.2 Automated CI (`freebsd-ci`)**     |   ✅ Complete    | `.github/workflows/build.yml` (`vmactions/freebsd-vm` Clang `libc++`) |
+| **FreeBSD 14.4 Automated CI (`freebsd-ci`)**     |   ✅ Complete    | `.github/workflows/build.yml` (`vmactions/freebsd-vm` Clang `libc++`) |
 | **GitHub Primer Markdown Safe Preview**          |   ✅ Complete    | GFM styling (`mjbvz`), Alert callouts, zero external browser bloat    |
 | **Format & Tools Menu Restructuring**            |   ✅ Complete    | Format menu (Encodings & EOL), Tools (Run & External Execution)       |
 | **Window Controls & View Toggles**               |   ✅ Complete    | NotepadMac Window controls (Zoom/Tile/Tabs), 8 editor view toggles    |
-| **Lightweight DMG Standard (30MB–40MB)**         |   ✅ Complete    | Canonical ~39.2MB DMG via native hdiutil with preserved background    |
+| **Lightweight DMG Standard (30MB–40MB)**         |   ✅ Complete    | Canonical 30–40 MB DMG via native hdiutil with preserved background   |

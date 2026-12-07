@@ -165,6 +165,18 @@ private slots:
         QVERIFY(encPass.contains(QStringLiteral("object-src 'none'")));
         QVERIFY(encPass.contains(QStringLiteral("frame-src 'none'")));
         QVERIFY(encPass.contains(QStringLiteral("base-uri 'none'")));
+
+        // Verify unique salt/nonce per encryption call and empty password rejection
+        const QString encPass2 =
+            DeveloperToolsEngine::encryptHtml(originalHtml, HtmlEncryptMethod::PasswordProtected, password, &errorMsg);
+        QVERIFY(errorMsg.isEmpty());
+        QVERIFY(encPass != encPass2);
+
+        QString emptyPassErr;
+        const QString encEmpty = DeveloperToolsEngine::encryptHtml(originalHtml, HtmlEncryptMethod::PasswordProtected,
+                                                                   QStringLiteral("   "), &emptyPassErr);
+        QVERIFY(encEmpty.isEmpty());
+        QVERIFY(!emptyPassErr.isEmpty());
     }
 
     static void testJwtParsing() {

@@ -4974,10 +4974,6 @@ void MainWindow::checkForUpdates(bool silent) {
     }
 }
 
-void MainWindow::checkForUpdatesFinished(const QString & /*url*/) {
-    // Intentionally empty: update notification is handled by ReleaseManager dialog.
-}
-
 void MainWindow::initUpdateCheck() {
     ui->actionCheckForUpdates->setEnabled(true);
     ui->actionCheckForUpdates->setVisible(true);

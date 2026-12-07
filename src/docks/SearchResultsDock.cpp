@@ -138,6 +138,10 @@ void SearchResultsDock::newSearch(const QString &term) {
 }
 
 void SearchResultsDock::newFileEntry(ScintillaNext *editor) {
+    if (!currentSearch || !editor) {
+        return;
+    }
+
     // Store a QPointer since there is no guarantee this editor will be around later
     QPointer<ScintillaNext> const editor_pointer = editor;
 
@@ -156,6 +160,10 @@ void SearchResultsDock::newFileEntry(ScintillaNext *editor) {
 }
 
 void SearchResultsDock::newDiskFileEntry(const QString &filePath) {
+    if (!currentSearch) {
+        return;
+    }
+
     totalFileHitCount = 0;
     currentFilePath = filePath;
 
@@ -173,6 +181,10 @@ void SearchResultsDock::newDiskFileEntry(const QString &filePath) {
 
 void SearchResultsDock::newResultsEntry(const QString &line, int lineNumber, int startPositionFromBeginning,
                                         int endPositionFromBeginning, int hitCount) {
+    if (!currentFile) {
+        return;
+    }
+
     QTreeWidgetItem *item = new QTreeWidgetItem(currentFile);
 
     // Scintilla internally references line numbers starting at 0, however it needs displayed starting at 1
@@ -212,6 +224,17 @@ void SearchResultsDock::expandAll() const {
 }
 
 void SearchResultsDock::deleteEntry(QTreeWidgetItem *item) {
+    if (item == Q_NULLPTR) {
+        return;
+    }
+
+    if (item == currentSearch) {
+        currentSearch = Q_NULLPTR;
+        currentFile = Q_NULLPTR;
+    } else if (item == currentFile) {
+        currentFile = Q_NULLPTR;
+    }
+
     QTreeWidgetItem *parent = item->parent();
 
     if (parent != Q_NULLPTR) {
@@ -224,6 +247,11 @@ void SearchResultsDock::deleteEntry(QTreeWidgetItem *item) {
 }
 
 void SearchResultsDock::deleteAll() {
+    currentSearch = Q_NULLPTR;
+    currentFile = Q_NULLPTR;
+    currentFileCount = 0;
+    totalFileHitCount = 0;
+    totalHitCount = 0;
     ui->treeWidget->clear();
 }
 
@@ -257,10 +285,12 @@ void SearchResultsDock::itemExpanded(QTreeWidgetItem *) {
 }
 
 void SearchResultsDock::updateSearchStatus() {
-    currentSearch->setText(0, QStringLiteral("Search \"%1\" (%L2 hits in %L3 files)")
-                                  .arg(searchTerm)
-                                  .arg(totalHitCount)
-                                  .arg(currentFileCount));
+    if (currentSearch) {
+        currentSearch->setText(0, QStringLiteral("Search \"%1\" (%L2 hits in %L3 files)")
+                                      .arg(searchTerm)
+                                      .arg(totalHitCount)
+                                      .arg(currentFileCount));
+    }
 
     if (currentFile) {
         currentFile->setText(0, QStringLiteral("%1 (%L2 hits)").arg(currentFilePath).arg(totalFileHitCount));

@@ -84,5 +84,40 @@ private slots:
         if (edTask) {
             edTask->deleteLater();
         }
+
+        // 4. executeFile preserves both stdout and stderr in combinedOutput when exit code is non-zero
+        QTemporaryDir pyDir;
+        QVERIFY(pyDir.isValid());
+        const QString pyFilePath = pyDir.filePath(QStringLiteral("both_streams.py"));
+        {
+            QFile pf(pyFilePath);
+            QVERIFY(pf.open(QIODevice::WriteOnly | QIODevice::Text));
+            pf.write("import sys\nprint('stdout-marker')\nprint('stderr-marker', file=sys.stderr)\nsys.exit(2)\n");
+        }
+        const PythonExecutionResult fileRes = PythonScriptEngine::executeFile(pyFilePath);
+        QVERIFY(!fileRes.success);
+        QCOMPARE(fileRes.exitCode, 2);
+        QVERIFY(fileRes.combinedOutput.contains(QStringLiteral("stdout-marker")));
+        QVERIFY(fileRes.combinedOutput.contains(QStringLiteral("stderr-marker")));
+
+        // 5. startExecuteInEditorAsync must report ok=false when script exits non-zero with stderr
+        auto errEditor = std::make_unique<ScintillaNext>(QStringLiteral("fail_script.py"));
+        errEditor->setText("import sys\nprint('fail-stderr', file=sys.stderr)\nsys.exit(3)\n");
+        bool callbackCalled = false;
+        bool callbackOk = true;
+        PythonScriptTask *failTask = PythonScriptEngine::startExecuteInEditorAsync(
+            errEditor.get(), false,
+            [&callbackCalled, &callbackOk](bool ok, const QString &) {
+                callbackCalled = true;
+                callbackOk = ok;
+            },
+            5000, this);
+        QVERIFY(failTask != nullptr);
+        QSignalSpy failSpy(failTask, &PythonScriptTask::finished);
+        QVERIFY(failSpy.wait(5000));
+        QTest::qWait(50);
+        QVERIFY(callbackCalled);
+        QVERIFY(!callbackOk);
+        failTask->deleteLater();
     }
 };

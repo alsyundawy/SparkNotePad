@@ -220,4 +220,53 @@ private slots:
         QCOMPARE(diskSpy.at(0).at(2).toInt(), 4);
         QCOMPARE(diskSpy.at(0).at(3).toInt(), 10);
     }
+
+    // NOLINTNEXTLINE(readability-convert-member-functions-to-static)
+    void testOversizedLineSkippedAndDeleteAllMidSearchSafe() {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+
+        const QString filePath = dir.filePath(QStringLiteral("oversized.txt"));
+        {
+            QFile f(filePath);
+            QVERIFY(f.open(QIODevice::WriteOnly));
+            f.write(QByteArray((1024 * 1024) + 128, 'a'));
+            f.write("needle_on_giant_line\n");
+            f.write("second_line needle_ok\n");
+        }
+
+        FindInFilesRequest req;
+        req.directory = dir.path();
+        req.pattern = QStringLiteral("needle");
+        req.preferRipgrep = false;
+
+        QVector<FindInFilesFileResult> collected;
+        const FindInFilesSummary summary = FindInFilesEngine::executeBlocking(
+            req, [&collected](const FindInFilesFileResult &fr) { collected.push_back(fr); });
+        QCOMPARE(summary.filesMatched, 1);
+        QCOMPARE(summary.totalMatches, 1);
+        QCOMPARE(collected.size(), 1);
+        QCOMPARE(collected.first().matches.size(), 1);
+        QCOMPARE(collected.first().matches.first().lineNumber, 1);
+        QVERIFY(collected.first().matches.first().lineText.contains(QStringLiteral("needle_ok")));
+
+        // Verify deleteAll() and deleteEntry() clear currentSearch/currentFile safely mid-search
+        SearchResultsDock dock;
+        dock.newSearch(QStringLiteral("needle"));
+        dock.newDiskFileEntry(filePath);
+        dock.newResultsEntry(QStringLiteral("needle_ok"), 1, 12, 21, 1);
+        dock.deleteAll();
+        dock.newDiskFileEntry(filePath);
+        dock.newResultsEntry(QStringLiteral("ignored_without_root"), 1, 0, 5, 1);
+        dock.completeSearch();
+
+        dock.newSearch(QStringLiteral("needle2"));
+        auto *tree = dock.findChild<QTreeWidget *>();
+        QVERIFY(tree != nullptr);
+        QCOMPARE(tree->topLevelItemCount(), 1);
+        dock.deleteEntry(tree->topLevelItem(0));
+        dock.newDiskFileEntry(filePath);
+        dock.completeSearch();
+        QCOMPARE(tree->topLevelItemCount(), 0);
+    }
 };

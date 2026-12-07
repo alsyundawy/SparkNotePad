@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 CPM_CACHE_DIR = ".cpm-cache"
-CLANGXX_PATH = "/usr/local/opt/llvm/bin/clang++"
+CLANGXX_PATH = "/usr/bin/clang++"
 
 
 QT_MACOS_LIB = "/Users/alsyundawy/Qt/6.12.0/macos/lib"
@@ -32,6 +32,7 @@ def get_include_dirs(root: Path) -> list[str]:
         str(root / "src" / "dialogs"),
         str(root / "src" / "docks"),
         str(root / "src" / "features"),
+        str(root / "src" / "features" / "spell"),
         str(root / "src" / "utils"),
         str(root / "src" / "widgets"),
         str(root / "build" / "generated"),
@@ -50,6 +51,7 @@ def get_include_dirs(root: Path) -> list[str]:
         str(root / "thirdparty" / "lexilla" / "lexlib"),
         str(root / "thirdparty" / "lua" / "src"),
         str(root / "thirdparty" / "uchardet" / "src"),
+        str(root / "thirdparty" / "simdutf"),
         str(root / "tests"),
         "/usr/local/opt/openssl@3/include",
         # Qt system headers and includes
@@ -150,8 +152,6 @@ def build_compile_entry(
     cmd_parts = [
         compiler,
         *std_flags,
-        "-isystem",
-        "/usr/local/opt/llvm/include/c++/v1",
         "-isysroot",
         MACOS_SDK_PATH,
         *fw_flags,

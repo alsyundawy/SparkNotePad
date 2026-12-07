@@ -158,5 +158,39 @@ private slots:
         QVERIFY(hugeReply.contains("-32600"));
 
         server.stop();
+
+        // 7. Regression: Document content containing "-32001" must still return HTTP 200 OK (not 401)
+        LocalMcpServer contentServer;
+        contentServer.setTabProviders(
+            []() {
+                QList<McpTabSnapshot> tabs;
+                tabs.append({QStringLiteral("notes.txt"), QStringLiteral("/tmp/notes.txt"), true, 1, 24});
+                return tabs;
+            },
+            []() { return QByteArrayLiteral("Sample error code -32001 in file"); });
+        QVERIFY(contentServer.start(0));
+        const quint16 cPort = contentServer.port();
+        const QByteArray readHttpBody =
+            R"({"jsonrpc":"2.0","id":45,"method":"tools/call","params":{"name":"read_active_tab","arguments":{"max_bytes":128}}})";
+        const QByteArray readHttpReq =
+            QStringLiteral(
+                "POST / HTTP/1.1\r\nHost: 127.0.0.1:%1\r\nAuthorization: Bearer %2\r\nContent-Length: %3\r\n\r\n")
+                .arg(cPort)
+                .arg(contentServer.authToken())
+                .arg(readHttpBody.size())
+                .toUtf8() +
+            readHttpBody;
+        QTcpSocket cClient;
+        cClient.connectToHost(QHostAddress::LocalHost, cPort);
+        QVERIFY(QTest::qWaitFor([&cClient] { return cClient.state() == QAbstractSocket::ConnectedState; }, 1000));
+        cClient.write(readHttpReq);
+        cClient.flush();
+        QVERIFY(QTest::qWaitFor([&cClient] { return cClient.bytesAvailable() > 0; }, 1000));
+        const QByteArray readHttpReply = cClient.readAll();
+        cClient.disconnectFromHost();
+        QVERIFY(readHttpReply.contains("200 OK"));
+        QVERIFY(!readHttpReply.contains("401 Unauthorized"));
+        QVERIFY(readHttpReply.contains("Sample error code -32001 in file"));
+        contentServer.stop();
     }
 };

@@ -195,7 +195,6 @@ protected:
 private slots:
     void tabBarRightClicked(ScintillaNext *editor);
     void languageMenuTriggered() const;
-    static void checkForUpdatesFinished(const QString &url);
     void activateEditor(ScintillaNext *editor);
 
     // Application lifecycle — Restart/Exit (v1.3.5)

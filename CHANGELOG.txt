@@ -10,10 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.6.0] - 2026-12-07
 
 ### Added
-- Multi-Threaded Find in Files Engine (`FindInFilesEngine`) & 4th `FindReplaceDialog` tab (`Cmd+Shift+F` / `Ctrl+Shift+F`) with glob filters, symlink-cycle protection, binary skip, cancel `< 100 ms`, Replace in Files, and optional runtime `$PATH` `rg` acceleration (`--`).
-- Hybrid Zero-Bloat Native Spell Checking (`src/features/spell/`): viewport-bounded (`±150` lines) macOS `NSSpellChecker` and Linux/FreeBSD runtime `QLibrary("hunspell-1.7")` with `NullSpellChecker` fallback, context-menu suggestions, personal dictionary, and Preferences toggle.
-- Hardened Opt-In `LocalMcpServer` & `&Integrations` tab in `PreferencesDialog` (disabled by default, loopback `127.0.0.1` / `::1`, constant-time Bearer token copy/rotate, signal/slot decoupled).
-- Opt-in minimal `simdutf` `v8.2.0` (`-DSNP_USE_SIMDUTF=ON`, default `OFF`) for `EncodingDetector`, visibility scoping on `lua`/`uchardet`, FreeBSD 14.2 CI (`vmactions/freebsd-vm`), and expanded test suite (`36` suites / `255` tests).
+- Multi-Threaded Find in Files Engine (`FindInFilesEngine`) & 4th `FindReplaceDialog` tab (`Cmd+Shift+F` / `Ctrl+Shift+F`) with glob filters, symlink-cycle protection, binary skip, `1 MiB` oversized-line cap, cancel `< 100 ms`, `SearchResultsDock` disk jump-to-line entries, and optional runtime `$PATH` `rg` acceleration (`--`).
+- Hybrid Zero-Bloat Native Spell Checking (`src/features/spell/`): viewport-bounded (`±150` lines) macOS `NSSpellChecker` and Linux/FreeBSD runtime `QLibrary("hunspell-1.7")` with `NullSpellChecker` fallback, `QStringDecoder` malformed UTF-8 offset protection, context-menu suggestions, `0600` personal dictionary, and Preferences toggle.
+- Hardened Opt-In `LocalMcpServer` & `&Integrations` tab in `PreferencesDialog` (disabled by default, loopback `127.0.0.1` / `::1`, constant-time Bearer token copy/rotate, signal/slot decoupled, explicit unauthorized HTTP status tracking).
+- Opt-in minimal `simdutf` `v8.2.0` (`-DSNP_USE_SIMDUTF=ON`, default `OFF`) for `EncodingDetector`, visibility scoping on `lua`/`uchardet`, FreeBSD 14.4 CI (`vmactions/freebsd-vm`), and expanded test suite (`36` suites / `256` tests).
 
 ### Changed & Improved
 - `CryptoManager` Linux/FreeBSD KDF upgraded to OpenSSL `PKCS5_PBKDF2_HMAC` + `OPENSSL_cleanse`, streaming HMAC, and `std::memcpy` alignment safety.

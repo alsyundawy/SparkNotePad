@@ -186,14 +186,29 @@ void searchSingleFileLines(const QString &filePath, const QRegularExpression &re
         return;
     }
 
+    constexpr qsizetype kMaxLineBytes = 1024 * 1024;
     outResult.filePath = filePath;
     int lineNum = 0;
     while (!file.atEnd()) {
         if (cancelFlag != nullptr && (lineNum % kCancelCheckLineStride == 0) &&
-            cancelFlag->load(std::memory_order_relaxed)) {
+            cancelFlag->load(std::memory_order_acquire)) {
             return;
         }
-        QByteArray rawLine = file.readLine();
+        QByteArray rawLine = file.readLine(kMaxLineBytes + 2);
+        if (rawLine.size() > kMaxLineBytes) {
+            QByteArray tail = rawLine;
+            while (!file.atEnd() && !tail.endsWith('\n')) {
+                if (cancelFlag != nullptr && cancelFlag->load(std::memory_order_acquire)) {
+                    return;
+                }
+                tail = file.readLine(65536);
+                if (tail.isEmpty()) {
+                    break;
+                }
+            }
+            ++lineNum;
+            continue;
+        }
         if (rawLine.endsWith('\n')) {
             rawLine.chop(1);
         }
@@ -373,14 +388,14 @@ FindInFilesEngine::~FindInFilesEngine() {
 void FindInFilesEngine::cleanupWorker() {
     if (workerThread) {
         workerThread->quit();
-        workerThread->wait(5000);
+        workerThread->wait();
         workerThread.clear();
     }
 }
 
 void FindInFilesEngine::cancel() {
     if (cancelFlag) {
-        cancelFlag->store(true, std::memory_order_relaxed);
+        cancelFlag->store(true, std::memory_order_release);
     }
 }
 
@@ -399,13 +414,13 @@ void FindInFilesEngine::startSearch(const FindInFilesRequest &request) {
         const FindInFilesSummary summary = executeBlocking(
             request,
             [this, localCancel](const FindInFilesFileResult &fr) {
-                if (!localCancel->load(std::memory_order_relaxed)) {
+                if (!localCancel->load(std::memory_order_acquire)) {
                     QMetaObject::invokeMethod(this, [this, fr]() { emit fileMatchesReady(fr); }, Qt::QueuedConnection);
                 }
             },
             localCancel.get(),
             [this, localCancel](int searched, int matched) {
-                if (!localCancel->load(std::memory_order_relaxed)) {
+                if (!localCancel->load(std::memory_order_acquire)) {
                     QMetaObject::invokeMethod(
                         this, [this, searched, matched]() { emit progressUpdated(searched, matched); },
                         Qt::QueuedConnection);

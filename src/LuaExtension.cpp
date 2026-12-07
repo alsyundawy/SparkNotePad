@@ -48,34 +48,6 @@ constexpr size_t marklen = sizeof(EOFMARK) - 1;
 #endif
 
 namespace {
-bool call_function(lua_State *L, int nargs, bool ignoreFunctionReturnValue);
-
-// Helper function from SciTE
-[[maybe_unused]] int Substitute(std::string &s, const std::string &sFind, const std::string &sReplace) {
-    int c = 0;
-    size_t const lenFind = sFind.size();
-    size_t const lenReplace = sReplace.size();
-    size_t posFound = s.find(sFind);
-    while (posFound != std::string::npos) {
-        s.replace(posFound, lenFind, sReplace);
-        posFound = s.find(sFind, posFound + lenReplace);
-        c++;
-    }
-    return c;
-}
-
-// Helper function from SciTE
-[[maybe_unused]] bool Exists(const char *fileName) {
-    bool ret = false;
-    if (fileName && fileName[0]) {
-        FILE *fp = fopen(fileName, "rb");
-        if (fp) {
-            ret = true;
-            fclose(fp);
-        }
-    }
-    return ret;
-}
 
 // A note on naming conventions:
 // I've gone back and forth on this a bit, trying different styles.
@@ -238,53 +210,6 @@ int cf_global_print(lua_State *L) {
 
     hostTrace("\n");
     return 0;
-}
-
-[[maybe_unused]] bool call_function(lua_State *L, int nargs, bool ignoreFunctionReturnValue = false) {
-    bool handled = false;
-    if (L) {
-        int traceback = 0;
-        if (tracebackEnabled) {
-            lua_getglobal(L, "debug");
-            lua_getfield(L, -1, "traceback");
-            lua_remove(L, -2);
-            if (lua_isfunction(L, -1)) {
-                traceback = lua_gettop(L) - nargs - 1;
-                lua_insert(L, traceback);
-            } else {
-                lua_pop(L, 1);
-            }
-        }
-
-        int const result = lua_pcall(L, nargs, ignoreFunctionReturnValue ? 0 : 1, traceback);
-
-        if (traceback) {
-            lua_remove(L, traceback);
-        }
-
-        if (result == LUA_OK) {
-            if (ignoreFunctionReturnValue) {
-                handled = true;
-            } else {
-                handled = (0 != lua_toboolean(L, -1));
-                lua_pop(L, 1);
-            }
-        } else if (result == LUA_ERRRUN) {
-            lua_getglobal(L, "print");
-            lua_insert(L, -2);  // use pushed error message
-            lua_pcall(L, 1, 0, 0);
-        } else {
-            lua_pop(L, 1);
-            if (result == LUA_ERRMEM) {
-                hostTraceError("Memory allocation error\n");
-            } else if (result == LUA_ERRERR) {
-                hostTraceError("An error occurred, but cannot be reported due to failure in _TRACEBACK\n");
-            } else {
-                hostTraceError("Unexpected error\n");
-            }
-        }
-    }
-    return handled;
 }
 
 struct ScintillaFailure {

@@ -261,7 +261,8 @@ QStringList HunspellRuntimeChecker::suggestions(const QString &word, int maxSugg
 
 bool HunspellRuntimeChecker::addToPersonalDictionary(const QString &word) {
     const QString cleaned = word.trimmed();
-    if (!isAvailable() || cleaned.isEmpty()) {
+    if (!isAvailable() || cleaned.isEmpty() || cleaned.contains(QLatin1Char('\n')) ||
+        cleaned.contains(QLatin1Char('\r'))) {
         return false;
     }
     if (m_personalWords.contains(cleaned)) {
@@ -277,6 +278,7 @@ bool HunspellRuntimeChecker::addToPersonalDictionary(const QString &word) {
         QDir().mkpath(fi.absolutePath());
         QFile file(m_personalDictPath);
         if (file.open(QIODevice::Append | QIODevice::Text)) {
+            file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
             QTextStream out(&file);
             out << cleaned << '\n';
         }

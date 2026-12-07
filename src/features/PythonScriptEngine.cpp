@@ -16,8 +16,10 @@
 #include <QFileInfo>
 #include <QPointer>
 #include <QProcess>
+#include <QRegularExpression>
 #include <QStandardPaths>
 #include <QTimer>
+#include <QVersionNumber>
 
 namespace {
 QString formatCombinedOutput(const QString &stdOut, const QString &stdErr) {
@@ -28,6 +30,28 @@ QString formatCombinedOutput(const QString &stdOut, const QString &stdErr) {
         return stdOut;
     }
     return stdErr;
+}
+
+QString extractEditorPythonCode(ScintillaNext *editor, bool &hasSelection) {
+    hasSelection = (editor->selectionStart() != editor->selectionEnd());
+    if (hasSelection) {
+        return QString::fromUtf8(editor->get_text_range(static_cast<int>(editor->selectionStart()),
+                                                        static_cast<int>(editor->selectionEnd())));
+    }
+    return QString::fromUtf8(editor->get_text_range(0, static_cast<int>(editor->length())));
+}
+
+void applyEditorPythonOutput(ScintillaNext *editor, bool replaceSelection, bool hasSelection,
+                             const QString &combinedOutput) {
+    const QByteArray utf8 = combinedOutput.toUtf8();
+    if (replaceSelection && hasSelection) {
+        editor->replaceSel(utf8.constData());
+    } else {
+        const sptr_t docEnd = editor->length();
+        const QByteArray payload = QByteArray("\n") + utf8;
+        editor->insertText(docEnd, payload.constData());
+        editor->gotoPos(docEnd + utf8.length() + 1);
+    }
 }
 }  // namespace
 
@@ -95,9 +119,15 @@ PythonScriptTask::PythonScriptTask(const QString &interpreter, const QStringList
 }
 
 PythonScriptTask::~PythonScriptTask() {
-    if (m_process && m_process->state() != QProcess::NotRunning) {
-        m_process->kill();
-        m_process->waitForFinished(500);
+    if (m_timeoutTimer) {
+        m_timeoutTimer->stop();
+    }
+    if (m_process) {
+        m_process->disconnect(this);
+        if (m_process->state() != QProcess::NotRunning) {
+            m_process->kill();
+            m_process->waitForFinished(500);
+        }
     }
 }
 
@@ -156,11 +186,15 @@ void PythonScriptTask::completeWithResult(const PythonExecutionResult &result) {
 }
 
 QString PythonScriptEngine::getPythonInterpreterPath() {
-    // Search candidates prioritizing Python 3.14, 3.13, then standard python3
-    const QStringList candidateNames = {"python3.14", "python3.13", "python3", "python"};
+    // Search candidates prioritizing Python 3.15, 3.14, 3.13, then standard python3
+    const QStringList candidateNames = {"python3.15", "python3.14", "python3.13", "python3", "python"};
 
-    const QStringList standardPrefixes = {"/usr/local/bin", "/opt/homebrew/bin", "/usr/bin",
-                                          "C:/Program Files/Python313", "C:/Program Files/Python314"};
+    const QStringList standardPrefixes = {"/usr/local/bin",
+                                          "/opt/homebrew/bin",
+                                          "/usr/bin",
+                                          "C:/Program Files/Python313",
+                                          "C:/Program Files/Python314",
+                                          "C:/Program Files/Python315"};
 
     for (const QString &candidate : candidateNames) {
         QString found = QStandardPaths::findExecutable(candidate);
@@ -200,7 +234,13 @@ QString PythonScriptEngine::getPythonVersion() {
 
 bool PythonScriptEngine::isPython313OrNewer() {
     const QString ver = getPythonVersion();
-    return ver.contains("3.13") || ver.contains("3.14") || ver.contains("3.15");
+    static const QRegularExpression kVerRegex(QStringLiteral(R"((\d+)\.(\d+))"));
+    const QRegularExpressionMatch match = kVerRegex.match(ver);
+    if (!match.hasMatch()) {
+        return false;
+    }
+    const QVersionNumber version(match.captured(1).toInt(), match.captured(2).toInt());
+    return version >= QVersionNumber(3, 13);
 }
 
 PythonExecutionResult PythonScriptEngine::executeCode(const QString &pythonCode, const QStringList &arguments) {
@@ -252,6 +292,7 @@ PythonExecutionResult PythonScriptEngine::executeFile(const QString &scriptFileP
         result.success = false;
         result.errorMessage = QStringLiteral("Script file not found: ") + scriptFilePath;
         result.standardError = result.errorMessage;
+        result.combinedOutput = result.errorMessage;
         return result;
     }
 
@@ -266,6 +307,7 @@ PythonExecutionResult PythonScriptEngine::executeFile(const QString &scriptFileP
         result.success = false;
         result.errorMessage = QStringLiteral("Failed to launch Python interpreter: ") + interpreter;
         result.standardError = result.errorMessage;
+        result.combinedOutput = result.errorMessage;
         return result;
     }
 
@@ -275,6 +317,7 @@ PythonExecutionResult PythonScriptEngine::executeFile(const QString &scriptFileP
         result.success = false;
         result.errorMessage = QStringLiteral("Python script execution timed out (limit: 15s).");
         result.standardError = result.errorMessage;
+        result.combinedOutput = result.errorMessage;
         return result;
     }
 
@@ -282,7 +325,7 @@ PythonExecutionResult PythonScriptEngine::executeFile(const QString &scriptFileP
     result.success = (result.exitCode == 0);
     result.standardOutput = QString::fromUtf8(process.readAllStandardOutput());
     result.standardError = QString::fromUtf8(process.readAllStandardError());
-    result.combinedOutput = result.standardOutput.isEmpty() ? result.standardError : result.standardOutput;
+    result.combinedOutput = formatCombinedOutput(result.standardOutput, result.standardError);
 
     return result;
 }
@@ -295,14 +338,8 @@ bool PythonScriptEngine::executeInEditor(ScintillaNext *editor, bool replaceSele
         return false;
     }
 
-    QString codeToRun;
-    bool const hasSelection = (editor->selectionStart() != editor->selectionEnd());
-    if (hasSelection) {
-        codeToRun = QString::fromUtf8(editor->get_text_range(static_cast<int>(editor->selectionStart()),
-                                                             static_cast<int>(editor->selectionEnd())));
-    } else {
-        codeToRun = QString::fromUtf8(editor->get_text_range(0, static_cast<int>(editor->length())));
-    }
+    bool hasSelection = false;
+    const QString codeToRun = extractEditorPythonCode(editor, hasSelection);
 
     if (codeToRun.trimmed().isEmpty()) {
         if (outMessage) {
@@ -319,18 +356,7 @@ bool PythonScriptEngine::executeInEditor(ScintillaNext *editor, bool replaceSele
         return false;
     }
 
-    QString const output = execRes.combinedOutput;
-    QByteArray const utf8 = output.toUtf8();
-
-    if (replaceSelection && hasSelection) {
-        editor->replaceSel(utf8.constData());
-    } else {
-        // Append output to the end of the document
-        sptr_t const docEnd = editor->length();
-        QByteArray const newlinePrefix = "\n";
-        editor->insertText(docEnd, newlinePrefix + utf8.constData());
-        editor->gotoPos(docEnd + utf8.length() + 1);
-    }
+    applyEditorPythonOutput(editor, replaceSelection, hasSelection, execRes.combinedOutput);
 
     if (outMessage) {
         *outMessage = execRes.success ? QStringLiteral("Script executed successfully.")
@@ -385,14 +411,8 @@ PythonScriptTask *PythonScriptEngine::startExecuteInEditorAsync(
         return nullptr;
     }
 
-    QString codeToRun;
-    const bool hasSelection = (editor->selectionStart() != editor->selectionEnd());
-    if (hasSelection) {
-        codeToRun = QString::fromUtf8(editor->get_text_range(static_cast<int>(editor->selectionStart()),
-                                                             static_cast<int>(editor->selectionEnd())));
-    } else {
-        codeToRun = QString::fromUtf8(editor->get_text_range(0, static_cast<int>(editor->length())));
-    }
+    bool hasSelection = false;
+    const QString codeToRun = extractEditorPythonCode(editor, hasSelection);
 
     if (codeToRun.trimmed().isEmpty()) {
         if (onComplete) {
@@ -403,33 +423,26 @@ PythonScriptTask *PythonScriptEngine::startExecuteInEditorAsync(
 
     const QPointer<ScintillaNext> guardedEditor(editor);
     auto *task = startExecuteCodeAsync(codeToRun, {}, parent, timeoutMs);
-    QObject::connect(task, &PythonScriptTask::finished, task,
-                     [guardedEditor, replaceSelection, hasSelection,
-                      onComplete = std::move(onComplete)](const PythonExecutionResult &execRes) {
-                         if (!execRes.success && execRes.combinedOutput.isEmpty()) {
-                             if (onComplete) {
-                                 onComplete(false, QStringLiteral("Execution error: exit code ") +
-                                                       QString::number(execRes.exitCode));
-                             }
-                             return;
-                         }
+    QObject::connect(
+        task, &PythonScriptTask::finished, task,
+        [guardedEditor, replaceSelection, hasSelection,
+         onComplete = std::move(onComplete)](const PythonExecutionResult &execRes) {
+            if (!execRes.success && execRes.combinedOutput.isEmpty()) {
+                if (onComplete) {
+                    onComplete(false,
+                               QStringLiteral("Execution error: exit code ") + QString::number(execRes.exitCode));
+                }
+                return;
+            }
 
-                         if (guardedEditor) {
-                             const QByteArray utf8 = execRes.combinedOutput.toUtf8();
-                             if (replaceSelection && hasSelection) {
-                                 guardedEditor->replaceSel(utf8.constData());
-                             } else {
-                                 const sptr_t docEnd = guardedEditor->length();
-                                 const QByteArray payload = QByteArray("\n") + utf8;
-                                 guardedEditor->insertText(docEnd, payload.constData());
-                                 guardedEditor->gotoPos(docEnd + utf8.length() + 1);
-                             }
-                         }
+            if (guardedEditor) {
+                applyEditorPythonOutput(guardedEditor, replaceSelection, hasSelection, execRes.combinedOutput);
+            }
 
-                         if (onComplete) {
-                             onComplete(true, execRes.success ? QStringLiteral("Script executed successfully.")
-                                                              : QStringLiteral("Execution returned warnings/errors."));
-                         }
-                     });
+            if (onComplete) {
+                onComplete(execRes.success, execRes.success ? QStringLiteral("Script executed successfully.")
+                                                            : QStringLiteral("Execution returned warnings/errors."));
+            }
+        });
     return task;
 }
