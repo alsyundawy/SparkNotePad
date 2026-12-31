@@ -194,11 +194,20 @@ void ReleaseManager::onUpdatesJsonFinished(QNetworkReply *reply) {
         info.releaseName = QStringLiteral("SparkNotePad %1").arg(info.versionTag);
     }
     info.releaseNotes = rootObj.value(QStringLiteral("description")).toString();
-    info.htmlUrl = platformObj.value(QStringLiteral("open-url")).toString();
-    if (info.htmlUrl.isEmpty()) {
-        info.htmlUrl = rootObj.value(QStringLiteral("open-url")).toString();
+    const QUrl parsedHtmlUrl(platformObj.value(QStringLiteral("open-url")).toString().trimmed());
+    const QUrl fallbackHtmlUrl(rootObj.value(QStringLiteral("open-url")).toString().trimmed());
+    if (parsedHtmlUrl.scheme().compare(QLatin1String("https"), Qt::CaseInsensitive) == 0 &&
+        NetworkSecurityPolicy::isSafeUriScheme(parsedHtmlUrl)) {
+        info.htmlUrl = parsedHtmlUrl.toString();
+    } else if (fallbackHtmlUrl.scheme().compare(QLatin1String("https"), Qt::CaseInsensitive) == 0 &&
+               NetworkSecurityPolicy::isSafeUriScheme(fallbackHtmlUrl)) {
+        info.htmlUrl = fallbackHtmlUrl.toString();
     }
-    info.downloadUrl = platformObj.value(QStringLiteral("download-url")).toString();
+    const QUrl parsedDownloadUrl(platformObj.value(QStringLiteral("download-url")).toString().trimmed());
+    if (parsedDownloadUrl.scheme().compare(QLatin1String("https"), Qt::CaseInsensitive) == 0 &&
+        NetworkSecurityPolicy::isSafeUriScheme(parsedDownloadUrl)) {
+        info.downloadUrl = parsedDownloadUrl.toString();
+    }
     info.publishedAt = rootObj.value(QStringLiteral("release-date")).toString();
     info.isPrerelease = false;
     info.isMandatory = isMandatory;
@@ -288,10 +297,14 @@ void ReleaseManager::onReplyFinished(QNetworkReply *reply) {
 
     QJsonObject const obj = doc.object();
     ReleaseInfo info;
-    info.versionTag = obj.value("tag_name").toString().trimmed().toHtmlEscaped();
-    info.releaseName = obj.value("name").toString().toHtmlEscaped();
+    info.versionTag = obj.value("tag_name").toString().trimmed();
+    info.releaseName = obj.value("name").toString().trimmed();
     info.releaseNotes = obj.value("body").toString();
-    info.htmlUrl = obj.value("html_url").toString();
+    const QUrl apiHtmlUrl(obj.value("html_url").toString().trimmed());
+    if (apiHtmlUrl.scheme().compare(QLatin1String("https"), Qt::CaseInsensitive) == 0 &&
+        NetworkSecurityPolicy::isSafeUriScheme(apiHtmlUrl)) {
+        info.htmlUrl = apiHtmlUrl.toString();
+    }
     info.publishedAt = obj.value("published_at").toString();
     info.isPrerelease = obj.value("prerelease").toBool();
 

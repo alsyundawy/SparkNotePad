@@ -63,7 +63,6 @@
 #include "docks/CharacterInfoDock.h"
 #include "docks/DocumentMinimapDock.h"
 #include "dialogs/QuickSwitcherDialog.h"
-#include "features/MacServicesHandler.h"
 #include "features/ClosedTabsManager.h"
 #include "features/TabColorManager.h"
 #include "features/AutosaveRecoveryManager.h"
@@ -2608,28 +2607,68 @@ MainWindow::MainWindow(SparkNotePadApplication *app)  // NOSONAR(cpp:S3776, cpp:
     connect(ui->actionPlayback, &QAction::triggered, this,
             [this] { macroManager.replayCurrentMacro(currentEditor()); });
 
-    connect(ui->actionSaveCurrentRecordedMacro, &QAction::triggered, this, [this] {
-        MacroSaveDialog macroSaveDialog;
+    const auto rebuildMacroShortcutActions = [this] {
+        const auto existingActions = findChildren<QAction *>(QString(), Qt::FindDirectChildrenOnly);
+        for (QAction *act : existingActions) {
+            if (act->property("snp_macro_shortcut").toBool()) {
+                removeAction(act);
+                act->deleteLater();
+            }
+        }
+        for (const Macro *m : macroManager.availableMacros()) {
+            if (m == Q_NULLPTR) {
+                continue;
+            }
+            const QKeySequence seq = macroManager.macroShortcut(m->getName());
+            if (seq.isEmpty()) {
+                continue;
+            }
+            auto *act = new QAction(m->getName(), this);
+            act->setProperty("snp_macro_shortcut", true);
+            act->setShortcut(seq);
+            act->setShortcutContext(Qt::WindowShortcut);
+            connect(act, &QAction::triggered, this, [this, m] {
+                if (ScintillaNext *ed = currentEditor()) {
+                    m->replay(ed);
+                }
+            });
+            addAction(act);
+        }
+    };
+    rebuildMacroShortcutActions();
+
+    connect(ui->actionSaveCurrentRecordedMacro, &QAction::triggered, this, [this, rebuildMacroShortcutActions] {
+        MacroSaveDialog macroSaveDialog(this);
 
         macroSaveDialog.show();
         macroSaveDialog.raise();
         macroSaveDialog.activateWindow();
 
-        if (macroSaveDialog.exec() == QDialog::Accepted) {
+        while (macroSaveDialog.exec() == QDialog::Accepted) {
+            const QString macroName = macroSaveDialog.getName().trimmed();
+            if (macroName.isEmpty()) {
+                continue;
+            }
+            if (macroManager.hasMacroNamed(macroName)) {
+                ModernMessageBox::warning(
+                    this, tr("Duplicate Macro Name"),
+                    tr("A macro named '%1' already exists. Please choose a different name.").arg(macroName));
+                continue;
+            }
+
             // We have at least 1 saved macro at this point
             ui->actionEditMacros->setEnabled(true);
 
             // The macro has been saved so disable save option
             ui->actionSaveCurrentRecordedMacro->setEnabled(false);
 
-            // Note: does the macro name already exist? Make the user retry
+            macroManager.saveCurrentMacro(macroName);
 
-            macroManager.saveCurrentMacro(macroSaveDialog.getName());
-
-            // Note: handle shortcuts
             if (!macroSaveDialog.getShortcut().isEmpty()) {
-                // do something with msd.getShortcut().isEmpty()
+                macroManager.setMacroShortcut(macroName, macroSaveDialog.getShortcut());
             }
+            rebuildMacroShortcutActions();
+            break;
         }
     });
 
@@ -2656,7 +2695,7 @@ MainWindow::MainWindow(SparkNotePadApplication *app)  // NOSONAR(cpp:S3776, cpp:
         macroRunDialog->activateWindow();
     });
 
-    connect(ui->actionEditMacros, &QAction::triggered, this, [this] {
+    connect(ui->actionEditMacros, &QAction::triggered, this, [this, rebuildMacroShortcutActions] {
         MacroEditorDialog med(this, &macroManager);
 
         med.show();
@@ -2666,6 +2705,7 @@ MainWindow::MainWindow(SparkNotePadApplication *app)  // NOSONAR(cpp:S3776, cpp:
         med.exec();
 
         ui->actionEditMacros->setEnabled(!macroManager.availableMacros().empty());
+        rebuildMacroShortcutActions();
     });
 
     connect(ui->menuMacro, &QMenu::aboutToShow, this, [this] {
@@ -2676,7 +2716,19 @@ MainWindow::MainWindow(SparkNotePadApplication *app)  // NOSONAR(cpp:S3776, cpp:
         }
 
         for (const Macro *m : macroManager.availableMacros()) {
-            ui->menuMacro->addAction(m->getName(), [this, m] { m->replay(currentEditor()); });
+            if (m == Q_NULLPTR) {
+                continue;
+            }
+            const QKeySequence seq = macroManager.macroShortcut(m->getName());
+            // Display shortcut hint without registering a duplicate window-level QAction shortcut.
+            const QString label = seq.isEmpty() ? m->getName()
+                                                : QStringLiteral("%1\t%2").arg(
+                                                      m->getName(), seq.toString(QKeySequence::NativeText));
+            ui->menuMacro->addAction(label, [this, m] {
+                if (ScintillaNext *ed = currentEditor()) {
+                    m->replay(ed);
+                }
+            });
         }
         ensureMenuIconsVisible(ui->menuMacro);
     });

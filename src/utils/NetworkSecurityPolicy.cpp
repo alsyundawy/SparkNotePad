@@ -74,9 +74,11 @@ bool NetworkSecurityPolicy::isSafeUriScheme(const QUrl &url, QString *reason) {
 
     if (scheme == QLatin1String("file")) {
         const QString localPath = url.toLocalFile();
-        if (const QFileInfo fi(localPath); fi.isExecutable() && !fi.isDir()) {
+        const QFileInfo fi(localPath);
+        const QFileInfo targetFi(fi.canonicalFilePath().isEmpty() ? localPath : fi.canonicalFilePath());
+        if (targetFi.isBundle() || (targetFi.isExecutable() && !targetFi.isDir())) {
             if (reason) {
-                *reason = QStringLiteral("Execution of executable binaries via file:// URI is strictly blocked");
+                *reason = QStringLiteral("Execution of executable binaries or bundles via file:// URI is strictly blocked");
             }
             return false;
         }

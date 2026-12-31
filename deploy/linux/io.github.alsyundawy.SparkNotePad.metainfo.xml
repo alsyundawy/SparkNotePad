@@ -17,6 +17,11 @@
     <binary>SparkNotePad</binary>
   </provides>
   <releases>
+    <release version="1.6.5" date="2027-01-01">
+      <description>
+        <p>SparkNotePad v1.6.5: Comprehensive Qt handler/security/dead-code audit, OpenSSL EVP AES-256-CBC on Linux/FreeBSD (replacing lookup-table PortableAes), LocalMcpServer HTTP 405/202/APP_VERSION/overflow/connection-cap hardening, MarkdownBrowser SVG entity-bomb &amp; raster dimension limits &amp; SSRF host guard, node:vm JsEvaluator sandbox, persistent macro shortcuts &amp; duplicate guards, O(N) Find in Files multiline indexing, MacServicesHandler GCD QPointer/NSString safety, UpdateDialog URI/RichText escaping, and dead module cleanup.</p>
+      </description>
+    </release>
     <release version="1.6.0" date="2026-12-07">
       <description>
         <p>SparkNotePad v1.6.0: Multi-threaded Find in Files (optional ripgrep acceleration), hybrid zero-bloat native spell checking (macOS NSSpellChecker and Linux/FreeBSD runtime Hunspell), opt-in LocalMcpServer Integrations UI, OpenSSL PBKDF2-HMAC-SHA256 &amp; streaming HMAC, non-blocking async Python execution, bounded macro replay, encrypted HTML CSP, FreeBSD CI matrix, and core test expansion.</p>

@@ -12,6 +12,7 @@
  */
 
 #include "LocalMcpServer.h"
+#include "sparknotepad/version.h"
 
 #include <QHostAddress>
 #include <QJsonArray>
@@ -136,6 +137,12 @@ void LocalMcpServer::onNewConnection() {
             continue;
         }
 
+        if (clientBuffers.size() >= kMaxConcurrentClients) {
+            socket->abort();
+            socket->deleteLater();
+            continue;
+        }
+
         // Enforce strict loopback validation
         if (const QHostAddress peer = socket->peerAddress(); peer != QHostAddress::LocalHost &&
                                                              peer != QHostAddress(QStringLiteral("127.0.0.1")) &&
@@ -145,6 +152,7 @@ void LocalMcpServer::onNewConnection() {
             continue;
         }
 
+        clientBuffers.insert(socket, QByteArray());
         connect(socket, &QTcpSocket::readyRead, this, &LocalMcpServer::onClientReadyRead);
         connect(socket, &QTcpSocket::disconnected, this, &LocalMcpServer::onClientDisconnected);
     }
@@ -162,6 +170,17 @@ void LocalMcpServer::onClientReadyRead() {
     if (buffer.size() > kMaxRequestBytes) {
         const QByteArray err = buildErrorResponse(QJsonValue::Null, -32600, QStringLiteral("Request too large"));
         socket->write(err);
+        socket->flush();
+        clientBuffers.remove(socket);
+        socket->disconnectFromHost();
+        return;
+    }
+
+    // Reject unsupported HTTP methods explicitly rather than falling through to NDJSON parsing
+    if (buffer.startsWith("OPTIONS ") || buffer.startsWith("PUT ") || buffer.startsWith("DELETE ") ||
+        buffer.startsWith("PATCH ") || buffer.startsWith("HEAD ")) {
+        const QByteArray err = buildErrorResponse(QJsonValue::Null, -32600, QStringLiteral("Method not allowed"));
+        socket->write(wrapHttpResponse(405, "Method Not Allowed", err));
         socket->flush();
         clientBuffers.remove(socket);
         socket->disconnectFromHost();
@@ -193,10 +212,18 @@ void LocalMcpServer::onClientReadyRead() {
                 hostHeader = val;
             } else if (key == "authorization" && val.toLower().startsWith("bearer ")) {
                 bearerToken = QString::fromUtf8(val.mid(7).trimmed());
+            } else if (key == "transfer-encoding" && val.toLower().contains("chunked")) {
+                const QByteArray err =
+                    buildErrorResponse(QJsonValue::Null, -32600, QStringLiteral("Chunked encoding unsupported"));
+                socket->write(wrapHttpResponse(501, "Not Implemented", err));
+                socket->flush();
+                clientBuffers.remove(socket);
+                socket->disconnectFromHost();
+                return;
             } else if (key == "content-length") {
                 bool ok = false;
                 const qsizetype parsed = val.toLongLong(&ok);
-                if (!ok || parsed < 0 || bodyOffset + parsed > kMaxRequestBytes) {
+                if (!ok || parsed < 0 || bodyOffset > kMaxRequestBytes || parsed > kMaxRequestBytes - bodyOffset) {
                     const QByteArray err =
                         buildErrorResponse(QJsonValue::Null, -32600, QStringLiteral("Invalid Content-Length"));
                     socket->write(wrapHttpResponse(400, "Bad Request", err));
@@ -228,7 +255,11 @@ void LocalMcpServer::onClientReadyRead() {
 
         bool isUnauth = false;
         const QByteArray jsonResp = processJsonRpcRequest(body, bearerToken, &isUnauth);
-        socket->write(wrapHttpResponse(isUnauth ? 401 : 200, isUnauth ? "Unauthorized" : "OK", jsonResp));
+        if (jsonResp.isEmpty() && !isUnauth) {
+            socket->write(wrapHttpResponse(202, "Accepted", QByteArray()));
+        } else {
+            socket->write(wrapHttpResponse(isUnauth ? 401 : 200, isUnauth ? "Unauthorized" : "OK", jsonResp));
+        }
         socket->flush();
         clientBuffers.remove(socket);
         socket->disconnectFromHost();
@@ -293,6 +324,10 @@ QByteArray LocalMcpServer::processJsonRpcRequest(const QByteArray &requestData, 
     }
 
     const QString method = req.value(QStringLiteral("method")).toString();
+    // MCP 2024-11-05 JSON-RPC notifications (no response expected)
+    if (method.startsWith(QLatin1String("notifications/")) && (id.isUndefined() || id.isNull())) {
+        return {};
+    }
     const QJsonObject resp = handleRpcMethod(method, params, id);
     return QJsonDocument(resp).toJson(QJsonDocument::Compact) + "\n";
 }
@@ -302,7 +337,7 @@ QJsonObject LocalMcpServer::handleInitialize() {
     result[QStringLiteral("protocolVersion")] = QStringLiteral("2024-11-05");
     QJsonObject serverInfo;
     serverInfo[QStringLiteral("name")] = QStringLiteral("SparkNotePad-MCP");
-    serverInfo[QStringLiteral("version")] = QStringLiteral("1.6.0");
+    serverInfo[QStringLiteral("version")] = QStringLiteral(APP_VERSION);
     result[QStringLiteral("serverInfo")] = serverInfo;
 
     QJsonObject capabilities;

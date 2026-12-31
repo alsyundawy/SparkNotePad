@@ -37,10 +37,10 @@ fi
 
 # 3. Check HTML escaping in rich text dialogs (XSS prevention)
 echo "[3/4] Checking for XSS escaping in release and about dialogs..."
-if grep -q "toHtmlEscaped()" "${REPO_ROOT}/src/features/ReleaseManager.cpp"; then
-	echo "[PASS] ReleaseManager uses toHtmlEscaped() on external release notes."
+if grep -q "toHtmlEscaped()" "${REPO_ROOT}/src/dialogs/UpdateDialog.cpp"; then
+	echo "[PASS] UpdateDialog uses toHtmlEscaped() when rendering external release metadata/notes."
 else
-	echo "[WARN] ReleaseManager missing toHtmlEscaped()!" >&2
+	echo "[WARN] UpdateDialog missing toHtmlEscaped()!" >&2
 	VULNS=$((VULNS + 1))
 fi
 

@@ -12,11 +12,14 @@
  */
 
 #include "MarkdownBrowser.h"
+#include "../utils/ConfigIntegrityGuard.h"
 #include "../utils/NetworkSecurityPolicy.h"
 #include "sparknotepad/version.h"
 #include <QAbstractTextDocumentLayout>
+#include <QBuffer>
 #include <QFile>
 #include <QFileInfo>
+#include <QHostAddress>
 #include <QImageReader>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
@@ -25,9 +28,10 @@
 #include <QRegularExpression>
 #include <QScrollBar>
 #include <QSysInfo>
-#include <QtSvg/QSvgRenderer>
 #include <QSvgRenderer>
 #include <QWindow>
+#include <algorithm>
+#include <cmath>
 
 namespace {
 
@@ -77,6 +81,62 @@ QByteArray normalizeSvgForRendering(const QByteArray &data) {
     }
 
     return svg.toUtf8();
+}
+
+constexpr int kMaxImageDimensionPx = 8192;
+
+bool isSafeRemoteImageHost(const QUrl &url) {
+    QString host = url.host().trimmed().toLower();
+    if (host.isEmpty()) {
+        return false;
+    }
+    if (host.startsWith(QLatin1Char('[')) && host.endsWith(QLatin1Char(']'))) {
+        host = host.mid(1, host.size() - 2);
+    }
+    QHostAddress addr;
+    if (addr.setAddress(host)) {
+        if (addr.isNull() || addr.isMulticast()) {
+            return false;
+        }
+        // Block cloud metadata link-local addresses (e.g., 169.254.169.254, fe80::)
+        if (addr.protocol() == QAbstractSocket::IPv4Protocol) {
+            const quint32 ipv4 = addr.toIPv4Address();
+            if ((ipv4 & 0xFFFF0000U) == 0xA9FE0000U || ipv4 == 0U) {
+                return false;
+            }
+        } else if (addr.protocol() == QAbstractSocket::IPv6Protocol) {
+            const QString canonical = addr.toString().toLower();
+            if (canonical.startsWith(QLatin1String("fe80:")) || canonical == QLatin1String("::")) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+QImage decodeRasterImageSafely(const QByteArray &data) {
+    QBuffer buffer;
+    buffer.setData(data);
+    if (!buffer.open(QIODevice::ReadOnly)) {
+        return QImage();
+    }
+    QImageReader reader(&buffer);
+    const QSize imgSize = reader.size();
+    if (imgSize.isValid() && (imgSize.width() > kMaxImageDimensionPx || imgSize.height() > kMaxImageDimensionPx)) {
+        return QImage();
+    }
+    reader.setAutoTransform(true);
+    return reader.read();
+}
+
+QImage decodeLocalRasterImageSafely(const QString &localPath) {
+    QImageReader reader(localPath);
+    const QSize imgSize = reader.size();
+    if (imgSize.isValid() && (imgSize.width() > kMaxImageDimensionPx || imgSize.height() > kMaxImageDimensionPx)) {
+        return QImage();
+    }
+    reader.setAutoTransform(true);
+    return reader.read();
 }
 
 }  // namespace
@@ -138,6 +198,14 @@ void MarkdownBrowser::clearImageCache() {
 }
 
 QImage MarkdownBrowser::renderSvgToImage(const QByteArray &data, qreal devicePixelRatio) {
+    // Defense-in-depth against CVE-2026-6210 / CVE-2026-105925 / billion-laughs SVG bombs
+    if (data.isEmpty() || data.size() > s_maxRemoteImageBytes) {
+        return QImage();
+    }
+    if (data.contains("<!ENTITY") || data.contains("<!entity") ||
+        !ConfigIntegrityGuard::isPayloadStructureSafe(data, 64, s_maxRemoteImageBytes)) {
+        return QImage();
+    }
     const QByteArray cleanData = normalizeSvgForRendering(data);
     QSvgRenderer renderer(cleanData);
     if (!renderer.isValid()) {
@@ -158,8 +226,8 @@ QImage MarkdownBrowser::renderSvgToImage(const QByteArray &data, qreal devicePix
     }
 
     const qreal dpr = (devicePixelRatio > 0.0) ? devicePixelRatio : 1.0;
-    const QSize pixelSize(std::max(1, static_cast<int>(std::ceil(w * dpr))),
-                          std::max(1, static_cast<int>(std::ceil(h * dpr))));
+    const QSize pixelSize(std::clamp(static_cast<int>(std::ceil(w * dpr)), 1, kMaxImageDimensionPx),
+                          std::clamp(static_cast<int>(std::ceil(h * dpr)), 1, kMaxImageDimensionPx));
     QImage image(pixelSize, QImage::Format_ARGB32_Premultiplied);
     image.setDevicePixelRatio(dpr);
     image.fill(Qt::transparent);
@@ -191,7 +259,7 @@ void MarkdownBrowser::fetchRemoteImage(const QUrl &url) {
         return;
     }
 
-    if (!NetworkSecurityPolicy::isSafeUriScheme(url)) {
+    if (!NetworkSecurityPolicy::isSafeUriScheme(url) || !isSafeRemoteImageHost(url)) {
         m_failedUrls.insert(url);
         return;
     }
@@ -279,7 +347,7 @@ void MarkdownBrowser::handleImageReply(QNetworkReply *reply, const QUrl &url) {
     }
 
     if (image.isNull()) {
-        (void)image.loadFromData(data);
+        image = decodeRasterImageSafely(data);
     }
 
     if (image.isNull()) {
@@ -348,7 +416,7 @@ QVariant MarkdownBrowser::loadResource(int type, const QUrl &name) {
                     return QVariant::fromValue(svgImg);
                 }
             } else {
-                QImage img(localPath);
+                QImage img = decodeLocalRasterImageSafely(localPath);
                 if (!img.isNull()) {
                     const int availableWidth = std::max(200, (viewport() ? viewport()->width() : 800) - 32);
                     const int maxImgWidth = std::min(availableWidth, 850);

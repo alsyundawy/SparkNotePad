@@ -102,8 +102,9 @@ bool canUseRipgrepBackend(const FindInFilesRequest &request, QString &outRgExe) 
     return !outRgExe.isEmpty();
 }
 
-void computeLineAndColumns(const QByteArray &data, qsizetype matchStart, qsizetype matchLen, int &outLineNumber,
-                           int &outStartCol, int &outEndCol, QString &outPreview) {
+void computeLineAndColumns(const QByteArray &data, qsizetype matchStart, qsizetype matchLen, qsizetype &ioCursorOffset,
+                           int &ioCursorLine, int &outLineNumber, int &outStartCol, int &outEndCol,
+                           QString &outPreview) {
     qsizetype lineStart = (matchStart > 0) ? data.lastIndexOf('\n', matchStart - 1) : -1;
     lineStart = (lineStart < 0) ? 0 : (lineStart + 1);
     qsizetype lineEnd = data.indexOf('\n', matchStart);
@@ -114,14 +115,19 @@ void computeLineAndColumns(const QByteArray &data, qsizetype matchStart, qsizety
         --lineEnd;
     }
 
-    int lineNum = 0;
-    for (qsizetype i = 0; i < lineStart; ++i) {
+    // Advance incrementally from last counted offset to stay O(N) across many matches.
+    if (lineStart < ioCursorOffset) {
+        ioCursorOffset = 0;
+        ioCursorLine = 0;
+    }
+    for (qsizetype i = ioCursorOffset; i < lineStart; ++i) {
         if (data.at(i) == '\n') {
-            ++lineNum;
+            ++ioCursorLine;
         }
     }
+    ioCursorOffset = lineStart;
 
-    outLineNumber = lineNum;
+    outLineNumber = ioCursorLine;
     outStartCol = static_cast<int>(std::max<qsizetype>(0, matchStart - lineStart));
     outEndCol = static_cast<int>(std::max<qsizetype>(outStartCol, matchStart + matchLen - lineStart));
     outPreview = FindInFilesEngine::clipLinePreview(
@@ -267,16 +273,27 @@ void searchSingleFileMultiline(const QString &filePath, const QRegularExpression
     outResult.filePath = filePath;
 
     QRegularExpressionMatchIterator it = regex.globalMatch(fullText);
+    qsizetype cursorOffset = 0;
+    int cursorLine = 0;
+    qsizetype prevCharPos = 0;
+    qsizetype prevBytePos = 0;
     while (it.hasNext()) {
         const QRegularExpressionMatch m = it.next();
         if (m.capturedLength() <= 0) {
             continue;
         }
-        const qsizetype byteStart = QStringView(fullText).left(m.capturedStart()).toUtf8().size();
-        const qsizetype byteLen = QStringView(fullText).mid(m.capturedStart(), m.capturedLength()).toUtf8().size();
+        const qsizetype charStart = m.capturedStart();
+        if (charStart >= prevCharPos) {
+            prevBytePos += QStringView(fullText).mid(prevCharPos, charStart - prevCharPos).toUtf8().size();
+            prevCharPos = charStart;
+        } else {
+            prevBytePos = QStringView(fullText).left(charStart).toUtf8().size();
+            prevCharPos = charStart;
+        }
+        const qsizetype byteLen = QStringView(fullText).mid(charStart, m.capturedLength()).toUtf8().size();
         FindInFilesMatch match;
-        computeLineAndColumns(rawData, byteStart, byteLen, match.lineNumber, match.startColumnByte, match.endColumnByte,
-                              match.lineText);
+        computeLineAndColumns(rawData, prevBytePos, byteLen, cursorOffset, cursorLine, match.lineNumber,
+                              match.startColumnByte, match.endColumnByte, match.lineText);
         match.hitCount = 1;
         outResult.matches.push_back(std::move(match));
         if (static_cast<int>(outResult.matches.size()) >= maxRemaining) {

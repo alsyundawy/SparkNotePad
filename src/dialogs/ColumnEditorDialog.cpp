@@ -21,6 +21,9 @@
  * along with Notepad Next.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <algorithm>
+#include <utility>
+#include <vector>
 #include "ColumnEditorDialog.h"
 #include "UndoAction.h"
 #include "ui_ColumnEditorDialog.h"
@@ -76,14 +79,20 @@ void ColumnEditorDialog::insertTextStartingAtCurrentColumn(const std::function<Q
         }
     } else /* if (editor->selectionMode() == SC_SEL_RECTANGLE || editor->selections() > 0)*/ {
         const int totalSelections = static_cast<int>(editor->selections());
-
-        // TODO: sort selections from top to bottom?
-
-        const UndoAction ua(editor);
+        std::vector<std::pair<sptr_t, sptr_t>> ranges;
+        ranges.reserve(static_cast<size_t>(totalSelections));
         for (int selection = 0; selection < totalSelections; ++selection) {
             const sptr_t start = editor->selectionNStart(selection) + editor->selectionNStartVirtualSpace(selection);
             const sptr_t end = editor->selectionNEnd(selection) + editor->selectionNEndVirtualSpace(selection);
+            ranges.emplace_back(qMin(start, end), qMax(start, end));
+        }
+        // Sort bottom-to-top so earlier replacements do not shift subsequent byte offsets.
+        std::ranges::sort(ranges, [](const auto &a, const auto &b) {
+            return a.first > b.first || (a.first == b.first && a.second > b.second);
+        });
 
+        const UndoAction ua(editor);
+        for (const auto &[start, end] : ranges) {
             editor->setTargetRange(start, end);
             editor->replaceTarget(-1, f().toUtf8().constData());
         }

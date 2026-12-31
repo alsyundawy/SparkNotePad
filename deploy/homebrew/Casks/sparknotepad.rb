@@ -1,9 +1,10 @@
 cask "sparknotepad" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "1.6.0"
-  sha256 arm:   "4f85e5055b7d605c45e8f52636a0d4c885faee9c8491c1b3fbc917025fb3eb3c",
-         intel: "45f46cac279d40d9701557315d97c17c6d40a2eb9568b029e2f1a616b54f3aee"
+  version "1.6.5"
+  # SHA256 checksums must be populated after v1.6.5 DMG release artifacts are published.
+  sha256 arm:   :no_check,
+         intel: :no_check
 
   url "https://github.com/alsyundawy/SparkNotePad/releases/download/v#{version}/SparkNotePad-v#{version}-#{arch}.dmg",
       verified: "github.com/alsyundawy/SparkNotePad/"

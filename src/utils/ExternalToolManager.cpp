@@ -219,7 +219,7 @@ void ExternalToolManager::openTerminal(const QString &dirPath, const QString &cm
         if (!workDir.isEmpty()) {
             fullShellCmd = QStringLiteral("cd %1 && %2").arg(quoteForPosixShell(workDir), cmdToRun);
         }
-        QString escapedCmd = fullShellCmd;
+        QString escapedCmd = stripShellControlChars(fullShellCmd);
         escapedCmd.replace(QLatin1Char('\\'), QStringLiteral("\\\\"));
         escapedCmd.replace(QLatin1Char('"'), QStringLiteral("\\\""));
         QString const appleScript = QStringLiteral("tell application \"Terminal\" to do script \"%1\"").arg(escapedCmd);
@@ -318,9 +318,11 @@ void ExternalToolManager::webSearch(const QString &query, const QString &service
         urlStr = trimmed.isEmpty() ? QStringLiteral("https://www.php.net/")
                                    : QStringLiteral("https://www.php.net/manual-lookup.php?pattern=%1").arg(encoded);
     } else if (service == QStringLiteral("rust")) {
-        urlStr = QStringLiteral("https://rust-lang.org/learn/");
+        urlStr = trimmed.isEmpty() ? QStringLiteral("https://doc.rust-lang.org/std/")
+                                   : QStringLiteral("https://doc.rust-lang.org/std/?search=%1").arg(encoded);
     } else if (service == QStringLiteral("python")) {
-        urlStr = QStringLiteral("https://www.w3schools.com/python/");
+        urlStr = trimmed.isEmpty() ? QStringLiteral("https://docs.python.org/3/")
+                                   : QStringLiteral("https://docs.python.org/3/search.html?q=%1").arg(encoded);
     } else if (service == QStringLiteral("github")) {
         urlStr = QStringLiteral("https://github.com/search?q=%1").arg(encoded);
     } else if (service == QStringLiteral("stackoverflow")) {

@@ -31,6 +31,7 @@
 #include <QComboBox>
 #include <QDialog>
 #include <QGroupBox>
+#include <QPointer>
 #include <QPushButton>
 #include <QSlider>
 #include <QSpinBox>
@@ -49,6 +50,7 @@ class QLabel;
 class QHBoxLayout;
 class QLineEdit;
 class QMainWindow;
+class MainWindow;
 
 class PreferencesDialog : public QDialog {
     Q_OBJECT
@@ -118,6 +120,7 @@ private:
     QPushButton *btnMcpReveal = nullptr;
     QPushButton *btnMcpCopy = nullptr;
     QPushButton *btnMcpRotate = nullptr;
+    QPointer<MainWindow> m_mainWindow;
     QCheckBox *checkBoxSpellCheck = nullptr;
     QLabel *lblSpellStatus = nullptr;
 };

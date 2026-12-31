@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/alsyundawy/SparkNotePad/releases/latest"><img src="https://img.shields.io/badge/Release-v1.6.0-2ea44f?style=for-the-badge&logo=github&logoColor=white" alt="Latest Release v1.6.0"></a>
+  <a href="https://github.com/alsyundawy/SparkNotePad/releases/latest"><img src="https://img.shields.io/badge/Release-v1.6.5-2ea44f?style=for-the-badge&logo=github&logoColor=white" alt="Latest Release v1.6.5"></a>
   <a href="https://apple.com/macos"><img src="https://img.shields.io/badge/Platform-macOS%20%7C%20Linux%20%7C%20FreeBSD-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Supported Platforms"></a>
   <a href="https://isocpp.org"><img src="https://img.shields.io/badge/Standard-ISO%20C%2B%2B20-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white" alt="C++20 Standard"></a>
   <a href="https://qt.io"><img src="https://img.shields.io/badge/Framework-Qt%206.2–6.12-41CD52?style=for-the-badge&logo=qt&logoColor=white" alt="Qt Framework"></a>
@@ -43,7 +43,7 @@
 
 <p align="center">
   <a href="#downloads--artifact-catalogs">
-    <img src="https://img.shields.io/badge/🚀_Download_Artifacts-v1.6.0-238636?style=for-the-badge&logo=cloudsmith&logoColor=white" alt="Download Artifacts">
+    <img src="https://img.shields.io/badge/🚀_Download_Artifacts-v1.6.5-238636?style=for-the-badge&logo=cloudsmith&logoColor=white" alt="Download Artifacts">
   </a>
   <a href="https://github.com/alsyundawy/SparkNotePad/releases/latest">
     <img src="https://img.shields.io/badge/🪞_Releases_&_Changelog-GitHub-0284c7?style=for-the-badge&logo=github&logoColor=white" alt="Releases & Changelog">
@@ -79,7 +79,7 @@
 > **[`HARRY DERTIN SUTISNA ALSYUNDAWY (@alsyundawy)`](https://github.com/alsyundawy)** — [`ALSYUNDAWY IT SOLUTION`](https://alsyundawy.com)<br>
 >
 > 📚 **[`Dokumentasi Resmi GitHub Wiki (Bilingual EN/ID)`](https://github.com/alsyundawy/SparkNotePad/wiki)** &nbsp;|&nbsp;
-> 🍏 **[`Rilis Terbaru (v1.6.0)`](https://github.com/alsyundawy/SparkNotePad/releases/latest)** &nbsp;|&nbsp;
+> 🍏 **[`Rilis Terbaru (v1.6.5)`](https://github.com/alsyundawy/SparkNotePad/releases/latest)** &nbsp;|&nbsp;
 > 🐧 **[`Matriks Dukungan Platform (PLATFORM_SUPPORT.md)`](doc/PLATFORM_SUPPORT.md)** &nbsp;|&nbsp;
 > 📖 **[`Release DocNotes (DOCNOTE.md)`](doc/DOCNOTE.md)** &nbsp;|&nbsp;
 > 📜 **[`Changelog (CHANGELOG.md)`](CHANGELOG.md)** &nbsp;|&nbsp;
@@ -325,19 +325,19 @@ Andromeda    Nightfox     Cobalt2       Alabaster    Tomorrow
 
 ## Downloads & Artifact Catalogs
 
-Berkas biner resmi SparkNotePad v1.6.0 siap pakai disediakan melalui halaman [GitHub Releases](https://github.com/alsyundawy/SparkNotePad/releases/latest) (lihat matriks lengkap di [PLATFORM_SUPPORT.md](doc/PLATFORM_SUPPORT.md)):
+Berkas biner resmi SparkNotePad v1.6.5 siap pakai disediakan melalui halaman [GitHub Releases](https://github.com/alsyundawy/SparkNotePad/releases/latest) (lihat matriks lengkap di [PLATFORM_SUPPORT.md](doc/PLATFORM_SUPPORT.md)):
 
 | Platform                     | Arsitektur Target              |  Format Paket   | Tautan Unduhan                                                                                                                                   |
 | :--------------------------- | :----------------------------- | :-------------: | :----------------------------------------------------------------------------------------------------------------------------------------------- |
-| **macOS Intel (Kanonikal)**  | x86_64                         |     `.dmg`      | [SparkNotePad-v1.6.0-x64.dmg](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.6.0/SparkNotePad-v1.6.0-x64.dmg)                   |
-| **macOS Apple Silicon**      | arm64 (M1/M2/M3/M4)            |     `.dmg`      | [SparkNotePad-v1.6.0-arm64.dmg](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.6.0/SparkNotePad-v1.6.0-arm64.dmg)               |
-| **macOS Multi-Qt Builds**    | x86_64 / arm64 (Qt 6.5–6.12)   |     `.dmg`      | [GitHub Releases v1.6.0](https://github.com/alsyundawy/SparkNotePad/releases/tag/v1.6.0)                                                         |
-| **Linux Ubuntu/Debian**      | x86_64 (glibc 2.35+ / Qt 6.8)  |     `.deb`      | [sparknotepad_1.6.0_amd64.deb](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.6.0/sparknotepad_1.6.0_amd64.deb)                 |
-| **Linux Fedora/RHEL/SUSE**   | x86_64 (glibc 2.35+ / Qt 6.8)  |     `.rpm`      | [sparknotepad-1.6.0-1.x86_64.rpm](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.6.0/sparknotepad-1.6.0-1.x86_64.rpm)           |
-| **Linux Multi-Qt Builds**    | Debian / RPM (Qt 6.5–6.12)     | `.deb` / `.rpm` | [GitHub Releases v1.6.0](https://github.com/alsyundawy/SparkNotePad/releases/tag/v1.6.0)                                                         |
-| **Linux (Semua Distro)**     | Skrip Editor Default (DEB/RPM) |      `.sh`      | [SparkNotePad-Default-Editor-Linux.sh](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.6.0/SparkNotePad-Default-Editor-Linux.sh) |
-| **macOS / Linux**            | Skrip Asosiasi Universal       |      `.sh`      | [SparkNotePad-Default-Editor.sh](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.6.0/SparkNotePad-Default-Editor.sh)             |
-| **Manifes Checksum SHA-256** | Manifes Integritas SHA-256     |     `.txt`      | [SHA256SUMS-1.6.0](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.6.0/SHA256SUMS-1.6.0)                                         |
+| **macOS Intel (Kanonikal)**  | x86_64                         |     `.dmg`      | [SparkNotePad-v1.6.5-x64.dmg](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.6.5/SparkNotePad-v1.6.5-x64.dmg)                   |
+| **macOS Apple Silicon**      | arm64 (M1/M2/M3/M4)            |     `.dmg`      | [SparkNotePad-v1.6.5-arm64.dmg](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.6.5/SparkNotePad-v1.6.5-arm64.dmg)               |
+| **macOS Multi-Qt Builds**    | x86_64 / arm64 (Qt 6.5–6.12)   |     `.dmg`      | [GitHub Releases v1.6.5](https://github.com/alsyundawy/SparkNotePad/releases/tag/v1.6.5)                                                         |
+| **Linux Ubuntu/Debian**      | x86_64 (glibc 2.35+ / Qt 6.8)  |     `.deb`      | [sparknotepad_1.6.5_amd64.deb](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.6.5/sparknotepad_1.6.5_amd64.deb)                 |
+| **Linux Fedora/RHEL/SUSE**   | x86_64 (glibc 2.35+ / Qt 6.8)  |     `.rpm`      | [sparknotepad-1.6.5-1.x86_64.rpm](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.6.5/sparknotepad-1.6.5-1.x86_64.rpm)           |
+| **Linux Multi-Qt Builds**    | Debian / RPM (Qt 6.5–6.12)     | `.deb` / `.rpm` | [GitHub Releases v1.6.5](https://github.com/alsyundawy/SparkNotePad/releases/tag/v1.6.5)                                                         |
+| **Linux (Semua Distro)**     | Skrip Editor Default (DEB/RPM) |      `.sh`      | [SparkNotePad-Default-Editor-Linux.sh](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.6.5/SparkNotePad-Default-Editor-Linux.sh) |
+| **macOS / Linux**            | Skrip Asosiasi Universal       |      `.sh`      | [SparkNotePad-Default-Editor.sh](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.6.5/SparkNotePad-Default-Editor.sh)             |
+| **Manifes Checksum SHA-256** | Manifes Integritas SHA-256     |     `.txt`      | [SHA256SUMS-1.6.5](https://github.com/alsyundawy/SparkNotePad/releases/download/v1.6.5/SHA256SUMS-1.6.5)                                         |
 | **FreeBSD**                  | 13.x – 15.x (KDE 6 / XFCE)     |  Source / Pkg   | [Panduan Build & Integrasi FreeBSD](doc/BUILD_FREEBSD_KDE_XFCE.md)                                                                               |
 
 ### Pemasangan Paket Linux (Instalasi Dependensi Otomatis)
@@ -346,7 +346,7 @@ Berkas biner resmi SparkNotePad v1.6.0 siap pakai disediakan melalui halaman [Gi
   Pasang melalui perintah `apt` dengan awalan `./` agar seluruh pustaka dependensi Qt 6 dan desktop diunduh dan dipasang otomatis dari repositori resmi:
 
   ```bash
-  sudo apt install ./sparknotepad_1.6.0_amd64.deb
+  sudo apt install ./sparknotepad_1.6.5_amd64.deb
   ```
 
   _(Lihat panduan lengkap [Panduan Build Native Debian & Ubuntu](doc/BUILD_UBUNTU_DEBIAN.md) serta [Panduan Paket Linux](doc/LINUX_DEB_RPM_PACKAGING.md))._
@@ -354,7 +354,7 @@ Berkas biner resmi SparkNotePad v1.6.0 siap pakai disediakan melalui halaman [Gi
 - **Fedora / RHEL / AlmaLinux / openSUSE (`.rpm`)**:
 
   ```bash
-  sudo dnf install ./sparknotepad-1.6.0-1.x86_64.rpm
+  sudo dnf install ./sparknotepad-1.6.5-1.x86_64.rpm
   ```
 
 ### Build Native & Pemasangan FreeBSD (KDE Plasma 6 & XFCE)
@@ -446,6 +446,12 @@ trunk check -n -j 2
 ## Changelog
 
 Riwayat rilis lengkap dan kronologis terdokumentasi pada berkas [CHANGELOG.md](CHANGELOG.md).
+
+### [v1.6.5] — Pengerasan Keamanan, Pintasan Makro Persisten, OpenSSL EVP AES-256-CBC, MCP HTTP/202/405 & Pembersihan Kode Mati (2027-01-01)
+
+- **Kriptografi & Pembersihan Kunci (`CryptoManager`)**: Mengganti tabel lookup `PortableAes` non-macOS dengan OpenSSL `EVP_aes_256_cbc()` (padding PKCS#7 manual kompatibel byte-per-byte), mengaktifkan `KeyScopeGuard` sebelum `deriveKeys()`, dan membersihkan buffer `passBytes` / `padded` di seluruh jalur (`CWE-327`, `CWE-316`).
+- **Pengerasan Jaringan, Sandbox & Pratinjau**: Memperketat `LocalMcpServer` (`APP_VERSION`, guard overflow `CWE-190`, batas `16` klien, HTTP `405`/`501`, notifikasi MCP `202 Accepted`), `MarkdownBrowser` (validasi SVG `<!ENTITY`/kedalaman XML, batas raster `<= 8192px`, pemblokiran SSRF link-local), `JsEvaluator` (sandbox `node:vm` di Linux/FreeBSD), `NetworkSecurityPolicy` (pengecekan bundle `.app` & symlink), `ExternalToolManager` (filter kontrol AppleScript, pencarian resmi Rust/Python), `SparkTransferManager` (lewati symlink saat ekspor, validasi `..` per segmen), `UpdateDialog`/`ReleaseManager` (validasi URI `https://` & escaping RichText), serta `MacServicesHandler.mm` (`QPointer` pada blok GCD & guard `nil` `NSString`).
+- **Kelengkapan Handler, Kinerja & Hapus Kode Mati**: Menuntaskan pintasan makro persisten (`QSettings` `"MacroShortcuts"`), guard duplikasi nama, perbaikan leak destruktor `MacroManager`, konfirmasi hapus ter-escape HTML, `QPointer<MainWindow>` + status salin non-tumpuk di `PreferencesDialog`, pengindeksan multiline `O(N)` di `FindInFilesEngine`, penggantian multi-caret terurut balik di `ColumnEditorDialog`, penyegaran cache terverifikasi byte di `DocumentationManager`, pembaruan `<title>` `HtmlConverter.cpp`, penghapusan modul mati (`InlineMathEvaluator.{h,cpp}`, `ScrollbarNavigationMarkers.{h,cpp}`, `EditorSelectionIterator.h`), deduplikasi CMake/`#include`, uji regresi, serta pembaruan `artifacts/sbom-1.6.5.cdx.json`.
 
 ### [v1.6.0] — Find in Files Multi-Thread + `ripgrep` Opsional, Pemeriksa Ejaan Hibrida Tanpa Bloat, UI MCP Opt-In, OpenSSL PBKDF2, Python Asinkron & CI FreeBSD 14.4 (2026-12-07)
 

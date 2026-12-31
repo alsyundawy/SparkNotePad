@@ -40,21 +40,31 @@ QString extractDocResourceIfMissing(const QString &resourcePath, const QString &
     const QString targetPath = cacheDir + "/" + filename;
 
     QFile res(resourcePath);
-    if (!res.exists()) {
+    if (!res.open(QIODevice::ReadOnly)) {
         return QString();
     }
+    const QByteArray resBytes = res.readAll();
+    res.close();
 
-    const QFileInfo targetInfo(targetPath);
-    if (!targetInfo.exists() || targetInfo.size() != res.size()) {
-        if (targetInfo.exists()) {
-            QFile::remove(targetPath);
+    QFileInfo targetInfo(targetPath);
+    bool needsWrite = !targetInfo.exists() || targetInfo.size() != resBytes.size();
+    if (!needsWrite) {
+        QFile existing(targetPath);
+        if (!existing.open(QIODevice::ReadOnly) || existing.readAll() != resBytes) {
+            needsWrite = true;
         }
-        if (res.copy(targetPath)) {
+    }
+    if (needsWrite) {
+        QFile out(targetPath);
+        if (out.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+            out.write(resBytes);
+            out.close();
             QFile::setPermissions(targetPath,
                                   QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::ReadGroup);
         }
     }
 
+    targetInfo.refresh();
     return targetInfo.exists() ? targetInfo.canonicalFilePath() : targetPath;
 }
 }  // namespace

@@ -1,25 +1,31 @@
-# Catatan Rilis SparkNotePad — v1.6.0 (Bahasa Indonesia)
+# Catatan Rilis SparkNotePad — v1.6.5 (Bahasa Indonesia)
 
 --------------------------------------------------------------------------------
 ================================================================================
-Versi Rilis          : 1.6.0 (Find in Files Multi-Thread + rg Opsional,
-                       Pemeriksa Ejaan Hibrida Tanpa Bloat, UI MCP Opt-In,
-                       OpenSSL PBKDF2, Python Asinkron, CI FreeBSD & simdutf)
-Tanggal Rilis        : 2026-12-07
+Versi Rilis          : 1.6.5 (Pengerasan Keamanan, Kelengkapan Handler Qt,
+                       OpenSSL EVP AES-256-CBC, MCP HTTP/202/405,
+                       Proteksi SVG/Raster/SSRF, Pintasan Makro Persisten & Hapus Kode Mati)
+Tanggal Rilis        : 2027-01-01
 Pengelola Utama      : Harry Dertin Sutisna Alsyundawy (@alsyundawy)
 Organisasi           : ALSYUNDAWY IT SOLUTION (https://alsyundawy.com)
 Repositori           : https://github.com/alsyundawy/SparkNotePad
 Mesin Penyunting     : Scintilla 5.7.0 & Lexilla 5.6.0 (139 Lexer Resmi / 181 Profil)
 Runtime Skrip        : Sandboxed Lua 5.5.1 & Python 3.13+ Bridge
 Kerangka Kerja GUI   : Qt 6.2 LTS / 6.5 LTS / 6.8 LTS / 6.10 / 6.11 / 6.12 (C++20 ISO Standard)
-Target Platform      : macOS (Intel x86_64 terverifikasi lokal; ARM64/Universal via CI), Linux, FreeBSD 13–15
+Target Platform      : macOS, Linux, FreeBSD 13–15
 Lisensi              : GNU General Public License v3.0 (GPL-3.0-or-later)
 ================================================================================
 --------------------------------------------------------------------------------
 
 ---
 
-## 0. Ringkasan Eksekutif: Perubahan pada v1.6.0
+## 0. Ringkasan Eksekutif: Perubahan pada v1.6.5
+
+- **Modernisasi OpenSSL EVP pada `CryptoManager` (`CWE-327`, `CWE-316`)**: Mengganti tabel lookup `PortableAes` non-macOS dengan OpenSSL `EVP_aes_256_cbc()` (kompatibilitas byte-per-byte dan padding PKCS#7 manual tetap terjaga), mengaktifkan `KeyScopeGuard` sebelum `deriveKeys()`, dan membersihkan buffer `passBytes` / `padded` pada seluruh jalur keluar.
+- **Pengerasan `LocalMcpServer`, Pratinjau & Pembaruan**: Mengganti hardcode `"1.6.0"` dengan `APP_VERSION`, menutup overflow `bodyOffset + parsed` (`CWE-190`), membatasi maksimal `16` klien simultan (`CWE-400`), menolak metode HTTP tak didukung (`405`) dan `chunked` (`501`), mendukung notifikasi MCP `notifications/*` (`202 Accepted`), melindungi `MarkdownBrowser` dari SVG `<!ENTITY` / bom kedalaman XML (`CVE-2026-6210` / `CVE-2026-105925`), batas gambar raster `<= 8192px` (`CWE-409`), dan target SSRF link-local (`169.254.0.0/16`, `fe80::`, `0.0.0.0`, `::`), menjalankan `JsEvaluator` Linux/FreeBSD di sandbox `node:vm`, memblokir bundle `.app`/symlink di `NetworkSecurityPolicy`, membersihkan karakter kontrol AppleScript di `ExternalToolManager`, mewajibkan `https://` + HTML escaping di `UpdateDialog`/`ReleaseManager`, serta melindungi GCD `MacServicesHandler.mm` (`QPointer`) dan `NSString` `nil`.
+- **Kelengkapan Handler, Kinerja & Pembersihan Kode Mati**: Mengimplementasikan pintasan makro persisten (`QSettings` `"MacroShortcuts"`), validasi duplikasi nama makro, perbaikan leak destruktor `MacroManager`, HTML escape pada dialog hapus `MacroEditorDialog`, `QPointer<MainWindow>` dan status salin non-tumpuk pada `PreferencesDialog`, pengindeksan multiline `O(N)` pada `FindInFilesEngine`, penggantian multi-caret terurut balik pada `ColumnEditorDialog`, penyegaran cache terverifikasi byte pada `DocumentationManager`, penerusan kueri Rust/Python pada `ExternalToolManager::webSearch`, validasi `..` per segmen & lewati symlink pada `SparkTransferManager`, pembaruan `<title>` `HtmlConverter.cpp`, penghapusan modul mati (`InlineMathEvaluator.{h,cpp}`, `ScrollbarNavigationMarkers.{h,cpp}`, `EditorSelectionIterator.h`), penghapusan duplikasi CMake & `#include`, penambahan uji regresi, serta sinkronisasi versi `1.6.5` dan `artifacts/sbom-1.6.5.cdx.json`.
+
+### Garis Besar Historis: Perubahan pada v1.6.0
 
 - **Find in Files Multi-Thread + `rg` Opsional (`SNP-160-01`)**: Menghadirkan tab ke-4 (**Find in Files**) pada `FindReplaceDialog`, mengaktifkan `actionFindInFiles` (`Cmd+Shift+F` / `Ctrl+Shift+F`), mengimplementasikan `FindInFilesEngine` (filter glob, opsi ikuti symlink, proteksi siklus direktori kanonis, lewati biner, batas baris raksasa `1 MiB`, pembatalan `< 100 ms`, serta akselerasi opsional `rg --json --` via `$PATH`), dan entri lompat ke berkas pada `SearchResultsDock` (dengan penjagaan `deleteAll()`).
 - **Pemeriksa Ejaan Native Hibrida Tanpa Bloat (`SNP-160-02`)**: Pengecekan garis gelombang berbasis viewport (`±150` baris, debounce `180 ms`) pada indikator `"spell_checker"` menggunakan AppKit `NSSpellChecker` di macOS (`@autoreleasepool`, guard main-thread) dan `QLibrary` runtime (`hunspell-1.7` / `1.6` / `hunspell`) di Linux/FreeBSD dengan fallback diam `NullSpellChecker`, kamus pribadi (`spell_personal.dic`), saran menu konteks, serta tombol Preferences.

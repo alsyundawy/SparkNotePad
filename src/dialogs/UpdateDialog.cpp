@@ -11,6 +11,7 @@
 #include "UpdateDialog.h"
 #include "../features/ThemeManager.h"
 #include "../features/ReleaseManager.h"
+#include "../utils/NetworkSecurityPolicy.h"
 
 #include <QVBoxLayout>
 #include <QHBoxLayout>
@@ -322,7 +323,7 @@ void UpdateDialog::setupUpdateAvailableUi(const QString &curVer, const ReleaseIn
     curPill->setText(
         QString("<span style='color:%1;'>%2:</span> "
                 "<b style='background:rgba(128,128,128,0.18); color:%3; padding:2px 8px; border-radius:4px;'>%4</b>")
-            .arg(colors.txtSec, tr("Installed"), colors.txtPri, curVer));
+            .arg(colors.txtSec, tr("Installed"), colors.txtPri, curVer.toHtmlEscaped()));
     pillsLayout->addWidget(curPill);
 
     QLabel *arrowLabel = new QLabel(QStringLiteral("➜"), this);
@@ -334,7 +335,7 @@ void UpdateDialog::setupUpdateAvailableUi(const QString &curVer, const ReleaseIn
     newPill->setText(
         QString("<span style='color:%1;'>%2:</span> "
                 "<b style='background:rgba(16,185,129,0.18); color:%3; padding:2px 8px; border-radius:4px;'>%4</b>")
-            .arg(colors.txtSec, tr("Latest"), colors.green, info.versionTag));
+            .arg(colors.txtSec, tr("Latest"), colors.green, info.versionTag.toHtmlEscaped()));
     pillsLayout->addWidget(newPill);
 
     if (info.isMandatory) {
@@ -367,7 +368,14 @@ void UpdateDialog::setupUpdateAvailableUi(const QString &curVer, const ReleaseIn
     mainLayout->addWidget(notesHeader);
 
     QTextBrowser *notesBrowser = new QTextBrowser(this);
-    notesBrowser->setOpenExternalLinks(true);
+    notesBrowser->setOpenExternalLinks(false);
+    notesBrowser->setOpenLinks(false);
+    connect(notesBrowser, &QTextBrowser::anchorClicked, this, [](const QUrl &link) {
+        if (link.scheme().compare(QLatin1String("https"), Qt::CaseInsensitive) == 0 &&
+            NetworkSecurityPolicy::isSafeUriScheme(link)) {
+            QDesktopServices::openUrl(link);
+        }
+    });
     notesBrowser->setStyleSheet(QString("QTextBrowser {"
                                         "  background-color: %1;"
                                         "  color: %2;"
@@ -415,10 +423,11 @@ void UpdateDialog::setupUpdateAvailableUi(const QString &curVer, const ReleaseIn
                                      "}")
                                  .arg(colors.accent));
     connect(btnGitHub, &QPushButton::clicked, this, [info] {
-        const QString url = !info.htmlUrl.isEmpty()
-                                ? info.htmlUrl
-                                : QStringLiteral("https://github.com/alsyundawy/SparkNotePad/releases");
-        QDesktopServices::openUrl(QUrl(url));
+        const QString defaultUrl = QStringLiteral("https://github.com/alsyundawy/SparkNotePad/releases");
+        const QUrl candidate(!info.htmlUrl.isEmpty() ? info.htmlUrl : defaultUrl);
+        const bool safe = candidate.scheme().compare(QLatin1String("https"), Qt::CaseInsensitive) == 0 &&
+                          NetworkSecurityPolicy::isSafeUriScheme(candidate);
+        QDesktopServices::openUrl(safe ? candidate : QUrl(defaultUrl));
     });
     buttonBar->addWidget(btnGitHub);
     buttonBar->addStretch();
@@ -434,14 +443,18 @@ void UpdateDialog::setupUpdateAvailableUi(const QString &curVer, const ReleaseIn
     btnDownload->setDefault(true);
     btnDownload->setFocus();
     connect(btnDownload, &QPushButton::clicked, this, [this, info] {
+        const QString defaultUrl = QStringLiteral("https://github.com/alsyundawy/SparkNotePad/releases");
         QString url = info.downloadUrl;
         if (url.isEmpty()) {
             url = info.htmlUrl;
         }
         if (url.isEmpty()) {
-            url = QStringLiteral("https://github.com/alsyundawy/SparkNotePad/releases");
+            url = defaultUrl;
         }
-        QDesktopServices::openUrl(QUrl(url));
+        const QUrl candidate(url);
+        const bool safe = candidate.scheme().compare(QLatin1String("https"), Qt::CaseInsensitive) == 0 &&
+                          NetworkSecurityPolicy::isSafeUriScheme(candidate);
+        QDesktopServices::openUrl(safe ? candidate : QUrl(defaultUrl));
         accept();
     });
     buttonBar->addWidget(btnDownload);

@@ -688,6 +688,7 @@ void PreferencesDialog::setupIntegrationsTab(QMainWindow *mainWindow) {
     if (!mw) {
         mw = qobject_cast<MainWindow *>(parentWidget());
     }
+    m_mainWindow = mw;
     if (mw != nullptr && mw->mcpServer() != nullptr) {
         connect(mw->mcpServer(), &LocalMcpServer::stateChanged, this, &PreferencesDialog::updateMcpUiState);
     }
@@ -705,15 +706,19 @@ void PreferencesDialog::setupIntegrationsTab(QMainWindow *mainWindow) {
         if (editMcpToken != nullptr && !editMcpToken->text().isEmpty()) {
             QGuiApplication::clipboard()->setText(editMcpToken->text());
             if (lblMcpStatus != nullptr) {
-                lblMcpStatus->setText(lblMcpStatus->text() + tr(" — Bearer token copied"));
+                const QString suffix = tr(" — Bearer token copied");
+                QString baseText = lblMcpStatus->text();
+                if (baseText.endsWith(suffix)) {
+                    baseText.chop(suffix.size());
+                }
+                lblMcpStatus->setText(baseText + suffix);
             }
         }
     });
 
     connect(btnMcpRotate, &QPushButton::clicked, this, [this] {
-        const auto *win = qobject_cast<const MainWindow *>(parentWidget());
-        if (win != nullptr && win->mcpServer() != nullptr) {
-            win->mcpServer()->regenerateToken();
+        if (m_mainWindow != nullptr && m_mainWindow->mcpServer() != nullptr) {
+            m_mainWindow->mcpServer()->regenerateToken();
             updateMcpUiState();
         }
     });
@@ -760,7 +765,7 @@ void PreferencesDialog::updateMcpUiState() {
     if (lblMcpStatus == nullptr || editMcpToken == nullptr) {
         return;
     }
-    const auto *win = qobject_cast<const MainWindow *>(parentWidget());
+    const MainWindow *win = m_mainWindow ? m_mainWindow.data() : qobject_cast<const MainWindow *>(parentWidget());
     const LocalMcpServer *mcp = (win != nullptr) ? win->mcpServer() : nullptr;
     if (mcp == nullptr) {
         lblMcpStatus->setText(tr("Unavailable"));

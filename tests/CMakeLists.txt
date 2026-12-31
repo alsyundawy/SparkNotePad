@@ -99,7 +99,6 @@ set(TEST_SOURCES
     ${CMAKE_SOURCE_DIR}/src/Sorter.cpp
     ${CMAKE_SOURCE_DIR}/src/ScintillaSorter.cpp
     ${CMAKE_SOURCE_DIR}/src/utils/HashIntegrityManager.cpp
-    ${CMAKE_SOURCE_DIR}/src/utils/NetworkSecurityPolicy.cpp
     ${CMAKE_SOURCE_DIR}/src/features/spell/NullSpellChecker.cpp
     ${CMAKE_SOURCE_DIR}/src/features/spell/HunspellRuntimeChecker.cpp
     ${CMAKE_SOURCE_DIR}/src/features/spell/SpellCheckDecorator.cpp

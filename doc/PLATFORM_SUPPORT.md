@@ -1,6 +1,6 @@
 # SparkNotePad — Operating System & Platform Support Matrix
 
-- **Release Target:** SparkNotePad v1.6.0+
+- **Release Target:** SparkNotePad v1.6.5+
 - **Updated:** 2026-12-07
 - **Notes:** Automated 3-OS verification covers macOS (AppleClang), Linux (Ubuntu/Debian/Fedora/RHEL), and FreeBSD 14.4 (`vmactions/freebsd-vm` Clang + `libc++`). Spell checking (`NSSpellChecker` on macOS; optional runtime `QLibrary("hunspell-1.7")` on Linux/FreeBSD) and `ripgrep` (`rg`) require zero mandatory extra runtime dependencies.
 - **Release Date:** 2026-12-07

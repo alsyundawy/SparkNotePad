@@ -136,14 +136,25 @@ JsEvaluator::Result JsEvaluator::evaluate(const QString &script) {
     QProcess proc;
     QStringList args;
     if (runtimePath.endsWith(QStringLiteral("deno"))) {
-        args << QStringLiteral("eval") << QStringLiteral("console.log(%1)").arg(trimmed);
+        args << QStringLiteral("eval") << QStringLiteral("--no-prompt")
+             << QStringLiteral("console.log(JSON.stringify((0,eval)(Deno.args[0])))") << QStringLiteral("--") << trimmed;
+    } else if (runtimePath.endsWith(QStringLiteral("node"))) {
+        // Run inside isolated node:vm context without require/process/fs access and with timeout.
+        args << QStringLiteral("-e")
+             << QStringLiteral(
+                    "const vm=require('node:vm');"
+                    "const r=vm.runInNewContext(process.argv[1],Object.create(null),{timeout:2500});"
+                    "console.log(typeof r==='object'&&r!==null?JSON.stringify(r,null,2):String(r));")
+             << QStringLiteral("--") << trimmed;
     } else {
-        args << QStringLiteral("-e") << QStringLiteral("console.log(eval(%1))").arg(trimmed);
+        args << QStringLiteral("-e") << QStringLiteral("console.log(eval(process.argv[1]))") << QStringLiteral("--")
+             << trimmed;
     }
 
     proc.start(runtimePath, args);
     if (!proc.waitForFinished(3000)) {
         proc.kill();
+        proc.waitForFinished(500);
         return {false, trimmed, QString(), QStringLiteral("JavaScript evaluation timed out (3s)"), 3000.0};
     }
 

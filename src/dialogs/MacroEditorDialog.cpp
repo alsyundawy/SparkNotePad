@@ -53,6 +53,14 @@ MacroEditorDialog::MacroEditorDialog(QWidget *parent, MacroManager *mm)
     connect(ui->btnDeleteMacro, &QPushButton::clicked, this, &MacroEditorDialog::deleteCurrentMacro);
 
     connect(ui->editMacroName, &QLineEdit::textChanged, this, &MacroEditorDialog::macroNameChanged);
+    connect(ui->keyMacroShortcut, &QKeySequenceEdit::keySequenceChanged, this, [this](const QKeySequence &seq) {
+        const QModelIndex currentIndex = ui->listMacros->selectionModel()->currentIndex();
+        if (currentIndex.isValid()) {
+            if (const Macro *macro = model->macro(currentIndex)) {
+                macroManager->setMacroShortcut(macro->getName(), seq);
+            }
+        }
+    });
 
     connect(ui->btnInsertMacroStep, &QPushButton::clicked, this, &MacroEditorDialog::insertMacroStep);
     connect(ui->btnDeleteMacroStep, &QPushButton::clicked, this, &MacroEditorDialog::deleteMacroStep);
@@ -87,6 +95,8 @@ void MacroEditorDialog::rowChanged(const QModelIndex &current, const QModelIndex
     Macro *macro = model->macro(current);
 
     ui->editMacroName->setText(macro->getName());
+    const QSignalBlocker shortcutBlocker(ui->keyMacroShortcut);
+    ui->keyMacroShortcut->setKeySequence(macroManager->macroShortcut(macro->getName()));
 
     // Replace the existing model
     if (auto *oldModel = ui->tblMacroSteps->model()) {
@@ -112,7 +122,9 @@ void MacroEditorDialog::macroNameChanged(const QString &text) {
 
     if (currentIndex.isValid()) {
         Macro *macro = model->macro(currentIndex);
+        const QString oldName = macro->getName();
         macro->setName(text);
+        macroManager->renameMacroShortcut(oldName, text);
 
         // Since the macro was edited directly, need to notify the model this index changed
         emit model->dataChanged(currentIndex, currentIndex);
@@ -125,9 +137,10 @@ void MacroEditorDialog::deleteCurrentMacro() {
     if (currentIndex.isValid()) {
         const QString macroName = currentIndex.data(Qt::DisplayRole).toString();
         QMessageBox::StandardButton const reply = QMessageBox::question(
-            this, tr("Delete Macro"), tr("Are you sure you want to delete <b>%1</b>?").arg(macroName));
+            this, tr("Delete Macro"), tr("Are you sure you want to delete <b>%1</b>?").arg(macroName.toHtmlEscaped()));
 
         if (reply == QMessageBox::Yes) {
+            macroManager->removeMacroShortcut(macroName);
             model->removeRow(currentIndex.row());
         }
     }

@@ -12,6 +12,7 @@
 #include "SparkNotePadApplication.h"
 #include "dialogs/MainWindow.h"
 #include "ScintillaNext.h"
+#include <QPointer>
 #include <QWidget>
 
 #import <Cocoa/Cocoa.h>
@@ -44,8 +45,11 @@
     NSString *str = [pboard stringForType:NSPasteboardTypeString];
     if (str && m_handler) {
         QString qstr = QString::fromUtf8([str UTF8String]);
+        QPointer<MacServicesHandler> handler(m_handler);
         dispatch_async(dispatch_get_main_queue(), ^{
-          m_handler->handleOpenSelection(qstr);
+          if (handler) {
+              handler->handleOpenSelection(qstr);
+          }
         });
     }
 }
@@ -59,8 +63,11 @@
     NSString *str = [pboard stringForType:NSPasteboardTypeString];
     if (str && m_handler) {
         QString qstr = QString::fromUtf8([str UTF8String]);
+        QPointer<MacServicesHandler> handler(m_handler);
         dispatch_async(dispatch_get_main_queue(), ^{
-          m_handler->handleAppendSelection(qstr);
+          if (handler) {
+              handler->handleAppendSelection(qstr);
+          }
         });
     }
 }
@@ -76,8 +83,11 @@
         for (NSURL *url in urls) {
             paths << QString::fromUtf8([[url path] UTF8String]);
         }
+        QPointer<MacServicesHandler> handler(m_handler);
         dispatch_async(dispatch_get_main_queue(), ^{
-          m_handler->handleOpenFiles(paths);
+          if (handler) {
+              handler->handleOpenFiles(paths);
+          }
         });
     }
 }
@@ -124,8 +134,14 @@ void MacServicesHandler::showEmojiAndSymbolsPalette() {
 }
 
 void MacServicesHandler::postVoiceOverAnnouncement(const QString &text) {
+    if (text.isEmpty()) {
+        return;
+    }
     @autoreleasepool {
         NSString *const nsMsg = [NSString stringWithUTF8String:text.toUtf8().constData()];
+        if (!nsMsg) {
+            return;
+        }
         NSDictionary *const info = @{
             NSAccessibilityAnnouncementKey : nsMsg,
             NSAccessibilityPriorityKey : @(NSAccessibilityPriorityHigh)  // NOLINT(readability-redundant-parentheses)

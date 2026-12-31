@@ -1,4 +1,4 @@
-# Authoritative third-party dependency pins for SparkNotePad 1.6.0
+# Authoritative third-party dependency pins for SparkNotePad 1.6.5
 # Verified from primary upstream sources on 2026-12-06 (Stage B / G0)
 
 set(SNP_SCINTILLA_VERSION "5.7.0")

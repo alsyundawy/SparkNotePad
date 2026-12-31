@@ -121,8 +121,9 @@ QString SparkTransferManager::sanitizeRelativePath(const QString &relPath) {
         return {};
     }
     QString clean = QDir::cleanPath(relPath).replace(QLatin1Char('\\'), QLatin1Char('/'));
-    // Reject directory traversal segments or drive letters
-    if (clean.contains(QStringLiteral("..")) || clean.startsWith(QLatin1Char('/')) ||
+    // Reject directory traversal segments or drive letters without rejecting filenames like "draft..v2.json"
+    const QStringList segments = clean.split(QLatin1Char('/'), Qt::SkipEmptyParts);
+    if (segments.contains(QStringLiteral("..")) || clean.startsWith(QLatin1Char('/')) ||
         clean.contains(QLatin1Char(':'))) {
         return {};
     }
@@ -181,7 +182,8 @@ SparkTransferManager::TransferResult SparkTransferManager::exportBundle(const QS
         while (it.hasNext()) {
             const QString filePath = it.next();
             const QFileInfo fi(filePath);
-            if (!fi.isFile() || fi.size() > static_cast<qint64>(10ULL * 1024ULL * 1024ULL)) {  // Skip files > 10MB
+            if (!fi.isFile() || fi.isSymLink() ||
+                fi.size() > static_cast<qint64>(10ULL * 1024ULL * 1024ULL)) {  // Skip symlinks and files > 10MB
                 continue;
             }
 

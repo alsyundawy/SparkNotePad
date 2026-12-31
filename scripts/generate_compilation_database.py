@@ -84,7 +84,7 @@ def get_project_version() -> str:
     version_file = Path(__file__).resolve().parent.parent / "VERSION"
     if version_file.exists():
         return version_file.read_text(encoding="utf-8").strip()
-    return "1.6.0"
+    return "1.6.5"
 
 
 def get_base_defines() -> list[str]:

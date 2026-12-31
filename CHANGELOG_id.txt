@@ -7,6 +7,34 @@ dan proyek ini sepenuhnya mematuhi [Semantic Versioning](https://semver.org/spec
 
 ---
 
+## [1.6.5] - 2027-01-01
+
+### Penambahan Fitur & Peningkatan Baru
+- Dukungan penuh pintasan makro persisten (`MacroManager::macroShortcut` / `setMacroShortcut` / `removeMacroShortcut` / `renameMacroShortcut` di grup `QSettings` `"MacroShortcuts"` tanpa merusak kompatibilitas biner `QDataStream`), pencegahan duplikasi nama makro di dialog simpan `MainWindow`, serta koneksi aktif `keyMacroShortcut` pada `MacroEditorDialog`.
+- Penambahan uji regresi pada `tests/test_local_mcp_server.h` (HTTP `405 Method Not Allowed`, notifikasi MCP `202 Accepted`, dan pelaporan `APP_VERSION`) serta `tests/test_markdown_preview_enhancer.h` (penolakan SVG entity-bomb).
+
+### Perubahan & Optimalisasi
+- `CryptoManager` (Linux/FreeBSD): mengganti implementasi tabel lookup `PortableAes` (220 baris) dengan OpenSSL `EVP_aes_256_cbc()` (padding PKCS#7 manual tetap kompatibel byte-per-byte) serta membersihkan buffer `passBytes` / `padded` di seluruh jalur termasuk saat `deriveKeys()` gagal (`CWE-316`, `CWE-327`).
+- `FindInFilesEngine`: mempercepat pengindeksan baris/kolom pencarian multiline dari `O(N^2)` menjadi `O(N)` inkremental.
+- `ExternalToolManager::webSearch`: pencarian Rust dan Python kini meneruskan kueri ke dokumentasi resmi (`doc.rust-lang.org/std/?search=...`, `docs.python.org/3/search.html?q=...`).
+- Menghapus modul mati tanpa pemanggil (`InlineMathEvaluator.{h,cpp}`, `ScrollbarNavigationMarkers.{h,cpp}`, `EditorSelectionIterator.h`), menghapus duplikasi `features/MacServicesHandler.h` di `src/CMakeLists.txt`, menghapus duplikasi `NetworkSecurityPolicy.cpp` di `tests/CMakeLists.txt`, membersihkan `#include` duplikat pada `MainWindow.cpp` & `MarkdownBrowser.cpp`, serta memperbarui `<title>` `HtmlConverter.cpp` menjadi `SparkNotePad`.
+- Menyelaraskan versi `1.6.5` pada `VERSION`, `sonar-project.properties`, `cmake/pins.cmake`, `updates.json`, `deploy/*`, `.github/workflows/{build,release}.yml`, `scripts/*`, `tools/gen_profiles.py`, `DOCNOTE*`, `CHANGELOG*`, `README*.md`, `doc/*`, `wiki/*`, dan `artifacts/sbom-1.6.5.cdx.json`.
+- Memperbarui teks `AboutDialog` (`76 themes` / `76 Palettes`, `30-Pillar Security Auditing`).
+
+### Perbaikan Bug & Keamanan
+- `LocalMcpServer`: mengganti `"1.6.0"` hardcode dengan `APP_VERSION`, menutup integer overflow `bodyOffset + parsed` (`CWE-190`), membatasi maksimal `16` klien simultan (`CWE-400`), menolak metode HTTP tak didukung (`405`) dan `chunked` (`501`), serta menangani notifikasi MCP `notifications/*` (`202 Accepted`).
+- `MarkdownBrowser`: menambahkan validasi `<!ENTITY` & kedalaman XML pada SVG (`CVE-2026-6210` / `CVE-2026-105925`), batas dimensi raster `QImageReader` (`<= 8192px`, `CWE-409`), dan pemblokiran target SSRF `169.254.0.0/16` / `fe80::` / `0.0.0.0` / `::`.
+- `JsEvaluator` (Linux/FreeBSD): menjalankan evaluasi Node.js di sandbox `node:vm` `runInNewContext(..., Object.create(null), {timeout: 2500})` dengan pemisah `--` (`CWE-94`).
+- `NetworkSecurityPolicy`: memblokir bundle `.app` macOS dan symlink ke eksekutable pada pemeriksaan URI `file://`.
+- `ExternalToolManager::openTerminal` (macOS): menghapus `\r`/`\n`/`\0` sebelum escaping string AppleScript.
+- `SparkTransferManager`: melewati symlink saat ekspor `.sparkbundle` (`CWE-59`) dan memeriksa `..` per segmen path agar nama berkas seperti `draft..v2.json` tetap sah.
+- `MacServicesHandler.mm`: melindungi blok asinkron GCD dengan `QPointer<MacServicesHandler>` (`CWE-416`) dan mengecek `NSString` `nil` pada pengumuman VoiceOver.
+- `DocumentationManager`: memperbaiki cache `QFileInfo` basi setelah ekstraksi dokumen serta memverifikasi isi byte agar pembaruan rilis selalu menyegarkan cache.
+- `UpdateDialog` & `ReleaseManager`: mewajibkan `https://` + `NetworkSecurityPolicy::isSafeUriScheme()` untuk tautan pembaruan dan catatan rilis serta melakukan HTML escaping tepat pada tampilan RichText `UpdateDialog`.
+- `PreferencesDialog`: menyimpan `QPointer<MainWindow>` agar status dan rotasi token MCP stabil, serta mencegah penumpukan teks `"Bearer token copied"`.
+- `MacroManager` & `MacroEditorDialog`: memperbaiki kebocoran memori destruktor (`qDeleteAll(macros)` + `currentMacro` belum tersimpan), menambahkan penjagaan null pada `saveCurrentMacro`, dan melakukan HTML escape pada dialog hapus makro.
+- `ColumnEditorDialog`: mengurutkan rentang seleksi ganda dari bawah ke atas agar penyisipan teks tidak menggeser offset.
+
 ## [1.6.0] - 2026-12-07
 
 ### Penambahan Fitur & Peningkatan Baru

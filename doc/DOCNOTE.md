@@ -1,11 +1,11 @@
-# SparkNotePad Release DocNote — v1.6.0
+# SparkNotePad Release DocNote — v1.6.5
 
 ```text
 ================================================================================
-Release Version     : 1.6.0 (Multi-Threaded Find in Files + Optional rg,
-                      Hybrid Zero-Bloat Spell Checking, Hardened Opt-In MCP UI,
-                      OpenSSL PBKDF2, Async Python, FreeBSD CI & Optional simdutf)
-Release Date        : 2026-12-07
+Release Version     : 1.6.5 (Security Hardening, Handler Completeness,
+                      OpenSSL EVP AES-256-CBC, MCP HTTP/202/405,
+                      SVG/Raster/SSRF Guards, Persistent Macro Shortcuts & Dead-Code Cleanup)
+Release Date        : 2027-01-01
 Lead Maintainer     : Harry Dertin Sutisna Alsyundawy (@alsyundawy)
 Organization        : ALSYUNDAWY IT SOLUTION (https://alsyundawy.com)
 Repository          : https://github.com/alsyundawy/SparkNotePad
@@ -13,14 +13,22 @@ Core Editing Engine : Scintilla 5.7.0 (Vendored) & Lexilla 5.6.0 (Vendored)
 Embedded Lua Core   : Sandboxed Lua 5.5.1 (Official Patched Source #1–#4)
 Scripting Runtime   : Python 3.13+ Engine Bridge
 GUI Framework       : Qt 6.2 LTS / 6.5 / 6.8 LTS / 6.10 / 6.11 / 6.12 (C++20 ISO Standard)
-Target Platforms    : macOS (x86_64 verified locally; Universal/arm64 via CI), Linux, FreeBSD
+Target Platforms    : macOS, Linux, FreeBSD
 License             : GNU General Public License v3.0 (GPL-3.0-or-later)
 ================================================================================
 ```
 
 ---
 
-## 0. Executive Summary: Changes from v1.5.5 to v1.6.0
+## 0. Executive Summary: Changes from v1.6.0 to v1.6.5
+
+SparkNotePad **v1.6.5** completes a repository-wide Qt handler, security, performance, and dead-code audit across all source modules, tests, scripts, deployment manifests, and documentation:
+
+- **OpenSSL EVP AES-256-CBC (`CryptoManager`)**: Replaced non-macOS lookup-table `PortableAes` with OpenSSL `EVP_aes_256_cbc()` and cleansed `passBytes` / `padded` buffers on every return path including `deriveKeys()` failure (`CWE-327`, `CWE-316`).
+- **Loopback MCP, Markdown Preview, JS Sandbox & Update Hardening**: Fixed `LocalMcpServer` hardcoded `"1.6.0"` (`APP_VERSION`), `bodyOffset + parsed` overflow (`CWE-190`), `kMaxConcurrentClients = 16` (`CWE-400`), HTTP `405`/`501`, and MCP `202 Accepted` notifications; hardened `MarkdownBrowser` against SVG `<!ENTITY`/depth bombs (`CVE-2026-6210`/`CVE-2026-105925`), raster pixel bombs (`<= 8192px`, `CWE-409`), and link-local SSRF; sandboxed Linux/FreeBSD `JsEvaluator` via `node:vm`; blocked `.app` bundles and symlink executables in `NetworkSecurityPolicy`; stripped AppleScript control characters in `ExternalToolManager`; enforced `https://` URI validation and RichText escaping in `UpdateDialog` / `ReleaseManager`; and guarded `MacServicesHandler.mm` GCD blocks (`QPointer`) and `nil` `NSString`.
+- **Completed Handlers, Performance & Dead-Code Removal**: Added persistent recorded-macro shortcuts (`QSettings` `"MacroShortcuts"`), duplicate macro name guards, `MacroManager` destructor leak fix, HTML escaping in `MacroEditorDialog`, `QPointer<MainWindow>` + non-stacking copy notice in `PreferencesDialog`, `O(N)` incremental multiline indexing in `FindInFilesEngine`, reverse-order multi-caret edits in `ColumnEditorDialog`, byte-verified cache refresh in `DocumentationManager`, query-aware Rust/Python searches in `ExternalToolManager::webSearch`, segment-level `..` + symlink skip in `SparkTransferManager`, `HtmlConverter.cpp` title update, removed unreferenced modules (`InlineMathEvaluator.{h,cpp}`, `ScrollbarNavigationMarkers.{h,cpp}`, `EditorSelectionIterator.h`), deduplicated CMake sources and `#include`s, added regression unit tests, and synchronized `1.6.5` + `artifacts/sbom-1.6.5.cdx.json`.
+
+### Historical Baseline: Changes from v1.5.5 to v1.6.0
 
 SparkNotePad **v1.6.0** builds cleanly on the verified `v1.5.5` (`Scintilla 5.7.0` / `Lexilla 5.6.0` / `139` lexers / `181` profiles) foundation across macOS, Linux, and FreeBSD with **7 feature, security, and verification milestones (`SNP-160-01`..`SNP-160-07`)**:
 

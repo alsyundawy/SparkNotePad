@@ -405,7 +405,7 @@ void AboutDialog::updateThemeColors() {
                            .arg(accentCol, tr("AI Engineering, Code Review & Auditing"),
                                 tr("Lead AI Pair Programming IDE & Agentic Workflow Environment driving architecture, "
                                    "refactoring, and quality assurance."),
-                                tr("Continuous AI Code Review, 14-Pillar Security Auditing, Static Analysis, and "
+                                tr("Continuous AI Code Review, 30-Pillar Security Auditing, Static Analysis, and "
                                    "Linter Compliance Engine."));
 
         creditsHtml +=
@@ -505,7 +505,7 @@ void AboutDialog::updateThemeColors() {
                 .arg(accentCol, tr("Visual Artwork & Design"),
                      tr("Designer of the open-source editor and chameleon artwork series, adapted for SparkNotePad "
                         "official branding."),
-                     tr("Modern high-DPI Retina vector icons customized for 75 themes, menus, and toolbars."),
+                     tr("Modern high-DPI Retina vector icons customized for 76 themes, menus, and toolbars."),
                      tr("Comprehensive 10-suite toolbar icon pack library (340 scalable SVGs and PNGs) spanning macOS "
                         "Big Sur, Windows XP/Vista/10/11, Ubuntu Yaru, Arch Linux, Elementary OS, and modern "
                         "minimalist styles."));
@@ -562,7 +562,7 @@ void AboutDialog::updateThemeColors() {
                      tr("Core &amp; Productivity"), tr("Create New File"), tr("Open New Window (Independent Instance)"),
                      tr("Command Palette (Quick Actions &amp; Navigation)"), tr("Quick Open File / Print Document"),
                      tr("Side-by-Side Dual-Editor Diff View"), tr("Evaluate Inline Math Expression"),
-                     tr("Interactive Theme Switcher (75 Palettes)"), tr("Find in Files / Workspace"),
+                     tr("Interactive Theme Switcher (76 Palettes)"), tr("Find in Files / Workspace"),
                      tr("Developer &amp; Documentation Tools"), tr("Get PHP Help (php.net)"),
                      tr("Rust Documentation (rust-lang.org/learn)"), tr("Python Documentation (w3schools.com/python)"),
                      tr("Wikipedia Search"), tr("Run External Tool"), tr("Run Current File with Interpreter"),

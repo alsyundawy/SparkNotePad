@@ -12,6 +12,7 @@
 
 #include "ApplicationSettings.h"
 #include "features/LocalMcpServer.h"
+#include "sparknotepad/version.h"
 
 class TestLocalMcpServer : public QObject {
     Q_OBJECT
@@ -191,6 +192,59 @@ private slots:
         QVERIFY(readHttpReply.contains("200 OK"));
         QVERIFY(!readHttpReply.contains("401 Unauthorized"));
         QVERIFY(readHttpReply.contains("Sample error code -32001 in file"));
+
+        // 8. Regression (v1.6.5): HTTP PUT/OPTIONS must return 405 Method Not Allowed,
+        //    and notifications/initialized with valid Bearer token must return 202 Accepted.
+        const QByteArray putHttpReq =
+            QStringLiteral("PUT / HTTP/1.1\r\nHost: 127.0.0.1:%1\r\nContent-Length: 0\r\n\r\n").arg(cPort).toUtf8();
+        QTcpSocket putClient;
+        putClient.connectToHost(QHostAddress::LocalHost, cPort);
+        QVERIFY(QTest::qWaitFor([&putClient] { return putClient.state() == QAbstractSocket::ConnectedState; }, 1000));
+        putClient.write(putHttpReq);
+        putClient.flush();
+        QVERIFY(QTest::qWaitFor([&putClient] { return putClient.bytesAvailable() > 0; }, 1000));
+        const QByteArray putReply = putClient.readAll();
+        putClient.disconnectFromHost();
+        QVERIFY(putReply.contains("405 Method Not Allowed"));
+
+        const QByteArray notifBody = R"({"jsonrpc":"2.0","method":"notifications/initialized"})";
+        const QByteArray notifHttpReq =
+            QStringLiteral(
+                "POST / HTTP/1.1\r\nHost: 127.0.0.1:%1\r\nAuthorization: Bearer %2\r\nContent-Length: %3\r\n\r\n")
+                .arg(cPort)
+                .arg(contentServer.authToken())
+                .arg(notifBody.size())
+                .toUtf8() +
+            notifBody;
+        QTcpSocket notifClient;
+        notifClient.connectToHost(QHostAddress::LocalHost, cPort);
+        QVERIFY(
+            QTest::qWaitFor([&notifClient] { return notifClient.state() == QAbstractSocket::ConnectedState; }, 1000));
+        notifClient.write(notifHttpReq);
+        notifClient.flush();
+        QVERIFY(QTest::qWaitFor([&notifClient] { return notifClient.bytesAvailable() > 0; }, 1000));
+        const QByteArray notifReply = notifClient.readAll();
+        notifClient.disconnectFromHost();
+        QVERIFY(notifReply.contains("202 Accepted"));
+
+        const QByteArray initCheckBody = R"({"jsonrpc":"2.0","id":46,"method":"initialize"})";
+        const QByteArray initCheckReq =
+            QStringLiteral(
+                "POST / HTTP/1.1\r\nHost: 127.0.0.1:%1\r\nAuthorization: Bearer %2\r\nContent-Length: %3\r\n\r\n")
+                .arg(cPort)
+                .arg(contentServer.authToken())
+                .arg(initCheckBody.size())
+                .toUtf8() +
+            initCheckBody;
+        QTcpSocket initClient;
+        initClient.connectToHost(QHostAddress::LocalHost, cPort);
+        QVERIFY(QTest::qWaitFor([&initClient] { return initClient.state() == QAbstractSocket::ConnectedState; }, 1000));
+        initClient.write(initCheckReq);
+        initClient.flush();
+        QVERIFY(QTest::qWaitFor([&initClient] { return initClient.bytesAvailable() > 0; }, 1000));
+        const QByteArray initReply = initClient.readAll();
+        initClient.disconnectFromHost();
+        QVERIFY(initReply.contains(QByteArrayLiteral(APP_VERSION)));
         contentServer.stop();
     }
 };

@@ -111,11 +111,10 @@ qt_add_executable(SparkNotePad
 	features/FocusedViewDialog.h
 	features/FocusedViewDialog.cpp
 	features/LogAutoTimestamp.h
+	features/MacServicesHandler.h
 	features/ThemeManager.h
 	features/ThemeManager.cpp
 	features/ThemePaletteData.h
-	features/InlineMathEvaluator.h
-	features/InlineMathEvaluator.cpp
 	features/PythonScriptEngine.h
 	features/PythonScriptEngine.cpp
 	features/ScreenDisplayManager.h
@@ -166,8 +165,6 @@ qt_add_executable(SparkNotePad
 	features/DeveloperToolsEngine.cpp
 	features/CorrespondingFileSwitcher.h
 	features/CorrespondingFileSwitcher.cpp
-	features/ScrollbarNavigationMarkers.h
-	features/ScrollbarNavigationMarkers.cpp
 	features/EditorConfigParser.h
 	features/EditorConfigParser.cpp
 	features/LexerStyleHelper.h
@@ -208,7 +205,6 @@ qt_add_executable(SparkNotePad
 	utils/CryptoManager.h
 	utils/CryptoManager.cpp
 	utils/CaseConverter.h
-	utils/EditorSelectionIterator.h
 	utils/CaseConverter.cpp
 	utils/FunctionParser.h
 	utils/FunctionParser.cpp
@@ -494,7 +490,6 @@ if(APPLE)
     target_link_directories(SparkNotePad PRIVATE "${CMAKE_BINARY_DIR}/dummy_frameworks")
     target_link_libraries(SparkNotePad PRIVATE "-framework Security" "-framework JavaScriptCore" "-framework AppKit" "-framework WebKit")
     target_sources(SparkNotePad PRIVATE
-        features/MacServicesHandler.h
         features/MacServicesHandler.mm
         features/spell/MacSpellChecker.h
         features/spell/MacSpellChecker.mm
@@ -509,7 +504,6 @@ if(APPLE)
     endif()
 else()
     target_sources(SparkNotePad PRIVATE
-        features/MacServicesHandler.h
         features/MacServicesHandler.cpp
     )
 endif()

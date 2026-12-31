@@ -24,6 +24,8 @@
 #include "MacroManager.h"
 #include "ApplicationSettings.h"
 
+#include <algorithm>
+
 MacroManager::MacroManager(QObject *parent) : QObject{parent} {
     qInfo(Q_FUNC_INFO);
 
@@ -40,6 +42,12 @@ MacroManager::MacroManager(QObject *parent) : QObject{parent} {
 
 MacroManager::~MacroManager() {
     saveSettings();
+    if (!isCurrentMacroSaved) {
+        delete currentMacro;
+        currentMacro = Q_NULLPTR;
+    }
+    qDeleteAll(macros);
+    macros.clear();
 }
 
 void MacroManager::startRecording(ScintillaNext *editor) {
@@ -122,10 +130,66 @@ void MacroManager::replayCurrentMacro(ScintillaNext *editor) {
 void MacroManager::saveCurrentMacro(const QString &macroName) {
     qInfo(Q_FUNC_INFO);
 
+    if (currentMacro == Q_NULLPTR) {
+        return;
+    }
+
     isCurrentMacroSaved = true;
 
     currentMacro->setName(macroName);
     macros.append(currentMacro);
+}
+
+bool MacroManager::hasMacroNamed(const QString &macroName) const {
+    return std::ranges::any_of(macros, [&macroName](const Macro *m) {
+        return m != Q_NULLPTR && m->getName().compare(macroName, Qt::CaseInsensitive) == 0;
+    });
+}
+
+QKeySequence MacroManager::macroShortcut(const QString &macroName) const {
+    if (macroName.isEmpty()) {
+        return {};
+    }
+    ApplicationSettings settings;
+    settings.beginGroup(QStringLiteral("MacroShortcuts"));
+    const QString seqStr = settings.value(macroName).toString();
+    settings.endGroup();
+    return QKeySequence::fromString(seqStr, QKeySequence::PortableText);
+}
+
+void MacroManager::setMacroShortcut(const QString &macroName, const QKeySequence &shortcut) {
+    if (macroName.isEmpty()) {
+        return;
+    }
+    ApplicationSettings settings;
+    settings.beginGroup(QStringLiteral("MacroShortcuts"));
+    if (shortcut.isEmpty()) {
+        settings.remove(macroName);
+    } else {
+        settings.setValue(macroName, shortcut.toString(QKeySequence::PortableText));
+    }
+    settings.endGroup();
+}
+
+void MacroManager::removeMacroShortcut(const QString &macroName) {
+    if (macroName.isEmpty()) {
+        return;
+    }
+    ApplicationSettings settings;
+    settings.beginGroup(QStringLiteral("MacroShortcuts"));
+    settings.remove(macroName);
+    settings.endGroup();
+}
+
+void MacroManager::renameMacroShortcut(const QString &oldName, const QString &newName) {
+    if (oldName.isEmpty() || newName.isEmpty() || oldName == newName) {
+        return;
+    }
+    const QKeySequence existing = macroShortcut(oldName);
+    removeMacroShortcut(oldName);
+    if (!existing.isEmpty()) {
+        setMacroShortcut(newName, existing);
+    }
 }
 
 bool MacroManager::hasCurrentUnsavedMacro() const {

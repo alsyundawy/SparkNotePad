@@ -120,17 +120,17 @@ cmake --build build --target rpm
 
 The resulting files will be placed in `build/`:
 
-- `build/sparknotepad_1.6.0_amd64.deb`
-- `build/sparknotepad-1.6.0-1.x86_64.rpm`
+- `build/sparknotepad_1.6.5_amd64.deb`
+- `build/sparknotepad-1.6.5-1.x86_64.rpm`
 
 ### 6.1 Inspect Package Metadata
 
 ```bash
 # Inspect generated Debian package control metadata:
-dpkg-deb -I build/sparknotepad_1.6.0_amd64.deb
+dpkg-deb -I build/sparknotepad_1.6.5_amd64.deb
 
 # Verify file contents inside .deb:
-dpkg-deb -c build/sparknotepad_1.6.0_amd64.deb
+dpkg-deb -c build/sparknotepad_1.6.5_amd64.deb
 ```
 
 ---
@@ -141,7 +141,7 @@ To install the `.deb` package while automatically resolving and downloading all 
 
 ```bash
 # ✅ Recommended APT installation command (local file):
-sudo apt install ./build/sparknotepad_1.6.0_amd64.deb
+sudo apt install ./build/sparknotepad_1.6.5_amd64.deb
 ```
 
 > **Why `apt install ./file.deb` instead of `dpkg -i`?**  

@@ -521,7 +521,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
 
-  # ─── Automated v1.6.0 Release Verification Gates ───────────────────
+  # ─── Automated v1.6.5 Release Verification Gates ───────────────────
   verify-gates:
     name: Verify Gates (Pins, Lexers, Versions, Security, i18n, Unit Tests)
     runs-on: ubuntu-24.04
@@ -559,7 +559,7 @@ jobs:
           python3 tools/verify_pins.py --check-vendored --strict
           bash scripts/verify-engine-invariants.sh
           bash scripts/run-security-audit.sh
-          python3 tools/gen_sbom.py --out artifacts/sbom-1.6.0.cdx.json
+          python3 tools/gen_sbom.py --out artifacts/sbom-1.6.5.cdx.json
           python3 tools/check_i18n.py --i18n-dir i18n
 
       - name: Configure & Build With Warnings-as-Errors (G6)

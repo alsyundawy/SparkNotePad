@@ -27,6 +27,7 @@
 
 #include "MacroRecorder.h"
 
+#include <QKeySequence>
 #include <QObject>
 
 class MacroManager : public QObject {
@@ -41,6 +42,11 @@ public:
 
     void replayCurrentMacro(ScintillaNext *editor);
     void saveCurrentMacro(const QString &macroName);
+    [[nodiscard]] bool hasMacroNamed(const QString &macroName) const;
+    [[nodiscard]] QKeySequence macroShortcut(const QString &macroName) const;
+    void setMacroShortcut(const QString &macroName, const QKeySequence &shortcut);
+    void removeMacroShortcut(const QString &macroName);
+    void renameMacroShortcut(const QString &oldName, const QString &newName);
     bool hasCurrentUnsavedMacro() const;
     Macro *getCurrentMacro() const { return currentMacro; }
 

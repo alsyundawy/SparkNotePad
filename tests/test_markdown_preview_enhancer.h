@@ -466,4 +466,12 @@ private slots:
         NetworkSecurityPolicy::setOfflineModeEnabled(prevOffline);
         QCOMPARE(incomingCount, 0);
     }
+
+    // NOLINTNEXTLINE(readability-convert-member-functions-to-static)
+    void testSvgEntityBombRejected() {
+        const QByteArray entityBomb =
+            R"(<?xml version="1.0"?><!DOCTYPE svg [<!ENTITY lol "lol">]><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><text>&lol;</text></svg>)";
+        const QImage img = MarkdownBrowser::renderSvgToImage(entityBomb, 1.0);
+        QVERIFY(img.isNull());
+    }
 };

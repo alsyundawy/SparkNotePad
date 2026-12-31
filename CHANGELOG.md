@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.6.5] - 2027-01-01
+
+### Added
+- Persistent recorded-macro shortcut management (`MacroManager::macroShortcut` / `setMacroShortcut` / `removeMacroShortcut` / `renameMacroShortcut` backed by `QSettings` `"MacroShortcuts"` without breaking `QDataStream` binary compatibility), duplicate-name rejection in `MainWindow` save dialog, and live shortcut binding in `MacroEditorDialog`.
+- Regression unit tests in `tests/test_local_mcp_server.h` (HTTP `405 Method Not Allowed`, MCP `202 Accepted` notification, `APP_VERSION` reporting) and `tests/test_markdown_preview_enhancer.h` (SVG entity-bomb rejection).
+
+### Changed & Improved
+- `CryptoManager` (Linux/FreeBSD): replaced the 220-line lookup-table `PortableAes` implementation with OpenSSL `EVP_aes_256_cbc()` (manual PKCS#7 padding preserved, byte-for-byte compatible) and cleansed `passBytes` / `padded` buffers on all paths including `deriveKeys()` failure (`CWE-316`, `CWE-327`).
+- `FindInFilesEngine`: upgraded multiline line-number/column indexing from `O(N^2)` rescan to incremental `O(N)` cursor tracking.
+- `ExternalToolManager::webSearch`: Rust and Python searches now pass the active query to official documentation (`doc.rust-lang.org/std/?search=...`, `docs.python.org/3/search.html?q=...`).
+- Removed unreferenced dead modules (`InlineMathEvaluator.{h,cpp}`, `ScrollbarNavigationMarkers.{h,cpp}`, `EditorSelectionIterator.h`), deduplicated `features/MacServicesHandler.h` in `src/CMakeLists.txt`, removed duplicate `NetworkSecurityPolicy.cpp` in `tests/CMakeLists.txt`, removed duplicate `#include`s in `MainWindow.cpp` and `MarkdownBrowser.cpp`, and updated `HtmlConverter.cpp` `<title>` from `Notepad Next` to `SparkNotePad`.
+- Synchronized `VERSION`, `sonar-project.properties`, `cmake/pins.cmake`, `updates.json`, `deploy/*`, `.github/workflows/{build,release}.yml`, `scripts/*`, `tools/gen_profiles.py`, `DOCNOTE*`, `CHANGELOG*`, `README*.md`, `doc/*`, `wiki/*`, and `artifacts/sbom-1.6.5.cdx.json` to `1.6.5`.
+- Updated `AboutDialog` wording (`76 themes` / `76 Palettes`, `30-Pillar Security Auditing`).
+
+### Security & Fixes
+- `LocalMcpServer`: replaced hardcoded `"1.6.0"` with `APP_VERSION`, fixed `bodyOffset + parsed` signed overflow (`CWE-190`), added `kMaxConcurrentClients = 16` connection cap (`CWE-400`), rejected unsupported HTTP methods (`405`) and chunked encoding (`501`), and handled MCP `notifications/*` (`202 Accepted`).
+- `MarkdownBrowser`: added `<!ENTITY` / XML depth validation on SVG payloads (`CVE-2026-6210` / `CVE-2026-105925` defense-in-depth), bounded `QImageReader` raster decoding (`<= 8192px`, `CWE-409`), and blocked `169.254.0.0/16` / `fe80::` / `0.0.0.0` / `::` SSRF targets.
+- `JsEvaluator` (Linux/FreeBSD): sandboxed Node.js execution via `node:vm` `runInNewContext(..., Object.create(null), {timeout: 2500})` with `--` argument separation (`CWE-94`).
+- `NetworkSecurityPolicy`: blocked macOS `.app` bundles and symlink-resolved executables in `file://` URI checks.
+- `ExternalToolManager::openTerminal` (macOS): stripped `\r`/`\n`/`\0` before escaping AppleScript command literals.
+- `SparkTransferManager`: skipped symlinks during `.sparkbundle` export (`CWE-59`) and validated `..` per path segment so filenames like `draft..v2.json` remain valid.
+- `MacServicesHandler.mm`: guarded GCD async blocks with `QPointer<MacServicesHandler>` (`CWE-416`) and guarded `nil` `NSString` in VoiceOver announcements.
+- `DocumentationManager`: fixed stale `QFileInfo` caching after extracting doc resources and verified exact byte equality so updated releases always refresh cached docs.
+- `UpdateDialog` & `ReleaseManager`: enforced `https://` + `NetworkSecurityPolicy::isSafeUriScheme()` on remote update URLs and markdown notes links, moved HTML escaping strictly to Qt RichText display sites in `UpdateDialog`.
+- `PreferencesDialog`: tracked `MainWindow` via `QPointer<MainWindow>` for reliable MCP token rotation/status and stopped `"Bearer token copied"` suffix stacking.
+- `MacroManager` & `MacroEditorDialog`: fixed destructor memory leak (`qDeleteAll(macros)` + unsaved `currentMacro`), added `currentMacro` null guard, and HTML-escaped macro names in delete confirmations.
+- `ColumnEditorDialog`: sorted multi-caret replacement ranges bottom-to-top to prevent byte-offset corruption on variable-length insertions.
+
 ## [1.6.0] - 2026-12-07
 
 ### Added

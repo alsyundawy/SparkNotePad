@@ -1,7 +1,7 @@
 # SparkNotePad — Feature Inventory & Implementation Status
 
 - **Date:** 2026-12-06
-- **Release Version:** SparkNotePad v1.6.0
+- **Release Version:** SparkNotePad v1.6.5
 - **Editor Engine:** Scintilla 5.7.0 + Lexilla 5.6.0 (139 lexers / 181 audited profiles)
 - **Standard:** C++20 / Qt 6.2–6.12
 
@@ -120,6 +120,12 @@
 ---
 
 ## 2. Capability Implementation Matrix
+
+### 1.13 Security Hardening, Handler Completeness & Dead-Code Cleanup (`v1.6.5`)
+
+- Replaced non-macOS lookup-table `PortableAes` with OpenSSL `EVP_aes_256_cbc()` in `CryptoManager` (`CWE-327`, `CWE-316`).
+- Hardened `LocalMcpServer` (`APP_VERSION`, `CWE-190` overflow fix, `16`-client cap, HTTP `405`/`501`, MCP `202 Accepted` notifications), `MarkdownBrowser` (SVG `<!ENTITY`/depth guard, `<= 8192px` raster limit, SSRF link-local block), `JsEvaluator` (`node:vm` sandbox), `NetworkSecurityPolicy` (`.app` bundle & symlink target check), `ExternalToolManager` (AppleScript control-char strip, Rust/Python doc search queries), `SparkTransferManager` (symlink export skip, segment-level `..` check), `MacServicesHandler.mm` (`QPointer` GCD guard, `nil` `NSString` check), `UpdateDialog`/`ReleaseManager` (`https://` URI validation & RichText escaping), and `PreferencesDialog` (`QPointer<MainWindow>`).
+- Completed persistent recorded-macro shortcuts (`QSettings` `"MacroShortcuts"`), duplicate-name guard, `MacroManager` destructor leak fix, `FindInFilesEngine` `O(N)` multiline line indexing, `DocumentationManager` byte-verified cache refresh, `ColumnEditorDialog` reverse-order multi-caret replacements, and removed unreferenced dead modules (`InlineMathEvaluator`, `ScrollbarNavigationMarkers`, `EditorSelectionIterator`).
 
 ### 1.12 Workspace Search, Hybrid Spell Checking, Crypto/Async Hardening & 3-OS CI (`v1.6.0`)
 

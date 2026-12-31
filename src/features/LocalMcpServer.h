@@ -42,6 +42,7 @@ public:
     static constexpr qsizetype kMaxRequestBytes = 1024LL * 1024LL;
     static constexpr int kDefaultReadMaxBytes = 65536;
     static constexpr int kAllowedMaxReadBytes = 262144;
+    static constexpr int kMaxConcurrentClients = 16;
 
     using ListTabsCallback = std::function<QList<McpTabSnapshot>()>;
     using ReadActiveTabCallback = std::function<QByteArray()>;

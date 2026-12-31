@@ -45,7 +45,7 @@ Every modification to SparkNotePad must strictly respect these architectural inv
 ```text
 SparkNotePad/
 ├── CMakeLists.txt                # Root CMake project configuration
-├── VERSION                       # Single-source semantic version (1.6.0)
+├── VERSION                       # Single-source semantic version (1.6.5)
 ├── AGENTS.md                     # Build, DMG ceiling, and workspace guidelines
 ├── README.md                     # Project overview and entry point
 ├── cmake/                        # Build, pin, & packaging helper modules
