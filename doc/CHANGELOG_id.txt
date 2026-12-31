@@ -34,6 +34,12 @@ dan proyek ini sepenuhnya mematuhi [Semantic Versioning](https://semver.org/spec
 - `PreferencesDialog`: menyimpan `QPointer<MainWindow>` agar status dan rotasi token MCP stabil, serta mencegah penumpukan teks `"Bearer token copied"`.
 - `MacroManager` & `MacroEditorDialog`: memperbaiki kebocoran memori destruktor (`qDeleteAll(macros)` + `currentMacro` belum tersimpan), menambahkan penjagaan null pada `saveCurrentMacro`, dan melakukan HTML escape pada dialog hapus makro.
 - `ColumnEditorDialog`: mengurutkan rentang seleksi ganda dari bawah ke atas agar penyisipan teks tidak menggeser offset.
+- `LexErlang.cxx` (Lexilla vendored): menjaga akumulasi `radix_digits` (`radix_digits <= 36`) pada `NUMERAL_START` untuk menghilangkan signed integer overflow UBSan (`CWE-190`) yang tertangkap uji libFuzzer (tercatat di `thirdparty/PATCHES.md`).
+- `MarkdownBrowser`: meningkatkan deteksi `<!ENTITY` menjadi pencocokan ASCII tanpa alokasi yang peka huruf besar/kecil, memblokir alamat link-local/unspecified IPv4-mapped IPv6 (`toIPv4Address(&isV4)`), dan memvalidasi target `QNetworkReply::redirected` untuk mencegah SSRF via redirect.
+- `CryptoManager`: membatasi `encrypt()` dan `aes256CbcEncrypt()` terhadap `plaintext.size() > std::numeric_limits<int>::max() - 16` (`CWE-190`) serta membersihkan `decrypted` melalui `secureZeroMemory()` saat error CommonCrypto maupun kegagalan padding PKCS#7 (`CWE-316`).
+- `LocalMcpServer`: menambahkan timer idle disconnect 10 detik per soket klien (direset saat `readyRead`, dihentikan saat disconnect) agar koneksi slowloris tidak menghabiskan batas `kMaxConcurrentClients = 16`.
+- `MacroManager`: melakukan percent-encoding kunci `QSettings` `"MacroShortcuts"` (`QUrl::toPercentEncoding`) agar nama makro yang memuat `/` atau `\` tidak memecah grup INI.
+- `wiki/_Sidebar.md`: mengganti 4 tautan relatif wiki rusak (`09-*`, `10-*`) ke tautan GitHub valid menuju `doc/PROJECT_PROVENANCE_AND_HERITAGE.md` dan `LICENSE`.
 
 ## [1.6.0] - 2026-12-07
 

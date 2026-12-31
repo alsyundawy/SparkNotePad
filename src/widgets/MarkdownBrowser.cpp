@@ -32,6 +32,7 @@
 #include <QWindow>
 #include <algorithm>
 #include <cmath>
+#include <string_view>
 
 namespace {
 
@@ -98,9 +99,10 @@ bool isSafeRemoteImageHost(const QUrl &url) {
         if (addr.isNull() || addr.isMulticast()) {
             return false;
         }
-        // Block cloud metadata link-local addresses (e.g., 169.254.169.254, fe80::)
-        if (addr.protocol() == QAbstractSocket::IPv4Protocol) {
-            const quint32 ipv4 = addr.toIPv4Address();
+        // Block cloud metadata link-local and unspecified addresses (including IPv4-mapped IPv6)
+        bool isV4 = false;
+        const quint32 ipv4 = addr.toIPv4Address(&isV4);
+        if (isV4) {
             if ((ipv4 & 0xFFFF0000U) == 0xA9FE0000U || ipv4 == 0U) {
                 return false;
             }
@@ -202,8 +204,14 @@ QImage MarkdownBrowser::renderSvgToImage(const QByteArray &data, qreal devicePix
     if (data.isEmpty() || data.size() > s_maxRemoteImageBytes) {
         return QImage();
     }
-    if (data.contains("<!ENTITY") || data.contains("<!entity") ||
-        !ConfigIntegrityGuard::isPayloadStructureSafe(data, 64, s_maxRemoteImageBytes)) {
+    constexpr std::string_view kEntityMarker = "<!entity";
+    const bool hasEntityDecl =
+        std::search(data.cbegin(), data.cend(), kEntityMarker.begin(), kEntityMarker.end(), [](char a, char b) {
+            const unsigned char ua = static_cast<unsigned char>(a);
+            const char lowerA = (ua >= 'A' && ua <= 'Z') ? static_cast<char>(ua + ('a' - 'A')) : a;
+            return lowerA == b;
+        }) != data.cend();
+    if (hasEntityDecl || !ConfigIntegrityGuard::isPayloadStructureSafe(data, 64, s_maxRemoteImageBytes)) {
         return QImage();
     }
     const QByteArray cleanData = normalizeSvgForRendering(data);
@@ -287,6 +295,12 @@ void MarkdownBrowser::fetchRemoteImage(const QUrl &url) {
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
 
     QNetworkReply *reply = m_networkManager->get(request);
+    connect(reply, &QNetworkReply::redirected, this, [reply](const QUrl &redirectUrl) {
+        const QUrl resolved = reply->url().resolved(redirectUrl);
+        if (!NetworkSecurityPolicy::isSafeUriScheme(resolved) || !isSafeRemoteImageHost(resolved)) {
+            reply->abort();
+        }
+    });
     connect(reply, &QNetworkReply::metaDataChanged, this, [reply] {
         bool ok = false;
         const qint64 contentLen = reply->header(QNetworkRequest::ContentLengthHeader).toLongLong(&ok);

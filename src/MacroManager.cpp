@@ -24,7 +24,14 @@
 #include "MacroManager.h"
 #include "ApplicationSettings.h"
 
+#include <QUrl>
 #include <algorithm>
+
+namespace {
+QString encodeMacroShortcutKey(const QString &macroName) {
+    return QString::fromLatin1(QUrl::toPercentEncoding(macroName));
+}
+}  // namespace
 
 MacroManager::MacroManager(QObject *parent) : QObject{parent} {
     qInfo(Q_FUNC_INFO);
@@ -152,7 +159,7 @@ QKeySequence MacroManager::macroShortcut(const QString &macroName) const {
     }
     ApplicationSettings settings;
     settings.beginGroup(QStringLiteral("MacroShortcuts"));
-    const QString seqStr = settings.value(macroName).toString();
+    const QString seqStr = settings.value(encodeMacroShortcutKey(macroName)).toString();
     settings.endGroup();
     return QKeySequence::fromString(seqStr, QKeySequence::PortableText);
 }
@@ -163,10 +170,11 @@ void MacroManager::setMacroShortcut(const QString &macroName, const QKeySequence
     }
     ApplicationSettings settings;
     settings.beginGroup(QStringLiteral("MacroShortcuts"));
+    const QString encodedKey = encodeMacroShortcutKey(macroName);
     if (shortcut.isEmpty()) {
-        settings.remove(macroName);
+        settings.remove(encodedKey);
     } else {
-        settings.setValue(macroName, shortcut.toString(QKeySequence::PortableText));
+        settings.setValue(encodedKey, shortcut.toString(QKeySequence::PortableText));
     }
     settings.endGroup();
 }
@@ -177,7 +185,7 @@ void MacroManager::removeMacroShortcut(const QString &macroName) {
     }
     ApplicationSettings settings;
     settings.beginGroup(QStringLiteral("MacroShortcuts"));
-    settings.remove(macroName);
+    settings.remove(encodeMacroShortcutKey(macroName));
     settings.endGroup();
 }
 

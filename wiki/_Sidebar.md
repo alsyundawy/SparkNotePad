@@ -15,8 +15,8 @@
 - **[07. Platform Matrix](07-Platform-Support-Matrix)**
 - **[08. Building from Source](08-Building-from-Source)**
 
-- **[09. Project Provenance](09-Project-Provenance-and-Heritage)**
-- **[10. GPLv3 & Licensing](10-GPLv3-Compliance-and-Licensing)**
+- **[09. Project Provenance](https://github.com/alsyundawy/SparkNotePad/blob/main/doc/PROJECT_PROVENANCE_AND_HERITAGE.md)**
+- **[10. GPLv3 & Licensing](https://github.com/alsyundawy/SparkNotePad/blob/main/LICENSE)**
 
 ---
 
@@ -30,8 +30,8 @@
 - **[06. Pintasan Keyboard](06-Daftar-Pintasan-Keyboard)**
 - **[07. Matriks Platform](07-Matriks-Dukungan-Platform)**
 - **[08. Kompilasi Sumber](08-Kompilasi-dari-Sumber)**
-- **[09. Warisan Arsitektur](09-Asal-Usul-dan-Warisan-Arsitektur)**
-- **[10. Kepatuhan Lisensi](10-Kepatuhan-Lisensi-GPLv3)**
+- **[09. Warisan Arsitektur](https://github.com/alsyundawy/SparkNotePad/blob/main/doc/PROJECT_PROVENANCE_AND_HERITAGE.md)**
+- **[10. Kepatuhan Lisensi](https://github.com/alsyundawy/SparkNotePad/blob/main/LICENSE)**
 
 ---
 

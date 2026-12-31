@@ -147,6 +147,9 @@ bool CryptoManager::deriveKeys(const QString &passphrase, const uint8_t *salt, s
 }
 
 QByteArray CryptoManager::aes256CbcEncrypt(const QByteArray &plaintext, const uint8_t *key, const uint8_t *iv) {
+    if (plaintext.size() > std::numeric_limits<int>::max() - 16) {
+        return QByteArray();
+    }
     // Apply PKCS#7 padding
     int const padLen = 16 - static_cast<int>(plaintext.size() % 16);
     QByteArray padded = plaintext;
@@ -215,6 +218,7 @@ QByteArray CryptoManager::aes256CbcDecrypt(const QByteArray &ciphertext, const u
                                            key, kCCKeySizeAES256, iv, ciphertext.constData(), ciphertext.size(),
                                            decrypted.data(), decrypted.size(), &bytesMoved);
     if (status != kCCSuccess) {
+        secureZeroMemory(decrypted.data(), static_cast<size_t>(decrypted.size()));
         return QByteArray();
     }
 #else
@@ -251,6 +255,7 @@ QByteArray CryptoManager::aes256CbcDecrypt(const QByteArray &ciphertext, const u
     uint8_t const padVal = dataPtr[totalLen - 1];
 
     if (padVal == 0 || padVal > 16 || padVal > totalLen) {
+        secureZeroMemory(decrypted.data(), static_cast<size_t>(decrypted.size()));
         return QByteArray();
     }
 
@@ -260,6 +265,7 @@ QByteArray CryptoManager::aes256CbcDecrypt(const QByteArray &ciphertext, const u
     }
 
     if (padDiff != 0) {
+        secureZeroMemory(decrypted.data(), static_cast<size_t>(decrypted.size()));
         return QByteArray();
     }
 
@@ -274,6 +280,10 @@ CryptoManager::CryptoResult CryptoManager::encrypt(const QByteArray &plaintext, 
     CryptoResult res;
     if (passphrase.isEmpty()) {
         res.errorMessage = QStringLiteral("Passphrase cannot be empty.");
+        return res;
+    }
+    if (plaintext.size() > std::numeric_limits<int>::max() - 16) {
+        res.errorMessage = QStringLiteral("Plaintext exceeds maximum supported encryption size.");
         return res;
     }
 
@@ -329,6 +339,10 @@ CryptoManager::CryptoResult CryptoManager::decrypt(const QByteArray &ciphertext,
     CryptoResult res;
     if (passphrase.isEmpty()) {
         res.errorMessage = QStringLiteral("Passphrase cannot be empty.");
+        return res;
+    }
+    if (plaintext.size() > std::numeric_limits<int>::max() - 16) {
+        res.errorMessage = QStringLiteral("Plaintext exceeds maximum supported encryption size.");
         return res;
     }
 

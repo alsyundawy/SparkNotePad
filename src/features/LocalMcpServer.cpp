@@ -18,6 +18,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QTimer>
 #include <QUuid>
 #include <algorithm>
 
@@ -153,6 +154,19 @@ void LocalMcpServer::onNewConnection() {
         }
 
         clientBuffers.insert(socket, QByteArray());
+        // Disconnect idle/stalled clients so slowloris connections cannot exhaust kMaxConcurrentClients
+        constexpr int kClientIdleTimeoutMs = 10000;
+        auto *idleTimer = new QTimer(socket);
+        idleTimer->setSingleShot(true);
+        idleTimer->setInterval(kClientIdleTimeoutMs);
+        connect(idleTimer, &QTimer::timeout, this, [this, socket] {
+            clientBuffers.remove(socket);
+            socket->abort();
+        });
+        connect(socket, &QTcpSocket::readyRead, idleTimer, [idleTimer] { idleTimer->start(); });
+        connect(socket, &QTcpSocket::disconnected, idleTimer, &QTimer::stop);
+        idleTimer->start();
+
         connect(socket, &QTcpSocket::readyRead, this, &LocalMcpServer::onClientReadyRead);
         connect(socket, &QTcpSocket::disconnected, this, &LocalMcpServer::onClientDisconnected);
     }

@@ -34,6 +34,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `PreferencesDialog`: tracked `MainWindow` via `QPointer<MainWindow>` for reliable MCP token rotation/status and stopped `"Bearer token copied"` suffix stacking.
 - `MacroManager` & `MacroEditorDialog`: fixed destructor memory leak (`qDeleteAll(macros)` + unsaved `currentMacro`), added `currentMacro` null guard, and HTML-escaped macro names in delete confirmations.
 - `ColumnEditorDialog`: sorted multi-caret replacement ranges bottom-to-top to prevent byte-offset corruption on variable-length insertions.
+- `LexErlang.cxx` (vendored Lexilla): guarded `radix_digits` accumulation (`radix_digits <= 36`) in `NUMERAL_START` to eliminate UBSan signed integer overflow (`CWE-190`) caught during libFuzzer smoke testing (documented in `thirdparty/PATCHES.md`).
+- `MarkdownBrowser`: upgraded `<!ENTITY` detection to zero-allocation ASCII case-insensitive matching, blocked IPv4-mapped IPv6 link-local/unspecified addresses (`toIPv4Address(&isV4)`), and validated `QNetworkReply::redirected` targets to prevent redirect-based SSRF.
+- `CryptoManager`: guarded `encrypt()` and `aes256CbcEncrypt()` against `plaintext.size() > std::numeric_limits<int>::max() - 16` (`CWE-190`) and zeroed `decrypted` via `secureZeroMemory()` on CommonCrypto error and PKCS#7 padding failure paths (`CWE-316`).
+- `LocalMcpServer`: added a 10-second single-shot idle disconnect timer per client socket (reset on `readyRead`, stopped on disconnect) so stalled slowloris connections cannot exhaust `kMaxConcurrentClients = 16`.
+- `MacroManager`: percent-encoded `QSettings` `"MacroShortcuts"` keys (`QUrl::toPercentEncoding`) so macro names containing `/` or `\` cannot split INI groups.
+- `wiki/_Sidebar.md`: replaced 4 broken relative wiki links (`09-*`, `10-*`) with valid GitHub links to `doc/PROJECT_PROVENANCE_AND_HERITAGE.md` and `LICENSE`.
 
 ## [1.6.0] - 2026-12-07
 

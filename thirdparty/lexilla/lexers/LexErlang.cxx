@@ -328,8 +328,10 @@ void ColouriseErlangDoc(Sci_PositionU startPos, Sci_Position length, int initSty
 			/* Simple integer */
 				case NUMERAL_START : {
 					if (IsADigit(sc.ch)) {
-						radix_digits *= 10;
-						radix_digits += sc.ch - '0'; // Assuming ASCII here!
+						if (radix_digits <= 36) {
+							radix_digits *= 10;
+							radix_digits += sc.ch - '0'; // Assuming ASCII here!
+						}
 					} else if ('#' == sc.ch) {
 						if (2 > radix_digits || 36 < radix_digits) {
 							sc.SetState(SCE_ERLANG_DEFAULT);
