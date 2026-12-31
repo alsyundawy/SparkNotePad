@@ -341,10 +341,6 @@ CryptoManager::CryptoResult CryptoManager::decrypt(const QByteArray &ciphertext,
         res.errorMessage = QStringLiteral("Passphrase cannot be empty.");
         return res;
     }
-    if (plaintext.size() > std::numeric_limits<int>::max() - 16) {
-        res.errorMessage = QStringLiteral("Plaintext exceeds maximum supported encryption size.");
-        return res;
-    }
 
     if (!isEncryptedData(ciphertext) || ciphertext.size() < static_cast<int>(HEADER_META_LEN)) {
         res.errorMessage = QStringLiteral("Invalid file format: not a recognized SparkNotePad encrypted file.");
