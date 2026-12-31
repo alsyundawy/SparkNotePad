@@ -35,6 +35,7 @@ public:
     void setDocumentHtml(const QString &html);
     [[nodiscard]] const QString &documentHtml() const { return m_currentHtml; }
     void clearImageCache();
+    [[nodiscard]] static QImage renderSvgToImage(const QByteArray &data, qreal devicePixelRatio);
 
     [[nodiscard]] QVariant loadResource(int type, const QUrl &name) override;
 
@@ -48,7 +49,6 @@ private slots:
 private:
     void fetchRemoteImage(const QUrl &url);
     void processDownloadQueue();
-    [[nodiscard]] static QImage renderSvgToImage(const QByteArray &data, qreal devicePixelRatio);
     [[nodiscard]] static QImage renderSvgFileToImage(const QString &filePath, qreal devicePixelRatio);
 
     QNetworkAccessManager *m_networkManager = nullptr;
